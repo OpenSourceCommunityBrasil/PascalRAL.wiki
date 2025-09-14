@@ -8,7 +8,7 @@
 [Documentação de Samples]()
 
 # Informações e guias gerais:
-[Compatibilidade]()
+[Compatibilidade](compatibilidade)
 
 [Recursos](recursos)
 
