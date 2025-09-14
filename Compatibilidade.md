@@ -11,8 +11,13 @@ fpHttp | 0.12+ | S+C | N/A | 2.0+
 NetHttp | 0.12+ | C | XE5+ | N/A
 Sagui | 0.12+ | S | 2009+ | 2.0+
 
+Legenda:<br>
+✔ testado e compatível <br>
+❌ testado e incompatível <br>
+❔ não testado <br>
+
 <table>
-<tr><th colspan="7">Compatibility List of Engines</th></tr>
+<tr><th colspan="7">Lista de Compatibilidade geral dos motores</th></tr>
 <tr>
 <th rowspan="2">Engine</th>
 <th colspan="2">Delphi</th>
@@ -53,3 +58,4 @@ Sagui | 0.12+ | S | 2009+ | 2.0+
 <td>✔</td>
 </tr>
 </table>
+
