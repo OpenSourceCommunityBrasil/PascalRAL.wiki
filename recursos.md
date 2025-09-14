@@ -1,6 +1,11 @@
 # Recursos
 [Home](home) \> Recursos
 
+Legenda:<br>
+✔ testado e compatível <br>
+❌ testado e incompatível <br>
+❔ não testado <br>
+
 Server generic features |  
 -- | --
 Allowed HTTP Methods | GET, POST, PUT, PATCH, DELETE, HEAD, TRACE, OPTIONS
