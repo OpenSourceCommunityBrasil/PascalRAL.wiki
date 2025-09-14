@@ -1,7 +1,7 @@
 # Compatibilidade
 [Home](home) \> Compatibilidade
 
-Compatibilidade dos Motores de Dados:
+### Compatibilidade dos Motores de Dados:
 
 Nome | Versão RAL | Server/Client | Delphi | Lazarus
 -- | -- | -- | -- | --
@@ -16,10 +16,10 @@ Legenda:<br>
 ❌ testado e incompatível <br>
 ❔ não testado <br>
 
+### Lista de Compatibilidade geral dos motores
 <table>
-<tr><th colspan="7">Lista de Compatibilidade geral dos motores</th></tr>
 <tr>
-<th rowspan="2">Engine</th>
+<th rowspan="2">Motor</th>
 <th colspan="2">Delphi</th>
 <th colspan="2">Lazarus</th>
 </tr>
@@ -59,3 +59,18 @@ Legenda:<br>
 </tr>
 </table>
 
+### Compatibilidade das bibliotecas JSON
+| Biblioteca | Delphi | Lazarus |
+| --- | :---: | :---: |
+| System.JSON | ✔ XE6+ | ❌ |
+| lkJSON | ✔ 7 ~ 2009 | ❌ | 
+| DBXJSON | ✔ 2010 ~ XE5 | ❌ |
+| uJSON | ✔ 7 ~ 2009 | ❌ | 
+| fpJSON | ❌ | ✔ |
+
+### Compatibilidade das bibliotecas de Compressão
+
+Biblioteca | Delphi | Lazarus
+ --- | :---: | :---:
+Google brotli (br) | ✔ | ✔
+Facebook ZStd (Lz4) | ✔ | ✔
