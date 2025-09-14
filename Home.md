@@ -10,7 +10,7 @@
 # Informações e guias gerais:
 [Compatibilidade]()
 
-[Recursos]()
+[Recursos](recursos)
 
 [Configurar HTTPS no RAL]()
 
