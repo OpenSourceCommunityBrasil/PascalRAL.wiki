@@ -24,8 +24,6 @@
 
 [Guia de contribuição do PascalRAL](guia-contribuicao)
 
-[Referências Bibliográficas](biblioteca)
-
 [Roadmap e changelog](roadmap)
 
 # Itens diversos não organizados
