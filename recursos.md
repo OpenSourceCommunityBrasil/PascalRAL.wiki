@@ -28,9 +28,9 @@ Peer to peer (P2P) encripted data transfer | ✔
 Authentication options |  
 -- | --
 Basic | ✔ RFC-7617
-Digest | ❔
+Digest | ❌ (planned 1.1+)
 JWT | ✔ RFC-7519
-OAuth | ❔
+OAuth | ❌ (planned 1.1+)
 
 Cryoptography and Coding features |  
 -- | --
