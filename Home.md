@@ -1,6 +1,5 @@
 # Primeiros passos:
-[Instalação]()
-
+[Instalação](instalacao)
 
 [Atualização]()
 
