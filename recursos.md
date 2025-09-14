@@ -5,7 +5,7 @@ Server generic features |  
 -- | --
 Allowed HTTP Methods | GET, POST, PUT, PATCH, DELETE, HEAD, TRACE, OPTIONS
 App Memory Increase | Engine based, 10% on average
-Compression Algorythms | Deflate, gzip, br, zstd
+Compression Algorithms | Deflate, gzip, br, zstd, zlib
 CORS | ✔
 Supported Protocols | HTTP/1.1, HTTP/2, HTTP/3
 Idle CPU Load | 0%
