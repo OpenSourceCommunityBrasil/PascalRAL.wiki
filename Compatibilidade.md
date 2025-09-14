@@ -15,8 +15,8 @@ Sagui | 0.12+ | S | 2009+ | 2.0+
 <tr><th colspan="7">Compatibility List of Engines</th></tr>
 <tr>
 <th rowspan="2">Engine</th>
-<th colspan="3">Delphi</th>
-<th colspan="3">Lazarus</th>
+<th colspan="2">Delphi</th>
+<th colspan="2">Lazarus</th>
 </tr>
 <tr>
 <th>Windows</th>
