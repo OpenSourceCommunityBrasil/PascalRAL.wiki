@@ -3,13 +3,13 @@
 
 ### Compatibilidade dos Motores de Dados:
 
-Nome | Versão RAL | Server/Client | Delphi | Lazarus
--- | -- | -- | -- | --
-Indy | 0.12+ | S+C | 7+ | 2.0+
-mORMot2 | 0.12+ | S+C | 2009+ | 2.0+
-fpHttp | 0.12+ | S+C | N/A | 2.0+
-NetHttp | 0.12+ | C | XE5+ | N/A
-Sagui | 0.12+ | S | 2009+ | 2.0+
+Nome | Versão RAL | Server/Client | Delphi | Lazarus | Versão compatível
+-- | -- | -- | -- | -- | --
+Indy | 0.12+ | S+C | 7+ | 2.0+ | 10.6.2+
+mORMot2 | 0.12+ | S+C | 2009+ | 2.0+ | lts 2.3-8878+
+fpHttp | 0.12+ | S+C | N/A | 2.0+ | 2.0+
+NetHttp | 0.12+ | C | XE5+ | N/A | XE5+
+Sagui | 0.12+ | S | 2009+ | 2.0+ | 3.5.2+
 
 Legenda:<br>
 ✔ testado e compatível <br>
@@ -74,3 +74,5 @@ Biblioteca | Delphi | Lazarus
  --- | :---: | :---:
 Google brotli (br) | ✔ | ✔
 Facebook ZStd (Lz4) | ✔ | ✔
+
+
