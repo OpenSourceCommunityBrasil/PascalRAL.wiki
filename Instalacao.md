@@ -12,4 +12,4 @@
     
     Essa forma você compila os pacotes e instala manualmente o componente, siga os passos aqui
     
-[Instalação Manual]()
+[Instalação Manual](instalacao_manual)
