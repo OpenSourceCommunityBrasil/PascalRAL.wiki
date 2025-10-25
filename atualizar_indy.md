@@ -1,7 +1,7 @@
 # Como Atualizar o Indy
 [Home](home) \> [Instalação](instalacao) \> [Instalação Manual](instalacao_manual) \> [Como instalar as dependências](guia_dependencias) \> Atualizar o Indy
 
-## Escolha abaixo a versão do Delphi pra atualizar o Indy:
+## Nas versões do Delphi listadas abaixo, é necessário atualizar o Indy para a versão 10.6.2:
 
 * [Delphi 7](Indy-D7)
 * Delphi 8 for .Net
