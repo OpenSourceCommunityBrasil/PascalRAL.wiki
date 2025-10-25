@@ -1,0 +1,1 @@
+[Home](home) \> [Instalação](instalacao) \> [Instalação Manual](instalacao_manual) \> Como instalar as dependências
