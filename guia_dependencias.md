@@ -62,3 +62,11 @@ Para esta dependência você apenas precisa apontar o path corretamente da subpa
 Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual) e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/zstandard)
 
 </details>
+
+### Outras dependências:
+<details>
+ <summary>BSON (kxBSON)</summary>
+
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual)
+
+</details>
