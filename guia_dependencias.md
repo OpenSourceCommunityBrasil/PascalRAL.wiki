@@ -13,7 +13,7 @@ Para esta dependência basta seguir as instruções do próprio repositório: [I
 </details><details>
  <summary>sagui</summary>
 
-Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual) e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui)
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual), caso esteja usando Delphi e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui)
 
 </details><details>
  <summary>Indy</summary>
@@ -54,12 +54,12 @@ Essa dependência é automaticamente compatível desde que sua IDE seja da vers�
 <details>
  <summary>Brotli (br)</summary>
 
-Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual) e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/brotli)
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual), caso esteja usando Delphi e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/brotli)
 
 </details><details>
  <summary>ZStandard (Zstd)</summary>
 
-Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual) e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/zstandard)
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual), caso esteja usando Delphi e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/zstandard)
 
 </details>
 
@@ -67,6 +67,6 @@ Para esta dependência você apenas precisa apontar o path corretamente da subpa
 <details>
  <summary>BSON (kxBSON)</summary>
 
-Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual)
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual), caso esteja usando Delphi.
 
 </details>
