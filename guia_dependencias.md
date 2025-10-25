@@ -49,3 +49,16 @@ Essa dependência é automaticamente compatível desde que sua IDE seja da vers�
 Essa dependência é automaticamente compatível desde que sua IDE seja da versão apropriada, confira [aqui](compatibilidade)
 
 </details>
+
+### Dependências de bibliotecas de compressão
+<details>
+ <summary>Brotli (br)</summary>
+
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual) e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/brotli)
+
+</details><details>
+ <summary>ZStandard (Zstd)</summary>
+
+Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual) e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/zstandard)
+
+</details>
