@@ -10,10 +10,10 @@
 * Delphi 2007
 * Delphi 2007 for .Net
 * Delphi 2009
-* [Delphi 2010](Indy-D2010)
-* Delphi XE
+* Delphi 2010 - ❌ A atualização do Indy no D2010 torna a IDE inutilizável
+* [Delphi XE](Indy-DXe)
 * [Delphi XE2](Indy-DXe2)
-* Delphi XE3
+* [Delphi XE3](Indy-DXe3)
 * Delphi XE4
 * [Delphi XE5](Indy-DXe5)
 * Delphi XE6
