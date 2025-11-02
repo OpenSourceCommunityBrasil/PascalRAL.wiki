@@ -134,7 +134,9 @@ $(PascalRAL)\base;$(PascalRAL)\utils;$(PascalRAL)\database;$(PascalRAL)\database
 </details>
 <details>        
 <summary><h3>Lazarus:</h3></summary>  
-  ⚠Por padrão os pacotes do Lazarus são todos em lowercase para evitar problemas relacionados a caracteres maiúsculos/minúsculos de sistema operacional que são case-sensitive.
+
+> [!NOTE]  
+> Por padrão os pacotes do Lazarus são todos em lowercase para evitar problemas relacionados a caracteres maiúsculos/minúsculos de sistema operacional que são case-sensitive.
     
    2.1) Pacotes obrigatórios:
     
