@@ -39,6 +39,9 @@ https://github.com/OpenSourceCommunityBrasil/PascalRAL/archive/refs/heads/master
 
 2) Seguir as instruções de acordo com a IDE:
 
+ * [Delphi](instalacao_delphi)
+ * [Lazarus](instalacao_lazarus)
+
 <details>
 <summary><h3>Delphi:</h3></summary>
   2.1) Abra o `PascalRAL.groupproj`
