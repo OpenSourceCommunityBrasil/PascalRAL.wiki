@@ -1,16 +1,15 @@
 [Home](home) \> [Instalação](instalacao) \> Instalação Manual
 # Instalação Manual
 
-### Primeiramente você precisa identificar se sua IDE possui todas as dependências:
+### 1. Primeiramente você precisa identificar se sua IDE possui todas as dependências:
 
  - [Compatibilidade](compatibilidade)
  - [Como instalar as dependências](guia_dependencias)
 ***
-### Confirmado que sua IDE possui todas as dependências necessárias, só seguir os passos abaixo para instalar o pacote:
+### 2. Confirmado que sua IDE possui todas as dependências necessárias, só seguir os passos abaixo para instalar o pacote:
 
-1) Baixar o código-fonte:
-
-1.1) Baixar os arquivos usando um cliente de controle de versão, ajustando seu cliente git pra incluir a opção `--recursive` pra conseguir baixar todos os submódulos:
+1. Baixar o código-fonte:
+   1. Baixar os arquivos usando um cliente de controle de versão, ajustando seu cliente git pra incluir a opção `--recursive` pra conseguir baixar todos os submódulos:
 
 https:
 
@@ -24,7 +23,7 @@ SSH:
 git@github.com:OpenSourceCommunityBrasil/PascalRAL.git
 ```
 
-1.2) Caso prefira baixar os fontes compactados (zipados) use um dos links abaixo:
+   2. Caso prefira baixar os fontes compactados (zipados) use um dos links abaixo:
 
 > [!WARNING]  
 > Arquivo zipado não traz os submódulos, precisa baixar manualmente nos repositórios de destino
@@ -37,7 +36,7 @@ https://github.com/OpenSourceCommunityBrasil/PascalRAL/releases
 https://github.com/OpenSourceCommunityBrasil/PascalRAL/archive/refs/heads/master.zip
 ```
 
-2) Seguir as instruções de acordo com a IDE:
+2. Seguir as instruções de acordo com a IDE:
 
  * [Delphi](instalacao_delphi)
  * [Lazarus](instalacao_lazarus)
