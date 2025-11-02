@@ -6,35 +6,35 @@
 > [!WARNING]
 > Confira se o Target Platform da IDE está na versão win32 para IDE 32 bits e win64 para IDE 64 bits!
     
-2. Somente Construa(Build) o primeiro pacote `PascalRAL.bpl`   
-3. Construa(Build) e instale o pacote `PascalRALDsgn.bpl`
-4. Agora Construa(Build) e instale o pacote referente à lib de conexão com a internet que pretende utilizar:
+2. Somente Construa(Build) o primeiro pacote `PascalRAL.bpl` ⚠️ obrigatório
+3. Construa(Build) e instale o pacote `PascalRALDsgn.bpl` ⚠️ obrigatório
+4. Agora Construa(Build) e instale o pacote referente à lib de conexão com a internet que pretende utilizar: ⚠️ obrigatório no mínimo 1
    1. Se for usar **Indy** > `IndyRAL.bpl`
    2. Se for usar **Synopse mORMot2** > `SynopseRAL.bpl`
    3. Se for usar **Sagui** > `SaguiRAL.bpl`
    4. Se for usar o **UniGUI** > `UniGUIRAL.bpl`
    5. Se for usar o cliente **NetHTTP** > `NetHttpRAL.bpl`
 
-5. Wizard de início rápido de aplicações
+5. Wizard de início rápido de aplicações: ℹ️ opcional
    - Construa(Build) e instale o pacote `RALWizard.bpl`
     
-6. Pacotes DBWare:
+6. Pacotes DBWare: ℹ️ opcional
    1. Construa(Build) e instale o pacote `RALDBPackage.bpl`
    2. Agora Construa(Build) e instale o pacote referente ao componente DAC que for usar com os DBWares:
-      - FireDAC > Construa(Build) e instale `RALDBFireDACLink.bpl`
-      - Zeos > Construa(Build) e instale `RALDBZeosLink.bpl`
+      - **FireDAC** > Construa(Build) e instale `RALDBFireDACLink.bpl`
+      - **Zeos** > Construa(Build) e instale `RALDBZeosLink.bpl`
     
-   3. Pacotes de compressão externa, via dll no server
-      - brotli > Construa(Build) e instale `RALBrotliCompress.bpl`
-      - ZStd (facebook) > Construa(Build) e instale `RALZStdCompress.bpl`
+7. Pacotes de compressão externa, via dll no server: ℹ️ opcional
+      - **brotli** > Construa(Build) e instale `RALBrotliCompress.bpl`
+      - **ZStd** (facebook) > Construa(Build) e instale `RALZStdCompress.bpl`
     
-7. Por fim, adicione ao library path os caminhos abaixo para que os componentes funcionem:
+8. Por fim, adicione ao library path os caminhos abaixo para que os componentes funcionem: ℹ️ opcional
    1. Configurar o Environment Variables: `Tools > Options > IDE > Environment Variables`
    2. Clique em `New…` em `User System Overrides`
    3. em `Variable Name` coloque por exemplo `PascalRAL`. ⚠️ Esse nome é case-sensitive.
    4. em `Variable Value` coloque o caminho da pasta raiz, até a pasta `src` por exemplo `C:\temp\PascalRAL\src`
 
-8. Em seguida, adicione ao seu library path os caminhos abaixo de acordo com o que for utilizar:    
+9. Em seguida, adicione ao seu library path os caminhos abaixo de acordo com o que for utilizar: ⚠️ obrigatório    
    Logo após a lista dos paths individuais temos alguns “templates” para só copiar/colar para  facilitar a instalação.
     
   ```bash
