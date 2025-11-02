@@ -1,11 +1,11 @@
-# Instalação Manual
 [Home](home) \> [Instalação](instalacao) \> Instalação Manual
+# Instalação Manual
 
 ### Primeiramente você precisa identificar se sua IDE possui todas as dependências:
 
  - [Compatibilidade](compatibilidade)
  - [Como instalar as dependências](guia_dependencias)
-
+***
 ### Confirmado que sua IDE possui todas as dependências necessárias, só seguir os passos abaixo para instalar o pacote:
 
 1) Baixar o código-fonte:
