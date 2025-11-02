@@ -26,7 +26,8 @@ git@github.com:OpenSourceCommunityBrasil/PascalRAL.git
 
 1.2) Caso prefira baixar os fontes compactados (zipados) use um dos links abaixo:
 
-⚠ Arquivo zipado não traz os submódulos, precisa baixar manualmente nos repositórios de destino
+> [!WARNING]  
+> Arquivo zipado não traz os submódulos, precisa baixar manualmente nos repositórios de destino
 
 ```bash
 https://github.com/OpenSourceCommunityBrasil/PascalRAL/releases
@@ -42,7 +43,7 @@ https://github.com/OpenSourceCommunityBrasil/PascalRAL/archive/refs/heads/master
 <summary><h3>Delphi:</h3></summary>
   2.1) Abra o `PascalRAL.groupproj`
     
-  ⚠ Confira se o Target Platform da IDE está na versão win32 para IDE 32 bits e win64 para IDE 64 bits!
+  ⚠️ Confira se o Target Platform da IDE está na versão win32 para IDE 32 bits e win64 para IDE 64 bits!
     
   2.2) Somente Construa(Build) o primeiro pacote `PascalRAL.bpl`
     
@@ -112,21 +113,21 @@ https://github.com/OpenSourceCommunityBrasil/PascalRAL/archive/refs/heads/master
     $(PascalRAL)\others;
   ```
     
-  ⚠Atenção!! Utilize um dos paths abaixo, são formas rápidas de copiar/colar para facilitar instalação. NÃO USE TODOS! VAI DAR CONFLITO! VOCÊ FOI AVISADO!
+  ⚠️ Atenção!! Utilize um dos paths abaixo, são formas rápidas de copiar/colar para facilitar instalação. NÃO USE TODOS! VAI DAR CONFLITO! VOCÊ FOI AVISADO!
     
-  - ⚠Path mínimo para APIs usando Indy + NetHttp:
+  - ⚠️ Path mínimo para APIs usando Indy + NetHttp:
         
 ```bash
 $(PascalRAL)\base;$(PascalRAL)\utils;$(PascalRAL)\engine\indy;$(PascalRAL)\engine\netHTTP;
 ```
         
-  - ⚠Path mínimo para APIs e DBWare com FireDAC usando Indy + NetHttp:
+  - ⚠️ Path mínimo para APIs e DBWare com FireDAC usando Indy + NetHttp:
         
 ```bash
 $(PascalRAL)\base;$(PascalRAL)\utils;$(PascalRAL)\engine\indy;$(PascalRAL)\engine\netHTTP;$(PascalRAL)\database;$(PascalRAL)\database\FireDAC;
 ```
         
-  - ⚠Path completo com todos os itens
+  - ⚠️ Path completo com todos os itens
 
 ```bash
 $(PascalRAL)\base;$(PascalRAL)\utils;$(PascalRAL)\database;$(PascalRAL)\database\FireDAC;$(PascalRAL)\database\Zeos;$(PascalRAL)\engine\indy;$(PascalRAL)\engine\netHTTP;$(PascalRAL)\engine\synopse;$(PascalRAL)\engine\sagui;$(PascalRAL)\engine\unigui;$(PascalRAL)\engine\cgi;$(PascalRAL)\others
@@ -134,9 +135,7 @@ $(PascalRAL)\base;$(PascalRAL)\utils;$(PascalRAL)\database;$(PascalRAL)\database
 </details>
 <details>        
 <summary><h3>Lazarus:</h3></summary>  
-
-> [!NOTE]  
-> Por padrão os pacotes do Lazarus são todos em lowercase para evitar problemas relacionados a caracteres maiúsculos/minúsculos de sistema operacional que são case-sensitive.
+⚠️ Por padrão os pacotes do Lazarus são todos em lowercase para evitar problemas relacionados a caracteres maiúsculos/minúsculos de sistema operacional que são case-sensitive.
     
    2.1) Pacotes obrigatórios:
     
