@@ -9,11 +9,11 @@
 2. Somente Construa(Build) o primeiro pacote `PascalRAL.bpl`   
 3. Construa(Build) e instale o pacote `PascalRALDsgn.bpl`
 4. Agora Construa(Build) e instale o pacote referente à lib de conexão com a internet que pretende utilizar:
-   1. Se for usar Indy > `IndyRAL.bpl`
-   2. Se for usar Synopse > `SynopseRAL.bpl`
-   3. Se for usar Sagui > `SaguiRAL.bpl`
-   4. Se for usar o UniGUI > `UniGUIRAL.bpl`
-   5. Se for usar o cliente NetHTTP > `NetHttpRAL.bpl`
+   1. Se for usar **Indy** > `IndyRAL.bpl`
+   2. Se for usar **Synopse mORMot2** > `SynopseRAL.bpl`
+   3. Se for usar **Sagui** > `SaguiRAL.bpl`
+   4. Se for usar o **UniGUI** > `UniGUIRAL.bpl`
+   5. Se for usar o cliente **NetHTTP** > `NetHttpRAL.bpl`
 
 5. Wizard de início rápido de aplicações
    - Construa(Build) e instale o pacote `RALWizard.bpl`
