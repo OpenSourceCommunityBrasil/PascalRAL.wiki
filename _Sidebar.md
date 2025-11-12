@@ -10,6 +10,7 @@
 - [Configurar HTTPS no RAL](https)
 - [Criptografando dados (P2P) em clientes externos](criptografia-externa)
 - [Múltiplas versões do Delphi](multiplas-versoes)
+- [Vídeos e guias externos](guias-externos)
 
 # Outras informações diversas:
 - [Termos de licença de dependências](licencas)
