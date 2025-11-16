@@ -16,3 +16,12 @@
 - [Termos de licença de dependências](licencas)
 - [Guia de contribuição do PascalRAL](guia-contribuicao)
 - [Roadmap e changelog](roadmap)
+
+# Grupos de Suporte
+ - Discord
+<br><a href="https://discord.gg/pS2xjruCJH"><img alt="join Discord(direct)" src="https://img.shields.io/badge/Discord%20OSCBr%20(direct)-_?style=for-the-badge&logo=discord&logoColor=white&color=4929ff"></a>
+<br><a href="https://discord.me/oscbr"><img alt="join Discord(alt)" src="https://img.shields.io/badge/Discord%20OSCBr%20(alt)-_?style=for-the-badge&logo=discord&logoColor=white&color=4929ff"></a>
+
+- Telegram
+<br><a href="https://t.me/oscbr"><img alt="join telegram" src="https://img.shields.io/badge/Telegram%20(oscbr)-_?style=for-the-badge&logo=telegram&logoColor=white&color=2596be"></a>
+<br><a href="https://t.me/oscbrcommits"><img alt="join telegram" src="https://img.shields.io/badge/Telegram%20(oscbr commits)-_?style=for-the-badge&logo=telegram&logoColor=white&color=2596be"></a>
