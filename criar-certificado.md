@@ -41,12 +41,12 @@ rode o cmd em modo administrador e execute o comando:
 ```bash
 certbot certonly --standalone
 ```
-
+>[!WARNING]
 > ⚠ Siga as instruções da tela para gerar seu certificado na máquina, é necessário que a porta 80 esteja livre para que o método standalone funcione, se caso ela não tiver livre, ao final desse documento tem instruções de como identificar o processo pra liberar a porta.
-> 
 
+>[!WARNING]
 > ⚠ Quando for solicitado o domínio, você irá informar um DNS da sua rede que irá receber o certificado, caso você não possua um DNS, pode obter gratuitamente um com o no-ip
-> 
+
 
 ### Linux:
 1.1 Instalar o `snapd` caso não exista no seu sistema: https://snapcraft.io/docs/installing-snapd
@@ -83,9 +83,8 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 ```bash
 sudo certbot certonly --standalone
 ```
-
+>[!WARNING]
 > ⚠ Siga as instruções da tela para gerar seu certificado na máquina. É necessário que a porta 80 esteja livre para que o método standalone funcione, se caso ela não estiver livre, ao final desse documento tem instruções de como identificar o processo pra liberar a porta.
-> 
 
 ## 2) Renovar o certificado existente
 garanta que a porta 80 esteja liberada, rode o terminal em modo administrador e digite o seguinte comando
@@ -97,9 +96,8 @@ sudo certbot renew
 #Windows
 certbot renew
 ```
-
+>[!WARNING]
 > ⚠ Irá solicitar seu DNS que pretende renovar e então, após a renovação o link com os novos arquivos .pem será informado no terminal.
-> 
 
 # Problemas:
 
