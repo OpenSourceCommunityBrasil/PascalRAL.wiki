@@ -9,6 +9,7 @@
 - [Recursos](recursos)
 - [Configurar HTTPS no RAL](https)
 - [Criptografando dados (P2P) em clientes externos](criptografia-externa)
+- [Qual motor de dados escolher?](qual-motor)
 - [Múltiplas versões do Delphi](multiplas-versoes)
 - [Vídeos e guias externos](guias-externos)
 
