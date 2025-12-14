@@ -1,6 +1,11 @@
 [Home](home) \> [Instalação](instalacao) \> [Instalação Manual](Instalacao_manual) \> Delphi
 # Instalação Manual Delphi
 
+> [!NOTE]
+> O PascalRAL não precisa, obrigatoriamente, dos componentes de design instalados para funcionar. Caso o seu propósito de uso seja apenas criar aplicações console ou fazer a codificação exclusivamente escrevendo código, você consegue apenas adicionar os library paths e usar normalmente sem precisar instalar os componentes RAD de design.
+>
+> Se quiser fazer isso, só pular pra seção 9 dessa página aqui
+
 1. Abra o `PascalRAL.groupproj`
     
 > [!WARNING]
