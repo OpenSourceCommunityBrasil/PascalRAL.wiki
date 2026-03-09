@@ -19,6 +19,9 @@
    3. Se for usar **Sagui** > `SaguiRAL.bpl`
    4. Se for usar o **UniGUI** > `UniGUIRAL.bpl`
    5. Se for usar o cliente **NetHTTP** > `NetHttpRAL.bpl`
+> [!WARNING]
+> No indy vai aparecer uma tela dizendo que não encontrou as dependências IndySystem, IndyProtocols, IndyCore e pergunta se você quer que a IDE adicione automaticamente. Só clicar OK e continuar o processo
+> Isso é necessário para versões diferentes do Indy conseguirem funcionar corretamente com o RAL
 
 5. Wizard de início rápido de aplicações: ℹ️ opcional
    - Construa(Build) e instale o pacote `RALWizard.bpl`
@@ -28,6 +31,9 @@
    2. Agora Construa(Build) e instale o pacote referente ao componente DAC que for usar com os DBWares:
       - **FireDAC** > Construa(Build) e instale `RALDBFireDACLink.bpl`
       - **Zeos** > Construa(Build) e instale `RALDBZeosLink.bpl`
+> [!WARNING]
+> No FireDAC vai aparecer uma tela dizendo que não encontrou algumas dependências e pergunta se você quer que a IDE adicione automaticamente. Só clicar OK e continuar o processo
+> Isso é necessário para as versões XE2 até XE4 funcionarem corretamente com o AnyDAC
     
 7. Pacotes de compressão externa, via dll no server: ℹ️ opcional
       - **brotli** > Construa(Build) e instale `RALBrotliCompress.bpl`
