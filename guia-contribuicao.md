@@ -17,8 +17,8 @@ Para contribuir com o projeto é muito simples, separamos em tópicos pra ajudar
 
 ## 2) Contribuição direta via testes
 
-- Caso você encontre um problema com o projeto, seja um bug ou algo não funciona corretamente, comunique o problema na seção Issues do repositório.
-- Você também pode discutir o problema no canal de suporte antes de abrir uma tarefa sobre ele, o link do grupo de suporte se encontra na página de Issues do repositório.
+- Caso você encontre um problema com o projeto, seja um bug ou algo não funciona corretamente, comunique o problema na seção `Issues` do repositório.
+- Você também pode discutir o problema no canal de suporte antes de abrir uma tarefa sobre ele, o link do grupo de suporte se encontra na página de `Issues` do repositório.
 - Se fez testes de stress com o projeto e gostaria de compartilhar, entre no grupo de suporte, crie uma nova postagem sobre o teste, informe a metodologia do teste e as especificações do equipamento usado.
 
 ## 3) Contribuição direta via doações financeiras
