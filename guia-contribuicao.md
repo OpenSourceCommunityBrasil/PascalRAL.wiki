@@ -23,7 +23,7 @@ Para contribuir com o projeto é muito simples, separamos em tópicos pra ajudar
 
 ## 3) Contribuição direta via doações financeiras
 
-- Você pode contribuir financeiramente com o projeto através de doações seguindo o link de patrocinador no repositório [aqui](https://opencollective.com/opensourcecommunitybrasil/projects/pascalral/donate?interval=oneTime&amount=20&contributeAs=me)
+- Você pode contribuir financeiramente com o projeto através de doações seguindo o link de patrocinador do repositório [aqui](https://opencollective.com/opensourcecommunitybrasil/projects/pascalral/donate?interval=oneTime&amount=20&contributeAs=me)
 
 ## 4) Contribuição indireta através de divulgações nas redes
 
