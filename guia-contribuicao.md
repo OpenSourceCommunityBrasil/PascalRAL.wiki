@@ -5,13 +5,15 @@ Para contribuir com o projeto é muito simples, separamos em tópicos pra ajudar
 
 ## 1) Contribuição direta via código
 
-- Novos recursos ou correções de bugs existentes devem ser feitos via PullRequest seguindo os critérios de sanidade de código abaixo:
+- Novos recursos ou correções de bugs existentes devem ser feitos via `PullRequest` seguindo os critérios de sanidade de código abaixo:
 
 [Padrão de Código](padrao-codigo)
 
 - O código precisa ser compatível com Lazarus e Delphi, um robô irá verificar o código informado para validar se ele é compatível com as IDEs diretamente no Pull Request.
 
 - Sempre teste seu código antes de submeter ao repositório, assim reduz as chances dele ser reprovado por não funcionar.
+
+[Como fazer um Pull Request?](guia-pr)
 
 ## 2) Contribuição direta via testes
 
