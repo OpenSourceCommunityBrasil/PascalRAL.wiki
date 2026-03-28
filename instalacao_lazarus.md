@@ -29,5 +29,10 @@
    3. BSON: Instalação do manipulador dos dados em formato BSON, localizado em `(PascalRAL)\pkg\Lazarus\Database`:
       - Abra, compile e instale o pacote `raldbbson.lpk`
 
+## Instalação Runtime, sem instalar componentes não-visuais:
+Só seguir os passos anteriores, sem instalar os pacotes, apenas compilar.
+
+Alternativamente, basta abrir o .lpg se tiver o instalado o LazProjectGroups e mandar compilar tudo ou somente aquilo que você quiser usar.
+
 ## Via OPM (Online Package Manager) <ainda não disponível>
  - Abra o OPM e escolha os pacotes que deseja instalar, é necessário escolher, no mínimo, o pacote principal `pascalral.lpk` e algum motor de dados para poder usar o mínimo necessário do projeto
