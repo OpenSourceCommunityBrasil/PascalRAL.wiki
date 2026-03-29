@@ -104,3 +104,101 @@ onde:
 Dentro das configurações do `server {`:
 
 As configurações são praticamente as mesmas do HTTPS, com uma diferença importante no `location /` que é o proxy_pass que vai redirecionar todas as requisições que baterem no `/` para a varíavel ServerSSL definida anteriormente no upstream.
+
+# Exemplo de configuração completa
+Aqui vai um exemplo completo de um arquivo `nginx.conf` configurado para ouvir HTTPS sem HTTP e redirecionar com proxy-pass para o RAL:
+
+```nginx
+worker_processes auto;
+#linux
+error_log /var/log/nginx/error.log;
+include /etc/nginx/modules-enabled/*.conf;
+
+# Windows
+# no windows se mantiver a barra / ele vai tentar puxar caminho relativo referente à pasta de instalação
+error_log /log/error.log; #salva os logs de erro na pasta nginx/logs/error.log
+include /confs/modules-enabled/*.conf; # adiciona todos os arquivos *.conf na pasta nginx/confs/modules-enabled
+
+events {
+  worker_connections 1024; # define a quantidade de threads para processar as requisições
+}
+
+# o coração do NGINX
+http {
+
+  server {
+    listen 80;      # IPv4 
+    listen [::]:80; # IPv6
+    
+    server_name         # aqui você lista os DNSs que você possui para que eles sejam interceptados pelo NGINX
+      meudns.com.br
+      www.meudns.com.br
+      ~^\.meudns.com.br      # regex para que qualquer subdomínio do domínio meudns.com.br também seja interceptado
+      ~^[^.]+\.meudns.com.br # regex para subdomínio com ponto .
+    ;
+
+# toda requisição HTTP é convertida pra HTTPS e redirecionada pro próprio NGINX no comando $host
+    return 301 https://$host$request_uri;
+  }
+
+# aqui vamos definir a configuração com apelido do nosso servidor
+# você inclusive pode setar load-balance aqui
+  upstream ServerRAL {
+    server 192.168.0.1:8000; # defina o IP e porta do seu servidor RAL, você pode mudar o apelido se quiser
+    server 192.168.0.2:8000; # caso possua mais de 1 servidor, faz balanceamento de carga
+  }
+
+# opcional, definir outra aplicação em outra porta
+  upstream APIServerRAL {
+    server 192.168.0.1:8001; # defina o IP e porta do seu servidor RAL, você pode mudar o apelido se quiser
+    server 192.168.0.2:8001; # caso possua mais de 1 servidor, faz balanceamento de carga
+  }
+
+  # Com essa configuração aqui você vai permitir qualquer requisição HTTPS no seu servidor quando a porta não tá definida
+  server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+
+    server_name
+      meudns.com.br
+      www.meudns.com.br
+      ~^\.meudns.com.br      # regex para que qualquer subdomínio do domínio meudns.com.br também seja interceptado
+      ~^[^.]+\.meudns.com.br # regex para subdomínio com ponto .
+    ;
+
+    # linux
+    ssl_certificate /etc/letsencrypt/live/meudns.com.br/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/meudns.com.br/privkey.pem;
+
+    # windows
+#    ssl_certificate C:\\cert\\letsencrypt\\live\\meudns.com.br\\fullchain.pem;
+#    ssl_certificate_key C:\\cert\\letsencrypt\\live\\meudns.com.br\\privkey.pem;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location / {
+      proxy_pass http://ServerRAL;
+    }
+  } 
+
+# Se você quiser um servidor com um subdomínio específico, tipo api.meudns.com essa é a configuração para ele:
+# lembre de remover os comentários ## para que o código passe a funcionar
+#  server {
+#    listen 8001 ssl;
+#    listen [::]:8001 ssl;
+#
+#    server_name
+#      api.meudns.com
+#    ;
+#
+#    # linux
+#    ssl_certificate /etc/letsencrypt/live/meudns.com.br/fullchain.pem;
+#    ssl_certificate_key /etc/letsencrypt/live/meudns.com.br/privkey.pem;
+#
+#    location / {
+#      proxy_pass http://APIServerRAL;
+#    }
+#  }
+
+}
+```
