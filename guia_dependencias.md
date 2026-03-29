@@ -13,7 +13,7 @@ Para esta dependência basta seguir as instruções do próprio repositório: [I
 </details><details>
  <summary>sagui</summary>
 
-Para esta dependência você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual), caso esteja usando Delphi e vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui)
+Para esta dependência, caso esteja usando Delphi, você apenas precisa apontar o path corretamente da subpasta `others` informada na página de [Instalação Manual](instalacao_manual), caso esteja usando Lazarus, só seguir a instalação normalmente. Você vai precisar da .dll ou .so na versão mais recente disponível no branch external daqui do repositório do PascalRAL disponível nesse link [aqui](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui) para poder rodar sua aplicação com o sagui.
 
 </details><details>
  <summary>Indy</summary>
