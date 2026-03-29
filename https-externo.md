@@ -66,7 +66,7 @@ server {
 - `location`: é o objeto que referencia o chamado enviado ao servidor.
 no caso do exemplo, significa que toda requisição que bater no servidor`/` vai ser reencaminhada para a pasta raiz (root) com o comando index ou `/index` respondendo os arquivos separados por espaço
 
-⚠ Caso o nginx já esteja rodando, execute o comando `nginx restart` no linux ou `nginx -s reload` no windows para aplicar as novas configurações.
+⚠ Caso o nginx já esteja rodando, execute o comando `nginx -s reload` para aplicar as novas configurações.
 
 Agora que seu servidor está configurado, faça o teste no navegador e veja se ele responde em HTTPS, se tiver tudo certo só seguir o próximo passo
 
@@ -78,21 +78,21 @@ Para isso basta modificar o arquivo `nginx.conf` adicionando as seguintes inform
 
 ```bash
 upstream ServerSSL {
-       server 127.0.0.1:8000;
-   }
+  server 127.0.0.1:8000;
+}
 
-    server {
-        listen       9000 ssl;
-        server_name  localhost;
-
-        ssl_certificate      /cert/cert.pem;
-        ssl_certificate_key  /cert/privkey.pem;
-	      ssl_protocols        TLSv1.2 TLSv1.3;
-
-        location / {
-            proxy_pass http://ServerSSL;
-        }
+  server {
+    listen       9000 ssl;
+    server_name  localhost;
+    
+    ssl_certificate      /cert/cert.pem;
+    ssl_certificate_key  /cert/privkey.pem;
+    ssl_protocols        TLSv1.2 TLSv1.3;
+    
+    location / {
+      proxy_pass http://ServerSSL;
     }
+  }
 ```
 
 onde:
