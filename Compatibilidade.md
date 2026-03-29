@@ -67,19 +67,17 @@ Legenda:<br>
 </table>
 
 ### Compatibilidade das bibliotecas JSON
-| Biblioteca | Delphi | Lazarus |
-| --- | :---: | :---: |
-| System.JSON | ✔ XE6+ | ❌ |
-| lkJSON | ✔ 7 ~ 2009 | ❌ | 
-| DBXJSON | ✔ 2010 ~ XE5 | ❌ |
-| uJSON | ✔ 7 ~ 2009 | ❌ | 
-| fpJSON | ❌ | ✔ |
+Biblioteca | Delphi | Lazarus 
+--- | :---: | :---: 
+DBXJSON | ✔ 2010 ~ XE5 | ❌ 
+fpJSON | ❌ | ✔ 
+lkJSON | ✔ 7 ~ 2009 | ❌ 
+System.JSON | ✔ XE6+ | ❌ 
+uJSON | ✔ 7 ~ 2009 | ❌ 
 
 ### Compatibilidade das bibliotecas de Compressão
 
 Biblioteca | Delphi | Lazarus
  --- | :---: | :---:
-Google brotli (br) | ✔ | ✔
 Facebook ZStd (Lz4) | ✔ | ✔
-
-
+Google brotli (br) | ✔ | ✔
