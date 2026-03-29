@@ -5,9 +5,9 @@
 
 Nome | Versão RAL | Server/Client | Delphi | Lazarus | Versão compatível
 -- | -- | -- | -- | -- | --
+fpHttp | 0.12+ | S+C | N/A | 2.0+ | 2.0+
 Indy | 0.12+ | S+C | 7+ | 2.0+ | 10.6.2+
 mORMot2 | 0.12+ | S+C | 2009+ | 2.0+ | lts 2.3-8878+
-fpHttp | 0.12+ | S+C | N/A | 2.0+ | 2.0+
 NetHttp | 0.12+ | C | XE5+ | N/A | XE5+
 Sagui | 0.12+ | S | 2009+ | 2.0+ | 3.5.2+
 
@@ -30,9 +30,9 @@ Legenda:<br>
 <th>Linux</th>
 </tr>
 <tr>
-<td>mORMot2</td>
-<td>✔</td>
-<td>❌</td>
+<td>fpHttp</td>
+<td>N/A</td>
+<td>N/A</td>
 <td>✔</td>
 <td>✔</td>
 </tr>
@@ -44,16 +44,23 @@ Legenda:<br>
 <td>✔</td>
 </tr>
 <tr>
-<td>Sagui</td>
+<td>mORMot2</td>
 <td>✔</td>
-<td>✔</td>
+<td>❌</td>
 <td>✔</td>
 <td>✔</td>
 </tr>
 <tr>
-<td>fpHttp</td>
+<td>NetHttp</td>
+<td>✔</td>
+<td>✔</td>
 <td>N/A</td>
 <td>N/A</td>
+</tr>
+<tr>
+<td>Sagui</td>
+<td>✔</td>
+<td>✔</td>
 <td>✔</td>
 <td>✔</td>
 </tr>
