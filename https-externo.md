@@ -42,19 +42,20 @@ Em seguida precisamos modificar o arquivo `nginx.conf` com as instruções do ce
 
 localize no seu arquivo a seção comentada `#HTTPS server` caso não exista, crie uma seção com as seguintes configurações:
 
-```bash
+```nginx
 server {
-        listen       443 ssl;
-        server_name  localhost;
+  listen       443 ssl;
+  server_name  localhost;
 
-        ssl_certificate      /cert/cert.pem;
-        ssl_certificate_key  /cert/privkey.pem;
-      	ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_certificate      /cert/cert.pem;
+  ssl_certificate_key  /cert/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
 
-        location / {
-            root   html;
-            index  indexssl.html index.htm;
-        }
+  location / {
+    root   html;
+    index  indexssl.html index.htm;
+   }
+}
 ```
 
 - `listen`: é a porta que vai ser atribuída ao NGINX, caso seja uma conexão segura (HTTPS) tem que inserir os dizeres ssl após a porta.
@@ -76,7 +77,7 @@ Agora que você aprendeu a configurar o NGINX e aprendeu a configurar o HTTPS, s
 
 Para isso basta modificar o arquivo `nginx.conf` adicionando as seguintes informações:
 
-```bash
+```nginx
 upstream ServerSSL {
   server 127.0.0.1:8000;
 }
