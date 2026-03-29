@@ -3,35 +3,41 @@
 
 ## Roadmap
 
-### 1.1+
- - Autenticação Digest
- - Autenticação OAuth
- - Módulo SOAP
- - Módulo MQTT
- - Expandir Criptografia
- - Reorganização interna de arquivos
- - Atualização da Wiki com instruções de atualização
- - Motor XSocket
- - Motor Ararat Synapse
- - Zerar Warnings e Hints
-
-### 1.0
- - Cliente
- - Servidor HTTP, RPC
- - Autenticação Basic
- - Autenticação JWT
- - Pool de conexões de banco de dados
- - Criptografia ponto-a-ponto (P2P)
- - Módulo Web
- - Módulo DBWare
- - Módulo Swagger
- - Motor Indy
- - Motor Synopse mORMot2
- - Motor fpHttp
- - Motor Sagui
- - Motor NetHTTP
- - Wiki completa
- - Repositório de exemplos com pelo menos 1 exemplo de cada recurso
+<details>
+<summary><h3>1.1+</h3></summary>
+<ul>
+<li>Autenticação Digest</li>
+<li>Autenticação OAuth</li>
+<li>Módulo SOAP</li>
+<li>Módulo MQTT</li>
+<li>Expandir Criptografia</li>
+<li>Reorganização interna de arquivos</li>
+<li>Atualização da Wiki com instruções de atualização</li>
+<li>Motor XSocket</li>
+<li>Motor Ararat Synapse</li>
+<li>Zerar Warnings e Hints</li>
+</ul>
+</details><details>
+<summary><h3>1.0</h3></summary>
+<ul>
+<li>Cliente</li>
+<li>Servidor HTTP, RPC</li>
+<li>Autenticação Basic</li>
+<li>Autenticação JWT</li>
+<li>Pool de conexões de banco de dados</li>
+<li>Criptografia ponto-a-ponto (P2P)</li>
+<li>Módulo Web</li>
+<li>Módulo DBWare</li>
+<li>Módulo Swagger</li>
+<li>Motor Indy</li>
+<li>Motor Synopse mORMot2</li>
+<li>Motor fpHttp</li>
+<li>Motor Sagui</li>
+<li>Motor NetHTTP</li>
+<li>Wiki completa</li>
+<li>Repositório de exemplos com pelo menos 1 exemplo de cada recurso</li>
+</ul>
+</details>
 
 ## Changelog
 
