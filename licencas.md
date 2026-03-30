@@ -40,6 +40,10 @@ WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE.
 ```
 
+# libsagui
+
+LGPL-2.1 license [link](https://github.com/risoflora/libsagui?tab=LGPL-2.1-1-ov-file)
+
 # NetHttp, System.JSON:
 
 Bound to Delphi’s current version Licence and its inherited restrictions.
