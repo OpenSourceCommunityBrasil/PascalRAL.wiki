@@ -7,11 +7,11 @@
 # Informações e guias gerais:
 - [Compatibilidade](compatibilidade)
 - [Recursos](recursos)
-- [Configurar HTTPS no RAL](https)
+- [Configurar HTTPS no PascalRAL](https)
 - [Criptografando dados (P2P) em clientes externos](criptografia-externa)
 - [Qual motor de dados escolher?](qual-motor)
 - [Vídeos e guias externos](guias-externos)
-- [Lista de Módulos ou plugins de terceiros para o RAL](lista-plugins)
+- [Lista de Módulos ou plugins de terceiros para o PascalRAL](lista-plugins)
 
 # Outras informações diversas:
 - [Múltiplas versões do Delphi](multiplas-versoes)
