@@ -1,7 +1,7 @@
 # Primeiros passos:
 - [Instalação](instalacao)
 - [Atualização]()
-- [Exemplos de Uso](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) (externo)
+- [Exemplos de Uso](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) :arrow_upper_right:
 - [Documentação de Samples]()
 
 # Informações e guias gerais:
