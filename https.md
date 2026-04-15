@@ -11,7 +11,7 @@ Existem 2 formas de configurar HTTPS no RAL: Internamente e externamente
 
 - Internamente o processo é feito atribuindo o certificado diretamente no motor da sua aplicação feita com o RAL, dependendo do motor é preciso fazer essa atribuição de uma forma diferente
 
-[Configurar HTTPS internamente](https-interno)
+Configurar HTTPS internamente <não disponível no momento>
 
 - Externamente, o processo é feito através de uma espécie de aplicação “porteira” quem vai fazer o papel de pegar as requisições e redirecionar pra aplicação servidora interna.
 
