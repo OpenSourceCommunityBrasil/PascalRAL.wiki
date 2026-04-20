@@ -3,6 +3,7 @@
 - [Atualização]()
 - [Exemplos de Uso](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) :arrow_upper_right:
 - [Documentação de Samples]()
+- [Documentação dos fontes do projeto](https://opensourcecommunitybrasil.github.io/PascalRAL/) :arrow_upper_right:
 
 # Informações e guias gerais:
 - [Compatibilidade](compatibilidade)
