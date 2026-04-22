@@ -46,7 +46,7 @@ Legenda:<br>
 <tr>
 <td>mORMot2</td>
 <td>✔</td>
-<td>❌</td>
+<td>✔ (2.4.14740+)</td>
 <td>✔</td>
 <td>✔</td>
 </tr>
