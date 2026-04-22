@@ -20,21 +20,21 @@
 </details><details>
 <summary><h3>1.0</h3></summary>
 <ul>
-<li>Cliente</li>
-<li>Servidor HTTP, RPC</li>
-<li>Autenticação Basic</li>
-<li>Autenticação JWT</li>
+<li>Cliente ✔️</li>
+<li>Servidor HTTP, RPC ✔️</li>
+<li>Autenticação Basic ✔️</li>
+<li>Autenticação JWT ✔️</li>
 <li>Pool de conexões de banco de dados</li>
-<li>Criptografia ponto-a-ponto (P2P)</li>
-<li>Módulo Web</li>
-<li>Módulo DBWare</li>
-<li>Módulo Swagger</li>
-<li>Motor Indy</li>
-<li>Motor Synopse mORMot2</li>
-<li>Motor fpHttp</li>
-<li>Motor Sagui</li>
-<li>Motor NetHTTP</li>
-<li>Wiki completa</li>
+<li>Criptografia ponto-a-ponto (P2P) ✔️</li>
+<li>Módulo Web ✔️</li>
+<li>Módulo DBWare ✔️</li>
+<li>Módulo Swagger ✔️</li>
+<li>Motor Indy ✔️</li>
+<li>Motor Synopse mORMot2 ✔️</li>
+<li>Motor fpHttp ✔️</li>
+<li>Motor Sagui ✔️</li>
+<li>Motor NetHTTP ✔️</li>
+<li>Wiki e documentação do projeto ✔️</li>
 <li>Repositório de exemplos com pelo menos 1 exemplo de cada recurso</li>
 </ul>
 </details>
