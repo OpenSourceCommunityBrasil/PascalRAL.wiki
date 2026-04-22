@@ -1,7 +1,7 @@
 # Compatibilidade
 [Home](home) \> Compatibilidade
 
-### Compatibilidade dos Motores de Dados:
+### Compatibilidade geral dos Motores de Dados com o PascalRAL:
 
 Nome | Versão RAL | Server/Client | Delphi | Lazarus | Versão compatível
 -- | -- | -- | -- | -- | --
@@ -16,7 +16,7 @@ Legenda:<br>
 ❌ testado e incompatível <br>
 ❔ não testado <br>
 
-### Lista de Compatibilidade geral dos motores
+### Lista de Compatibilidade dos motores com sistema operacional
 <table>
 <tr>
 <th rowspan="2">Motor</th>
@@ -66,7 +66,7 @@ Legenda:<br>
 </tr>
 </table>
 
-### Compatibilidade das bibliotecas JSON
+### Compatibilidade das bibliotecas JSON com o PascalRAL:
 Biblioteca | Delphi | Lazarus 
 --- | :---: | :---: 
 DBXJSON | ✔ 2010 ~ XE5 | ❌ 
@@ -75,7 +75,7 @@ lkJSON | ✔ 7 ~ 2009 | ❌
 System.JSON | ✔ XE6+ | ❌ 
 uJSON | ✔ 7 ~ 2009 | ❌ 
 
-### Compatibilidade das bibliotecas de Compressão
+### Compatibilidade das bibliotecas de Compressão com o PascalRAL
 
 Biblioteca | Delphi | Lazarus
  --- | :---: | :---:
