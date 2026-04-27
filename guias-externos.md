@@ -1,6 +1,8 @@
 [Home](home) \> Videos e guias externos
 # Vídeos e Guias externos
 
+## Vídeos
+
 - Apresentação PascalRAL Delphi: 
 
 [![](https://img.shields.io/badge/Youtube-a?style=for-the-badge&logo=youtube&color=red)](https://www.youtube.com/watch?v=DRfjVfU45Lk)
@@ -14,3 +16,7 @@
 [![](https://img.shields.io/badge/Rumble-a?style=for-the-badge&logo=rumble&color=forestgreen)](https://rumble.com/v6z7f84-o-que-no-te-contaram-sobre-o-pascalral-no-lazarus-e-tem-bonus.html)
 [![](https://img.shields.io/badge/Cos.TV-a?style=for-the-badge&logo=triangle&color=blue)](https://cos.tv/videos/play/63912234565797888)
 [![](https://img.shields.io/badge/Bitchute-a?style=for-the-badge&logo=bitchute&color=orange)](https://www.bitchute.com/video/7Qo7iam82pHk/)
+
+## Planilha de testes de stress
+
+https://docs.google.com/spreadsheets/d/1662XUSwk4bD6sCRsp2eimDNbBOiYs4zdeVOunv1Iyv0/edit?usp=sharing
