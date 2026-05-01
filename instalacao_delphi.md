@@ -45,6 +45,9 @@
    3. em `Variable Name` coloque por exemplo `PascalRAL`. ⚠️ Esse nome é case-sensitive.
    4. em `Variable Value` coloque o caminho da pasta raiz, até a pasta `src` por exemplo `C:\temp\PascalRAL\src`
 
+> [!NOTE]
+> O passo abaixo é necessário tanto para a utilização dos componentes visuais (RAD) quanto para utilização do projeto sem os componentes visuais
+
 9. Em seguida, adicione ao seu library path os caminhos abaixo de acordo com o que for utilizar: ⚠️ obrigatório    
    Logo após a lista dos paths individuais temos alguns “templates” para só copiar/colar para  facilitar a instalação.
     
