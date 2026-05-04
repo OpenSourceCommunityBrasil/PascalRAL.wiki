@@ -4,6 +4,7 @@
 - [Exemplos de Uso](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) :arrow_upper_right:
 - [Documentação de Samples]()
 - [Documentação dos fontes do projeto](https://opensourcecommunitybrasil.github.io/PascalRAL/) :arrow_upper_right:
+- [Exemplos Rápidos](quick-examples)
 
 # Informações e guias gerais:
 - [Compatibilidade](compatibilidade)
