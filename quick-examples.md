@@ -57,6 +57,7 @@ uses
   // Choose here the engine of the server
   RALSynopseServer,
   //RALIndyServer,
+  //RALfpHttpServer,
   //RALSaguiServer,
 
   RALServer;
@@ -73,6 +74,7 @@ begin
   // Change the engine of the server here:
   FServer := TRALSynopseServer.Create(nil);
   //FServer := TRALIndyServer.Create(nil);
+  //FServer := TRALfpHttpServer.Create(nil);
   //FServer := TRALSaguiServer.Create(nil);
 
   try
