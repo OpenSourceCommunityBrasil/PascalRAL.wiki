@@ -14,7 +14,7 @@ uses
   //RALIndyServer,
   //RALSaguiServer,
 
-  RALServer;
+  RALServer, RALRequest, RALResponse;
 
 var
   FServer: TRALServer;
@@ -60,7 +60,7 @@ uses
   //RALfpHttpServer,
   //RALSaguiServer,
 
-  RALServer;
+  RALServer, RALRequest, RALResponse;
 
 var
   FServer: TRALServer;
