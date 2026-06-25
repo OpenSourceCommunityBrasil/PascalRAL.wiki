@@ -16,6 +16,9 @@
 <li>Motor XSocket</li>
 <li>Motor Ararat Synapse</li>
 <li>Zerar Warnings e Hints</li>
+<li>Pool de conexões de banco de dados</li>
+<li>Compatibilidade com fpc-unleashed</li>
+<li>Compatibilidade com blaise fpc</li>
 </ul>
 </details><details>
 <summary><h3>1.0</h3></summary>
@@ -24,7 +27,6 @@
 <li>Servidor HTTP, RPC ✔️</li>
 <li>Autenticação Basic ✔️</li>
 <li>Autenticação JWT ✔️</li>
-<li>Pool de conexões de banco de dados</li>
 <li>Criptografia ponto-a-ponto (P2P) ✔️</li>
 <li>Módulo Web ✔️</li>
 <li>Módulo DBWare ✔️</li>
