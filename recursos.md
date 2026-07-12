@@ -18,7 +18,7 @@ IP Protocols | Engine based IPv4, IPv6, DDNS
 MIMETypes | Loaded from OS + IANA defaults
 Port Range | 0 - 65535
 Avg Request times | 10ms ~ 100ms depending on engine
-Avg Requests/s measured | 2500 ~ 12000 depending on engine or OS
+Avg concurrent Requests handled over 1min| 5000 ~ 10k+ depending on engine or OS or hardware
 Delphi/Lazarus Object transfer (DBWare) | ✔
 
 Security features |  
