@@ -21,7 +21,7 @@
 <li>Compatibilidade com blaise fpc</li>
 </ul>
 </details><details>
-<summary><h3>1.0</h3></summary>
+<summary><h3>1.0 - 12/07/2026</h3></summary>
 <ul>
 <li>Cliente ✔️</li>
 <li>Servidor HTTP, RPC ✔️</li>
