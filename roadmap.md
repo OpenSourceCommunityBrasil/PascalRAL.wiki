@@ -8,6 +8,7 @@
 <ul>
 <li>Autenticação Digest</li>
 <li>Autenticação OAuth</li>
+<li>Autenticação via cookie ✔️</li>
 <li>Módulo SOAP</li>
 <li>Módulo MQTT</li>
 <li>Expandir Criptografia</li>
@@ -19,6 +20,8 @@
 <li>Pool de conexões de banco de dados</li>
 <li>Compatibilidade com fpc-unleashed</li>
 <li>Compatibilidade com blaise fpc</li>
+<li>Compatibilidade com Oxygene</li>
+<li>Compatibilidade com PascalABC.Net</li>
 </ul>
 </details><details>
 <summary><h3>1.0 - 12/07/2026</h3></summary>
