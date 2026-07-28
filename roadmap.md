@@ -9,19 +9,20 @@
 <li>Autenticação Digest</li>
 <li>Autenticação OAuth</li>
 <li>Autenticação via cookie ✔️</li>
+<li>Reorganização interna de arquivos</li>
+<li>Refatoração de núcleo do projeto em plugins, módulos e rotas</li>
 <li>Módulo SOAP</li>
 <li>Módulo MQTT</li>
 <li>Expandir Criptografia</li>
-<li>Reorganização interna de arquivos</li>
 <li>Atualização da Wiki com instruções de atualização</li>
 <li>Motor XSocket</li>
 <li>Motor Ararat Synapse</li>
-<li>Zerar Warnings e Hints</li>
 <li>Pool de conexões de banco de dados</li>
 <li>Compatibilidade com fpc-unleashed</li>
 <li>Compatibilidade com blaise fpc</li>
 <li>Compatibilidade com Oxygene</li>
 <li>Compatibilidade com PascalABC.Net</li>
+<li>Zerar Warnings e Hints</li>
 </ul>
 </details><details>
 <summary><h3>1.0 - 12/07/2026</h3></summary>
