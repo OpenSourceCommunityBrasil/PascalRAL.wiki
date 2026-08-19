@@ -1,3 +1,6 @@
+Translate this wiki: <a href="https://github-com.translate.goog/OpenSourceCommunityBrasil/PascalRAL/wiki?_x_tr_sl=auto&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp"><img alt="join telegram" src="https://img.shields.io/badge/Translate-_?style=plastic&logo=google&logoColor=white&color=blue
+"></a>
+
 # Primeiros passos:
 - [Instalação](instalacao)
 - [Atualização]()
