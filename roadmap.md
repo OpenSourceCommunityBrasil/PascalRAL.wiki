@@ -18,7 +18,7 @@
 <li>Motor XSocket</li>
 <li>Motor Ararat Synapse</li>
 <li>Pool de conexões de banco de dados ✔️</li>
-<li>Compatibilidade com fpc-unleashed</li>
+<li>Compatibilidade com fpc-unleashed ✔️</li>
 <li>Compatibilidade com blaise fpc</li>
 <li>Compatibilidade com Oxygene</li>
 <li>Compatibilidade com PascalABC.Net</li>
