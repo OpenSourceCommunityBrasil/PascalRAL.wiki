@@ -17,7 +17,7 @@
 <li>Atualização da Wiki com instruções de atualização</li>
 <li>Motor XSocket</li>
 <li>Motor Ararat Synapse</li>
-<li>Pool de conexões de banco de dados</li>
+<li>Pool de conexões de banco de dados ✔️</li>
 <li>Compatibilidade com fpc-unleashed</li>
 <li>Compatibilidade com blaise fpc</li>
 <li>Compatibilidade com Oxygene</li>
