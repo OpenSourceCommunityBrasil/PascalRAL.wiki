@@ -18,4 +18,4 @@ Configurar HTTPS internamente <não disponível no momento>
 [Configurar HTTPS externamente](https-externo)
 
 # HTTPS no Cliente RAL
- - [Como funciona o HTTPS no cliente](https-cliente-ral)
+ - [Como funciona o HTTPS no cliente RAL](https-cliente-ral)
