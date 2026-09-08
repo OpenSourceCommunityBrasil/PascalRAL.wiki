@@ -1,4 +1,7 @@
 [Home](home) \> [Configurar HTTPS no RAL](https) \> Como funciona o HTTPS no cliente RAL
+
+⚠ Versão 1.1 ou superior do PascalRAL
+
 # Certificado do servidor no cliente (TLS)
 
 O `TRALClient` decide sozinho com qual certificado de servidor ele aceita
