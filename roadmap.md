@@ -6,8 +6,8 @@
 <details>
 <summary><h3>1.2+</h3></summary>
 <ul>
-<li>Autenticação Digest</li>
-<li>Autenticação OAuth</li>
+<li>Autenticação Digest Server</li>
+<li>Autenticação OAuth Server</li>
 <li>Refatoração de núcleo do projeto em plugins, módulos e rotas</li>
 <li>Módulo SOAP</li>
 <li>Módulo MQTT</li>
