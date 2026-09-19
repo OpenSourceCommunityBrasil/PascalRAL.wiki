@@ -3,7 +3,7 @@ Translate this wiki: <a href="https://github-com.translate.goog/OpenSourceCommun
 
 # Primeiros passos:
 - [Instalação](instalacao)
-- [Atualização]()
+- [Atualização](atualizacao)
 - [Exemplos de Uso](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) :arrow_upper_right:
 - [Documentação de Samples]()
 - [Documentação dos fontes do projeto](https://opensourcecommunitybrasil.github.io/PascalRAL/) :arrow_upper_right:
