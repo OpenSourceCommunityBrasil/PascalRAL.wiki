@@ -21,6 +21,8 @@
 <li>Compatibilidade com Oxygene</li>
 <li>Compatibilidade com PascalABC.Net</li>
 <li>Suporte a HTTP/2 e HTTP/3</li>
+<li>Suporte a IOCP ✔️</li>
+<li>Motor Http.Sys ✔️</li>
 <li>Zerar Warnings e Hints</li>
 </ul>
 </details><details>
