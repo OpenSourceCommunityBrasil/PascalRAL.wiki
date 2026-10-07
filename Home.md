@@ -3,7 +3,7 @@ Translate this wiki: <a href="https://github-com.translate.goog/OpenSourceCommun
 # PascalRAL
 
 Componentes para Delphi e Lazarus que fazem o seu programa **responder pedidos pela
-rede** (servidor de API REST) ou **chamar outras APIs** (cliente), com o mesmo código
+rede** (servidor de APIs) ou **chamar outras APIs** (cliente), com o mesmo código
 em vários motores: Indy, mORMot2, Sagui, fpHTTP, NetHTTP e outros.
 
 ## Comece por aqui
