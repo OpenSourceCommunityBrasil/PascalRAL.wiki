@@ -65,7 +65,7 @@ macOS e iOS: não testados.
 
 | Componente de acesso | Delphi | Lazarus | Bancos (`DatabaseType`) |
 |---|:---:|:---:|---|
-| FireDAC | ✔ (não no Android/iOS) | — | Firebird, SQLite, MySQL, PostgreSQL |
+| FireDAC | ✔ | — | Firebird, SQLite, MySQL, PostgreSQL |
 | Zeos 8.0+ | ✔ | ✔ | Firebird, SQLite, MySQL, PostgreSQL |
 | SQLDB | — | ✔ | Firebird, SQLite, MySQL, PostgreSQL |
 
