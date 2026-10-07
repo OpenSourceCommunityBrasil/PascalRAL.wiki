@@ -1,21 +1,32 @@
-# Configurar HTTPS no Servidor RAL
-[Home](home) \> Configurar HTTPS no RAL
+# HTTPS
+[Home](home) \> HTTPS
 
-Antes de configurarmos o nosso servidor pra responder HTTPS precisamos saber se é windows ou linux, se temos acesso à VM ou se é por linha de comando e o tipo do certificado:
+**Em uma frase:** HTTPS cifra o que trafega e prova ao cliente que ele fala com o
+servidor certo. Precisa de um **certificado** (a identidade do servidor) e da
+**chave privada** dele.
 
-[Criar e configurar um Certificado](criar-certificado)
+## Escolha o caminho
 
-Agora com o conhecimento acerca do certificado, precisamos determinar a forma de vincular esse certificado ao nosso servidor RAL:
+| Situação | Caminho |
+|---|---|
+| Quero HTTPS rápido, sem preparar nada (`1.3 🚧`) | [Certificado automático](certificado-automatico): o RAL cria, liga e renova |
+| Tenho (ou vou criar) os arquivos do certificado | [HTTPS no motor](https-interno): o servidor RAL atende HTTPS direto |
+| Servidor na internet, com domínio, vários serviços, Let's Encrypt | [HTTPS na frente, com nginx](https-externo): o nginx atende HTTPS e repassa ao RAL |
+| Ainda não tenho certificado | [Criar um certificado](criar-certificado) |
+| Sou o **cliente** e o servidor tem certificado próprio (autoassinado) | [HTTPS no cliente](https-cliente-ral) |
 
-Existem 2 formas de configurar HTTPS no Servidor RAL: Internamente e externamente
+## Autoassinado ou de uma autoridade (CA)?
 
-- Internamente o processo é feito atribuindo o certificado diretamente no motor da sua aplicação feita com o RAL, dependendo do motor é preciso fazer essa atribuição de uma forma diferente
+| | Autoassinado | De uma CA (Let's Encrypt, pago...) |
+|---|---|---|
+| Custo | zero | zero (Let's Encrypt) ou pago |
+| Precisa de domínio | não, funciona por IP | sim |
+| Navegador | mostra aviso de "não seguro" | cadeado normal |
+| Cliente RAL | aceita com a impressão digital (`SSL.Pins`) | aceita sem configurar nada |
+| Bom para | rede interna, app próprio falando com servidor próprio | site e API públicos |
 
-Configurar HTTPS internamente <não disponível no momento>
+A cifra é a mesma nos dois. Muda só quem garante que o nome é verdadeiro.
 
-- Externamente, o processo é feito através de uma espécie de aplicação “porteira” quem vai fazer o papel de pegar as requisições e redirecionar pra aplicação servidora interna.
-
-[Configurar HTTPS externamente](https-externo)
-
-# HTTPS no Cliente RAL
- - [Como funciona o HTTPS no cliente RAL](https-cliente-ral)
+## Veja também
+- [Criptografia ponto a ponto](criptografia-externa): cifra o corpo, além do HTTPS
+- [Segurança para produção](seguranca)

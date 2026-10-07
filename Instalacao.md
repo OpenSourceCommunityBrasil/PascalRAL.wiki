@@ -2,14 +2,15 @@
 
 [Home](home) \> Instalação
 
-### Para instalar o PascalRAL temos os processos abaixo:
+**Em uma frase:** colocar os componentes do RAL dentro do Delphi ou do Lazarus.
 
-- Automático (recomendado):
-    
-    Essa forma utiliza o instalador do PascalRAL disponível aqui: `<em desenvolvimento>`
-    
-- Manual
-    
-    Essa forma você compila os pacotes e instala manualmente o componente, siga os passos aqui
-    
-[Instalação Manual](instalacao_manual)
+| Forma | Para quem | Como |
+|---|---|---|
+| **Instalador** | quem quer clicar e pronto | 🚧 **em desenvolvimento**: o link aparece aqui, na página de [Releases](https://github.com/OpenSourceCommunityBrasil/PascalRAL/releases), quando estiver pronto |
+| **Manual** | hoje, todo mundo | [Instalação Manual](Instalacao_manual): baixar os fontes e compilar os pacotes na IDE |
+
+Antes de começar, confira se a sua IDE é compatível: [Compatibilidade](compatibilidade).
+
+Depois de instalar: [Primeiro servidor e cliente](quick-examples).
+
+Já tem o RAL e quer atualizar? [Atualizar de versão](atualizacao).

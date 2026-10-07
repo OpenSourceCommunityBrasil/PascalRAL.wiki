@@ -1,31 +1,43 @@
-Translate this wiki: <a href="https://github-com.translate.goog/OpenSourceCommunityBrasil/PascalRAL/wiki?_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp"><img alt="join telegram" src="https://img.shields.io/badge/Translate-_?style=plastic&logo=google&logoColor=white&color=blue
-"></a>
+Translate this wiki: <a href="https://github-com.translate.goog/OpenSourceCommunityBrasil/PascalRAL/wiki?_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp"><img alt="translate" src="https://img.shields.io/badge/Translate-_?style=plastic&logo=google&logoColor=white&color=blue"></a>
 
-# Primeiros passos:
-- [Instalação](instalacao)
-- [Atualização](atualizacao)
-- [Exemplos de Uso](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) :arrow_upper_right:
-- [Documentação de Samples]()
-- [Documentação dos fontes do projeto](https://opensourcecommunitybrasil.github.io/PascalRAL/) :arrow_upper_right:
-- [Exemplos Rápidos](quick-examples)
+# PascalRAL
 
-# Informações e guias gerais:
-- [Compatibilidade](compatibilidade)
-- [Recursos](recursos)
-- [Configurar HTTPS no PascalRAL](https)
-- [Criptografando dados (P2P) em clientes externos](criptografia-externa)
-- [Qual motor de dados escolher?](qual-motor)
+Componentes para Delphi e Lazarus que fazem o seu programa **responder pedidos pela
+rede** (servidor de API REST) ou **chamar outras APIs** (cliente), com o mesmo código
+em vários motores: Indy, mORMot2, Sagui, fpHTTP, NetHTTP e outros.
+
+## Comece por aqui
+
+| Passo | Página |
+|---|---|
+| 1. Entender as peças (servidor, rota, motor, plugin) | [O que é o PascalRAL](o-que-e) |
+| 2. Instalar no Delphi ou no Lazarus | [Instalação](instalacao) |
+| 3. Subir um servidor e chamá-lo, em 5 minutos | [Primeiro servidor e cliente](quick-examples) |
+| 4. Antes de ir para a internet | [Segurança para produção](seguranca) |
+
+Deu erro? [Problemas comuns](problemas-comuns).
+
+## Versões
+
+| Versão | Situação |
+|---|---|
+| **1.1** | lançada em 19/09/2026 (branch `master`) |
+| **1.2** | 🚧 em desenvolvimento (branch `dev`): [HTTP/2](http2), [QUIC](quic), [Android](android), segurança reforçada |
+| **1.3** | 🚧 em desenvolvimento (branch `1.3-plugin`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico) |
+
+O que é marcado com 🚧 ainda não saiu numa versão lançada e **pode mudar**.
+Trocando de versão? [Atualizar de versão](atualizacao).
+
+## Mais
+
+- [Exemplos de uso (repositório de demos)](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Demos) :arrow_upper_right:
+- [Documentação das classes (pasdoc)](https://opensourcecommunitybrasil.github.io/PascalRAL/) :arrow_upper_right:
 - [Vídeos e guias externos](guias-externos)
-- [Lista de Módulos ou plugins de terceiros para o PascalRAL](lista-plugins)
+- [Contribuir com o projeto](guia-contribuicao)
 
-# Outras informações diversas:
-- [Múltiplas versões do Delphi](multiplas-versoes)
-- [Termos de licença de dependências](licencas)
-- [Guia de contribuição do PascalRAL](guia-contribuicao)
-- [Roadmap e changelog](roadmap)
+## Grupos de suporte
 
-# Grupos de Suporte
- - Discord
+- Discord
 <br><a href="https://discord.gg/pS2xjruCJH"><img alt="join Discord(direct)" src="https://img.shields.io/badge/Discord%20OSCBr%20(direct)-_?style=for-the-badge&logo=discord&logoColor=white&color=4929ff"></a>
 <br><a href="https://discord.me/oscbr"><img alt="join Discord(alt)" src="https://img.shields.io/badge/Discord%20OSCBr%20(alt)-_?style=for-the-badge&logo=discord&logoColor=white&color=4929ff"></a>
 

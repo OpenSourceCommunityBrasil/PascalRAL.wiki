@@ -1,93 +1,79 @@
-# Criptografando dados (P2P) em clientes externos
-[Home](home) \> Criptografando dados (P2P) em clientes externos
+# Criptografia ponto a ponto (AES)
+[Home](home) \> Criptografia ponto a ponto
 
-No RAL foi implementado a técnica de transferência de dados entre o Cliente (TRALClient) e o Servidor (TRALServer) de forma **criptografada.**
+> Vale para a 1.1 em diante · Nível: intermediário
 
-Podemos definir os seguintes tipos de criptografia: AES128, AES192 e AES256, todas no formato 
-**CBC** (padrão) com padding **PKCS7**
+**Em uma frase:** além do HTTPS, o cliente e o servidor RAL podem cifrar o **corpo**
+dos pedidos e respostas com AES e uma chave que só os dois conhecem.
 
-Como até o momento não foi encontrada uma RFC que padronizasse o uso de criptografia para trafegar dados sob o protocolo HTTP, a mesma foi implementada utilizando cabeçalhos para que o Cliente e Servidor pudessem “conversar”. 
+**Quando usar:** quando o corpo passa por intermediários que abrem o HTTPS (proxy,
+balanceador, nginx) e você não quer que eles leiam os dados. Para o resto, o
+[HTTPS](https) basta.
 
-Foi encontrada em pesquisas a [RFC 8188](https://www.rfc-editor.org/rfc/rfc8188.html), o qual trata apenas de criptografia no AES128_GCM, mas lembramos que existe a possibilidade de ter um conteúdo comprimido (ex: GZip ou Deflate) seguido de criptografia. Para solucionar isso foi criado os seguintes **cabeçalhos:** Content-Encription e Accept-Encription.
+## Ligar
 
-O cabeçalho Content-Encription define qual é a criptografia que foi utilizada para criptografar os dados, podendo ser: **aes128cbc_pkcs7**, **aes192cbc_pkcs7** ou **aes256cbc_pkcs7**. Já o cabeçalho Accept-Encription define quais os tipos de criptografia aceita pelo cliente ou servidor, podendo ser: **aes128cbc_pkcs7**, **aes192cbc_pkcs7** e **aes256cbc_pkcs7**.
+A **mesma chave** dos dois lados.
 
-Exemplos:
+| Lado | Até a 1.2 | A partir da `1.3 🚧` |
+|---|---|---|
+| Servidor | `Servidor.CriptoOptions.CriptType := crAES256;` e `CriptoOptions.Key := 'chave'` | plugin `TRALCriptoPlugin`, `Key := 'chave'` ([Plugins](plugins)) |
+| Cliente | `Cliente.CriptoOptions.CriptType := crAES256;` e `Cliente.CriptoOptions.Key := 'chave'` | igual |
 
-- Transferindo dados apenas criptografados
-    
-    ```
-    POST /teste/dados HTTP/1.1
-    Host: localhost:8000
-    Authorization: Bearer "token"
-    Connection: keep-alive
-    Content-Encription: aes128cbc_pkcs7
-    Acception-Encription: aes128cbc_pkcs7, aes192cbc_pkcs7, aes256cbc_pkcs7
-    Content-Type: application/json
-    Content-Length: 239
-    
-    <conteúdo criptogrado com aes128>
-    ```
-    
-    *Resposta*
-    
-    ```
-    HTTP/1.1 200 OK
-    Date: Thu, 19 Oct 2023 21:27:21 GMT
-    Content-Type: application/json; charset=utf-8
-    Transfer-Encoding: chunked
-    Connection: keep-alive
-    Content-Encription: aes256cbc_pkcs7
-    Content-Length: 540
-    
-    <conteúdo criptogrado com aes256>
-    ```
-    
-    > Note que no exemplo acima o cliente enviou os dados em aes128 e recebeu como resposta dados criptografados em aes256, o motivo disso esta no cabeçalho **Accept-Encription**
-    > 
-    
-- Transferindo dados criptografados e comprimidos
-    
-    Nesse tipo de transferência devemos optar por comprimir primeiro os dados e depois criptografa-los, pois normalmente o algoritmo de criptografia é mais lento que o algoritmo de compressão
-    
-    ```
-    POST /teste/dados HTTP/1.1
-    Host: localhost:8000
-    Authorization: Bearer "token"
-    Connection: keep-alive
-    Content-Encoding: gzip
-    Accept-Encoding: gzip, deflate
-    Content-Encription: aes128cbc_pkcs7
-    Accept-Encription: aes128cbc_pkcs7, aes192cbc_pkcs7, aes256cbc_pkcs7
-    Content-Type: application/json
-    Content-Length: 239
-    
-    *<conteúdo comprimido e depois criptogrado com aes128>*
-    ```
-    
-    *Resposta*
-    
-    ```
-    HTTP/1.1 200 OK
-    Date: Thu, 19 Oct 2023 21:27:21 GMT
-    Content-Type: application/json; charset=utf-8
-    Transfer-Encoding: chunked
-    Connection: keep-alive
-    Content-Encoding: gzip
-    Content-Encription: aes256cbc_pkcs7
-    Content-Length: 540
-    
-    <conteúdo *comprimido e depois* criptogrado com aes256>
-    ```
-    
-    > Note que no exemplo acima o cliente enviou os dados em aes128 e recebeu como resposta dados criptografados em aes256, o motivo disso esta no cabeçalho **Accept-Encription**
-    > 
+Tipos: `crAES128`, `crAES192`, `crAES256` (CBC, padding PKCS#7). O servidor responde
+no tipo que o cliente aceitar.
 
-# **Configurando o RAL para usar criptografia**
+### Chave derivada (PBKDF2) `1.2 🚧`
 
-Foi criado nos clientes RAL a propriedade CriptoOptions, com as seguintes propriedades:
+Com uma chave curta, ligue nos **dois** lados (é global do programa):
 
-- **CriptType**: com as opções: crNone, crAES128, crAES192, crAES256
-- **Key**: chave ou password
+```pascal
+RALCriptoKeyDerivation := rkdPBKDF2; // unit RALCriptoAES
+```
 
-Uma vez definida a chave na propriedade do Cliente com a mesma chave definida no servidor ambos passam automaticamente a trocar mensagens criptografadas
+Cada tentativa de adivinhar a chave passa a custar 100 mil cálculos em vez de um.
+Se só um lado ligar, nada é lido (erro de integridade).
+
+## Como trafega (para quem implementa em outra linguagem)
+
+Dois cabeçalhos próprios do RAL (a grafia "Encription" é a do protocolo; não
+"corrija"):
+
+| Cabeçalho | Significa | Valores |
+|---|---|---|
+| `Content-Encription` | como **este** corpo foi cifrado | `aes128cbc_pkcs7`, `aes192cbc_pkcs7`, `aes256cbc_pkcs7` |
+| `Accept-Encription` | o que quem envia aceita receber | os mesmos, separados por vírgula |
+
+Pedido:
+
+```
+POST /teste/dados HTTP/1.1
+Content-Type: application/json
+Content-Encoding: gzip
+Content-Encription: aes128cbc_pkcs7
+Accept-Encription: aes128cbc_pkcs7, aes192cbc_pkcs7, aes256cbc_pkcs7
+
+<corpo comprimido e depois cifrado>
+```
+
+Com compressão, **primeiro comprime, depois cifra** (dado cifrado não comprime).
+
+O corpo cifrado (desde a 1.1) é: **IV aleatório de 16 bytes** + texto cifrado (AES
+CBC, PKCS#7) + **HMAC-SHA256 de 32 bytes** sobre IV + texto cifrado. A chave do HMAC
+é `SHA-256(chave + 'ral-mac')`. O HMAC é conferido antes de decifrar: chave errada
+ou corpo alterado dá erro, nunca lixo.
+
+> [!WARNING]
+> A 1.0 cifrava de outro jeito. Cliente 1.0 e servidor 1.1+ (ou o contrário) não se
+> entendem: atualize os dois juntos.
+
+## Erros comuns
+
+| O que acontece | Causa | O que fazer |
+|---|---|---|
+| `Encrypted data failed integrity check: wrong key or altered content.` | chave diferente, ou PBKDF2 ligado só de um lado | mesma chave e mesma configuração nos dois |
+| o servidor recebe lixo | o servidor não tem a chave (na 1.3: falta o `TRALCriptoPlugin`) | configure o servidor |
+| `Key must be provided.` | chave vazia | preencha `Key` |
+
+## Veja também
+- [HTTPS](https)
+- [Plugins](plugins)

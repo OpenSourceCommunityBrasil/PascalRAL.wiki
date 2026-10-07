@@ -1,14 +1,58 @@
-# Qual motor de dados escolher?
-[Home](home) \> Qual motor de dados escolher?
+# Qual motor escolher?
+[Home](home) \> Qual motor escolher?
 
-Essa é uma pergunta comum quando temos várias opções de escolha, então para te ajudar com essa tarefa, separamos alguns benchmarks abaixo com a comparação entre os diferentes cenários e qual motor se comportou melhor em cada caso:
+**Em uma frase:** o motor é quem conversa com a rede; o seu código é o mesmo em
+todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas linhas.
 
-# Delphi
-No Delphi, utilizando o gerenciador de memória nativo da IDE, nota-se que o motor Sagui é o mais performático das opções que o framework oferece no momento, porém se trocarmos o gerenciador de memória padrão da IDE, o mORMot2 passa a ser o mais performático. O Sagui, apesar de perder performance, ainda consegue um desempenho razoável, de acordo com o gráfico abaixo
+> [!NOTE]
+> As medições de desempenho estão sendo refeitas com um roteiro padronizado e
+> entram aqui quando estiverem prontas.
 
-![](https://docs.google.com/spreadsheets/d/e/2PACX-1vQQ-tumA_HFJdvoFoztRWFVokDwf_6UrzdFswFo5a-u0QLRFBuLMlmOoa3Hp2qiq0k1S5kE-8IjQein/pubchart?oid=386930448&amp;format=image)
+## Por cenário
 
-# Lazarus
-No Lazarus, o mORMot2 já é superior em todos os cenários com o Sagui vindo em segundo lugar como mostrado no gráfico abaixo:
+| Cenário | Servidor | Cliente | Configuração recomendada |
+|---|---|---|---|
+| **API na rede da empresa**, Windows, dezenas de usuários | Indy ou mORMot2 | netHTTP (sem DLL) ou Indy | o padrão de cada um |
+| **Delphi antigo** (7 a 2007) | Indy (10.6.2 ou mais novo: [Atualizar o Indy](atualizar_indy)) | Indy | — |
+| **API na internet atrás do nginx** (HTTPS no nginx) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`); servidor em `http` só para o nginx ([nginx](https-externo)) |
+| **Muitas conexões abertas e paradas** (apps que ficam conectados) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`: conexão parada custa só o socket, não uma thread) e `MaxConnections` |
+| **Windows Server com HTTP/2** e certificado do Windows | mORMot2 | netHTTP com `HTTPVersion := rhv2` | `Mode := smHttpSys` (`1.2 🚧`, [HTTP/2](http2)) |
+| **Rotas demoradas** (consultas longas, chamadas a outros serviços) | mORMot2 `smThreads`, Indy, ou Sagui com `ThreadPerConnection` (`1.3 🚧`) | — | DBWare com [pool de conexões](dbware) |
+| **Lazarus no Linux** | mORMot2 ou fpHTTP (fpHTTP não precisa de nada além do FPC) | fpHTTP ou mORMot2 | `cthreads` primeiro no `uses` |
+| **Hospedagem que só aceita CGI** | CGI | — | assistente, opção CGI |
+| **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
+| **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2 🚧` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
+| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2 🚧` | MsQuic ou Kwik `1.2 🚧` | [QUIC](quic) |
+| **Servidor dentro do celular** | MsQuic `1.2 🚧` (Android 9+) | — | [Android](android) |
+| **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `1.3 🚧` |
 
-![](https://docs.google.com/spreadsheets/d/e/2PACX-1vQQ-tumA_HFJdvoFoztRWFVokDwf_6UrzdFswFo5a-u0QLRFBuLMlmOoa3Hp2qiq0k1S5kE-8IjQein/pubchart?oid=66276467&format=image)
+## Motores lado a lado
+
+| Motor | Servidor | Cliente | Delphi | Lazarus | HTTPS próprio | HTTP/2 | Precisa instalar |
+|---|---|---|---|---|---|---|---|
+| Indy | sim | sim | sim | sim | sim (OpenSSL 1.0.2) | não | Indy 10.6.2+; DLLs do OpenSSL para HTTPS |
+| mORMot2 | sim | sim | 2009+ | sim | sim (Windows: SChannel; Linux: OpenSSL) | servidor `smHttpSys` | mORMot2 |
+| Sagui | sim | não | 2009+ | sim | sim (libsagui com TLS) | não | `libsagui` (.dll/.so) |
+| fpHTTP | sim | sim | não | sim | sim (OpenSSL) | não | nada (vem com o FPC); DLLs do OpenSSL para HTTPS |
+| NetHTTP | não | sim | XE8+ | não | sim (do sistema) | cliente, no Windows | nada |
+| CGI | sim | não | sim | sim | do servidor da frente | não | IIS, Apache ou nginx |
+| UniGUI | sim | não | sim | não | do UniGUI | não | UniGUI |
+| MsQuic `1.2 🚧` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) |
+| OkHttp `1.2 🚧` | não | Android | sim | não | sim | sim | 2 jars |
+| Kwik `1.2 🚧` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars |
+
+## Sobre threads (por que o cenário importa)
+
+| Motor / modo | Como atende |
+|---|---|
+| Indy, mORMot2 `smThreads` | uma thread por conexão aberta: simples; muitas conexões paradas = muitas threads |
+| mORMot2 `smAsync`, `smHttpSys` (`1.2 🚧`) | poucas threads atendem muitas conexões |
+| Sagui | grupo de threads (`PoolCount`), ou uma por conexão com `ThreadPerConnection` (`1.3 🚧`, padrão) |
+| fpHTTP | um pedido por conexão; grupo de threads reaproveitadas na `1.3 🚧` |
+
+Para segurar picos sem cair, na `1.3 🚧`: [`TRALConcurrencyPlugin`](desempenho).
+
+## Veja também
+- [Compatibilidade](compatibilidade)
+- [Desempenho](desempenho)
+- [Planilha de testes de stress (antiga)](guias-externos)

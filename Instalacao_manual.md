@@ -1,42 +1,48 @@
 [Home](home) \> [Instalação](instalacao) \> Instalação Manual
 # Instalação Manual
 
-### 1. Primeiramente você precisa identificar se sua IDE possui todas as dependências:
+**Em uma frase:** baixar os fontes do RAL e compilar os pacotes na sua IDE.
 
- - [Compatibilidade](compatibilidade)
- - [Como instalar as dependências](guia_dependencias)
-***
-### 2. Confirmado que sua IDE possui todas as dependências necessárias, só seguir os passos abaixo para instalar o pacote:
+## 1. Confira as dependências
 
-1. Baixar o código-fonte:
-   1. Baixar os arquivos usando um cliente de controle de versão, ajustando seu cliente git pra incluir a opção `--recursive` pra conseguir baixar todos os submódulos:
+- A sua IDE é compatível? [Compatibilidade](compatibilidade)
+- O motor que você vai usar precisa de algo instalado antes? [Como instalar as dependências](guia_dependencias)
 
-https:
+## 2. Baixe os fontes
 
-```bash
-https://github.com/OpenSourceCommunityBrasil/PascalRAL
-```
-
-SSH:
+**Com git (recomendado).** O `--recursive` é obrigatório: ele traz os submódulos
+(brotli, zstd e BSON), que ficam vazios sem ele.
 
 ```bash
-git@github.com:OpenSourceCommunityBrasil/PascalRAL.git
+git clone --recursive https://github.com/OpenSourceCommunityBrasil/PascalRAL.git
 ```
 
-   2. Caso prefira baixar os fontes compactados (zipados) use um dos links abaixo:
-
-> [!WARNING]  
-> Arquivo zipado não traz os submódulos, precisa baixar manualmente nos repositórios de destino
+Já clonou sem `--recursive`? Dentro da pasta do RAL:
 
 ```bash
-https://github.com/OpenSourceCommunityBrasil/PascalRAL/releases
+git submodule update --init --recursive
 ```
 
-```bash
-https://github.com/OpenSourceCommunityBrasil/PascalRAL/archive/refs/heads/master.zip
-```
+Usa TortoiseGit, SourceTree ou outro programa? Marque a opção **Recursive** /
+**submódulos** ao clonar.
 
-2. Seguir as instruções de acordo com a IDE:
+**Sem git (arquivo .zip).** Baixe a versão em
+[Releases](https://github.com/OpenSourceCommunityBrasil/PascalRAL/releases).
 
- * [Delphi](instalacao_delphi)
- * [Lazarus](instalacao_lazarus)
+> [!WARNING]
+> O `.zip` **não traz os submódulos**. Se for usar brotli, zstd ou BSON, baixe cada
+> um no repositório de origem e coloque em `src\others\pascal_brotli`,
+> `src\others\ZSTD` e `src\others\kxBSON`.
+
+Qual versão baixar?
+
+| Branch | O que é |
+|---|---|
+| `master` | a última versão lançada (hoje, 1.1) |
+| `dev` | a 1.2, 🚧 em desenvolvimento |
+| `1.3-plugin` | a 1.3, 🚧 em desenvolvimento |
+
+## 3. Instale na sua IDE
+
+- [Delphi](instalacao_delphi)
+- [Lazarus](instalacao_lazarus)

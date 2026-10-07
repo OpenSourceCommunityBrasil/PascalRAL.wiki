@@ -17,6 +17,8 @@
 [![](https://img.shields.io/badge/Cos.TV-a?style=for-the-badge&logo=triangle&color=blue)](https://cos.tv/videos/play/63912234565797888)
 [![](https://img.shields.io/badge/Bitchute-a?style=for-the-badge&logo=bitchute&color=orange)](https://www.bitchute.com/video/7Qo7iam82pHk/)
 
-## Planilha de testes de stress
+## Planilha de testes de stress (dez/2025, anterior à 1.1)
+
+Medições antigas; as novas, com roteiro padronizado, vão para [Qual motor escolher?](qual-motor) quando prontas.
 
 https://docs.google.com/spreadsheets/d/1662XUSwk4bD6sCRsp2eimDNbBOiYs4zdeVOunv1Iyv0/edit?usp=sharing

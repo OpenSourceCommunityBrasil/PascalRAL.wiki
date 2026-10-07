@@ -1,73 +1,118 @@
 # Recursos
 [Home](home) \> Recursos
 
-Legenda:<br>
-✔ testado e compatível <br>
-❌ testado e incompatível <br>
-❔ não testado <br>
+O que o RAL faz, e desde qual versão.
 
-Server generic features |  
--- | --
-Allowed HTTP Methods | GET, POST, PUT, PATCH, DELETE, HEAD, TRACE, OPTIONS
-App Memory Increase | Engine based, 10% on average
-Compression Algorithms | Deflate, gzip, br, zstd, zlib
-CORS | ✔
-Supported Protocols | HTTP/1.1, HTTP/2, HTTP/3
-Idle CPU Load | 0%
-IP Protocols | Engine based IPv4, IPv6, DDNS
-MIMETypes | Loaded from OS + IANA defaults
-Port Range | 0 - 65535
-Avg Request times | 10ms ~ 100ms depending on engine
-Avg concurrent Requests handled over 1min| 5000 ~ 10k+ depending on engine or OS or hardware
-Delphi/Lazarus Object transfer (DBWare) | ✔
+Legenda: ✔ tem · ❔ não testado · 📅 planejado · `1.2 🚧` / `1.3 🚧` = em
+desenvolvimento, ainda não lançado e **pode mudar**.
 
-Security features |  
--- | --
-DDoS/BruteForce protection | ✔
-IP Blacklist | ✔
-IP Whitelist | ✔
-Path Traversal protection | ✔
-SSL | Engine based SSL2, SSL3, SSL23, TLS1.0, TLS1.1, TLS1.2, TLS1.3
-Peer to peer (P2P) encripted data transfer | ✔
+## Servidor
 
-Authentication options |  
--- | --
-Basic | ✔ RFC-7617
-Digest | ❌ (planned 1.1+)
-JWT | ✔ RFC-7519
-OAuth | ❌ (planned 1.1+)
+| Recurso | Desde | Detalhe |
+|---|---|---|
+| Métodos HTTP | 1.0 | GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, TRACE; método desconhecido responde 501 (`1.2 🚧`) |
+| HTTP/1.1 | 1.0 | todos os motores |
+| HTTP/2 | `1.2 🚧` | servidor mORMot2 no modo `smHttpSys` (Windows); ver [HTTP/2](http2) |
+| QUIC | `1.2 🚧` | MsQuic e Kwik, só RAL com RAL (não é HTTP/3); ver [QUIC](quic) |
+| HTTP/3 | 📅 | planejado |
+| Compressão | 1.0 | deflate, zlib, gzip; brotli e zstd com pacote à parte |
+| Não comprimir o que já vem comprimido (imagem, zip, pdf...) | `1.2 🚧` | |
+| CORS | 1.0 | fechado por padrão a partir da `1.2 🚧` |
+| IPv4 / IPv6 | 1.0 | conforme o motor |
+| Tipos MIME | 1.0 | lista da IANA + a do sistema; `AddMIMEType` para os seus |
+| Portas | 1.0 | 0 a 65535 |
+| Servir site e arquivos ([WebModule](web-module)) | 1.0 | cache HTTP, faixas de bytes, página índice: `1.2 🚧` |
+| Banco de dados pela rede ([DBWare](dbware)) | 1.0 | pool de conexões: 1.1 |
+| Documentação Swagger (OpenAPI 3.0) e exportação Postman | 1.0 | ver [Swagger](swagger) |
+| [Plugins](plugins) (cada recurso é um componente que se liga ao servidor) | `1.3 🚧` | |
+| [Módulos de terceiros](criar-modulo) com pedido e resposta próprios | `1.3 🚧` | |
+| Corpo do pedido e da resposta sem cópias; corpos grandes em disco | `1.3 🚧` | ver [Corpo sem cópias](corpo-unico) |
+| Limite de requisições processadas ao mesmo tempo | `1.3 🚧` | ver [Desempenho](desempenho) |
 
-Cryoptography and Coding features |  
--- | --
-AES | AES128, AES192, AES256
-Base64 | ✔
-HTML Coding | ✔
-MD5 | ✔
-SHA1 | ✔
-SHA2 Algorithms | rsv224, rsv256, rsv384, rsv512_224, rsv512_256
-URL Coding | ✔
+## Segurança
 
-Server Modes Supported |  
--- | --
-Standalone GUI application | ✔
-Console Application | ✔
-Linux Daemon (Console) | ✔
-CGI | ✔
-ISAPI DLL | ❔
+| Recurso | Desde | Detalhe |
+|---|---|---|
+| HTTPS (TLS 1.2 e 1.3) | 1.0 | conforme o motor; ver [HTTPS](https) |
+| Certificado autoassinado gerado e renovado pelo RAL | `1.3 🚧` | ver [Certificado automático](certificado-automatico) |
+| Lista de IPs liberados e bloqueados | 1.0 | |
+| Proteção contra força bruta (senha errada repetida) | 1.0 | conta só senha recusada a partir da `1.2 🚧` |
+| Limite de pedidos por IP (flood) | 1.0 | |
+| Bloqueio de `../` no caminho (path traversal) | 1.0 | |
+| Tamanho máximo do pedido | 1.1 | |
+| Validar o SQL que chega pela rede (`OnValidateSQL`) | 1.1 | |
+| Cabeçalhos de segurança (nosniff, HSTS, CSP...) | `1.2 🚧` | |
+| Esconder o texto da exceção num erro 500 | `1.2 🚧` | |
+| Criptografia ponto a ponto (AES) | 1.0 | CBC com verificação de integridade: 1.1; chave com PBKDF2: `1.2 🚧`; ver [Criptografia](criptografia-externa) |
+| Cliente aceita só o certificado esperado (pin) | 1.1 | ver [HTTPS no cliente](https-cliente-ral) |
 
-Route Features |  
--- | --
-Unlimited Sublevels | ✔
-Authentication based on Method | ✔
-Auth Skipping on specific Method | ✔
-Swagger OpenAPI support | ✔️ v3.0+
-URI Segmented routes | ✔
-WebRoutes | ✔
-Callback Routes | ✔
+Checklist para produção: [Segurança](seguranca).
 
-Other Features |  
--- | --
-Application Wizard | ✔
-Native Multithreaded abstracted Client | ✔
-Native DBWare binary data transport | ✔
-Modular package structure for easy externals integration | ✔
+## Autenticação
+
+| Tipo | Desde | Padrão |
+|---|---|---|
+| Basic | 1.0 | RFC 7617 |
+| JWT (HS256/384/512) | 1.0 | RFC 7519; token em cookie: 1.1; RS256/ES256: `1.3 🚧` |
+| Digest | `1.3 🚧` | RFC 7616 (MD5, SHA-256, SHA-512-256) |
+| OAuth2 | `1.3 🚧` | RFC 6749/6750, PKCE, introspecção, JWKS |
+| OAuth 1.0a | — | removido na `1.3 🚧` (nunca funcionou) |
+
+Ver [Autenticação](autenticacao).
+
+## Criptografia e codificação
+
+| Recurso | Detalhe |
+|---|---|
+| AES | 128, 192 e 256 bits, CBC, PKCS#7 |
+| Hash | MD5, SHA-1, SHA-2 (224, 256, 384, 512, 512/224, 512/256), HMAC |
+| Derivação de chave | PBKDF2-HMAC-SHA256 (`1.2 🚧`) |
+| Codificação | Base64, Base64url, URL, HTML, hexadecimal |
+
+## Tipos de aplicação servidora
+
+| Tipo | |
+|---|---|
+| Aplicação com janela (VCL, FMX, LCL) | ✔ |
+| Aplicação console | ✔ |
+| Daemon Linux (console) | ✔ |
+| CGI (atrás do IIS, Apache, nginx) | ✔ |
+| ISAPI | ❔ |
+
+Ver [Colocar no ar](producao).
+
+## Rotas
+
+| Recurso | Desde |
+|---|---|
+| Subníveis ilimitados (`/api/v1/clientes`) | 1.0 |
+| Parâmetro no caminho (`/clientes/:id`) | 1.0 |
+| Métodos permitidos e autenticação por método | 1.0 |
+| Um procedimento por verbo na mesma rota | 1.1 |
+| Atalhos `Allow([...])` e `SkipAuth([...])` | `1.2 🚧` |
+| Verbo não permitido responde 405 com `Allow` | `1.2 🚧` |
+| Parâmetros de entrada e saída declarados (`InputParams`, `OutputParams`) | `1.2 🚧` (saída) |
+
+Ver [Rotas e parâmetros](rotas).
+
+## Cliente
+
+| Recurso | Desde |
+|---|---|
+| Mesmo código para todos os motores (`EngineType`) | 1.0 |
+| Vários endereços com troca automática quando um cai | 1.0 |
+| Chamada que espera a resposta ou em segundo plano | 1.0 (esperar virou o padrão na `1.2 🚧`) |
+| Eventos antes e depois de cada tentativa | 1.1 |
+| Reaproveitar a conexão entre chamadas | `1.2 🚧` |
+| HTTP/2 e Android (OkHttp, Kwik, MsQuic) | `1.2 🚧` |
+
+Ver [O cliente](cliente).
+
+## Outros
+
+| Recurso | |
+|---|---|
+| Assistente de novo projeto (Wizard) | ✔ |
+| Pacotes separados por motor, banco e compressão | ✔ |
+| Conversão de dataset para JSON (`ToJSON`, `DataSetToJSON`) | ✔ |
+| Migração do REST Dataware | [RESTDW2RAL](lista-plugins) |

@@ -1,109 +1,101 @@
-# Criar e Configurar um Certificado
-[Home](home) \> [Configurar HTTPS no RAL](https) \> Criar e Configurar um Certificado
+# Criar um certificado
+[Home](home) \> [HTTPS](https) \> Criar um certificado
 
-### O certificado pode ser de 2 tipos: Autoassinado ou assinado por uma autoridade certificadora (CA)
+**Em uma frase:** gerar o par certificado + chave que o servidor usa no HTTPS:
+autoassinado (rede interna, por IP) ou do Let's Encrypt (domínio público).
 
-- O certificado Autoassinado funciona da mesma forma que o assinado por uma autoridade certificadora, porém para sites e aplicações acessadas via navegador, o usuário vai visualizar aquela mensagem de site não seguro:
+> [!TIP]
+> Na `1.3 🚧` o [certificado automático](certificado-automatico) cria e renova o
+> autoassinado sozinho, sem `openssl`.
 
-![](https://github.com/user-attachments/assets/89c4a389-ba44-4b1d-90de-f677a80b59f5)    
+## Autoassinado, com `openssl`
 
-Para contornar esse detalhe que muitas vezes o usuário leigo acha que é um perigo, utilizamos certificados assinados por uma CA
+O `openssl` vem com o Git para Windows (`C:\Program Files\Git\usr\bin\openssl.exe`)
+e já está no Linux. Um comando só (no Prompt do Windows; no PowerShell troque `^`
+por `` ` ``; no Linux, por `\`):
 
-Certificado assinado por uma Autoridade Certificadora é aquele que possui uma informação da entidade quem emitiu o certificado e é reconhecida mundialmente, que mostra o símbolo normal de acesso seguro de acordo com o navegador utilizado
-
-![](https://github.com/user-attachments/assets/6573d6ea-5fa4-4168-be84-7b20b32ca0da)
-
-# Como Gerar um certificado Autoassinado
-
-- Create a key
-    - `openssl genrsa -out key.pem 2048`
-- Create certifcate signin request
-    - `openssl req -new -sha256 -key key.pem -out csr.csr`
-    - enter whatever information you wish, good practice to include a password
-- Create certificate
-    - `openssl req -x509 -sha256 -days 365 -key key.pem -in csr.csr -out certificate.pem`
-- Convert to .pfx file
-    - `openssl pkcs12 -export -inkey key.pem -in certificate.pem -out certificate.pfx`
-
-# Como gerar um Certificado Let's Encrypt?
-
-## 1) Gerar o certificado 
-
-### Windows:
-
-1.1 Instalar o certbot na máquina de destino:
-[Win64](https://github.com/certbot/certbot/releases/latest/download/certbot-beta-installer-win_amd64_signed.exe)
-
-1.2 Gerar os arquivos .pem:
-
-rode o cmd em modo administrador e execute o comando:
-
-```bash
-certbot certonly --standalone
-```
->[!WARNING]
-> ⚠ Siga as instruções da tela para gerar seu certificado na máquina, é necessário que a porta 80 esteja livre para que o método standalone funcione, se caso ela não tiver livre, ao final desse documento tem instruções de como identificar o processo pra liberar a porta.
-
->[!WARNING]
-> ⚠ Quando for solicitado o domínio, você irá informar um DNS da sua rede que irá receber o certificado, caso você não possua um DNS, pode obter gratuitamente um com o no-ip
-
-
-### Linux:
-1.1 Instalar o `snapd` caso não exista no seu sistema: https://snapcraft.io/docs/installing-snapd
-
-1.2 Remover versões anteriores do Certbot caso já existam de acordo com seu gerenciador de pacotes:
-
-```bash
-#gerenciador apt
-sudo apt-get remove certbot
-#ou
-sudo apt remove certbot
-
-#gerenciador dnf
-sudo dnf remove certbot
-
-#gerenciador yum
-sudo yum remove certbot
+```bat
+openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes ^
+  -keyout key.pem -out cert.pem ^
+  -subj "/CN=meuservidor" ^
+  -addext "subjectAltName=DNS:meuservidor,DNS:localhost,IP:127.0.0.1,IP:192.168.1.10" ^
+  -addext "keyUsage=digitalSignature,keyEncipherment" ^
+  -addext "extendedKeyUsage=serverAuth"
 ```
 
-1.3 Instalar o certbot através do snapd:
+| Parte | O que faz | Mude quando |
+|---|---|---|
+| `-days 3650` | vale 10 anos | quiser trocar com mais frequência |
+| `-nodes` | a chave fica **sem senha** (o servidor lê sem perguntar) | quiser senha: tire, e preencha a senha no motor |
+| `subjectAltName` | **os nomes e IPs que valem**. O mais importante | sempre: liste todo endereço que o cliente usa |
 
-```bash
-sudo snap install --classic certbot
+> [!WARNING]
+> IP se escreve `IP:192.168.1.10`, nome se escreve `DNS:servidor`. `DNS:192.168.1.10`
+> **não funciona** e é o erro mais comum. Sem `subjectAltName`, Windows, Android e
+> navegadores recusam o certificado.
+
+Resultado: `cert.pem` (certificado, pode distribuir) e `key.pem` (chave, **nunca**
+sai do servidor).
+
+### Outros comandos úteis
+
+```bat
+:: a impressão digital, para o SSL.Pins do cliente
+openssl x509 -in cert.pem -noout -fingerprint -sha256
+
+:: o .pfx, para o mORMot2 no Windows e para o http.sys
+openssl pkcs12 -export -inkey key.pem -in cert.pem -out cert.pfx -passout pass:minhasenha
+
+:: conferir validade e nomes
+openssl x509 -in cert.pem -noout -dates -ext subjectAltName
+
+:: o que um servidor no ar está entregando
+openssl s_client -connect 192.168.1.10:9988 -showcerts
 ```
 
-1.4 Configurar o certbot na linha de comando:
+Windows antigo (antes do 10) recusa o `.pfx`? Acrescente
+`-keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1` ao comando do `.pfx`.
+
+## Let's Encrypt (gratuito, para domínio público)
+
+Precisa de um **domínio** apontando para a máquina (sem domínio, um DNS gratuito
+como o no-ip serve) e da **porta 80 livre** durante a geração.
+
+### Windows
+
+1. Instale o [certbot](https://github.com/certbot/certbot/releases/latest/download/certbot-beta-installer-win_amd64_signed.exe).
+2. No Prompt **como administrador**: `certbot certonly --standalone`
+3. Informe o domínio quando pedir. Os `.pem` ficam em
+   `C:\Certbot\live\<domínio>\` (`fullchain.pem` = certificado, `privkey.pem` = chave).
+
+### Linux
 
 ```bash
+sudo snap install --classic certbot      # precisa do snapd
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
-```
-
-1.5 Rodar o certbot para gerar o certificado:
-
-```bash
 sudo certbot certonly --standalone
 ```
->[!WARNING]
-> ⚠ Siga as instruções da tela para gerar seu certificado na máquina. É necessário que a porta 80 esteja livre para que o método standalone funcione, se caso ela não estiver livre, ao final desse documento tem instruções de como identificar o processo pra liberar a porta.
 
-## 2) Renovar o certificado existente
-garanta que a porta 80 esteja liberada, rode o terminal em modo administrador e digite o seguinte comando
+Os arquivos ficam em `/etc/letsencrypt/live/<domínio>/`.
+
+### Renovar (vale 90 dias)
 
 ```bash
-#Linux
-sudo certbot renew
-
-#Windows
-certbot renew
+sudo certbot renew      # Linux
+certbot renew           # Windows, como administrador
 ```
->[!WARNING]
-> ⚠ Irá solicitar seu DNS que pretende renovar e então, após a renovação o link com os novos arquivos .pem será informado no terminal.
 
-# Problemas:
+Depois de renovar, reinicie o servidor RAL (ou o nginx) para ele ler o arquivo novo.
 
-1. Não foi possível instalar o certbot:
-confirme que a porta 80 não está em uso, se estiver em uso por algum servidor web da máquina, veja se é possível parar o serviço temporariamente para instalar o certbot. Ou então utilize o comando certbot certonly --webroot para casos em que não é possível parar o servidor web.
-https://certbot.eff.org/lets-encrypt/windows-other
+## Problemas
 
-[Windows]:
-Caso não tenha problema de parar e aparentemente não exista serviço nenhum alugando a porta 80, ative o IIS temporariamente, reinicie a máquina para poder garantir que a porta 80 fique reservada pro IIS, então só pará-lo enquanto for fazer o processo de geração do certificado.
+| O que acontece | O que fazer |
+|---|---|
+| certbot: porta 80 ocupada | pare o serviço que usa a porta durante a geração, ou use `certbot certonly --webroot` |
+| Windows: nada parece usar a porta 80 e mesmo assim dá erro | serviços do sistema (IIS, `World Wide Web Publishing`) podem segurá-la; pare-os durante a geração |
+| o cliente recusa por nome | faltou o nome/IP no `subjectAltName` |
+| o navegador avisa "não seguro" | normal para autoassinado; use Let's Encrypt para site público |
+
+## Veja também
+- [HTTPS no motor](https-interno)
+- [HTTPS na frente, com nginx](https-externo)

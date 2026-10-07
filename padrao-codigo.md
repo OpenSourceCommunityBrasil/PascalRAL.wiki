@@ -76,3 +76,40 @@ implementation
 
 end.
 ```
+
+## Mensagem de commit
+
+O `CHANGELOG.md` é gerado sozinho a partir das mensagens de commit, então o
+**assunto** do commit é a nota de versão que o usuário vai ler. Escreva em
+**inglês**, dizendo o que muda para quem usa.
+
+A seção do changelog é escolhida pela **primeira** palavra-chave encontrada no
+assunto **e** no corpo, nesta ordem:
+
+| Ordem | Palavras (em qualquer lugar da mensagem) | Seção |
+|---|---|---|
+| 1 | `security`, `vulnerability`, `cve`, `exploit` | Security |
+| 2 | `breaking change`, `breaking:`, `break:` | Breaking Changes |
+| 3 | `deprecat`, `obsolete`, `phase out` | Deprecated |
+| 4 | `remove`, `delete`, `drop`, `eliminate` | Removed |
+| 5 | `add`, `new`, `create`, `implement`, `feat` | Added |
+| 6 | `fix`, `resolve`, `correct`, `patch`, `bug`, `issue` | Fixed |
+| 7 | `chore`, `chr` | (fora das notas) |
+| — | nenhuma | Changed |
+
+Duas pegadinhas:
+
+- `remove` vem **antes** de `add`: um commit de recurso novo cujo corpo diz "removes
+  the old check" cai em *Removed*. Escolha a seção e evite no texto as palavras das
+  seções anteriores.
+- As palavras são em inglês: "Adicionado..." não tem `add` e cai em *Changed*.
+
+Commits com `[skip ci]` ou `docs: update changelog` ficam de fora.
+
+Exemplos:
+
+```
+Add PBKDF2 key derivation for the AES body cipher
+Fix the fpHTTP client writing requests into closed connections
+Breaking change: CORS lets no origin in by default
+```

@@ -11,7 +11,7 @@ Baixe a versão mais recente do NGINX [Aqui](https://nginx.org/en/download.html)
 
 NGINX é uma aplicação console no Windows e precisa ser acessada via linha de comando, seja cmd ou powershell
 
-Após baixar e descompactar a última versão do NGINX, acesse o cmd ou powershell no endereço onde o executável `nginx.exe` se encontra e inicie o serviço com `nginx start` ou clique 2x no `nginx.exe`
+Após baixar e descompactar a última versão do NGINX, acesse o cmd ou powershell no endereço onde o executável `nginx.exe` se encontra e inicie com `start nginx` ou clique 2x no `nginx.exe`
 
 Confirme que ele esteja rodando acessando o gerenciador de tarefas ou pelo comando
 

@@ -1,9 +1,9 @@
-# Lista de Plugins
-[Home](home) \> Lista de Plugins
+# Módulos e ferramentas de terceiros
+[Home](home) \> Módulos e ferramentas de terceiros
 
-### Lista de Módulos ou Plugins de terceiros para o PascalRAL:
+| Projeto | O que faz |
+|---|---|
+| [RESTDW2RAL](https://github.com/OpenSourceCommunityBrasil/RESTDW2RAL) | sair do REST Dataware para o PascalRAL sem reescrever o código: reimplementa o modelo *ServerEvents / ClientEvents* do RDW sobre o RAL e traz um conversor de projetos |
 
-<ul>
-<li><a href="https://github.com/OpenSourceCommunityBrasil/RESTDW2RAL">RESTDW2RAL</a>:arrow_upper_right:
-<br>Ferramenta para facilitar migração de projetos feitos em REST DataWare para o PascalRAL</li>
-</ul>
+Fez um módulo ou plugin para o RAL? Avise no grupo de suporte para entrar aqui. Para
+escrever um: [Criar um módulo](criar-modulo), [Criar um plugin](criar-plugin).

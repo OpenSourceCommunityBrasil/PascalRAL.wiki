@@ -1,65 +1,47 @@
 # Roadmap e changelog
 [Home](home) \> Roadmap
 
-## Roadmap
+## Versões
 
-<details>
-<summary><h3>1.2+</h3></summary>
-<ul>
-<li>Autenticação Digest Server</li>
-<li>Autenticação OAuth Server</li>
-<li>Refatoração de núcleo do projeto em plugins, módulos e rotas</li>
-<li>Módulo SOAP</li>
-<li>Módulo MQTT</li>
-<li>Expandir Criptografia</li>
-<li>Atualização da Wiki com instruções de atualização</li>
-<li>Motor XSocket</li>
-<li>Motor Ararat Synapse</li>
-<li>Motor QUIC ✔️</li>
-<li>Motor okHttp ✔️</li>
-<li>Compatibilidade com blaise fpc</li>
-<li>Compatibilidade com Oxygene</li>
-<li>Compatibilidade com PascalABC.Net</li>
-<li>Suporte a HTTP/2 e HTTP/3</li>
-<li>Suporte a IOCP ✔️</li>
-<li>Motor Http.Sys ✔️</li>
-<li>Zerar Warnings e Hints</li>
-</ul>
-</details><details>
-<summary><h3>1.1 - 19/09/2026</h3></summary>
-<ul>
-<li>Pool de conexões de banco de dados ✔️</li>
-<li>Compatibilidade com fpc-unleashed ✔️</li>
-<li>Autenticação via cookie ✔️</li>
-<li>Reorganização interna de arquivos ✔️</li>
-</ul>
-</details><details>
-<summary><h3>1.0 - 12/07/2026</h3></summary>
-<ul>
-<li>Cliente ✔️</li>
-<li>Servidor HTTP, RPC ✔️</li>
-<li>Autenticação Basic ✔️</li>
-<li>Autenticação JWT ✔️</li>
-<li>Criptografia ponto-a-ponto (P2P) ✔️</li>
-<li>Módulo Web ✔️</li>
-<li>Módulo DBWare ✔️</li>
-<li>Módulo Swagger ✔️</li>
-<li>Motor Indy ✔️</li>
-<li>Motor Synopse mORMot2 ✔️</li>
-<li>Motor fpHttp ✔️</li>
-<li>Motor Sagui ✔️</li>
-<li>Motor NetHTTP ✔️</li>
-<li>Wiki e documentação do projeto ✔️</li>
-<li>Repositório de exemplos com pelo menos 1 exemplo de cada recurso</li>
-</ul>
-</details>
+| Versão | Situação | Branch | Destaques |
+|---|---|---|---|
+| **1.3** | 🚧 em desenvolvimento | `1.3-plugin` | [plugins](plugins), autenticação [Digest e OAuth2](autenticacao), [módulos extensíveis](criar-modulo), [corpo sem cópias](corpo-unico), [certificado automático](certificado-automatico), fila de pedidos ([desempenho](desempenho)) |
+| **1.2** | 🚧 em desenvolvimento | `dev` | [HTTP/2](http2), [QUIC](quic) (MsQuic, Kwik), cliente [Android](android) OkHttp, modos do mORMot2 (`smAsync`, `smHttpSys`), pool de conexões do cliente, endurecimento de segurança (cabeçalhos, CORS fechado, `HideErrorDetails`), WebModule com cache e faixas, PBKDF2 |
+| **1.1** | lançada em 19/09/2026 | `master` | pool de conexões do banco, fpc-unleashed, login por cookie, pin de certificado no cliente, `OnValidateSQL` |
+| **1.0** | lançada em 12/07/2026 | — | cliente e servidor HTTP, Basic, JWT, criptografia P2P, módulos Web, DBWare e Swagger, motores Indy, mORMot2, fpHTTP, Sagui e NetHTTP |
+
+O que muda de uma para outra: [Atualizar de versão](atualizacao).
+
+## Planejado
+
+| Item | Situação |
+|---|---|
+| HTTP/3 | planejado |
+| Módulos SOAP, MQTT e MCP | planejado |
+| Motores IOCP/epoll (Delphi-Cross-Socket, AdvancedHTTPServer) | planejado |
+| Motor XSocket | iniciado |
+| Motor Ararat Synapse | planejado |
+| SHA-3 | planejado |
+| Qualquer corpo (JSON, formulário) lido por `ParamByName` | parcial: formulário já; JSON com `JSONBodyToParams` (`1.2 🚧`) / `TRALJSONBodyPlugin` (`1.3 🚧`) |
+| Compatibilidade com Blaise FPC, Oxygene, PascalABC.Net | planejado |
+| Instalador automático | 🚧 em desenvolvimento |
+| Zerar warnings e hints | contínuo |
 
 ## Changelog
 
-<details>
-<summary>0.12.1</summary>
+A lista completa, gerada a cada alteração, está no
+[CHANGELOG.md](https://github.com/OpenSourceCommunityBrasil/PascalRAL/blob/dev/CHANGELOG.md)
+do branch `dev`, separada em *Security*, *Breaking Changes*, *Deprecated*,
+*Added*, *Changed*, *Fixed* e *Removed*. As versões publicadas, com os arquivos,
+ficam em [Releases](https://github.com/OpenSourceCommunityBrasil/PascalRAL/releases).
 
-Primeira versão pública beta do projeto
-[Full Changelog](https://github.com/OpenSourceCommunityBrasil/PascalRAL/blob/master/CHANGELOG.md)
+<details>
+<summary>Versões beta (0.x)</summary>
+
+| Versão | Data |
+|---|---|
+| 0.12.4 beta | 18/04/2026 |
+| 0.12.2 | 25/10/2025 |
+| 0.12.1 beta | 11/09/2025, primeira versão pública |
 
 </details>

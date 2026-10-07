@@ -1,57 +1,37 @@
-# Termos de licença de dependências
-[Home](home) \> Termos de licença de dependências
+# Termos de licença
+[Home](home) \> Licenças
 
-# Indy:
+**Em uma frase:** o RAL é MIT; cada dependência que você usa tem a sua licença, e a
+que vai junto do seu programa precisa ser respeitada.
 
-1. **Indy Modified BSD License** – The Indy Modified BSD license is a very no nonsense license that allows you to do almost anything you want with Indy, provided you provide proper attribution. [[License Details](https://www.indyproject.org/license/bsd)](https://www.indyproject.org/license/bsd).
-2. **Indy MPL (Mozilla Public License) License** – To make it easier and consistent for JEDI users, we also offer an MPL license v1.1. [[License Details](http://www.mozilla.org/MPL/MPL-1.1.html)](http://www.mozilla.org/MPL/MPL-1.1.html).
+## O próprio RAL
 
-# Synopse mORMot2:
+**MIT**: use, altere e venda à vontade, mantendo o aviso de copyright
+([LICENSE](https://github.com/OpenSourceCommunityBrasil/PascalRAL/blob/master/LICENSE)).
 
-https://github.com/synopse/mORMot2/blob/master/LICENCE.md
+## Dependências
 
-# fpHttp: LGPL
+| Dependência | Usada por | Licença | Atenção |
+|---|---|---|---|
+| Indy | motor Indy | [Indy Modified BSD](https://www.indyproject.org/license/bsd) ou [MPL 1.1](http://www.mozilla.org/MPL/MPL-1.1.html), à escolha | atribuição |
+| mORMot2 | motor mORMot2 | [MPL 1.1 / GPL 2 / LGPL 2.1](https://github.com/synopse/mORMot2/blob/master/LICENCE.md) | |
+| fpHTTP, fpJSON (FCL) | motor fpHTTP, JSON no Lazarus | LGPL modificada do FPC (com exceção de link estático) | |
+| libsagui | motor Sagui | [LGPL 2.1](https://github.com/risoflora/libsagui?tab=LGPL-2.1-1-ov-file) | biblioteca dinâmica: substituível pelo usuário |
+| NetHTTP, System.JSON, FireDAC | Delphi | a licença do seu Delphi | |
+| msquic `1.2 🚧` | motor MsQuic | MIT (o OpenSSL/quictls dentro: Apache 2.0) | os textos vão junto da DLL |
+| OkHttp `1.2 🚧` | motor OkHttp | Apache 2.0 | |
+| Kwik, agent15 `1.2 🚧` | motor Kwik | **LGPL v3** | cláusula de *relink*: avalie antes de distribuir um app fechado |
+| hkdf, siphash `1.2 🚧` | motor Kwik | Apache 2.0 | |
+| OpenSSL 1.0.2 / 1.1.1 | HTTPS (Indy, fpHTTP, mORMot2 Linux) | licença OpenSSL/SSLeay | atribuição |
+| OpenSSL 3.x | HTTPS | Apache 2.0 | |
+| Brotli (Google) | compressão br | MIT | |
+| pascal_brotli | compressão br | MIT | |
+| Zstandard (Facebook) | compressão zstd | BSD (ou GPL 2) | |
+| kxBSON | formato BSON | MIT | |
+| lkJSON | JSON no Delphi 7~2009 | [BSD](https://sourceforge.net/projects/lkjson/) | |
+| uJSON | JSON no Delphi 7~2009 | [MIT](https://sourceforge.net/projects/is-webstart/) | |
+| Zeos | DBWare | LGPL 2.1 | |
 
-```
-$Id: header,v 1.1 2000/07/13 06:33:45 michael Exp $
-This file is part of the Free Component Library (FCL)
-Copyright (c) 1999-2000 by the Free Pascal development team
-
-See the file COPYING.FPC, included in this distribution, for details about the 
-copyright.    
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY 
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A 
-PARTICULAR PURPOSE.
-```
-
-# fpJSON: LGPL
-
-```
-JSON Data structures
-This file is part of the Free Component Library (FCL)
-Copyright (c) 2007 by Michael Van Canneyt michael@freepascal.org
-
-See the file COPYING.FPC, included in this distribution, for details about the 
-copyright.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY 
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A 
-PARTICULAR PURPOSE.
-```
-
-# libsagui
-
-LGPL-2.1 license [link](https://github.com/risoflora/libsagui?tab=LGPL-2.1-1-ov-file)
-
-# NetHttp, System.JSON:
-
-Bound to Delphi’s current version Licence and its inherited restrictions.
-
-# lkJSON:
-
-BSD License: https://sourceforge.net/projects/lkjson/
-
-# uJSON:
-
-MIT License: https://sourceforge.net/projects/is-webstart/
+> [!NOTE]
+> Esta tabela é um guia, não aconselhamento jurídico. Confira o texto de cada
+> licença na versão que você distribui.

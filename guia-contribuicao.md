@@ -1,30 +1,38 @@
 # Guia de contribuição do PascalRAL
-[Home](home) \> Guia de contribuição do PascalRAL
+[Home](home) \> Guia de contribuição
 
-Para contribuir com o projeto é muito simples, separamos em tópicos pra ajudar sua vida:
+Há quatro jeitos de ajudar.
 
-## 1) Contribuição direta via código
+## 1. Código
 
-- Novos recursos ou correções de bugs existentes devem ser feitos via `PullRequest` seguindo os critérios de sanidade de código abaixo:
+1. Leia o [Padrão de Código](padrao-codigo).
+2. Faça o fork e o *Pull Request* para o branch `dev`: [passo a passo](guia-pr).
+3. O código precisa compilar no **Delphi e no Lazarus**. Hoje essa conferência é
+   manual: compile os pacotes nas duas IDEs antes de enviar. A verificação
+   automática no PR está em desenvolvimento.
+4. Teste o que mudou. O projeto tem uma bateria de testes própria (RALOrquestrador),
+   que roda os motores, clientes e bancos entre si; os mantenedores a rodam antes de
+   integrar.
+5. A mensagem do commit vira nota de versão: veja
+   [Mensagem de commit](padrao-codigo#mensagem-de-commit).
 
-[Padrão de Código](padrao-codigo)
+## 2. Testes e relatos
 
-- O código precisa ser compatível com Lazarus e Delphi, um robô irá verificar o código informado para validar se ele é compatível com as IDEs diretamente no Pull Request.
+- Achou um problema? Abra uma [Issue](https://github.com/OpenSourceCommunityBrasil/PascalRAL/issues)
+  com: versão do RAL, versão do Delphi/Lazarus, motor, a mensagem exata e, se
+  possível, um projeto mínimo que reproduz.
+- Quer discutir antes? Discord ou Telegram (links na [Home](home)).
+- Fez teste de carga? Poste no grupo a metodologia, a máquina e os números.
 
-- Sempre teste seu código antes de submeter ao repositório, assim reduz as chances dele ser reprovado por não funcionar.
+## 3. Doação
 
-[Como fazer um Pull Request?](guia-pr)
+[OpenCollective do projeto](https://opencollective.com/opensourcecommunitybrasil/projects/pascalral/donate?interval=oneTime&amount=20&contributeAs=me).
 
-## 2) Contribuição direta via testes
+## 4. Divulgação
 
-- Caso você encontre um problema com o projeto, seja um bug ou algo não funciona corretamente, comunique o problema na seção `Issues` do repositório.
-- Você também pode discutir o problema no canal de suporte antes de abrir uma tarefa sobre ele, o link do grupo de suporte se encontra na página de `Issues` do repositório.
-- Se fez testes de stress com o projeto e gostaria de compartilhar, entre no grupo de suporte, crie uma nova postagem sobre o teste, informe a metodologia do teste e as especificações do equipamento usado.
+Fez um vídeo, artigo ou curso? Avise no grupo de suporte; ele pode entrar em
+[Vídeos e guias externos](guias-externos).
 
-## 3) Contribuição direta via doações financeiras
+## Documentação
 
-- Você pode contribuir financeiramente com o projeto através de doações seguindo o link de patrocinador do repositório [aqui](https://opencollective.com/opensourcecommunitybrasil/projects/pascalral/donate?interval=oneTime&amount=20&contributeAs=me)
-
-## 4) Contribuição indireta através de divulgações nas redes
-
-- Acesse o grupo de suporte e faça uma postagem com o canal da divulgação para ganhar mais visibilidade dentro do projeto.
+A wiki aceita correções: aponte no grupo ou numa Issue o que está errado ou faltando.
