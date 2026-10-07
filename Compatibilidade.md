@@ -58,15 +58,15 @@ macOS e iOS: não testados.
 | Biblioteca | Delphi | Lazarus | Lazarus Unleashed |
 |---|:---:|:---:|:---:|
 | deflate, zlib, gzip (nativos) | ✔ | ✔ | ❔ |
-| Facebook ZStd | ✔ (só Windows) | ✔ | ❔ |
-| Google Brotli | ✔ (só Windows) | ✔ | ❔ |
+| Facebook ZStd | ✔ | ✔ | ❔ |
+| Google Brotli | ✔ | ✔ | ❔ |
 
 ## Bancos de dados (DBWare)
 
 | Componente de acesso | Delphi | Lazarus | Bancos (`DatabaseType`) |
 |---|:---:|:---:|---|
 | FireDAC | ✔ (não no Android/iOS) | — | Firebird, SQLite, MySQL, PostgreSQL |
-| Zeos 8.0+ | ✔ (só Windows) | ✔ | Firebird, SQLite, MySQL, PostgreSQL |
+| Zeos 8.0+ | ✔ | ✔ | Firebird, SQLite, MySQL, PostgreSQL |
 | SQLDB | — | ✔ | Firebird, SQLite, MySQL, PostgreSQL |
 
 ## Veja também
