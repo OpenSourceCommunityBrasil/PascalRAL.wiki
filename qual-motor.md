@@ -13,7 +13,7 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | Cenário | Servidor | Cliente | Configuração recomendada |
 |---|---|---|---|
 | **API na rede da empresa**, Windows, dezenas de usuários | Indy ou mORMot2 | netHTTP (sem DLL) ou Indy | o padrão de cada um |
-| **Delphi antigo** (7 a 2007) | Indy (10.6.2 ou mais novo: [Atualizar o Indy](atualizar_indy)) | Indy | — |
+| **Delphi antigo** (7 a 2007) | mORMot2 | mORMot2 | — |
 | **API na internet atrás do nginx** (HTTPS no nginx) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`); servidor em `http` só para o nginx ([nginx](https-externo)) |
 | **Muitas conexões abertas e paradas** (apps que ficam conectados) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`: conexão parada custa só o socket, não uma thread) e `MaxConnections` |
 | **Windows Server com HTTP/2** e certificado do Windows | mORMot2 | netHTTP com `HTTPVersion := rhv2` | `Mode := smHttpSys` (`1.2 🚧`, [HTTP/2](http2)) |
