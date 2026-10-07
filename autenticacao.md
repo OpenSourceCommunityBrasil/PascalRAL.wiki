@@ -92,7 +92,6 @@ Cliente:
 
 ```pascal
 RALClientJWTAuth1.Payload.AddClaim('usuario', 'ana');  // o JSON enviado a /gettoken
-RALClientJWTAuth1.Payload.AddClaim('senha', '123');
 RALClientJWTAuth1.AutoGetToken := True;                 // já é o padrão: pede e renova sozinho
 Cliente.Authentication := RALClientJWTAuth1;
 ```
