@@ -36,3 +36,16 @@ Fez um vídeo, artigo ou curso? Avise no grupo de suporte; ele pode entrar em
 ## Documentação
 
 A wiki aceita correções: aponte no grupo ou numa Issue o que está errado ou faltando.
+
+## Internos
+
+Para quem mexe no código do RAL: por que cada parte é como é, as armadilhas de cada
+motor e as restrições que não aparecem na API. O código só traz a descrição curta de
+cada coisa (veja [Documentação no código](padrao-codigo#documentação-no-código)); a
+explicação longa mora aqui.
+
+- [Núcleo: servidor, cliente, pedido, resposta, parâmetros e rotas](internos-nucleo) 🚧
+- [Plugins](internos-plugins) 🚧
+- [Motores](internos-motores) 🚧
+- [Utilitários: stream, compressão, criptografia, JSON](internos-utils) 🚧
+- [DBWare](internos-dbware) 🚧

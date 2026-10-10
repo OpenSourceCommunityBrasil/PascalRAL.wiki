@@ -99,10 +99,16 @@ repetido, para não gravar duas vezes.
 | `Authentication` | vazio | login ([Autenticação](autenticacao)) |
 | `CompressType` | `ctGZip` | comprime o que envia. Só vale com `RALCompressZLib` (gzip, deflate, zlib) no `uses`; sem a unit, vai sem compressão |
 | `CriptoOptions` | desligado | cifra o corpo, entre RAL e RAL ([Criptografia](criptografia-externa)) |
+| `AcceptEncoding` | vazio (`1.2 🚧`) | o que o cliente aceita receber comprimido: vazio oferece tudo o que está no `uses`, `'identity'` pede sem compressão. Um `Accept-Encoding` posto em `Request` vence |
+| `SkipCompressedTypes` | ligado (`1.3 🚧`) | não comprime o que já vem comprimido (imagem, zip, pdf) ([Corpo sem cópias](corpo-unico)) |
+| `SpoolAbove` | 0 (`1.3 🚧`) | bytes acima dos quais a resposta é recebida em arquivo temporário |
 | `KeepAlive` | ligado | mantém a conexão aberta entre pedidos |
 | `PoolConnection.Enabled` | ligado (`1.2 🚧`) | reaproveita a conexão do mesmo servidor |
+| `PoolConnection.MaxIdle` | 32 (`1.2 🚧`) | quantos motores (e conexões) ficam guardados parados |
+| `PoolConnection.IdleTimeout` | 300000 (`1.2 🚧`) | ms que um motor parado é guardado; 0 guarda para sempre |
 | `ShareConnection` | ligado (`1.2 🚧`) | clientes iguais dividem uma conexão (NetHTTP, OkHttp, QUIC) |
 | `HTTPVersion` | `rhvDefault` | `rhv2` pede HTTP/2 ([HTTP/2](http2)) |
+| `KeepAliveInterval` | 0 (`1.2 🚧`) | ms entre testes de uma conexão HTTP/2 parada ([HTTP/2](http2)) |
 | `MaxRedirects` | 3 | quantos redirecionamentos seguir |
 | `SSL` | o do motor | qual certificado aceitar ([HTTPS no cliente](https-cliente-ral)) |
 | `UserAgent` | `RALClient <versão>` | como o cliente se identifica |
@@ -115,6 +121,25 @@ repetido, para não gravar duas vezes.
 | `OnBeforeExecute` | antes de cada tentativa (1.1): acrescentar cabeçalho, cancelar sem rede |
 | `OnAfterExecute` | depois de cada tentativa (1.1): log, tempo gasto |
 | `OnValidateServerCert` | decidir se aceita o certificado do servidor |
+
+`OnBeforeExecute` e `OnAfterExecute` são por **tentativa**, não por chamada: a troca
+para o próximo `BaseURL` e a repetição depois de um 401 são tentativas novas, com
+`AInfo.Attempt` maior. Quem quer contar chamadas ignora `Attempt > 1`. Os dois rodam
+na thread do pedido, sem `Synchronize`: com `ebMultiThread`, não é a thread
+principal.
+
+## Threads e conexões `1.2 🚧`
+
+- **Cada thread tem o seu `Request`.** Preencher numa thread e chamar em outra
+  funciona: a primeira vez que outra thread lê `Request`, ela recebe uma cópia do que
+  a thread que criou o cliente preencheu. Termine de preencher antes de iniciar a
+  thread que vai chamar.
+- **`PoolConnection` e `ShareConnection` não são a mesma coisa**, e os dois ligados
+  convivem. O pool guarda os motores (e a conexão de cada um) entre pedidos, e é o que
+  vale para Indy, mORMot2 e fpHTTP. O `ShareConnection` faz clientes diferentes
+  dividirem a conexão, nos motores que sabem (netHTTP, OkHttp, QUIC).
+- **Objeto que passa um método seu como evento e pode morrer antes da resposta**
+  chama `Cliente.DropCallbacks(Self)` no destrutor. Os datasets do DBWare já fazem.
 
 ## Saber por que falhou
 

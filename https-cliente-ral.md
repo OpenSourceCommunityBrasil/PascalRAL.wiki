@@ -119,6 +119,9 @@ Pinar no Delphi e no Lazarus, no Windows e no Android, com uma configuração s�
 `Resposta.TransportError = rteCertificate` (na chamada com evento). Nunca tenta a
 próxima `BaseURL` por causa disso.
 
+Com `SSL.Required` ou um pin para o servidor, um redirecionamento de `https://` para
+`http://` não é seguido: a resposta 3xx volta como veio.
+
 | Mensagem | Significa |
 |---|---|
 | `emCertRejected` | o pin ou o evento recusou |

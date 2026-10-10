@@ -133,6 +133,31 @@ Lazarus) e responda o texto. Para um dataset inteiro, o RAL tem `ToJSON`/
 | o campo do formulário não aparece em `RequestText` | formulário vira campos, não corpo | `GetField('nome')` |
 | o JSON do corpo não vira parâmetros | é assim por padrão | leia `RequestText`; ou ligue `JSONBodyToParams` no servidor (`1.2 🚧`), que na `1.3 🚧` virou o `TRALJSONBodyPlugin` ([Plugins](plugins)) |
 
+## O componente servidor
+
+As propriedades que valem para todo motor (cada motor acrescenta as suas):
+
+| Propriedade | Padrão | O que faz |
+|---|---|---|
+| `Active` | desligado | liga e desliga. Gravado ligado num form, só liga depois de lidas as outras propriedades |
+| `Port` | 8000 | porta |
+| `IPConfig` | todos os IPv4 | `IPv4Bind`, `IPv6Bind`, `IPv6Enabled`: em que endereços ouvir |
+| `Routes` | | as rotas ([Rotas e parâmetros](rotas)) |
+| `Authentication` | vazio | login ([Autenticação](autenticacao)) |
+| `ShowServerStatus` | ligado | responde `/` com o texto de `ServerStatus` quando nenhuma rota responde |
+| `ResponsePages` | | a página HTML de cada status de erro |
+| `CookieLife` | 30 | minutos que um cookie enviado pelo servidor dura no navegador |
+| `HideErrorDetails` | desligado (`1.2 🚧`) | o 500 diz só `Internal Server Error` |
+| `RaiseError` | desligado | sem `OnServerError`, deixa a exceção da rota subir |
+| `SessionTimeout` | 30000 | ms que uma conexão keep-alive parada fica aberta (mORMot2, fpHTTP). Não é a sessão do [WebModule](web-module) |
+
+| Evento | Quando |
+|---|---|
+| `OnRequest` | todo pedido, depois de achar a rota e antes dos plugins |
+| `OnResponse` | todo pedido já respondido, antes de a resposta sair |
+| `OnServerError` | uma exceção que o servidor pegou |
+| `OnClientBlock` | um plugin bloqueou um endereço ([Segurança](seguranca)) |
+
 ## Veja também
 - [Rotas e parâmetros](rotas)
 - [Corpo sem cópias](corpo-unico): corpos grandes, streams (avançado, `1.3 🚧`)

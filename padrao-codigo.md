@@ -9,7 +9,7 @@
     - **Units da dependência**: units necessárias da dependência. Ex: `ZQuery`, `ZComponent`...
     - **Units do projeto**: units presentes nos fontes do projeto RAL. Ex: `RALTools`, `RALTypes`...
 
-- As classes precisam ser documentadas usando a notação comum de 3 barras `///` seguidas da descrição resumida do método no idioma padrão Inglês americano `enUS`.
+- Tudo é documentado: unit, classe, record, enum, tipo de evento, constante, rotina e cada membro de classe, privados inclusive. A documentação é em Inglês americano `enUS`, veja [Documentação no código](#documentação-no-código).
 
 - As seções internas das classes são organizadas em:
     - 1) Private
@@ -27,6 +27,8 @@
     - 4) Métodos: `procedure` ou `function`, a palavra reservada não influencia na ordem alfabética
     - 5) Eventos: métodos que começam com “On”
     - 6) Atributos publicados, `property`
+
+    Diretiva de compilação (`{$IFDEF}`, `{$ENDIF}`...) não se move: a ordem vale dentro de cada trecho entre duas diretivas, e nenhum membro entra ou sai de um `{$IFDEF}`. Enumerados, sets, constantes inicializadas e records não são reordenados.
 
 - A Identação padrão é a mesma definida pela IDE Delphi ou Lazarus com as seguintes alterações:
     - Margem direita 90
@@ -61,13 +63,15 @@ type
   public
     constructor Create;
     destructor Destroy; override;
-    /// Returns something
+    /// Returns something.
     function GetSomething: sometype;
-    /// Defines something
+    { Defines something. A description that does not fit in one line
+      goes in braces. }
     procedure SetSomething(AParam: sometype);
-    /// Event to be called during something
+    /// Event to be called during something.
     procedure OnSomething(AParam: sometype);
 
+    /// Something the example keeps.
     property Something: sometype read GetSomething write SetSomething;
   end;
 
@@ -75,6 +79,51 @@ implementation
 [...]
 
 end.
+```
+
+## Documentação no código
+
+A descrição é o que aparece no autocomplete e no hint do Delphi e do Lazarus, e é dela
+que o [pasdoc](https://pasdoc.github.io/) gera a documentação da API. Por isso ela é
+curta.
+
+- **Uma linha** (cabe em 90 colunas com a indentação): `/// Texto.`
+- **Mais de uma linha**: chaves. O texto começa depois de `{ `, as linhas seguintes
+  ficam alinhadas com ele e o `}` fecha na última linha. Duas ou três linhas no máximo.
+- O comentário fica colado na declaração, sem linha em branco no meio.
+- Inglês americano, tempo presente. A primeira frase é o resumo e fecha com ponto.
+- Diz o que a coisa é ou faz e o que quem usa precisa saber: unidade e valor padrão
+  ("milliseconds; 0 = no limit"), o que `nil` ou vazio significa, quando levanta
+  exceção, em que thread um evento roda, restrição de plataforma ou de motor.
+- **Não diz**: histórico ("used to", "antes era", datas), referência a plano ou
+  etapa, números de medição, alternativa descartada, comparação com outro motor.
+  O git guarda a história.
+- **Explicação longa vai para a wiki**: o "porquê" de uma decisão e as armadilhas de
+  cada motor ficam nas páginas de [internos](guia-contribuicao#internos), não no
+  código.
+- Cada membro tem a sua descrição; comentário de grupo sobre vários campos não vale.
+- Ficam sem descrição só: `Create`/`Destroy` sem parâmetro que precise de explicação,
+  `override` que não muda o contrato do ancestral, e o campo, o getter e o setter de
+  uma propriedade documentada.
+- Enumerados, sets e constantes inicializadas ganham a descrição antes da declaração,
+  que não muda de forma.
+- Diretiva de compilação não é comentário: `{$IFDEF}` é código.
+- Sem crase e sem lista "- item" dentro do comentário (o pasdoc mostra literal).
+  Identificador escrito puro (`TRALServer.SSL`) vira link sozinho. Um `@` literal é
+  `@@`, porque `@` abre as tags do pasdoc (`@code(...)`, `@param`, `@raises`,
+  `@deprecated`...).
+- Dentro de `{ }` nunca entra `}` nem `{`, e o texto nunca começa com `$` (viraria
+  diretiva).
+- Comentário dentro de método (`//` ou `{ }`) só quando o código não se explica: um
+  invariante, uma ordem obrigatória, uma referência de protocolo. Uma ou duas linhas,
+  no presente. Código comentado não fica.
+
+```pascal
+  { Accepted server certificates (SHA-256), one per line: "fp" for any host,
+    "host=fp" or "host:port=fp" for one server. }
+  property Pins: TStrings read GetPins write SetPins;
+  /// Refuses to send anything over plain http, whatever the URL says.
+  property Required: boolean read FRequired write FRequired default False;
 ```
 
 ## Mensagem de commit

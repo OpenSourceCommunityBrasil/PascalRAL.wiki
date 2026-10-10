@@ -45,6 +45,14 @@ falar HTTP/2 dá erro (`emHTTP2Unsupported`) no primeiro pedido, em vez de fingi
 (Wi-Fi caiu), em vez de esperar o `RequestTimeout`. Vale no OkHttp e no netHTTP
 (Windows 11). Um bom começo: metade do `ConnectTimeout`.
 
+| Motor | Como testa | Mínimo |
+|---|---|---|
+| OkHttp | um PING a cada intervalo; derruba se a resposta não vem no mesmo intervalo | nenhum |
+| netHTTP | um PING depois de um intervalo **sem uso** | 5000: um valor menor vira 5000 ao ser atribuído |
+
+No Windows 10 o netHTTP não tem a opção: o pedido vai em HTTP/2, sem o teste. Num
+celular, cada teste gasta bateria.
+
 ## Servidor (mORMot2 + http.sys, Windows)
 
 ```pascal
