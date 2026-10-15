@@ -55,7 +55,7 @@ reaproveitadas:
 | `WaitTimeout` | ms esperando uma conexão livre; passou disso, o cliente recebe **429** |
 | `IdleTimeout`, `MaxLifetime`, `MaxUses` | quando fechar e renovar conexões |
 | `ValidateOnAcquire` | testa a conexão antes de entregar |
-| `PrepareOnActivate` `1.3 🚧` | abre `MinSize` conexões ao ligar o servidor |
+| `PrepareOnActivate` `2.0 🚧` | abre `MinSize` conexões ao ligar o servidor |
 
 ## No cliente
 
@@ -63,8 +63,10 @@ reaproveitadas:
 2. Um `TRALDBConnection` (paleta **RAL - Client**): `Client` = o `TRALClient`,
    `ModuleRoute` = o `Domain` do módulo (ex.: `/db`; vazio = `/`).
 3. Um formato de transporte (paleta **RAL - Storage**): `TRALStorageBINLink`
-   (binário, o mais rápido), `TRALStorageJSONLink`, `TRALStorageCSVLink` ou
-   `TRALStorageBSONLink`.
+   (binário, o mais rápido), `TRALStorageJSONLink`, `TRALStorageCSVLink`,
+   `TRALStorageBSONLink` ou `TRALStorageXMLLink` `2.0 🚧` - XML, que no
+   automático usa o formato nativo do FireDAC ou do `TBufDataset` quando os dois
+   lados são do mesmo componente ([Storage XML](storage-xml)).
 4. O dataset, conforme o componente de acesso do **cliente**:
 
 | Dataset | IDE |
@@ -105,7 +107,7 @@ Comandos sem retorno (`UPDATE`, `DELETE`, procedimentos): `SQL.Text := ...` e
 ## DAO do FireDAC (alternativa)
 
 `TRALFDConnection` no servidor e `TRALFDQuery` no cliente (paleta **RAL - DAO**,
-pacote `RALDBFireDACObjects`): o cliente usa um `TFDQuery` de verdade e o
+pacote `RALDBFireDACObjects`, `RALDBFireDACDAOPackage` na 2.0 🚧): o cliente usa um `TFDQuery` de verdade e o
 `ApplyUpdates` do próprio FireDAC. Só Delphi com FireDAC nos dois lados. Tem
 `OnValidateSQL` e, para o `ApplyUpdates`, `OnValidateApplyUpdates` (`1.2 🚧`).
 
@@ -113,7 +115,7 @@ pacote `RALDBFireDACObjects`): o cliente usa um `TFDQuery` de verdade e o
 
 A `1.2 🚧` envia NUMERIC/DECIMAL com todas as casas e datas com milissegundos, num
 formato que versões anteriores não leem. Se o outro lado for mais velho:
-`RALLegacyWire := True` (unit `RALDBTypes`) no lado novo.
+`RALLegacyWire := True` (unit `RALDBTypes`; `RALStorageTypes` na 2.0 🚧) no lado novo.
 
 ## Erros comuns
 

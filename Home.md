@@ -23,7 +23,7 @@ Deu erro? [Problemas comuns](problemas-comuns).
 |---|---|
 | **1.1** | lançada em 19/09/2026 (branch `master`) |
 | **1.2** | 🚧 em desenvolvimento (branch `dev`): [HTTP/2](http2), [QUIC](quic), [Android](android), segurança reforçada |
-| **1.3** | 🚧 em desenvolvimento (branch `1.3-plugin`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico) |
+| **2.0** | 🚧 em desenvolvimento (branch `2.0`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico), [SOAP](modulo-soap) e [XML](xml) |
 
 O que é marcado com 🚧 ainda não saiu numa versão lançada e **pode mudar**.
 Trocando de versão? [Atualizar de versão](atualizacao).

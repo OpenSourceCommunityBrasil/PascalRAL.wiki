@@ -2,7 +2,7 @@
 [Home](home) \> Criando um módulo
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 > Nível: avançado. Até a 1.2, um módulo só consegue criar rotas com o
 > `TRALRequest`/`TRALResponse` de sempre.
@@ -22,6 +22,7 @@ Do mais simples ao mais completo, um módulo pode ter:
 | dados próprios em cada rota, ou um handler de outro tipo | a própria classe de rota: `RouteClass` |
 | pedido e resposta próprios, com métodos que só ele tem | `RequestClass`/`ResponseClass` + `ExecuteContext` |
 | uma resposta de erro própria | `HandleException` |
+| outro `Content-Type` padrão para as respostas dele | `DefaultContentType` |
 | reagir ao servidor ligando e desligando | `ServerActivating`/`ServerDeactivating` |
 
 ## Pedido e resposta do módulo
@@ -178,6 +179,20 @@ para o servidor, que responde 500 e dispara `OnServerError`, como sempre.
     parar.
 - Nenhum dos dois roda em design time. Ao carregar um form, rodam no `Loaded`
   do módulo, depois que as propriedades dele foram lidas.
+
+## Content-Type padrão
+
+`DefaultContentType` diz em que tipo saem as respostas do módulo quando a rota
+não diz outro: as do `Answer` sem tipo e as que o próprio módulo dá (405,
+OPTIONS). Vazio, o padrão do núcleo, é JSON. O [servidor SOAP](modulo-soap)
+responde `application/xml`:
+
+```pascal
+function TMeuModulo.DefaultContentType: StringRAL;
+begin
+  Result := rctAPPLICATIONXML;
+end;
+```
 
 ## Na paleta
 

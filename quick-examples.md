@@ -132,7 +132,7 @@ Num projeto com formulário, arraste da paleta **RAL - Server** um servidor (ex.
 `TRALIndyServer`), dê dois cliques em `Routes` no Object Inspector, adicione uma
 rota, preencha `Route` com `ping` e dê dois cliques no evento `OnReply`.
 
-Ou deixe o assistente montar o projeto (pacote `RALWizard` / `ralwizardpack`):
+Ou deixe o assistente montar o projeto (pacote `RALWizard` / `ralwizardpack`; na 2.0 🚧, `RALWizardDsgn` / `ralwizarddsgn`):
 
 - Delphi: `File > New > Other... > Pascal RAL > Pascal RAL - Server Wizard`
 - Lazarus: `Project > New Project... > Pascal RAL Application Wizard`

@@ -2,13 +2,13 @@
 # Plugins
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
-**Em uma frase:** na 1.3, cada recurso do servidor que não é rota (compressão,
+**Em uma frase:** na 2.0, cada recurso do servidor que não é rota (compressão,
 CORS, login, proteções...) é um componente separado, o **plugin**, que você liga
 ao servidor.
 
-**Você vai precisar:** RAL 1.3 (branch `1.3-plugin`).
+**Você vai precisar:** RAL 2.0 (branch `2.0`).
 
 > [!WARNING]
 > **Sem plugin, o servidor não comprime, não cifra, não manda CORS e não pede
@@ -64,9 +64,9 @@ A autenticação também é plugin: a propriedade `Authentication` do servidor
 continua existindo e liga um deles; outros podem ser ligados com `Server`, e
 qualquer um que aceitar libera o pedido.
 
-## O que mudou da 1.2 para a 1.3
+## O que mudou da 1.2 para a 2.0
 
-| Na 1.2 (propriedade do servidor) | Na 1.3 (plugin) |
+| Na 1.2 (propriedade do servidor) | Na 2.0 (plugin) |
 |---|---|
 | `CompressType` | `TRALCompressPlugin.CompressType` |
 | `CriptoOptions.Key` | `TRALCriptoPlugin.Key` |
@@ -82,7 +82,7 @@ qualquer um que aceitar libera o pedido.
 
 > [!WARNING]
 > Um formulário (`.dfm`/`.lfm`) salvo na 1.2 com essas propriedades **não abre** na
-> 1.3. Antes de abrir, apague as linhas delas no arquivo do formulário (abra como
+> 2.0. Antes de abrir, apague as linhas delas no arquivo do formulário (abra como
 > texto: clique direito > *View as Text*), ou abra e escolha **Ignore** para cada
 > propriedade. Depois ligue os plugins. Ver [Atualizar de versão](atualizacao).
 
@@ -92,7 +92,7 @@ qualquer um que aceitar libera o pedido.
 |---|---|---|
 | o navegador acusa erro de CORS | sem `TRALCORSPlugin`, ou `AllowOrigin` vazio | ligue o plugin e informe a origem |
 | a resposta não vem comprimida | sem `TRALCompressPlugin`, ou o cliente não pediu | ligue o plugin |
-| `Property CompressType does not exist` ao abrir o formulário | formulário da 1.2 na 1.3 | veja o aviso acima |
+| `Property CompressType does not exist` ao abrir o formulário | formulário da 1.2 na 2.0 | veja o aviso acima |
 | 503 com `Retry-After` | a fila do `TRALConcurrencyPlugin` encheu | aumente `MaxConcurrent` ou `MaxQueueWait` |
 
 ## Veja também

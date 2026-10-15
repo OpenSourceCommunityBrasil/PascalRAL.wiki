@@ -42,10 +42,10 @@
 | `TRALSaguiServer.ConnectionLimit` agora é `MaxConnections` | Sagui | nada: o nome antigo ainda compila |
 | no mORMot2 o padrão continua `Mode := smThreads` | — | `smAsync`/`smHttpSys` são opcionais |
 
-## 1.2 → 1.3 🚧
+## 1.2 → 2.0 🚧
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 | O que muda | Quem é afetado | O que fazer |
 |---|---|---|
@@ -58,6 +58,8 @@
 | `ResponseText` no servidor é o texto respondido, não o gzip | quem lia `ResponseText` no `OnResponse` | nada a fazer na maioria dos casos |
 | imagem, zip, pdf... não são mais comprimidos | — | nada: `SkipCompressedTypes := False` volta ao antigo |
 | `TRALSelfSigned` chama-se `TRALSelfSignedPlugin` | — | use o nome novo |
+| pastas e pacotes reorganizados: autenticação, storages, certificado, Web e Swagger saíram do `PascalRAL`; vários pacotes mudaram de nome | quem instala à mão, compila os fontes direto ou tem pacotes que exigem os do RAL | [Migrar para a 2.0](migrar-para-2.0); o instalador faz a troca sozinho |
+| é preciso ao menos um motor instalado | — | o instalador não instala sem um |
 
 ## Veja também
 - [Roadmap e changelog](roadmap)

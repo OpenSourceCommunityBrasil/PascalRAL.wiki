@@ -61,6 +61,25 @@ macOS e iOS: não testados.
 | Facebook ZStd | ✔ | ✔ | ❔ |
 | Google Brotli | ✔ | ✔ | ❔ |
 
+## XML e SOAP `2.0 🚧`
+
+O XML ([XML](xml), [Storage XML](storage-xml)) e o SOAP ([servidor](modulo-soap),
+[cliente](cliente-soap)) são Pascal puro, sem biblioteca externa, e funcionam
+com todo motor de servidor e de cliente.
+
+| | Verificado |
+|---|---|
+| Delphi | compila no XE2, 10 Seattle, 10.4 Sydney, 12 Athens e 13 (Win32); roda no 12 e no 13 (Win32 e Win64). XE não estava disponível para testar |
+| Delphi, outras plataformas | compila para Android, Android64 e Linux64 |
+| Lazarus/FPC | FPC 3.2.3 (Lazarus 4.2 e 4.8) e FPC 3.3.1 |
+| Motores, servidor x cliente | servidores Indy, mORMot2 (threads e async) e Sagui com clientes Indy, mORMot2 e netHTTP (Delphi); servidores fpHTTP, mORMot2 (threads e async), Indy e Sagui com clientes fpHTTP, mORMot2 e Indy (FPC) |
+| Outros sistemas | o servidor do RAL chamado pelo `THTTPRIO` do Delphi, pelo .NET (`New-WebServiceProxy`) e pelo Java (`wsimport`); o `TRALSOAPClient` chamando um serviço WCF em SOAP 1.1 e 1.2 |
+| Não verificado | MsQuic, CGI, UniGUI e o http.sys como servidores SOAP; a suíte de conformidade XML do W3C; DACs pagos (Devart) |
+| Formatos de dataset de terceiros | `TClientDataSet` (MIDAS) e `TADODataSet` lendo e gravando, no Delphi; `TBufDataset`, no FPC |
+
+O XML nativo do FireDAC no DBWare usa o MSXML no Windows, que o RAL inicia
+sozinho em cada thread que precisa dele.
+
 ## Bancos de dados (DBWare)
 
 | Componente de acesso | Delphi | Lazarus | Bancos (`DatabaseType`) |

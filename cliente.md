@@ -41,6 +41,11 @@ Cliente.Post('/clientes', Resposta);
 
 Métodos: `Get`, `Post`, `Put`, `Patch`, `Delete`.
 
+Os cookies que o servidor manda (`Set-Cookie`, como o de um login) o cliente guarda e
+devolve sozinho nos próximos pedidos, como um navegador. Cada `TRALClient` tem os
+seus, também com vários pedidos em paralelo; dois clientes nunca dividem cookies
+(`1.2 🚧`).
+
 ## Duas formas de chamar
 
 **Esperar a resposta** (o programa para até ela chegar):
@@ -100,8 +105,8 @@ repetido, para não gravar duas vezes.
 | `CompressType` | `ctGZip` | comprime o que envia. Só vale com `RALCompressZLib` (gzip, deflate, zlib) no `uses`; sem a unit, vai sem compressão |
 | `CriptoOptions` | desligado | cifra o corpo, entre RAL e RAL ([Criptografia](criptografia-externa)) |
 | `AcceptEncoding` | vazio (`1.2 🚧`) | o que o cliente aceita receber comprimido: vazio oferece tudo o que está no `uses`, `'identity'` pede sem compressão. Um `Accept-Encoding` posto em `Request` vence |
-| `SkipCompressedTypes` | ligado (`1.3 🚧`) | não comprime o que já vem comprimido (imagem, zip, pdf) ([Corpo sem cópias](corpo-unico)) |
-| `SpoolAbove` | 0 (`1.3 🚧`) | bytes acima dos quais a resposta é recebida em arquivo temporário |
+| `SkipCompressedTypes` | ligado (`2.0 🚧`) | não comprime o que já vem comprimido (imagem, zip, pdf) ([Corpo sem cópias](corpo-unico)) |
+| `SpoolAbove` | 0 (`2.0 🚧`) | bytes acima dos quais a resposta é recebida em arquivo temporário |
 | `KeepAlive` | ligado | mantém a conexão aberta entre pedidos |
 | `PoolConnection.Enabled` | ligado (`1.2 🚧`) | reaproveita a conexão do mesmo servidor |
 | `PoolConnection.MaxIdle` | 32 (`1.2 🚧`) | quantos motores (e conexões) ficam guardados parados |
@@ -165,6 +170,8 @@ texto:
 | o corpo chega comprimido/ilegível | o servidor comprimiu num formato que o cliente não tem | `RALCompressZLib` no `uses` |
 
 ## Veja também
+- [Cliente SOAP](cliente-soap) `2.0 🚧`: um `TRALClient` que chama serviços SOAP
+  pelo WSDL; para REST, o `TRALClient` continua o mesmo
 - [HTTPS no cliente](https-cliente-ral)
 - [HTTP/2](http2)
 - [Android](android)

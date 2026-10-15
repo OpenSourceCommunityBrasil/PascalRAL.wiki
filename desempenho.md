@@ -10,17 +10,17 @@ ou corpos grandes.
 
 | Ajuste | Onde | Quando |
 |---|---|---|
-| **Atualize o RAL** | — | o Indy e o fpHTTP tinham uma espera fixa de ~40 ms por pedido, corrigida na 1.1; a `1.2 🚧` e a `1.3 🚧` cortaram cópias de memória e travas por pedido |
+| **Atualize o RAL** | — | o Indy e o fpHTTP tinham uma espera fixa de ~40 ms por pedido, corrigida na 1.1; a `1.2 🚧` e a `2.0 🚧` cortaram cópias de memória e travas por pedido |
 | **Modo do mORMot2** `1.2 🚧` | `Mode := smAsync` | muitas conexões abertas (ver [Qual motor](qual-motor)) |
 | **Limite de conexões** | `MaxConnections` (Indy; Sagui, fpHTTP e mORMot2 `smAsync`/`smHttpSys` na `1.2 🚧`) | proteger a máquina; passou do limite, a conexão nova é recusada |
 | **Keep-alive no mORMot2** `1.2 🚧` | `MaxKeepAliveConnections` (`smThreads`) | acima do limite, as conexões deixam de ser mantidas: tudo funciona, mais devagar |
-| **Fila de pedidos** `1.3 🚧` | `TRALConcurrencyPlugin` | picos: limita quantos pedidos rodam ao mesmo tempo; o resto espera ou recebe 503 |
+| **Fila de pedidos** `2.0 🚧` | `TRALConcurrencyPlugin` | picos: limita quantos pedidos rodam ao mesmo tempo; o resto espera ou recebe 503 |
 | **Pool do banco** | `TRALDBModule.PoolOptions` | toda API com banco ([DBWare](dbware)) |
-| **Compressão** | `TRALCompressPlugin` (`1.3 🚧`) / `CompressType` | respostas de texto grandes; imagem e zip não são recomprimidos |
-| **Corpo grande em disco** `1.3 🚧` | `TRALLimitsPlugin.SpoolAbove` (bytes) | uploads de centenas de MB; ver [Corpo sem cópias](corpo-unico) |
-| **Responder sem copiar** `1.3 🚧` | `Answer(status, stream, tipo, True)` ou `AResponse.BodyStream` | arquivos e relatórios gerados na rota |
+| **Compressão** | `TRALCompressPlugin` (`2.0 🚧`) / `CompressType` | respostas de texto grandes; imagem e zip não são recomprimidos |
+| **Corpo grande em disco** `2.0 🚧` | `TRALLimitsPlugin.SpoolAbove` (bytes) | uploads de centenas de MB; ver [Corpo sem cópias](corpo-unico) |
+| **Responder sem copiar** `2.0 🚧` | `Answer(status, stream, tipo, True)` ou `AResponse.BodyStream` | arquivos e relatórios gerados na rota |
 
-### `TRALConcurrencyPlugin` `1.3 🚧`
+### `TRALConcurrencyPlugin` `2.0 🚧`
 
 ```pascal
 uses RALConcurrency;
@@ -45,7 +45,7 @@ O pedido recusado antes (senha, IP, tamanho) nem entra na fila.
 ## Programa de 32 bits
 
 Um processo de 32 bits tem ~2 GB de endereços. Corpos de centenas de MB em Win32:
-só com `SpoolAbove` (`1.3 🚧`), ou compile em 64 bits.
+só com `SpoolAbove` (`2.0 🚧`), ou compile em 64 bits.
 
 ## Medir
 

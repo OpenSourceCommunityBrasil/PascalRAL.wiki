@@ -5,7 +5,7 @@ Para quem mexe no código: servidor, cliente, pedido, resposta, parâmetros, rot
 módulos. Aqui fica o porquê de cada parte ser como é, e o que não pode mudar sem
 quebrar algo. O código traz só a descrição curta de cada coisa.
 
-Conteúdo da versão 1.3, ainda em desenvolvimento (branch `1.3-plugin`).
+Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
 
 ## Tipos que viajam (`RALTypes`)
 
@@ -344,3 +344,45 @@ tipado); `RequestClass`/`ResponseClass` com `ExecuteContext`; `HandleException`;
   (o `SSL`), o componente é perguntado pelo nome composto (`'SSL.CertificateFile'`),
   então um só `IsPropertyRelevant` responde pelos dois níveis. É registrado pelo tipo
   base, e vale para o `SSL` de todo motor sem uma linha de design-time em cada um.
+- **Classe guardada morre com o pacote dela**: toda unit que registra uma classe numa
+  lista do RAL a tira no `finalization` (motor: `UnregisterEngine`; driver de banco:
+  `UnregisterDatabase`; storage: `UnregisterStorageLink`). A IDE descarrega e recarrega
+  um pacote quando o recompila, ou quando recompila um de que ele depende, e o
+  `PascalRAL.bpl` fica carregado: a lista apontaria para a classe liberada, e o
+  próximo `EngineType :=` ou `IsPropertyRelevant` seria um access violation. Cada
+  unit tira só a própria entrada, e registrar o mesmo nome de novo troca a classe,
+  então um motor de terceiros sem `finalization` volta a funcionar quando o pacote
+  dele recarrega. O `GetClass` não tem esse problema: a RTL tira as classes de um
+  módulo quando ele descarrega.
+
+## XML e SOAP (`modules/xml`, `modules/soap`)
+
+- **Uma pasta por submódulo, um pacote cada.** `RALModuleXMLPackage` (leitor, escritor,
+  DOM, storage) e `RALModuleSOAPPackage` (módulo, exportador de WSDL, cliente, ação). O
+  pacote principal não conhece nenhuma unit nova: ganhou só pontos de extensão
+  (`TRALModuleRoutes.DefaultContentType`, `prtXML` em `TRALRouteParamType`,
+  `TRALClientClass` para o `Clone` de um descendente, e os virtuais
+  `AllowNative`/`NativeContentType`/`PrepareForDataSet` do `TRALStorageLink`). O
+  nome do pacote Lazarus não pode ser o de uma unit dele: `ralxml.lpk` gera a unit
+  `ralxml.pas`, que esconde a `RALXML` de quem a usa.
+- **O leitor é pull e trabalha em bytes UTF-8.** Toda entrada é convertida para
+  UTF-8 uma vez; os nomes vão para uma tabela de nomes por documento, para que
+  comparar nomes seja comparar ponteiros na maioria das vezes. O DOM libera e
+  serializa sem recursão: um documento muito fundo não estoura a pilha.
+- **O módulo SOAP escolhe a operação antes da autenticação.** O roteamento acontece
+  no `CanAnswerRoute`, que os plugins chamam para saber de quem é a rota: ali só se
+  lê o começo do envelope (versão, primeiro elemento do `Body`) com o leitor pull,
+  e o que se leu fica no `RouteData` do pedido. O envelope inteiro só é montado
+  quando o tratador pede (`Document`). As duas rotas do próprio endpoint (o WSDL no
+  `GET`, o "operação não encontrada" no `POST`) ficam numa coleção interna, fora de
+  `Operations`, para não irem ao `.dfm`.
+- **Toda exceção do módulo vira `Fault`.** `HandleException` responde o envelope na
+  versão do pedido, com o status da norma; o texto passa por `ErrorText`, para o
+  `HideErrorDetails` valer também aqui.
+- **O cliente é um `TRALClient`.** Por isso `Clone` cria a classe do objeto
+  (`TRALClientClass(ClassType)`) e `CopyProperties` é virtual: o DAO e as threads
+  clonam o cliente, e um clone que virasse `TRALClient` perderia as operações. O
+  cliente SOAP nasce com `CompressType := ctNone`: quase nenhum servidor SOAP lê um
+  pedido comprimido (o WCF responde 400). Uma chamada em thread monta o envelope na
+  thread de quem chamou - os `Params` são do formulário - e entrega a resposta pelo
+  `OnTerminate`, na thread principal; o destrutor espera as chamadas pendentes.

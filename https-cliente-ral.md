@@ -29,7 +29,7 @@ Do arquivo: `openssl x509 -in cert.pem -noout -fingerprint -sha256`
 De um servidor no ar:
 `openssl s_client -connect 192.168.0.11:9988 </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha256`
 
-Do [certificado automático](certificado-automatico) (`1.3 🚧`): a propriedade
+Do [certificado automático](certificado-automatico) (`2.0 🚧`): a propriedade
 `Fingerprint`.
 
 Cole como vier: com `:`, espaços, minúsculas. O RAL normaliza. Valor que não é um

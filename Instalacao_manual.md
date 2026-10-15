@@ -40,7 +40,7 @@ Qual versão baixar?
 |---|---|
 | `master` | a última versão lançada (hoje, 1.1) |
 | `dev` | a 1.2, 🚧 em desenvolvimento |
-| `1.3-plugin` | a 1.3, 🚧 em desenvolvimento |
+| `2.0` | a 2.0, 🚧 em desenvolvimento: pastas e pacotes novos, veja [Migrar para a 2.0](migrar-para-2.0) |
 
 ## 3. Instale na sua IDE
 

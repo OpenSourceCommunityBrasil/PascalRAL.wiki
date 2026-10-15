@@ -3,6 +3,7 @@
 - [Instalação](instalacao)
 - [Primeiro servidor e cliente](quick-examples)
 - [Atualizar de versão](atualizacao)
+- [Migrar para a 2.0](migrar-para-2.0) 🚧
 
 **Servidor**
 - [Rotas e parâmetros](rotas)
@@ -12,6 +13,7 @@
 - [Banco de dados (DBWare)](dbware)
 - [Servir site e arquivos](web-module)
 - [Swagger e Postman](swagger)
+- [Servidor SOAP](modulo-soap) 🚧
 - [HTTPS](https)
 - [Criptografia ponto a ponto](criptografia-externa)
 - [Segurança para produção](seguranca)
@@ -22,6 +24,7 @@
 - [O cliente](cliente)
 - [HTTP/2](http2) 🚧
 - [HTTPS no cliente](https-cliente-ral)
+- [Cliente SOAP](cliente-soap) 🚧
 - [Android](android)
 
 **Motores**
@@ -31,6 +34,8 @@
 - [QUIC](quic) 🚧
 
 **Avançado**
+- [XML](xml) 🚧
+- [Storage XML](storage-xml) 🚧
 - [Criar um módulo](criar-modulo) 🚧
 - [Criar um plugin](criar-plugin) 🚧
 - [Corpo sem cópias](corpo-unico) 🚧

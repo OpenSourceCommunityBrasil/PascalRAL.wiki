@@ -36,9 +36,9 @@ do repositório.
 | Recurso | Na IDE | Junto do programa |
 |---|---|---|
 | gzip, deflate, zlib | nada | nada (unit `RALCompressZLib` no `uses`) |
-| Brotli | submódulo `src\others\pascal_brotli` ([baixar com `--recursive`](Instalacao_manual)); Delphi: pasta `others` no *library path* | a DLL do brotli (branch `external`, pasta `brotli`) |
-| ZStandard | submódulo `src\others\ZSTD` | a DLL do zstd (branch `external`, pasta `zstandard`) |
-| BSON | submódulo `src\others\kxBSON` | nada |
+| Brotli | submódulo `src\others\pascal_brotli` ([baixar com `--recursive`](Instalacao_manual)); Delphi: pasta `others` no *library path* (na 2.0 🚧, `compress\brotli` e `others\pascal_brotli`) | a DLL do brotli (branch `external`, pasta `brotli`) |
+| ZStandard | submódulo `src\others\ZSTD` (na 2.0 🚧, também `compress\zstd` no *library path*) | a DLL do zstd (branch `external`, pasta `zstandard`) |
+| BSON | submódulo `src\others\kxBSON` (na 2.0 🚧, também `storage\bson` no *library path*) | nada |
 
 ## Erros comuns
 

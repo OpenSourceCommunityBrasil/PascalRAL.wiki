@@ -67,7 +67,7 @@ end;
 | só o status | `AResponse.Answer(HTTP_NoContent)` |
 | um arquivo do disco | `AResponse.Answer('C:\relatorios\mes.pdf')` (abre no navegador; `False` no 2º parâmetro baixa) |
 | um stream que você criou | `AResponse.Answer(HTTP_OK, vStream, 'application/pdf')`: o RAL copia, você libera o seu |
-| um stream, sem cópia | `AResponse.Answer(HTTP_OK, vStream, 'application/pdf', True)`: o RAL fica com ele e libera (`1.3 🚧`) |
+| um stream, sem cópia | `AResponse.Answer(HTTP_OK, vStream, 'application/pdf', True)`: o RAL fica com ele e libera (`2.0 🚧`) |
 | um cabeçalho a mais | `AResponse.AddHeader('X-Total', '42')` |
 | um cookie | ver abaixo |
 
@@ -131,7 +131,7 @@ Lazarus) e responda o texto. Para um dataset inteiro, o RAL tem `ToJSON`/
 | acentos chegam trocados (`Ã§`) | o cliente mandou sem UTF-8 | envie com `charset=utf-8`; o RAL responde texto em UTF-8 |
 | o corpo vem vazio num GET | GET não costuma levar corpo | use POST, ou parâmetros na URL |
 | o campo do formulário não aparece em `RequestText` | formulário vira campos, não corpo | `GetField('nome')` |
-| o JSON do corpo não vira parâmetros | é assim por padrão | leia `RequestText`; ou ligue `JSONBodyToParams` no servidor (`1.2 🚧`), que na `1.3 🚧` virou o `TRALJSONBodyPlugin` ([Plugins](plugins)) |
+| o JSON do corpo não vira parâmetros | é assim por padrão | leia `RequestText`; ou ligue `JSONBodyToParams` no servidor (`1.2 🚧`), que na `2.0 🚧` virou o `TRALJSONBodyPlugin` ([Plugins](plugins)) |
 
 ## O componente servidor
 
@@ -160,4 +160,4 @@ As propriedades que valem para todo motor (cada motor acrescenta as suas):
 
 ## Veja também
 - [Rotas e parâmetros](rotas)
-- [Corpo sem cópias](corpo-unico): corpos grandes, streams (avançado, `1.3 🚧`)
+- [Corpo sem cópias](corpo-unico): corpos grandes, streams (avançado, `2.0 🚧`)

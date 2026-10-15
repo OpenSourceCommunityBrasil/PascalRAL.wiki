@@ -2,7 +2,7 @@
 [Home](home) \> Corpo da requisição e da resposta sem cópias
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 > Nível: avançado
 
@@ -14,14 +14,14 @@
 O resto da página é para quem precisa do detalhe. Até a 1.2 o corpo era copiado de
 2 a 5 vezes entre o motor e a rota: um upload de 100 MB passava por meio gigabyte.
 
-Desde a 1.3 existe **um** corpo por requisição (no servidor) e um por resposta
+Desde a 2.0 existe **um** corpo por requisição (no servidor) e um por resposta
 (no cliente). Os parâmetros leem esse corpo onde ele está, sem copiar, e a
 compressão e a criptografia só acontecem na hora de enviar, escrevendo direto
 no que vai para a rede.
 
 Na prática, com um corpo de 8 MB:
 
-| situação | 1.2 | 1.3 |
+| situação | 1.2 | 2.0 |
 |---|---|---|
 | servidor recebe e a rota lê | 3x o corpo além dele mesmo | nada além do corpo |
 | servidor responde um texto que a rota já tem | 3x | nada |

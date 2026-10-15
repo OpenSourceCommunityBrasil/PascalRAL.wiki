@@ -5,7 +5,7 @@
 
 | Versão | Situação | Branch | Destaques |
 |---|---|---|---|
-| **1.3** | 🚧 em desenvolvimento | `1.3-plugin` | [plugins](plugins), autenticação [Digest e OAuth2](autenticacao), [módulos extensíveis](criar-modulo), [corpo sem cópias](corpo-unico), [certificado automático](certificado-automatico), fila de pedidos ([desempenho](desempenho)) |
+| **2.0** | 🚧 em desenvolvimento | `2.0` | [plugins](plugins), autenticação [Digest e OAuth2](autenticacao), [módulos extensíveis](criar-modulo), [corpo sem cópias](corpo-unico), [certificado automático](certificado-automatico), fila de pedidos ([desempenho](desempenho)), [servidor](modulo-soap) e [cliente SOAP](cliente-soap), [XML](xml) e [storage XML](storage-xml) |
 | **1.2** | 🚧 em desenvolvimento | `dev` | [HTTP/2](http2), [QUIC](quic) (MsQuic, Kwik), cliente [Android](android) OkHttp, modos do mORMot2 (`smAsync`, `smHttpSys`), pool de conexões do cliente, endurecimento de segurança (cabeçalhos, CORS fechado, `HideErrorDetails`), WebModule com cache e faixas, PBKDF2 |
 | **1.1** | lançada em 19/09/2026 | `master` | pool de conexões do banco, fpc-unleashed, login por cookie, pin de certificado no cliente, `OnValidateSQL` |
 | **1.0** | lançada em 12/07/2026 | — | cliente e servidor HTTP, Basic, JWT, criptografia P2P, módulos Web, DBWare e Swagger, motores Indy, mORMot2, fpHTTP, Sagui e NetHTTP |
@@ -17,12 +17,13 @@ O que muda de uma para outra: [Atualizar de versão](atualizacao).
 | Item | Situação |
 |---|---|
 | HTTP/3 | planejado |
-| Módulos SOAP, MQTT e MCP | planejado |
+| Módulo SOAP | 🚧 feito na 2.0: [servidor](modulo-soap), [cliente](cliente-soap) |
+| Módulos MQTT e MCP | planejado: pacotes próprios, com cliente e servidor próprios, como o SOAP |
 | Motores IOCP/epoll (Delphi-Cross-Socket, AdvancedHTTPServer) | planejado |
 | Motor XSocket | iniciado |
 | Motor Ararat Synapse | planejado |
 | SHA-3 | planejado |
-| Qualquer corpo (JSON, formulário) lido por `ParamByName` | parcial: formulário já; JSON com `JSONBodyToParams` (`1.2 🚧`) / `TRALJSONBodyPlugin` (`1.3 🚧`) |
+| Qualquer corpo (JSON, formulário) lido por `ParamByName` | parcial: formulário já; JSON com `JSONBodyToParams` (`1.2 🚧`) / `TRALJSONBodyPlugin` (`2.0 🚧`) |
 | Compatibilidade com Blaise FPC, Oxygene, PascalABC.Net | planejado |
 | Instalador automático | 🚧 em desenvolvimento |
 | Zerar warnings e hints | contínuo |

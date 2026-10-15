@@ -2,7 +2,7 @@
 # Criar um plugin
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 > Nível: avançado
 

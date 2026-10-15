@@ -43,6 +43,14 @@
     
 - Caso o código seja para um pacote diferente, precisa ficar contido no escopo de projeto relacionado a ele, por exemplo um motor de dados possui os arquivos de projeto `.dpk` dentro de `\pkg\<IDE>` e as units ficam em `\src\engine\<motor>`. Basta seguir esse modelo ou entrar em contato seja abrindo uma issue de dúvida, ou uma discussão no GitHub, ou acessando o grupo de suporte do componente.
 
+- **Na 2.0 🚧** as regras de pasta e de pacote são estas (a troca de cada nome está em [Migrar para a 2.0](migrar-para-2.0)):
+    - **Uma pasta pertence a um pacote só.** `src\core`, `common`, `compress`, `crypto` e `plugins` são do `PascalRAL`; `src\design` é do `PascalRALDsgn`; cada pacote opcional tem a sua (`src\plugins\auth`, `src\storage`, `src\modules\web`, `src\engine\indy`...). A exceção é `src\others`, que guarda **só os submódulos** (ZSTD, pascal_brotli, kxBSON) e nenhuma unit do RAL.
+    - **As units de design ficam numa subpasta `design`** do recurso (`src\database\design`, `src\modules\soap\design`). Não é enfeite: o `lazbuild -B` compila de novo, dentro do pacote de design, toda unit de runtime que achar na mesma pasta.
+    - **Nomes de pacote:** `PascalRAL` e `PascalRALDsgn` (os obrigatórios, na raiz de `pkg\<IDE>`); motores `<Motor>RAL` (`IndyRAL`), de propósito, para lembrar que é preciso um motor; o resto `RAL<Categoria><Item>Package` e `RAL<Categoria><Item>Dsgn` (`RALPluginAuthPackage`, `RALDBFireDACPackage` + `RALDBFireDACDsgn`). No Lazarus, os mesmos nomes em minúsculas.
+    - **Nenhuma unit termina em `Package`, `Dsgn` ou `RAL`**, para um pacote nunca ter o nome de uma unit. A unit que registra componentes é `RAL<item>Reg` (a do núcleo é `RALRegister`).
+    - **Runtime e design separados:** os `...Dsgn` são `{$DESIGNONLY}` (`DesignTime` no Lazarus); um pacote que só registra componentes é de runtime e design e exige o `PascalRAL`, nunca o `PascalRALDsgn`.
+    - O `PascalRAL.inc` entra por caminho relativo (`{$I ..\core\PascalRAL.inc}`, na profundidade da unit), sem *include path*.
+
 ```pascal
 /// Unit that represents the code that complies with documentation for contributors.
 unit RALExample;

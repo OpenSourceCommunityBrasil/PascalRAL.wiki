@@ -34,6 +34,9 @@ componentes na paleta.
    | 8 | `RALBSONStorage` | **Build** e **Install** | só para o formato BSON |
    | 9 | `RALBrotliCompress`, `RALZStdCompress` | **Build** e **Install** | só para compressão brotli/zstd |
 
+   Na 2.0 🚧 os pacotes têm outros nomes e há pacotes novos: veja a seção
+   [Na 2.0](#na-20-) abaixo.
+
    Os motores (pasta `pkg\Delphi\Engine`). Para escolher, veja
    [Qual motor escolher?](qual-motor).
 
@@ -86,6 +89,52 @@ Pasta por pasta, para montar o seu:
 | `database` + `database\FireDAC` ou `database\Zeos` | banco de dados |
 | `others` | motor Sagui, compressão brotli/zstd e BSON |
 | `others\ZSTD`, `others\pascal_brotli`, `others\kxBSON` | zstd, brotli e BSON, respectivamente |
+
+## Na 2.0 🚧
+
+> [!IMPORTANT]
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
+
+Os passos são os mesmos; mudam os pacotes e as pastas. A troca de cada nome da 1.x
+está em [Migrar para a 2.0](migrar-para-2.0).
+
+| # | Pacote | Pasta em `pkg\Delphi` | O que fazer | Obrigatório? |
+|---|---|---|---|---|
+| 1 | `PascalRAL` | (raiz) | **Build** | sim |
+| 2 | `PascalRALDsgn` | (raiz) | **Build** e **Install** | sim |
+| 3 | um motor, ao menos (`IndyRAL`, `SynopseRAL`...) | `Engine` | **Build** e **Install** | sim, um |
+| 4 | `RALPluginAuthPackage` | `Plugins` | **Build** e **Install** | para Basic, JWT, Digest, OAuth2 |
+| 5 | `RALPluginTLSPackage` | `Plugins` | **Build** e **Install** | para o [certificado automático](certificado-automatico) |
+| 6 | `RALStoragePackage` | `Storage` | **Build** e **Install** | para storages e banco de dados |
+| 7 | `RALModuleWebPackage`, `RALModuleSwaggerPackage` | `Modules` | **Build** e **Install** | para [servir arquivos](web-module) e [Swagger](swagger) (este exige o `RALPluginAuthPackage`) |
+| 8 | `RALWizardDsgn` | `Wizard` | **Build** e **Install** | não: assistente de novo projeto |
+| 9 | `RALDBPackage` + `RALDBDsgn` | `Database` | **Build** o primeiro; **Build** e **Install** o segundo | para [DBWare](dbware) |
+| 10 | `RALDBFireDACPackage` + `RALDBFireDACDsgn`, ou `RALDBZeosPackage` + `RALDBZeosDsgn` | `Database` | idem | com o DBWare |
+| 11 | `RALDBFireDACDAOPackage` | `Database` | **Build** e **Install** | para o DAO do FireDAC |
+| 12 | `RALStorageBSONPackage` | `Storage` | **Build** e **Install** | para o formato BSON |
+| 13 | `RALCompressBrotliPackage`, `RALCompressZStdPackage` | `Compression` | **Build** e **Install** | para brotli/zstd |
+| 14 | `RALModuleXMLPackage` | `Modules` | **Build** e **Install** | para [XML](xml) e [Storage XML](storage-xml) (exige o `RALStoragePackage`) |
+| 15 | `RALModuleSOAPPackage` + `RALModuleSOAPDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | para SOAP ([servidor](modulo-soap), [cliente](cliente-soap)) |
+
+O grupo `PascalRALComponents.groupproj` já está nessa ordem. Não há pacote de CGI no
+Delphi: o Delphi não deixa as units do Web Broker entrarem num pacote, então um
+programa CGI compila o `RALCGIServer` direto dos fontes.
+
+*Library path* mínimo, Indy + NetHTTP:
+```
+$(PascalRAL)\core;$(PascalRAL)\common;$(PascalRAL)\compress;$(PascalRAL)\crypto;$(PascalRAL)\plugins;$(PascalRAL)\engine\indy;$(PascalRAL)\engine\netHTTP
+```
+
+| Pasta | Quando |
+|---|---|
+| `core`, `common`, `compress`, `crypto`, `plugins` | sempre |
+| `engine\<motor>` | o motor que usar; MsQuic e Sagui também `bindings` |
+| `plugins\auth`, `plugins\tls` | autenticação, certificado automático |
+| `storage`, `storage\bson` | storages, BSON |
+| `modules\web`, `modules\swagger`, `modules\xml`, `modules\soap` | os módulos que usar |
+| `database` + `database\FireDAC` ou `database\Zeos` | banco de dados |
+| `compress\zstd`, `compress\brotli` | zstd, brotli |
+| `others\ZSTD`, `others\pascal_brotli`, `others\kxBSON` | os submódulos de zstd, brotli e BSON |
 
 ## Erros comuns
 

@@ -14,7 +14,7 @@ balanceador, nginx) e você não quer que eles leiam os dados. Para o resto, o
 
 A **mesma chave** dos dois lados.
 
-| Lado | Até a 1.2 | A partir da `1.3 🚧` |
+| Lado | Até a 1.2 | A partir da `2.0 🚧` |
 |---|---|---|
 | Servidor | `Servidor.CriptoOptions.CriptType := crAES256;` e `CriptoOptions.Key := 'chave'` | plugin `TRALCriptoPlugin`, `Key := 'chave'` ([Plugins](plugins)) |
 | Cliente | `Cliente.CriptoOptions.CriptType := crAES256;` e `Cliente.CriptoOptions.Key := 'chave'` | igual |
@@ -71,7 +71,7 @@ ou corpo alterado dá erro, nunca lixo.
 | O que acontece | Causa | O que fazer |
 |---|---|---|
 | `Encrypted data failed integrity check: wrong key or altered content.` | chave diferente, ou PBKDF2 ligado só de um lado | mesma chave e mesma configuração nos dois |
-| o servidor recebe lixo | o servidor não tem a chave (na 1.3: falta o `TRALCriptoPlugin`) | configure o servidor |
+| o servidor recebe lixo | o servidor não tem a chave (na 2.0: falta o `TRALCriptoPlugin`) | configure o servidor |
 | `Key must be provided.` | chave vazia | preencha `Key` |
 
 ## Veja também

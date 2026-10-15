@@ -17,14 +17,14 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **API na internet atrás do nginx** (HTTPS no nginx) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`); servidor em `http` só para o nginx ([nginx](https-externo)) |
 | **Muitas conexões abertas e paradas** (apps que ficam conectados) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`: conexão parada custa só o socket, não uma thread) e `MaxConnections` |
 | **Windows Server com HTTP/2** e certificado do Windows | mORMot2 | netHTTP com `HTTPVersion := rhv2` | `Mode := smHttpSys` (`1.2 🚧`, [HTTP/2](http2)) |
-| **Rotas demoradas** (consultas longas, chamadas a outros serviços) | mORMot2 `smThreads`, Indy, ou Sagui com `ThreadPerConnection` (`1.3 🚧`) | — | DBWare com [pool de conexões](dbware) |
+| **Rotas demoradas** (consultas longas, chamadas a outros serviços) | mORMot2 `smThreads`, Indy, ou Sagui com `ThreadPerConnection` (`2.0 🚧`) | — | DBWare com [pool de conexões](dbware) |
 | **Lazarus no Linux** | mORMot2 ou fpHTTP (fpHTTP não precisa de nada além do FPC) | fpHTTP ou mORMot2 | `cthreads` primeiro no `uses` |
 | **Hospedagem que só aceita CGI** | CGI | — | assistente, opção CGI |
 | **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
 | **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2 🚧` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
 | **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2 🚧` | MsQuic ou Kwik `1.2 🚧` | [QUIC](quic) |
 | **Servidor dentro do celular** | MsQuic `1.2 🚧` (Android 9+) | — | [Android](android) |
-| **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `1.3 🚧` |
+| **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `2.0 🚧` |
 
 ## Motores lado a lado
 
@@ -47,10 +47,10 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 |---|---|
 | Indy, mORMot2 `smThreads` | uma thread por conexão aberta: simples; muitas conexões paradas = muitas threads |
 | mORMot2 `smAsync`, `smHttpSys` (`1.2 🚧`) | poucas threads atendem muitas conexões |
-| Sagui | grupo de threads (`PoolCount`), ou uma por conexão com `ThreadPerConnection` (`1.3 🚧`, padrão) |
-| fpHTTP | um pedido por conexão; grupo de threads reaproveitadas na `1.3 🚧` |
+| Sagui | grupo de threads (`PoolCount`), ou uma por conexão com `ThreadPerConnection` (`2.0 🚧`, padrão) |
+| fpHTTP | um pedido por conexão; grupo de threads reaproveitadas na `2.0 🚧` |
 
-Para segurar picos sem cair, na `1.3 🚧`: [`TRALConcurrencyPlugin`](desempenho).
+Para segurar picos sem cair, na `2.0 🚧`: [`TRALConcurrencyPlugin`](desempenho).
 
 ## Veja também
 - [Compatibilidade](compatibilidade)

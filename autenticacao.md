@@ -1,7 +1,7 @@
 [Home](home) \> Autenticação
 # Autenticação
 
-> Basic e JWT desde a 1.0 · Digest e OAuth2: `1.3 🚧` · Delphi e Lazarus · Nível: intermediário
+> Basic e JWT desde a 1.0 · Digest e OAuth2: `2.0 🚧` · Delphi e Lazarus · Nível: intermediário
 
 **Em uma frase:** fazer o servidor exigir login e o cliente enviá-lo sozinho.
 
@@ -14,8 +14,8 @@ manda a senha legível pela rede: em produção, use [HTTPS](https).
 |---|---|---|
 | **Basic** | usuário e senha em todo pedido | sistema interno, sob HTTPS, o mais simples |
 | **JWT** | o cliente troca usuário e senha por um *token* e envia o token em cada pedido | o mais comum em APIs e apps |
-| **Digest** `1.3 🚧` | a senha nunca viaja, só um resumo dela | equipamentos e clientes que já falam Digest |
-| **OAuth2** `1.3 🚧` | um servidor de autorização emite tokens para vários sistemas | integração entre empresas, login de terceiros |
+| **Digest** `2.0 🚧` | a senha nunca viaja, só um resumo dela | equipamentos e clientes que já falam Digest |
+| **OAuth2** `2.0 🚧` | um servidor de autorização emite tokens para vários sistemas | integração entre empresas, login de terceiros |
 
 Em todos, o servidor tem um componente `TRALServer...` (paleta **RAL - Server**) e
 o cliente o par `TRALClient...` (paleta **RAL - Client**). Ligue o do servidor em
@@ -102,7 +102,7 @@ Na rota, quem está logado: `ARequest.Authorization.AsAuthBearer.Payload.GetClai
 |---|---|
 | `SignSecretKey` | a chave que assina o token. **Vazia = erro 500**. Longa e fora do código-fonte |
 | `ExpirationSecs` | validade do token em segundos |
-| `Algorithm` | `tjaHSHA256` (padrão), 384, 512; RS256/ES256 com chave própria: `1.3 🚧` |
+| `Algorithm` | `tjaHSHA256` (padrão), 384, 512; RS256/ES256 com chave própria: `2.0 🚧` |
 | `AuthRoute` | a rota do token (padrão `/gettoken`) |
 | `UseCookie` | 1.1: guarda o token num cookie `raltoken` (para páginas web) |
 | `CookieSameSite` | `1.2 🚧`: o `SameSite` desse cookie |
@@ -113,10 +113,10 @@ Na rota, quem está logado: `ARequest.Authorization.AsAuthBearer.Payload.GetClai
 > Não ponha a senha em `AddClaim` no servidor: o conteúdo do token é legível por
 > qualquer um (só a assinatura é protegida).
 
-## Digest `1.3 🚧`
+## Digest `2.0 🚧`
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 ```pascal
 // servidor: um usuário fixo, ou OnGetCredential para buscar no banco
@@ -138,10 +138,10 @@ Cliente.Authentication := RALClientDigest1;
 | `ReplayProtection` | ligado | recusa o mesmo pedido repetido |
 | `OnGetCredential` | — | devolve a senha (ou o hash) de um usuário |
 
-## OAuth2 `1.3 🚧`
+## OAuth2 `2.0 🚧`
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 O `TRALServerOAuth2` faz dois papéis, separáveis:
 
@@ -178,7 +178,7 @@ o retorno do navegador em `127.0.0.1`.
 
 ## OAuth 1.0a
 
-Removido na `1.3 🚧`: nunca funcionou e não é o antecessor do OAuth2.
+Removido na `2.0 🚧`: nunca funcionou e não é o antecessor do OAuth2.
 
 ## Erros comuns
 

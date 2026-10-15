@@ -37,7 +37,7 @@ Tem de ser a versão **OpenSSL** do msquic: a versão SChannel só funciona no W
 
 Servidor (o certificado é obrigatório; faça um com
 [Criar certificado](criar-certificado) ou use o
-[certificado automático](certificado-automatico) da `1.3 🚧`):
+[certificado automático](certificado-automatico) da `2.0 🚧`):
 
 ```pascal
 uses RALMsQuicServer;

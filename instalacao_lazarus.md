@@ -39,6 +39,9 @@ Os pacotes ficam em `pkg\Lazarus` e subpastas.
 | 7 | `Database\raldbbson.lpk` | **Compile** e **Install** | só para o formato BSON |
 | 8 | `compression\ralbrotlicompress.lpk`, `compression\ralzstdcompress.lpk` | **Compile** e **Install** | só para compressão brotli/zstd |
 
+Na 2.0 🚧 os pacotes têm outros nomes e há pacotes novos: veja a seção
+[Na 2.0](#na-20-) abaixo.
+
 Os motores ficam em `pkg\Lazarus\Engine`:
 
 | Pacote | Motor | Precisa antes | Servidor | Cliente |
@@ -51,6 +54,36 @@ Os motores ficam em `pkg\Lazarus\Engine`:
 | `msquicral.lpk` 🚧 1.2 | QUIC (MsQuic) | `msquic` (.dll/.so) junto do programa | sim | sim |
 
 Para escolher, veja [Qual motor escolher?](qual-motor).
+
+## Na 2.0 🚧
+
+> [!IMPORTANT]
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
+
+Os passos são os mesmos; mudam os pacotes. A troca de cada nome da 1.x está em
+[Migrar para a 2.0](migrar-para-2.0). Pacote de runtime só se compila; o de
+design (`...dsgn`) se instala, e o de "runtime e design" também.
+
+| # | Pacote (em `pkg\Lazarus`) | O que fazer | Obrigatório? |
+|---|---|---|---|
+| 1 | `pascalral.lpk` | **Compile** | sim |
+| 2 | `pascalraldsgn.lpk` | **Compile** e **Install** | sim |
+| 3 | um motor, ao menos (`Engine\fphttpral.lpk`, `Engine\indyral.lpk`...) | **Compile** e **Install** | sim, um |
+| 4 | `Plugins\ralpluginauthpackage.lpk` | **Compile** e **Install** | para Basic, JWT, Digest, OAuth2 |
+| 5 | `Plugins\ralplugintlspackage.lpk` | **Compile** e **Install** | para o [certificado automático](certificado-automatico) |
+| 6 | `Storage\ralstoragepackage.lpk` | **Compile** e **Install** | para storages e banco de dados |
+| 7 | `Modules\ralmodulewebpackage.lpk`, `Modules\ralmoduleswaggerpackage.lpk` | **Compile** e **Install** | para [servir arquivos](web-module) e [Swagger](swagger) |
+| 8 | `Wizard\ralwizarddsgn.lpk` | **Compile** e **Install** | não: assistente de novo projeto |
+| 9 | `Database\raldbpackage.lpk` + `Database\raldbdsgn.lpk` | **Compile** o primeiro; **Install** o segundo | para [DBWare](dbware) |
+| 10 | `Database\raldbsqldbpackage.lpk` + `raldbsqldbdsgn.lpk`, ou `raldbzeospackage.lpk` + `raldbzeosdsgn.lpk` | idem | com o DBWare |
+| 11 | `Storage\ralstoragebsonpackage.lpk` | **Compile** e **Install** | para o formato BSON |
+| 12 | `Compression\ralcompressbrotlipackage.lpk`, `Compression\ralcompresszstdpackage.lpk` | **Compile** e **Install** | para brotli/zstd |
+| 13 | `Modules\ralmodulexmlpackage.lpk` | **Compile** e **Install** | para [XML](xml) e [Storage XML](storage-xml) |
+| 14 | `Modules\ralmodulesoappackage.lpk` + `Modules\ralmodulesoapdsgn.lpk` | **Compile** o primeiro; **Install** o segundo | para SOAP ([servidor](modulo-soap), [cliente](cliente-soap)) |
+
+Um projeto exige os pacotes das units que usa: `ralpluginauthpackage` para
+`RALAuthentication`, `ralstoragepackage` para `RALStorageBIN`,
+`ralmodulewebpackage` para `RALWebModule`, e assim por diante.
 
 ## Só código, sem componentes na paleta
 

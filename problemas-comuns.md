@@ -13,11 +13,15 @@ um pedaço da mensagem.
 | janela "faltam os pacotes IndySystem/IndyCore/IndyProtocols" ao instalar | normal | clique **OK** |
 | `Cannot load package ... It contains unit X, which is also contained in package Y` | pacote compilado com `src` no *search path* | tire o `src` do search path do pacote e recompile |
 | componente sumiu da paleta após um erro | o Delphi desativou o pacote | `Component > Install Packages`, marque de novo |
+| Access violation em `PascalRAL.bpl` ao mexer no Object Inspector (ex.: `EngineType`) depois de recompilar um pacote do RAL | a IDE recarregou o pacote e o RAL guardava a classe antiga | feche e abra a IDE. Corrigido na `1.2 🚧` e na `2.0 🚧` |
 | `F2039 Could not create output file ... .bpl` | o pacote está carregado na IDE | feche os projetos ou a IDE |
 | `MSB6003: ... "dcc" could not be run` (msbuild) | *library path* gigante na máquina | compile pela IDE |
 | "ponto de entrada não encontrado" ao abrir o Delphi | várias versões do Delphi na máquina | [Múltiplas versões do Delphi](multiplas-versoes) |
 | uma unit removida do RAL ainda "aparece" (Lazarus) | `.ppu` velho em `lib` | `lazbuild -B` no pacote, ou `Clean up and Build` |
-| `Property X does not exist` ao abrir um formulário | formulário de versão anterior (ex.: 1.2 na 1.3) | **Ignore**; veja [Atualizar de versão](atualizacao) |
+| `Property X does not exist` ao abrir um formulário | formulário de versão anterior (ex.: 1.2 na 2.0) | **Ignore**; veja [Atualizar de versão](atualizacao) |
+| 🚧 2.0: `Class TRALServerJWTAuth not found` (ou `TRALStorageBINLink`, `TRALWebModule`, `TRALSwaggerModule`) | o pacote que agora guarda a classe não está instalado | instale `RALPluginAuthPackage`, `RALStoragePackage`, `RALModuleWebPackage` ou `RALModuleSwaggerPackage`; veja [Migrar para a 2.0](migrar-para-2.0) |
+| 🚧 2.0: `Required package 'RALDBFireDACLink' not found` (ou outro nome da 1.x) | pacote seu que exige um pacote renomeado | troque pelo nome novo ([Migrar para a 2.0](migrar-para-2.0)) |
+| 🚧 2.0: `File not found: 'RALServer.dcu'` com o *library path* da 1.x | as pastas `base` e `utils` não existem mais | troque pelas pastas da 2.0 ([Migrar para a 2.0](migrar-para-2.0)) |
 | `Runtime error 232` no Linux (Lazarus) | falta `cthreads` no início do `uses` | `{$IFDEF UNIX}cthreads,{$ENDIF}` como primeira unit |
 
 ## Servidor
@@ -33,9 +37,9 @@ um pedaço da mensagem.
 | 413 | pedido maior que `MaxRequestSize` | aumente o limite |
 | 415 / 406 | compressão pedida que o servidor não tem | `RALCompressZLib` (ou brotli/zstd) no `uses` |
 | 429 (DBWare) | o pool de conexões do banco esgotou | `PoolOptions.MaxSize`/`WaitTimeout` ([DBWare](dbware)) |
-| 503 com `Retry-After` | a fila do `TRALConcurrencyPlugin` encheu (`1.3 🚧`) | `MaxConcurrent`/`MaxQueueWait` |
+| 503 com `Retry-After` | a fila do `TRALConcurrencyPlugin` encheu (`2.0 🚧`) | `MaxConcurrent`/`MaxQueueWait` |
 | 500 com o texto de uma exceção | erro dentro da rota | corrija; em produção, `HideErrorDetails` |
-| servidor 1.3 não comprime / não manda CORS | sem plugin | [Plugins](plugins) |
+| servidor 2.0 não comprime / não manda CORS | sem plugin | [Plugins](plugins) |
 | o navegador acusa CORS | `AllowOrigin` vazio (padrão na `1.2 🚧`) | informe a origem ([Segurança](seguranca)) |
 | WebModule responde 404 em tudo | `DocumentRoot` vazio (`1.2 🚧`) | [Servir arquivos](web-module) |
 | `Could not load SSL library` | DLLs do OpenSSL 1.0.2 (Indy) | [HTTPS no motor](https-interno) |

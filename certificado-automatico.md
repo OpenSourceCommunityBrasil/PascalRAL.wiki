@@ -2,12 +2,12 @@
 # Certificado automático (TRALSelfSignedPlugin)
 
 > [!IMPORTANT]
-> **Em desenvolvimento (1.3).** Ainda não está numa versão lançada e pode mudar.
+> **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
 **Em uma frase:** um plugin que cria um certificado autoassinado, entrega ao motor
 no formato que ele quer, liga o HTTPS e renova antes de vencer.
 
-**Você vai precisar:** RAL 1.3. Nada de `openssl`. O motor ainda precisa do que
+**Você vai precisar:** RAL 2.0. Nada de `openssl`. O motor ainda precisa do que
 sempre precisou para HTTPS (DLLs do OpenSSL no Indy/fpHTTP, `msquic.dll`...; ver
 [HTTPS no motor](https-interno)).
 

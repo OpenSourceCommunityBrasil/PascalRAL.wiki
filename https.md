@@ -9,7 +9,7 @@ servidor certo. Precisa de um **certificado** (a identidade do servidor) e da
 
 | Situação | Caminho |
 |---|---|
-| Quero HTTPS rápido, sem preparar nada (`1.3 🚧`) | [Certificado automático](certificado-automatico): o RAL cria, liga e renova |
+| Quero HTTPS rápido, sem preparar nada (`2.0 🚧`) | [Certificado automático](certificado-automatico): o RAL cria, liga e renova |
 | Tenho (ou vou criar) os arquivos do certificado | [HTTPS no motor](https-interno): o servidor RAL atende HTTPS direto |
 | Servidor na internet, com domínio, vários serviços, Let's Encrypt | [HTTPS na frente, com nginx](https-externo): o nginx atende HTTPS e repassa ao RAL |
 | Ainda não tenho certificado | [Criar um certificado](criar-certificado) |

@@ -6,12 +6,12 @@
 **Em uma frase:** a lista do que ligar antes de pôr um servidor RAL na internet.
 
 Quase tudo vem **desligado** para não mudar o comportamento de quem atualiza. Ligar
-é com você. Na 1.2 são propriedades do servidor; na `1.3 🚧` são
+é com você. Na 1.2 são propriedades do servidor; na `2.0 🚧` são
 [plugins](plugins).
 
 ## A lista
 
-| # | O quê | Até a 1.2 | A partir da `1.3 🚧` |
+| # | O quê | Até a 1.2 | A partir da `2.0 🚧` |
 |---|---|---|---|
 | 1 | **HTTPS** | [HTTPS](https) | igual, ou o [certificado automático](certificado-automatico) |
 | 2 | **Login** nas rotas que não são públicas | `Authentication` ([Autenticação](autenticacao)) | igual |
@@ -27,6 +27,7 @@ Quase tudo vem **desligado** para não mudar o comportamento de quem atualiza. L
 | 12 | **Arquivos**: servir só a pasta certa | `TRALWebModule.DocumentRoot`, `BlockedExtensions`, `FollowLinks := False` | igual |
 | 13 | **Fila** de pedidos, para não cair com pico | — | `TRALConcurrencyPlugin` ([Desempenho](desempenho)) |
 | 14 | **Registrar os erros** | evento `OnServerError` do servidor | igual |
+| 15 | **XML que chega** (SOAP, storage XML) | — | os limites de `ReaderOptions`/`Options` ([XML](xml)); no SOAP o `DOCTYPE` é sempre recusado |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
@@ -36,8 +37,19 @@ Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 (antes era `*`, todo mundo). `*` com `AllowCredentials` não funciona: os navegadores
 recusam. Vários sites: separe por vírgula.
 
-**Cabeçalho CSP** (`rshContentSecurityPolicy`): proíbe tudo numa página. Use só em
-servidor que **não** serve HTML (sem WebModule e sem Swagger).
+**Cabeçalhos de segurança.** O que cada opção envia (os valores que a OWASP
+recomenda para uma API):
+
+| Opção | Cabeçalho enviado |
+|---|---|
+| `rshContentTypeOptions` | `X-Content-Type-Options: nosniff` |
+| `rshFrameOptions` | `X-Frame-Options: DENY` |
+| `rshReferrerPolicy` | `Referrer-Policy: no-referrer` |
+| `rshStrictTransport` | `Strict-Transport-Security: max-age=31536000`, só em HTTPS. Atrás de um proxy que faz o HTTPS, quem envia é o proxy |
+| `rshContentSecurityPolicy` | `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` |
+
+O último proíbe tudo numa página: use só em servidor que **não** serve HTML (sem
+WebModule e sem Swagger). Páginas de um WebModule precisam de uma política própria.
 
 **Força bruta.** Desde a `1.2 🚧` só conta senha **conferida e recusada**: pedido
 sem login, token vencido e 403 da sua regra não contam. Libere seus próprios IPs
@@ -71,7 +83,13 @@ RALWebModule1.FollowLinks := False;                        // não seguir atalho
 Leia de variável de ambiente ou de arquivo protegido ao iniciar.
 
 **Swagger** público mostra todas as rotas: `RequireAuth := True` no
-`TRALSwaggerModule`.
+`TRALSwaggerModule`. O mesmo vale para o WSDL do [servidor SOAP](modulo-soap):
+`WSDLRequireAuth := True`.
+
+**XML** (`2.0 🚧`). O leitor do RAL limita profundidade, atributos e expansão de
+entidades, e nunca lê uma entidade externa sem o `OnResolveEntity` - o que
+fecha a bomba de entidades e o XXE. Não ligue `OnResolveEntity` para XML que
+vem de fora. Ver [XML](xml).
 
 **Atualize o RAL.** O [changelog](roadmap) tem uma seção *Security* com as falhas
 corrigidas.

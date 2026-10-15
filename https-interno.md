@@ -10,7 +10,7 @@
 e, conforme o motor, as DLLs do OpenSSL (tabela no fim).
 
 > [!TIP]
-> Na `1.3 🚧` o [certificado automático](certificado-automatico) faz tudo isto
+> Na `2.0 🚧` o [certificado automático](certificado-automatico) faz tudo isto
 > sozinho.
 
 ## Indy

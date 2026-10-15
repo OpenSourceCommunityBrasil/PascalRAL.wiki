@@ -3,7 +3,7 @@
 
 O que o RAL faz, e desde qual versão.
 
-Legenda: ✔ tem · ❔ não testado · 📅 planejado · `1.2 🚧` / `1.3 🚧` = em
+Legenda: ✔ tem · ❔ não testado · 📅 planejado · `1.2 🚧` / `2.0 🚧` = em
 desenvolvimento, ainda não lançado e **pode mudar**.
 
 ## Servidor
@@ -24,17 +24,18 @@ desenvolvimento, ainda não lançado e **pode mudar**.
 | Servir site e arquivos ([WebModule](web-module)) | 1.0 | cache HTTP, faixas de bytes, página índice: `1.2 🚧` |
 | Banco de dados pela rede ([DBWare](dbware)) | 1.0 | pool de conexões: 1.1 |
 | Documentação Swagger (OpenAPI 3.0) e exportação Postman | 1.0 | ver [Swagger](swagger) |
-| [Plugins](plugins) (cada recurso é um componente que se liga ao servidor) | `1.3 🚧` | |
-| [Módulos de terceiros](criar-modulo) com pedido e resposta próprios | `1.3 🚧` | |
-| Corpo do pedido e da resposta sem cópias; corpos grandes em disco | `1.3 🚧` | ver [Corpo sem cópias](corpo-unico) |
-| Limite de requisições processadas ao mesmo tempo | `1.3 🚧` | ver [Desempenho](desempenho) |
+| [Plugins](plugins) (cada recurso é um componente que se liga ao servidor) | `2.0 🚧` | |
+| [Módulos de terceiros](criar-modulo) com pedido e resposta próprios | `2.0 🚧` | |
+| Corpo do pedido e da resposta sem cópias; corpos grandes em disco | `2.0 🚧` | ver [Corpo sem cópias](corpo-unico) |
+| Limite de requisições processadas ao mesmo tempo | `2.0 🚧` | ver [Desempenho](desempenho) |
+| Serviço SOAP 1.1 e 1.2 com WSDL gerado | `2.0 🚧` | ver [Servidor SOAP](modulo-soap) |
 
 ## Segurança
 
 | Recurso | Desde | Detalhe |
 |---|---|---|
-| HTTPS (TLS 1.2 e 1.3) | 1.0 | conforme o motor; ver [HTTPS](https) |
-| Certificado autoassinado gerado e renovado pelo RAL | `1.3 🚧` | ver [Certificado automático](certificado-automatico) |
+| HTTPS (TLS 1.2 e 2.0) | 1.0 | conforme o motor; ver [HTTPS](https) |
+| Certificado autoassinado gerado e renovado pelo RAL | `2.0 🚧` | ver [Certificado automático](certificado-automatico) |
 | Lista de IPs liberados e bloqueados | 1.0 | |
 | Proteção contra força bruta (senha errada repetida) | 1.0 | conta só senha recusada a partir da `1.2 🚧` |
 | Limite de pedidos por IP (flood) | 1.0 | |
@@ -53,10 +54,10 @@ Checklist para produção: [Segurança](seguranca).
 | Tipo | Desde | Padrão |
 |---|---|---|
 | Basic | 1.0 | RFC 7617 |
-| JWT (HS256/384/512) | 1.0 | RFC 7519; token em cookie: 1.1; RS256/ES256: `1.3 🚧` |
-| Digest | `1.3 🚧` | RFC 7616 (MD5, SHA-256, SHA-512-256) |
-| OAuth2 | `1.3 🚧` | RFC 6749/6750, PKCE, introspecção, JWKS |
-| OAuth 1.0a | — | removido na `1.3 🚧` (nunca funcionou) |
+| JWT (HS256/384/512) | 1.0 | RFC 7519; token em cookie: 1.1; RS256/ES256: `2.0 🚧` |
+| Digest | `2.0 🚧` | RFC 7616 (MD5, SHA-256, SHA-512-256) |
+| OAuth2 | `2.0 🚧` | RFC 6749/6750, PKCE, introspecção, JWKS |
+| OAuth 1.0a | — | removido na `2.0 🚧` (nunca funcionou) |
 
 Ver [Autenticação](autenticacao).
 
@@ -105,6 +106,7 @@ Ver [Rotas e parâmetros](rotas).
 | Eventos antes e depois de cada tentativa | 1.1 |
 | Reaproveitar a conexão entre chamadas | `1.2 🚧` |
 | HTTP/2 e Android (OkHttp, Kwik, MsQuic) | `1.2 🚧` |
+| Cliente SOAP 1.1 e 1.2, importando o WSDL | `2.0 🚧` |
 
 Ver [O cliente](cliente).
 
@@ -115,4 +117,6 @@ Ver [O cliente](cliente).
 | Assistente de novo projeto (Wizard) | ✔ |
 | Pacotes separados por motor, banco e compressão | ✔ |
 | Conversão de dataset para JSON (`ToJSON`, `DataSetToJSON`) | ✔ |
+| XML: leitor, documento com API fluente e caminhos ([XML](xml)) | `2.0 🚧` |
+| Dataset em XML: DBWare, RAW, DataPacket (ClientDataSet) e ADO ([Storage XML](storage-xml)) | `2.0 🚧` |
 | Migração do REST Dataware | [RESTDW2RAL](lista-plugins) |

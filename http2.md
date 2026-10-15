@@ -75,7 +75,7 @@ netsh http add urlacl url=https://+:9988/ user=DOMINIO\usuario
 - `certhash`: a impressão **SHA-1** do certificado, sem `:` (`openssl x509 -in
   cert.pem -noout -fingerprint -sha1`).
 - `appid`: qualquer GUID (no Delphi, `Ctrl+Shift+G` gera um).
-- Na `1.3 🚧`, o [certificado automático](certificado-automatico) faz os dois
+- Na `2.0 🚧`, o [certificado automático](certificado-automatico) faz os dois
   primeiros comandos sozinho (precisa rodar como administrador).
 
 Conferir no servidor: `ARequest.ProtocolVersion = rhv2`.

@@ -54,7 +54,7 @@ faz os dois lados.
 | **REST / API** | um jeito organizado de expor dados por rotas HTTP; "API" é o conjunto dessas rotas |
 | **Motor** (*engine*) | a biblioteca que de fato conversa com a rede (Indy, mORMot2, Sagui, fpHTTP, NetHTTP...). O seu código não muda quando você troca de motor |
 | **Módulo** | um componente que traz um grupo de rotas pronto: banco de dados (`TRALDBModule`), site (`TRALWebModule`), documentação (`TRALSwaggerModule`) |
-| **Plugin** | 🚧 1.3: um componente que adiciona um recurso ao servidor (compressão, CORS, login...), ver [Plugins](plugins) |
+| **Plugin** | 🚧 2.0: um componente que adiciona um recurso ao servidor (compressão, CORS, login...), ver [Plugins](plugins) |
 | **DBWare** | a parte do RAL que leva consultas e tabelas de banco de dados pela rede |
 | **Porta** | o número que identifica o programa servidor na máquina (`8000`, `443`...) |
 | **HTTPS / TLS / certificado** | a versão cifrada do HTTP; o certificado prova quem é o servidor |
@@ -66,7 +66,7 @@ faz os dois lados.
 |---|---|---|
 | 1.1 | lançada em 19/09/2026 | `master` |
 | 1.2 | 🚧 em desenvolvimento | `dev` |
-| 1.3 | 🚧 em desenvolvimento | `1.3-plugin` |
+| 2.0 | 🚧 em desenvolvimento | `2.0` |
 
 Tudo o que a wiki marca com 🚧 ainda não saiu numa versão lançada e **pode mudar**.
 

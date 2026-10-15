@@ -5,7 +5,7 @@
 autoassinado (rede interna, por IP) ou do Let's Encrypt (domínio público).
 
 > [!TIP]
-> Na `1.3 🚧` o [certificado automático](certificado-automatico) cria e renova o
+> Na `2.0 🚧` o [certificado automático](certificado-automatico) cria e renova o
 > autoassinado sozinho, sem `openssl`.
 
 ## Autoassinado, com `openssl`
