@@ -25,21 +25,22 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2 🚧` | MsQuic ou Kwik `1.2 🚧` | [QUIC](quic) |
 | **Servidor dentro do celular** | MsQuic `1.2 🚧` (Android 9+) | — | [Android](android) |
 | **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `2.0 🚧` |
+| **Resposta aos pedaços** (progresso, SSE, MCP) | Indy, fpHTTP, Sagui ou mORMot2 `smThreads` | Indy, fpHTTP ou mORMot2 | [Resposta em fluxo](resposta-em-fluxo) `2.0 🚧` |
 
 ## Motores lado a lado
 
-| Motor | Servidor | Cliente | Delphi | Lazarus | HTTPS próprio | HTTP/2 | Precisa instalar |
-|---|---|---|---|---|---|---|---|
-| Indy | sim | sim | sim | sim | sim (OpenSSL 1.0.2) | não | Indy 10.6.2+; DLLs do OpenSSL para HTTPS |
-| mORMot2 | sim | sim | 2009+ | sim | sim (Windows: SChannel; Linux: OpenSSL) | servidor `smHttpSys` | mORMot2 |
-| Sagui | sim | não | 2009+ | sim | sim (libsagui com TLS) | não | `libsagui` (.dll/.so) |
-| fpHTTP | sim | sim | não | sim | sim (OpenSSL) | não | nada (vem com o FPC); DLLs do OpenSSL para HTTPS |
-| NetHTTP | não | sim | XE8+ | não | sim (do sistema) | cliente, no Windows | nada |
-| CGI | sim | não | sim | sim | do servidor da frente | não | IIS, Apache ou nginx |
-| UniGUI | sim | não | sim | não | do UniGUI | não | UniGUI |
-| MsQuic `1.2 🚧` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) |
-| OkHttp `1.2 🚧` | não | Android | sim | não | sim | sim | 2 jars |
-| Kwik `1.2 🚧` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars |
+| Motor | Servidor | Cliente | Delphi | Lazarus | HTTPS próprio | HTTP/2 | Precisa instalar | Fluxo `2.0 🚧` |
+|---|---|---|---|---|---|---|---|---|
+| Indy | sim | sim | sim | sim | sim (OpenSSL 1.0.2) | não | Indy 10.6.2+; DLLs do OpenSSL para HTTPS | ao vivo |
+| mORMot2 | sim | sim | 2009+ | sim | sim (Windows: SChannel; Linux: OpenSSL) | servidor `smHttpSys` | mORMot2 | `smThreads` |
+| Sagui | sim | não | 2009+ | sim | sim (libsagui com TLS) | não | `libsagui` (.dll/.so) | ao vivo |
+| fpHTTP | sim | sim | não | sim | sim (OpenSSL) | não | nada (vem com o FPC); DLLs do OpenSSL para HTTPS | ao vivo |
+| NetHTTP | não | sim | XE8+ | não | sim (do sistema) | cliente, no Windows | nada | no fim |
+| CGI | sim | não | sim | sim | do servidor da frente | não | IIS, Apache ou nginx | Lazarus |
+| UniGUI | sim | não | sim | não | do UniGUI | não | UniGUI | no fim |
+| MsQuic `1.2 🚧` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) | no fim |
+| OkHttp `1.2 🚧` | não | Android | sim | não | sim | sim | 2 jars | no fim |
+| Kwik `1.2 🚧` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars | no fim |
 
 ## Sobre threads (por que o cenário importa)
 
@@ -47,12 +48,13 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 |---|---|
 | Indy, mORMot2 `smThreads` | uma thread por conexão aberta: simples; muitas conexões paradas = muitas threads |
 | mORMot2 `smAsync`, `smHttpSys` (`1.2 🚧`) | poucas threads atendem muitas conexões |
-| Sagui | grupo de threads (`PoolCount`), ou uma por conexão com `ThreadPerConnection` (`2.0 🚧`, padrão) |
-| fpHTTP | um pedido por conexão; grupo de threads reaproveitadas na `2.0 🚧` |
+| Sagui | grupo de threads (`PoolCount`), ou uma por conexão com `ThreadPerConnection` (`2.0 🚧`, padrão) | ao vivo |
+| fpHTTP | um pedido por conexão; grupo de threads reaproveitadas na `2.0 🚧` | ao vivo |
 
 Para segurar picos sem cair, na `2.0 🚧`: [`TRALConcurrencyPlugin`](desempenho).
 
 ## Veja também
 - [Compatibilidade](compatibilidade)
 - [Desempenho](desempenho)
+- [Resposta em fluxo](resposta-em-fluxo)
 - [Planilha de testes de stress (antiga)](guias-externos)

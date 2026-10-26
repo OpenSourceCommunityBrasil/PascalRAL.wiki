@@ -8,6 +8,7 @@
 **Servidor**
 - [Rotas e parâmetros](rotas)
 - [Ler o pedido e responder](pedido-resposta)
+- [Resposta em fluxo](resposta-em-fluxo) 🚧
 - [Plugins](plugins) 🚧
 - [Autenticação](autenticacao)
 - [Banco de dados (DBWare)](dbware)
