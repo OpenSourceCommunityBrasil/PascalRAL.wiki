@@ -98,6 +98,14 @@ RALDBFDMemTable1.ApplyUpdates;                // envia ao servidor
 Comandos sem retorno (`UPDATE`, `DELETE`, procedimentos): `SQL.Text := ...` e
 `ExecSQL`.
 
+## Stored procedures e "tudo ou nada" `2.0 🚧`
+
+Com `ProcOptions.Enabled`, o módulo chama as procedures do banco pelo nome numa rota
+só, `proc/<nome>` - para os datasets do RAL (`StoredProcName` + `ExecProc`) e para
+qualquer cliente HTTP. `AutoCommit := False` no módulo, ou `StartTransaction`/`Commit`
+no `TRALDBConnection`, gravam um pedido inteiro ou nada. Tudo em
+[Stored procedures](stored-procedures).
+
 > [!NOTE]
 > Desde a `1.2 🚧`, `ApplyUpdates` e `ExecSQL` **levantam exceção** quando falham, e
 > um `UPDATE`/`DELETE` que não acha exatamente um registro (alguém mudou ou apagou
@@ -127,7 +135,10 @@ formato que versões anteriores não leem. Se o outro lado for mais velho:
 | não acha a biblioteca do banco | `fbclient.dll`/`libpq.dll` fora do caminho | `LibLocation` |
 | `ApplyUpdates: a statement affected 0 records instead of 1...` | o registro mudou ou sumiu no banco desde o `Open` | reabra e refaça a alteração |
 | NUMERIC chega arredondado | cliente ou servidor anterior à `1.2 🚧` | atualize os dois, ou `RALLegacyWire` |
+| `Invalid structure version` num servidor antigo | cliente 2.0 🚧 falando com servidor 1.x | `RALLegacyWire := True` no cliente, ou atualize o servidor |
+| `Rolled back: another statement of the same request failed.` `2.0 🚧` | `AutoCommit` desligado ou a fila do cliente: outro comando falhou | o comando que falhou traz o erro de verdade |
 
 ## Veja também
+- [Stored procedures](stored-procedures)
 - [Segurança para produção](seguranca)
 - [Desempenho](desempenho)

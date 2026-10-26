@@ -11,6 +11,7 @@
 - [Plugins](plugins) 🚧
 - [Autenticação](autenticacao)
 - [Banco de dados (DBWare)](dbware)
+  - [Stored procedures](stored-procedures) 🚧
 - [Servir site e arquivos](web-module)
 - [Swagger e Postman](swagger)
 - [Servidor SOAP](modulo-soap) 🚧

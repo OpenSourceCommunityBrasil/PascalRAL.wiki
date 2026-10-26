@@ -69,3 +69,32 @@ Na 1.x estas funções ficam em `RALDBTypes`; na 2.0 a unit é `RALStorageTypes`
   uma resposta só com status (um proxy, um `Answer(status)`) não pode virar uma
   exceção de mensagem vazia. O status vai escrito na mensagem, para quem procura pelo
   número encontrá-lo.
+
+## Stored procedures, transação e o fio versão 2
+
+- **O fio versão 2 lê a versão 1 e responde nela.** Um cliente antigo manda v1 e só
+  lê v1: o cache guarda a versão em que chegou (`Version`) e a resposta sai nela, sem
+  o que só a v2 tem. Um cliente 2.0 com `RALLegacyWire` grava v1 e recusa `etProc` e
+  parâmetros de saída com exceção, em vez de deixá-los sumir.
+- **A resposta v2 guarda o primeiro result set onde a v1 guardava o único**
+  (`Stream`, `Native`, `ContentType`); saídas e os result sets seguintes vêm depois.
+  Assim o código que só conhece um result set continua certo.
+- **O catálogo é a lista, e só o que existe fica no cache.** Uma procedure que o banco
+  não conhece não é guardada: criada depois, ela aparece na próxima chamada, sem
+  esperar `CatalogLife`. A chave do cache leva os nomes de parâmetro enviados, porque
+  no PostgreSQL eles escolhem entre sobrecargas.
+- **As saídas viram um dataset do próprio driver** (`NewMemDataset`: `TFDMemTable`,
+  `TBufDataset`), porque qualquer storage escreve um dataset e não há um dataset em
+  memória comum aos dois compiladores sem dependência extra. O Zeos no Delphi não
+  tem um que sirva: lá as saídas vão em JSON para o cliente HTTP comum.
+- **Tudo é escrito antes do commit.** Numa transação explícita do Firebird o commit
+  fecha os cursores; a rota grava saídas e result sets e só então confirma.
+- **O Zeos 8 tem `TZParams`, não `TParams`.** O driver Zeos liga parâmetros pelo
+  `ParamByName` da query, nunca pelo tipo da lista, para valer no Zeos 7 e no 8.
+- **A fila do cliente não prende conexão.** `StartTransaction` no `TRALDBConnection`
+  só junta os comandos; o `Commit` manda um pedido `applyupdates` com a marca de
+  transação, e o servidor roda tudo numa transação que acaba com o pedido. Por isso
+  um comando da fila não lê o resultado de outro, e o `Open` é recusado lá dentro.
+- **O nome do parâmetro de rota é `ral_procname`**, não `name`: os parâmetros da
+  procedure chegam pela query string também, e uma procedure pode ter um parâmetro
+  chamado `name`.
