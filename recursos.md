@@ -29,6 +29,7 @@ desenvolvimento, ainda não lançado e **pode mudar**.
 | Corpo do pedido e da resposta sem cópias; corpos grandes em disco | `2.0 🚧` | ver [Corpo sem cópias](corpo-unico) |
 | Limite de requisições processadas ao mesmo tempo | `2.0 🚧` | ver [Desempenho](desempenho) |
 | Serviço SOAP 1.1 e 1.2 com WSDL gerado | `2.0 🚧` | ver [Servidor SOAP](modulo-soap) |
+| Broker MQTT 3.1.1 e 5.0, gateway MQTT-SN, ponte REST | `2.0 🚧` | ver [Broker MQTT](broker-mqtt) |
 
 ## Segurança
 
@@ -107,6 +108,7 @@ Ver [Rotas e parâmetros](rotas).
 | Reaproveitar a conexão entre chamadas | `1.2 🚧` |
 | HTTP/2 e Android (OkHttp, Kwik, MsQuic) | `1.2 🚧` |
 | Cliente SOAP 1.1 e 1.2, importando o WSDL | `2.0 🚧` |
+| Cliente MQTT 3.1.1 e 5.0 e MQTT-SN 1.2 e 2.0 | `2.0 🚧` |
 
 Ver [O cliente](cliente).
 
