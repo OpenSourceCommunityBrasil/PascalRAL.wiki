@@ -38,8 +38,8 @@ Qual versão baixar?
 
 | Branch | O que é |
 |---|---|
-| `master` | a última versão lançada (hoje, 1.1) |
-| `dev` | a 1.2, 🚧 em desenvolvimento |
+| `master` | a última versão lançada (hoje, 1.2) |
+| `dev` | o que vem depois da 1.2, 🚧 em desenvolvimento |
 | `2.0` | a 2.0, 🚧 em desenvolvimento: pastas e pacotes novos, veja [Migrar para a 2.0](migrar-para-2.0) |
 
 ## 3. Instale na sua IDE

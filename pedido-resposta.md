@@ -105,7 +105,7 @@ end;
 Uma exceção não tratada vira **500** com o texto da exceção, e dispara o evento
 `OnServerError` do servidor (bom lugar para gravar log). Para não mostrar o texto
 ao cliente (que pode ter nome de tabela e SQL), ligue `HideErrorDetails` no
-servidor (`1.2 🚧`). Ver [Segurança](seguranca).
+servidor (`1.2`). Ver [Segurança](seguranca).
 
 Prefira responder o erro você mesmo, com o status certo:
 
@@ -131,7 +131,7 @@ Lazarus) e responda o texto. Para um dataset inteiro, o RAL tem `ToJSON`/
 | acentos chegam trocados (`Ã§`) | o cliente mandou sem UTF-8 | envie com `charset=utf-8`; o RAL responde texto em UTF-8 |
 | o corpo vem vazio num GET | GET não costuma levar corpo | use POST, ou parâmetros na URL |
 | o campo do formulário não aparece em `RequestText` | formulário vira campos, não corpo | `GetField('nome')` |
-| o JSON do corpo não vira parâmetros | é assim por padrão | leia `RequestText`; ou ligue `JSONBodyToParams` no servidor (`1.2 🚧`), que na `2.0 🚧` virou o `TRALJSONBodyPlugin` ([Plugins](plugins)) |
+| o JSON do corpo não vira parâmetros | é assim por padrão | leia `RequestText`; ou ligue `JSONBodyToParams` no servidor (`1.2`), que na `2.0 🚧` virou o `TRALJSONBodyPlugin` ([Plugins](plugins)) |
 
 ## O componente servidor
 
@@ -147,7 +147,7 @@ As propriedades que valem para todo motor (cada motor acrescenta as suas):
 | `ShowServerStatus` | ligado | responde `/` com o texto de `ServerStatus` quando nenhuma rota responde |
 | `ResponsePages` | | a página HTML de cada status de erro |
 | `CookieLife` | 30 | minutos que um cookie enviado pelo servidor dura no navegador |
-| `HideErrorDetails` | desligado (`1.2 🚧`) | o 500 diz só `Internal Server Error` |
+| `HideErrorDetails` | desligado (`1.2`) | o 500 diz só `Internal Server Error` |
 | `RaiseError` | desligado | sem `OnServerError`, deixa a exceção da rota subir |
 | `SessionTimeout` | 30000 | ms que uma conexão keep-alive parada fica aberta (mORMot2, fpHTTP). Não é a sessão do [WebModule](web-module) |
 

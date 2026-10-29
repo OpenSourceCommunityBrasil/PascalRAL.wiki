@@ -107,7 +107,7 @@ no `TRALDBConnection`, gravam um pedido inteiro ou nada. Tudo em
 [Stored procedures](stored-procedures).
 
 > [!NOTE]
-> Desde a `1.2 🚧`, `ApplyUpdates` e `ExecSQL` **levantam exceção** quando falham, e
+> Desde a `1.2`, `ApplyUpdates` e `ExecSQL` **levantam exceção** quando falham, e
 > um `UPDATE`/`DELETE` que não acha exatamente um registro (alguém mudou ou apagou
 > antes) é erro. Antes, a falha só ia para `OnError`. Para um `UpdateSQL` que mexe em
 > vários registros de propósito, desligue `CountUpdatedRecords`.
@@ -117,11 +117,11 @@ no `TRALDBConnection`, gravam um pedido inteiro ou nada. Tudo em
 `TRALFDConnection` no servidor e `TRALFDQuery` no cliente (paleta **RAL - DAO**,
 pacote `RALDBFireDACObjects`, `RALDBFireDACDAOPackage` na 2.0 🚧): o cliente usa um `TFDQuery` de verdade e o
 `ApplyUpdates` do próprio FireDAC. Só Delphi com FireDAC nos dois lados. Tem
-`OnValidateSQL` e, para o `ApplyUpdates`, `OnValidateApplyUpdates` (`1.2 🚧`).
+`OnValidateSQL` e, para o `ApplyUpdates`, `OnValidateApplyUpdates` (`1.2`).
 
 ## Falando com RAL mais antigo
 
-A `1.2 🚧` envia NUMERIC/DECIMAL com todas as casas e datas com milissegundos, num
+A `1.2` envia NUMERIC/DECIMAL com todas as casas e datas com milissegundos, num
 formato que versões anteriores não leem. Se o outro lado for mais velho:
 `RALLegacyWire := True` (unit `RALDBTypes`; `RALStorageTypes` na 2.0 🚧) no lado novo.
 
@@ -134,7 +134,7 @@ formato que versões anteriores não leem. Se o outro lado for mais velho:
 | 500 `SQL rejected by OnValidateSQL.` | `OnValidateSQL` recusou | confira a sua regra |
 | não acha a biblioteca do banco | `fbclient.dll`/`libpq.dll` fora do caminho | `LibLocation` |
 | `ApplyUpdates: a statement affected 0 records instead of 1...` | o registro mudou ou sumiu no banco desde o `Open` | reabra e refaça a alteração |
-| NUMERIC chega arredondado | cliente ou servidor anterior à `1.2 🚧` | atualize os dois, ou `RALLegacyWire` |
+| NUMERIC chega arredondado | cliente ou servidor anterior à `1.2` | atualize os dois, ou `RALLegacyWire` |
 | `Invalid structure version` num servidor antigo | cliente 2.0 🚧 falando com servidor 1.x | `RALLegacyWire := True` no cliente, ou atualize o servidor |
 | `Rolled back: another statement of the same request failed.` `2.0 🚧` | `AutoCommit` desligado ou a fila do cliente: outro comando falhou | o comando que falhou traz o erro de verdade |
 

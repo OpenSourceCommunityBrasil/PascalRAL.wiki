@@ -19,9 +19,9 @@ do repositório.
 | NetHTTP | nada (Delphi XE8+) | nada |
 | CGI | Lazarus: pacote `weblaz` (vem com o Lazarus) | o servidor web (IIS, Apache, nginx) |
 | UniGUI | o UniGUI | o servidor UniGUI |
-| MsQuic `1.2 🚧` | nada | `msquic.dll` / `libmsquic.so` versão **OpenSSL** (branch `external`, pasta `msquic`) |
-| OkHttp `1.2 🚧` | nada | 2 jars no APK ([Android](android)) |
-| Kwik `1.2 🚧` | nada | 5 jars no APK ([Android](android)) |
+| MsQuic `1.2` | nada | `msquic.dll` / `libmsquic.so` versão **OpenSSL** (branch `external`, pasta `msquic`) |
+| OkHttp `1.2` | nada | 2 jars no APK ([Android](android)) |
+| Kwik `1.2` | nada | 5 jars no APK ([Android](android)) |
 
 ## Banco de dados (DBWare)
 

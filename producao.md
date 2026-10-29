@@ -105,7 +105,7 @@ Ao lado do executável, conforme o que usa: DLLs do OpenSSL (HTTPS no Indy/fpHTT
 `libsagui`, `msquic.dll`, brotli/zstd, o cliente do banco (`fbclient.dll`,
 `libpq.dll`...). Lista em [Como instalar as dependências](guia_dependencias).
 
-## Saber o IP do servidor `1.2 🚧`
+## Saber o IP do servidor `1.2`
 
 ```pascal
 WriteLn('No ar em http://', Servidor.GetServerAddress, ':', Servidor.Port);

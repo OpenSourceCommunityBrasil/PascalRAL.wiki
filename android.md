@@ -11,9 +11,9 @@ APK para ele funcionar.
 | Motor | Desde | Quando | Precisa no APK | Android mínimo |
 |---|---|---|---|---|
 | `netHTTP` | 1.0 | HTTP comum, sem nada a instalar | nada | o do Delphi |
-| `OkHttp` | `1.2 🚧` | **HTTP/2**, ou aceitar só um certificado (`SSL.Pins`) | 2 jars | o do Delphi |
-| `MsQuic` | `1.2 🚧` | QUIC com servidor RAL MsQuic; também **servidor** no celular | `libmsquic.so` por arquitetura | 9 |
-| `Kwik` | `1.2 🚧` | QUIC no Android 8, ou sem biblioteca nativa | 5 jars | 8 |
+| `OkHttp` | `1.2` | **HTTP/2**, ou aceitar só um certificado (`SSL.Pins`) | 2 jars | o do Delphi |
+| `MsQuic` | `1.2` | QUIC com servidor RAL MsQuic; também **servidor** no celular | `libmsquic.so` por arquitetura | 9 |
+| `Kwik` | `1.2` | QUIC no Android 8, ou sem biblioteca nativa | 5 jars | 8 |
 
 O `netHTTP` no Android não faz HTTP/2 nem lê a impressão digital do certificado:
 por isso existe o OkHttp.
@@ -23,7 +23,7 @@ por isso existe o OkHttp.
 > Chame com `ebMultiThread`: `Cliente.Get('/rota', AoResponder, ebMultiThread)`.
 > Ver [O cliente](cliente).
 
-## OkHttp `1.2 🚧`
+## OkHttp `1.2`
 
 1. Copie para uma pasta `java\` ao lado do `.dpr` os dois jars de
    `src\engine\okhttp\java`: `okhttp-4.11.0.jar` e `ralokhttp.jar`.
@@ -39,7 +39,7 @@ Cliente.HTTPVersion := rhv2;          // opcional: HTTP/2
 
 Faltou um jar? O erro aparece no primeiro pedido: `ClassNotFoundException`.
 
-## MsQuic `1.2 🚧`
+## MsQuic `1.2`
 
 1. Baixe do branch `external`, pasta `msquic/`, os zips
    `msquic-2.6.1-android_arm64-v8a.zip` e `..._armeabi-v7a.zip`.
@@ -58,7 +58,7 @@ Servidor.SSL.CertificateFile := TPath.Combine(TPath.GetDocumentsPath, 'cert.pem'
 Servidor.SSL.PrivateKeyFile  := TPath.Combine(TPath.GetDocumentsPath, 'key.pem');
 ```
 
-## Kwik `1.2 🚧`
+## Kwik `1.2`
 
 Os 5 jars de `src\engine\kwik\java` (`kwik-0.11.jar`, `agent15-3.3.jar`,
 `hkdf-2.0.0.jar`, `io.whitfin.siphash-2.0.1.jar`, `ralkwik.jar`) entram como no

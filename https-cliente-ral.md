@@ -108,8 +108,8 @@ OpenSSL deles não tem lista de CAs lá. Prefira um pin.
 | mORMot2 com OpenSSL | sim | sim | sim |
 | mORMot2 no Windows (SChannel) | sim | **não**: chame `OpenSslInitialize` (unit `mormot.lib.openssl11`) | **não** |
 | netHTTP | sim | só no Windows | sim (só pode vetar um certificado bom) |
-| OkHttp `1.2 🚧` | sim | sim (Android) | sim |
-| MsQuic / Kwik `1.2 🚧` | sim | sim | sim |
+| OkHttp `1.2` | sim | sim (Android) | sim |
+| MsQuic / Kwik `1.2` | sim | sim | sim |
 
 Pinar no Delphi e no Lazarus, no Windows e no Android, com uma configuração só:
 **Indy** (com `ssleay32.dll` e `libeay32.dll` ao lado do programa).

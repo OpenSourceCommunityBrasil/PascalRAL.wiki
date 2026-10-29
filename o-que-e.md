@@ -64,8 +64,8 @@ faz os dois lados.
 
 | Versão | Situação | Branch |
 |---|---|---|
-| 1.1 | lançada em 19/09/2026 | `master` |
-| 1.2 | 🚧 em desenvolvimento | `dev` |
+| 1.1 | lançada em 19/09/2026 | `1.1` |
+| 1.2 | lançada em 27/10/2026 | `master` |
 | 2.0 | 🚧 em desenvolvimento | `2.0` |
 
 Tudo o que a wiki marca com 🚧 ainda não saiu numa versão lançada e **pode mudar**.

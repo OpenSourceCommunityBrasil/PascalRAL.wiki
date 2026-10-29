@@ -74,7 +74,7 @@ Servidor.SSL.Enabled := True;
 E a `libsagui` tem de ser a versão **com TLS**; senão aparece
 `This version of TLS is not supported by the lib.`
 
-## MsQuic `1.2 🚧`
+## MsQuic `1.2`
 
 `SSL.CertificateFile` e `SSL.PrivateKeyFile` (`.pem`). Obrigatório: QUIC não tem
 modo sem cifra. Ver [QUIC](quic).

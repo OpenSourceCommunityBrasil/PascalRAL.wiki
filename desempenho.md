@@ -10,10 +10,10 @@ ou corpos grandes.
 
 | Ajuste | Onde | Quando |
 |---|---|---|
-| **Atualize o RAL** | — | o Indy e o fpHTTP tinham uma espera fixa de ~40 ms por pedido, corrigida na 1.1; a `1.2 🚧` e a `2.0 🚧` cortaram cópias de memória e travas por pedido |
-| **Modo do mORMot2** `1.2 🚧` | `Mode := smAsync` | muitas conexões abertas (ver [Qual motor](qual-motor)) |
-| **Limite de conexões** | `MaxConnections` (Indy; Sagui, fpHTTP e mORMot2 `smAsync`/`smHttpSys` na `1.2 🚧`) | proteger a máquina; passou do limite, a conexão nova é recusada |
-| **Keep-alive no mORMot2** `1.2 🚧` | `MaxKeepAliveConnections` (`smThreads`) | acima do limite, as conexões deixam de ser mantidas: tudo funciona, mais devagar |
+| **Atualize o RAL** | — | o Indy e o fpHTTP tinham uma espera fixa de ~40 ms por pedido, corrigida na 1.1; a `1.2` e a `2.0 🚧` cortaram cópias de memória e travas por pedido |
+| **Modo do mORMot2** `1.2` | `Mode := smAsync` | muitas conexões abertas (ver [Qual motor](qual-motor)) |
+| **Limite de conexões** | `MaxConnections` (Indy; Sagui, fpHTTP e mORMot2 `smAsync`/`smHttpSys` na `1.2`) | proteger a máquina; passou do limite, a conexão nova é recusada |
+| **Keep-alive no mORMot2** `1.2` | `MaxKeepAliveConnections` (`smThreads`) | acima do limite, as conexões deixam de ser mantidas: tudo funciona, mais devagar |
 | **Fila de pedidos** `2.0 🚧` | `TRALConcurrencyPlugin` | picos: limita quantos pedidos rodam ao mesmo tempo; o resto espera ou recebe 503 |
 | **Pool do banco** | `TRALDBModule.PoolOptions` | toda API com banco ([DBWare](dbware)) |
 | **Compressão** | `TRALCompressPlugin` (`2.0 🚧`) / `CompressType` | respostas de texto grandes; imagem e zip não são recomprimidos |
@@ -37,8 +37,8 @@ O pedido recusado antes (senha, IP, tamanho) nem entra na fila.
 
 | Ajuste | Onde | Quando |
 |---|---|---|
-| Reaproveitar a conexão | `PoolConnection.Enabled` (ligado na `1.2 🚧`) e `KeepAlive` | sempre |
-| Dividir a conexão entre clientes | `ShareConnection` (ligado na `1.2 🚧`; NetHTTP, OkHttp, QUIC) | vários datasets/clientes para o mesmo servidor |
+| Reaproveitar a conexão | `PoolConnection.Enabled` (ligado na `1.2`) e `KeepAlive` | sempre |
+| Dividir a conexão entre clientes | `ShareConnection` (ligado na `1.2`; NetHTTP, OkHttp, QUIC) | vários datasets/clientes para o mesmo servidor |
 | HTTP/2 | `HTTPVersion := rhv2` | muitos pedidos simultâneos ao mesmo servidor ([HTTP/2](http2)) |
 | Não travar a tela | `ebMultiThread` | chamadas a partir de botões ([O cliente](cliente)) |
 

@@ -1,8 +1,7 @@
 [Home](home) \> QUIC
 # QUIC (MsQuic e Kwik)
 
-> [!IMPORTANT]
-> **Em desenvolvimento (1.2).** Ainda não está numa versão lançada e pode mudar.
+> Desde a 1.2
 
 **Em uma frase:** um transporte mais novo que o TCP, bom para redes ruins e
 celular; no RAL ele liga **um programa RAL a outro programa RAL**.

@@ -47,9 +47,9 @@ componentes na paleta.
    | `SaguiRAL` | Sagui | sim | não |
    | `NetHttpRAL` | NetHTTP (Delphi XE8+) | não | sim |
    | `UniGUIRAL` | UniGUI | sim | não |
-   | `MsQuicRAL` 🚧 1.2 | QUIC (MsQuic) | sim | sim |
-   | `OkHttpRAL` 🚧 1.2 | OkHttp, só Android | não | sim |
-   | `KwikRAL` 🚧 1.2 | QUIC no Android 8 (fora do grupo: abra o `.dproj`) | não | sim |
+   | `MsQuicRAL` 1.2 | QUIC (MsQuic) | sim | sim |
+   | `OkHttpRAL` 1.2 | OkHttp, só Android | não | sim |
+   | `KwikRAL` 1.2 | QUIC no Android 8 (fora do grupo: abra o `.dproj`) | não | sim |
 
 > [!WARNING]
 > No Indy e no FireDAC aparece uma janela dizendo que faltam pacotes (`IndySystem`,
@@ -85,7 +85,7 @@ Pasta por pasta, para montar o seu:
 |---|---|
 | `base`, `base\plugins`, `base\modules`, `utils` | sempre |
 | `engine\indy`, `engine\synopse`, `engine\sagui`, `engine\netHTTP`, `engine\unigui`, `engine\cgi` | o motor que usar |
-| `engine\msquic`, `engine\okhttp`, `engine\kwik` | 🚧 1.2: o motor que usar |
+| `engine\msquic`, `engine\okhttp`, `engine\kwik` | 1.2: o motor que usar |
 | `database` + `database\FireDAC` ou `database\Zeos` | banco de dados |
 | `others` | motor Sagui, compressão brotli/zstd e BSON |
 | `others\ZSTD`, `others\pascal_brotli`, `others\kxBSON` | zstd, brotli e BSON, respectivamente |

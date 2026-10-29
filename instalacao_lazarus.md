@@ -51,7 +51,7 @@ Os motores ficam em `pkg\Lazarus\Engine`:
 | `synopseral.lpk` | mORMot2 | pacote `mormot2` | sim | sim |
 | `saguiral.lpk` | Sagui | `libsagui` (.dll/.so) junto do programa | sim | não |
 | `cgiral.lpk` | CGI (atrás do IIS, Apache, nginx) | pacote `weblaz` (vem com o Lazarus) | sim | não |
-| `msquicral.lpk` 🚧 1.2 | QUIC (MsQuic) | `msquic` (.dll/.so) junto do programa | sim | sim |
+| `msquicral.lpk` 1.2 | QUIC (MsQuic) | `msquic` (.dll/.so) junto do programa | sim | sim |
 
 Para escolher, veja [Qual motor escolher?](qual-motor).
 

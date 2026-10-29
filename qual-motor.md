@@ -14,16 +14,16 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 |---|---|---|---|
 | **API na rede da empresa**, Windows, dezenas de usuários | Indy ou mORMot2 | netHTTP (sem DLL) ou Indy | o padrão de cada um |
 | **Delphi antigo** (7 a 2007) | mORMot2 | mORMot2 | — |
-| **API na internet atrás do nginx** (HTTPS no nginx) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`); servidor em `http` só para o nginx ([nginx](https-externo)) |
-| **Muitas conexões abertas e paradas** (apps que ficam conectados) | mORMot2 | — | `Mode := smAsync` (`1.2 🚧`: conexão parada custa só o socket, não uma thread) e `MaxConnections` |
-| **Windows Server com HTTP/2** e certificado do Windows | mORMot2 | netHTTP com `HTTPVersion := rhv2` | `Mode := smHttpSys` (`1.2 🚧`, [HTTP/2](http2)) |
+| **API na internet atrás do nginx** (HTTPS no nginx) | mORMot2 | — | `Mode := smAsync` (`1.2`); servidor em `http` só para o nginx ([nginx](https-externo)) |
+| **Muitas conexões abertas e paradas** (apps que ficam conectados) | mORMot2 | — | `Mode := smAsync` (`1.2`: conexão parada custa só o socket, não uma thread) e `MaxConnections` |
+| **Windows Server com HTTP/2** e certificado do Windows | mORMot2 | netHTTP com `HTTPVersion := rhv2` | `Mode := smHttpSys` (`1.2`, [HTTP/2](http2)) |
 | **Rotas demoradas** (consultas longas, chamadas a outros serviços) | mORMot2 `smThreads`, Indy, ou Sagui com `ThreadPerConnection` (`2.0 🚧`) | — | DBWare com [pool de conexões](dbware) |
 | **Lazarus no Linux** | mORMot2 ou fpHTTP (fpHTTP não precisa de nada além do FPC) | fpHTTP ou mORMot2 | `cthreads` primeiro no `uses` |
 | **Hospedagem que só aceita CGI** | CGI | — | assistente, opção CGI |
 | **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
-| **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2 🚧` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
-| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2 🚧` | MsQuic ou Kwik `1.2 🚧` | [QUIC](quic) |
-| **Servidor dentro do celular** | MsQuic `1.2 🚧` (Android 9+) | — | [Android](android) |
+| **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
+| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2` | MsQuic ou Kwik `1.2` | [QUIC](quic) |
+| **Servidor dentro do celular** | MsQuic `1.2` (Android 9+) | — | [Android](android) |
 | **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `2.0 🚧` |
 | **Resposta aos pedaços** (progresso, SSE, MCP) | Indy, fpHTTP, Sagui ou mORMot2 `smThreads` | Indy, fpHTTP ou mORMot2 | [Resposta em fluxo](resposta-em-fluxo) `2.0 🚧` |
 
@@ -38,16 +38,16 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | NetHTTP | não | sim | XE8+ | não | sim (do sistema) | cliente, no Windows | nada | no fim |
 | CGI | sim | não | sim | sim | do servidor da frente | não | IIS, Apache ou nginx | Lazarus |
 | UniGUI | sim | não | sim | não | do UniGUI | não | UniGUI | no fim |
-| MsQuic `1.2 🚧` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) | no fim |
-| OkHttp `1.2 🚧` | não | Android | sim | não | sim | sim | 2 jars | no fim |
-| Kwik `1.2 🚧` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars | no fim |
+| MsQuic `1.2` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) | no fim |
+| OkHttp `1.2` | não | Android | sim | não | sim | sim | 2 jars | no fim |
+| Kwik `1.2` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars | no fim |
 
 ## Sobre threads (por que o cenário importa)
 
 | Motor / modo | Como atende |
 |---|---|
 | Indy, mORMot2 `smThreads` | uma thread por conexão aberta: simples; muitas conexões paradas = muitas threads |
-| mORMot2 `smAsync`, `smHttpSys` (`1.2 🚧`) | poucas threads atendem muitas conexões |
+| mORMot2 `smAsync`, `smHttpSys` (`1.2`) | poucas threads atendem muitas conexões |
 | Sagui | grupo de threads (`PoolCount`), ou uma por conexão com `ThreadPerConnection` (`2.0 🚧`, padrão) | ao vivo |
 | fpHTTP | um pedido por conexão; grupo de threads reaproveitadas na `2.0 🚧` | ao vivo |
 

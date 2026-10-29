@@ -105,9 +105,9 @@ Na rota, quem está logado: `ARequest.Authorization.AsAuthBearer.Payload.GetClai
 | `Algorithm` | `tjaHSHA256` (padrão), 384, 512; RS256/ES256 com chave própria: `2.0 🚧` |
 | `AuthRoute` | a rota do token (padrão `/gettoken`) |
 | `UseCookie` | 1.1: guarda o token num cookie `raltoken` (para páginas web) |
-| `CookieSameSite` | `1.2 🚧`: o `SameSite` desse cookie |
+| `CookieSameSite` | `1.2`: o `SameSite` desse cookie |
 | `OnValidate` | regra extra a cada pedido (ex.: usuário bloqueado depois de logado) |
-| `OnRenewToken` | `1.2 🚧`: decidir a renovação e mudar as *claims* |
+| `OnRenewToken` | `1.2`: decidir a renovação e mudar as *claims* |
 
 > [!WARNING]
 > Não ponha a senha em `AddClaim` no servidor: o conteúdo do token é legível por

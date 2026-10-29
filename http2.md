@@ -1,8 +1,7 @@
 [Home](home) \> HTTP/2
 # HTTP/2
 
-> [!IMPORTANT]
-> **Em desenvolvimento (1.2).** Ainda não está numa versão lançada e pode mudar.
+> Desde a 1.2
 
 **Em uma frase:** com HTTP/2, vários pedidos andam ao mesmo tempo numa conexão só,
 em vez de um por vez por conexão.

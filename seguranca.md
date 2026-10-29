@@ -15,8 +15,8 @@ Quase tudo vem **desligado** para não mudar o comportamento de quem atualiza. L
 |---|---|---|---|
 | 1 | **HTTPS** | [HTTPS](https) | igual, ou o [certificado automático](certificado-automatico) |
 | 2 | **Login** nas rotas que não são públicas | `Authentication` ([Autenticação](autenticacao)) | igual |
-| 3 | **Não mostrar o texto do erro** num 500 (pode ter nome de tabela e SQL) | `HideErrorDetails := True` (`1.2 🚧`) | igual |
-| 4 | **Cabeçalhos de segurança** | `SecurityHeaders := [rshContentTypeOptions, rshFrameOptions, rshReferrerPolicy, rshStrictTransport]` (`1.2 🚧`) | `TRALSecurityHeadersPlugin.Headers` |
+| 3 | **Não mostrar o texto do erro** num 500 (pode ter nome de tabela e SQL) | `HideErrorDetails := True` (`1.2`) | igual |
+| 4 | **Cabeçalhos de segurança** | `SecurityHeaders := [rshContentTypeOptions, rshFrameOptions, rshReferrerPolicy, rshStrictTransport]` (`1.2`) | `TRALSecurityHeadersPlugin.Headers` |
 | 5 | **CORS** só para as origens que você conhece | `CORSOptions.AllowOrigin := 'https://meusite.com.br'` | `TRALCORSPlugin.Options.AllowOrigin` |
 | 6 | **Força bruta**: bloquear o IP depois de N senhas erradas | `Security.Options := [rsoBruteForceProtection]`, `Security.BruteForce` | `TRALBruteForcePlugin` (`MaxTry`, `ExpirationTime`) |
 | 7 | **Flood**: recusar quem pede rápido demais | `rsoFloodProtection`, `Security.FloodTimeInterval` | `TRALFloodPlugin.Interval` |
@@ -33,7 +33,7 @@ Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
 ## Detalhes que pegam
 
-**CORS.** Desde a `1.2 🚧`, `AllowOrigin` vazio recusa toda página de outro site
+**CORS.** Desde a `1.2`, `AllowOrigin` vazio recusa toda página de outro site
 (antes era `*`, todo mundo). `*` com `AllowCredentials` não funciona: os navegadores
 recusam. Vários sites: separe por vírgula.
 
@@ -51,7 +51,7 @@ recomenda para uma API):
 O último proíbe tudo numa página: use só em servidor que **não** serve HTML (sem
 WebModule e sem Swagger). Páginas de um WebModule precisam de uma política própria.
 
-**Força bruta.** Desde a `1.2 🚧` só conta senha **conferida e recusada**: pedido
+**Força bruta.** Desde a `1.2` só conta senha **conferida e recusada**: pedido
 sem login, token vencido e 403 da sua regra não contam. Libere seus próprios IPs
 (lista branca) para não se bloquear.
 
@@ -67,9 +67,9 @@ end;
 ```
 
 No DAO do FireDAC (`TRALFDConnection`), o `ApplyUpdates` tem o seu próprio:
-`OnValidateApplyUpdates` (`1.2 🚧`).
+`OnValidateApplyUpdates` (`1.2`).
 
-**WebModule.** Desde a `1.2 🚧`, `DocumentRoot` vazio não serve nada (antes servia a
+**WebModule.** Desde a `1.2`, `DocumentRoot` vazio não serve nada (antes servia a
 pasta do executável, com `.ini`, certificados e banco). Aponte para uma pasta só
 de arquivos públicos e bloqueie extensões perigosas:
 

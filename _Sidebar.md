@@ -33,7 +33,7 @@
 
 **Cliente**
 - [O cliente](cliente)
-- [HTTP/2](http2) 🚧
+- [HTTP/2](http2)
 - [HTTPS no cliente](https-cliente-ral)
 - [Cliente SOAP](cliente-soap) 🚧
 - [Android](android)
@@ -42,7 +42,7 @@
 - [Qual motor escolher?](qual-motor)
 - [Compatibilidade](compatibilidade)
 - [Recursos](recursos)
-- [QUIC](quic) 🚧
+- [QUIC](quic)
 
 **Avançado**
 - [XML](xml) 🚧

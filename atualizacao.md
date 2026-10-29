@@ -22,10 +22,7 @@
 | criptografia AES virou CBC de verdade, com verificação de integridade | **atualize cliente e servidor juntos**: 1.0 e 1.1 não se entendem |
 | JWT sem `OnGetToken` não emite mais token | atribua `OnGetToken` e confira as credenciais ali |
 
-## 1.1 → 1.2 🚧
-
-> [!IMPORTANT]
-> **Em desenvolvimento (1.2).** Ainda não está numa versão lançada e pode mudar.
+## 1.1 → 1.2
 
 | O que muda | Quem é afetado | O que fazer |
 |---|---|---|

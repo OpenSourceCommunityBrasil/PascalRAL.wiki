@@ -1,8 +1,7 @@
 # Compatibilidade
 [Home](home) \> Compatibilidade
 
-Legenda: ✔ testado e compatível · ❌ não funciona · ❔ não testado · — não se aplica ·
-`1.2 🚧` em desenvolvimento.
+Legenda: ✔ testado e compatível · ❌ não funciona · ❔ não testado · — não se aplica.
 
 ## IDEs
 
@@ -24,9 +23,9 @@ Legenda: ✔ testado e compatível · ❌ não funciona · ❔ não testado · �
 | Sagui | 0.12+ | S | [libsagui 3.5.2+](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui) | 2009+ | 2.0+ / 3.0+ | 0.1.1.53+ |
 | CGI | 0.12+ | S | servidor da frente (IIS, Apache, nginx) | ✔ | ✔ | ❔ |
 | UniGUI | 0.12+ | S | UniGUI | ✔ | — | — |
-| MsQuic | `1.2 🚧` | S+C | msquic 2.6.1, versão OpenSSL (branch `external`) | ✔ | ✔ | ❔ |
-| OkHttp | `1.2 🚧` | C | okhttp 4.11.0 (jars no repositório) | ✔ (Android) | — | — |
-| Kwik | `1.2 🚧` | C | kwik 0.11 (jars no repositório) | ✔ (Android) | — | — |
+| MsQuic | `1.2` | S+C | msquic 2.6.1, versão OpenSSL (branch `external`) | ✔ | ✔ | ❔ |
+| OkHttp | `1.2` | C | okhttp 4.11.0 (jars no repositório) | ✔ (Android) | — | — |
+| Kwik | `1.2` | C | kwik 0.11 (jars no repositório) | ✔ (Android) | — | — |
 
 ## Motores: sistemas operacionais
 
@@ -37,9 +36,9 @@ Legenda: ✔ testado e compatível · ❌ não funciona · ❔ não testado · �
 | mORMot2 | ✔ | ✔ (2.4.14740+) | ❌ (sem suporte do mORMot2) | ✔ | ✔ | ❔ |
 | NetHTTP | ✔ | ✔ | ✔ (sem HTTP/2) | — | — | — |
 | Sagui | ✔ | ✔ | ❔ | ✔ | ✔ | ❔ |
-| MsQuic `1.2 🚧` | ✔ (x64 e x86) | compila, ❔ rodando | ✔ (Android 9+) | ✔ | compila, ❔ rodando | ❔ |
-| OkHttp `1.2 🚧` | — | — | ✔ | — | — | — |
-| Kwik `1.2 🚧` | — | — | ✔ (Android 8+) | — | — | — |
+| MsQuic `1.2` | ✔ (x64 e x86) | compila, ❔ rodando | ✔ (Android 9+) | ✔ | compila, ❔ rodando | ❔ |
+| OkHttp `1.2` | — | — | ✔ | — | — | — |
+| Kwik `1.2` | — | — | ✔ (Android 8+) | — | — | — |
 
 macOS e iOS: não testados.
 

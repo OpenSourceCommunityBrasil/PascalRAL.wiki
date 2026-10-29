@@ -22,7 +22,7 @@ A **mesma chave** dos dois lados.
 Tipos: `crAES128`, `crAES192`, `crAES256` (CBC, padding PKCS#7). O servidor responde
 no tipo que o cliente aceitar.
 
-### Chave derivada (PBKDF2) `1.2 🚧`
+### Chave derivada (PBKDF2) `1.2`
 
 Com uma chave curta, ligue nos **dois** lados (é global do programa):
 

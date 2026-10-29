@@ -21,8 +21,8 @@ Cliente.BaseURL.Text := 'https://api.empresa.com.br';
 | `'mORMot2'` | `RALSynopseClient` | Delphi e Lazarus |
 | `'netHTTP'` | `RALnetHTTPClient` | Delphi; no Windows não precisa de DLL nenhuma |
 | `'fpHTTP'` | `RALfpHTTPClient` | Lazarus |
-| `'OkHttp'` `1.2 🚧` | `RALOkHttpClient` | Delphi, Android |
-| `'MsQuic'`, `'Kwik'` `1.2 🚧` | `RALMsQuicClient`, `RALKwikClient` | só com servidor RAL MsQuic ([QUIC](quic)) |
+| `'OkHttp'` `1.2` | `RALOkHttpClient` | Delphi, Android |
+| `'MsQuic'`, `'Kwik'` `1.2` | `RALMsQuicClient`, `RALKwikClient` | só com servidor RAL MsQuic ([QUIC](quic)) |
 
 ## Enviar dados
 
@@ -44,7 +44,7 @@ Métodos: `Get`, `Post`, `Put`, `Patch`, `Delete`.
 Os cookies que o servidor manda (`Set-Cookie`, como o de um login) o cliente guarda e
 devolve sozinho nos próximos pedidos, como um navegador. Cada `TRALClient` tem os
 seus, também com vários pedidos em paralelo; dois clientes nunca dividem cookies
-(`1.2 🚧`).
+(`1.2`).
 
 ## Duas formas de chamar
 
@@ -79,7 +79,7 @@ end;
 
 | Terceiro parâmetro | O que acontece |
 |---|---|
-| `ebSingleThread` | o evento roda **antes** de `Get` voltar. É o padrão desde a `1.2 🚧` (antes era o outro) |
+| `ebSingleThread` | o evento roda **antes** de `Get` voltar. É o padrão desde a `1.2` (antes era o outro) |
 | `ebMultiThread` | `Get` volta na hora; o evento roda depois, na thread principal. **Use em botões**, para a tela não travar |
 
 ## Vários servidores: troca automática
@@ -104,16 +104,16 @@ repetido, para não gravar duas vezes.
 | `Authentication` | vazio | login ([Autenticação](autenticacao)) |
 | `CompressType` | `ctGZip` | comprime o que envia. Só vale com `RALCompressZLib` (gzip, deflate, zlib) no `uses`; sem a unit, vai sem compressão |
 | `CriptoOptions` | desligado | cifra o corpo, entre RAL e RAL ([Criptografia](criptografia-externa)) |
-| `AcceptEncoding` | vazio (`1.2 🚧`) | o que o cliente aceita receber comprimido: vazio oferece tudo o que está no `uses`, `'identity'` pede sem compressão. Um `Accept-Encoding` posto em `Request` vence |
+| `AcceptEncoding` | vazio (`1.2`) | o que o cliente aceita receber comprimido: vazio oferece tudo o que está no `uses`, `'identity'` pede sem compressão. Um `Accept-Encoding` posto em `Request` vence |
 | `SkipCompressedTypes` | ligado (`2.0 🚧`) | não comprime o que já vem comprimido (imagem, zip, pdf) ([Corpo sem cópias](corpo-unico)) |
 | `SpoolAbove` | 0 (`2.0 🚧`) | bytes acima dos quais a resposta é recebida em arquivo temporário |
 | `KeepAlive` | ligado | mantém a conexão aberta entre pedidos |
-| `PoolConnection.Enabled` | ligado (`1.2 🚧`) | reaproveita a conexão do mesmo servidor |
-| `PoolConnection.MaxIdle` | 32 (`1.2 🚧`) | quantos motores (e conexões) ficam guardados parados |
-| `PoolConnection.IdleTimeout` | 300000 (`1.2 🚧`) | ms que um motor parado é guardado; 0 guarda para sempre |
-| `ShareConnection` | ligado (`1.2 🚧`) | clientes iguais dividem uma conexão (NetHTTP, OkHttp, QUIC) |
+| `PoolConnection.Enabled` | ligado (`1.2`) | reaproveita a conexão do mesmo servidor |
+| `PoolConnection.MaxIdle` | 32 (`1.2`) | quantos motores (e conexões) ficam guardados parados |
+| `PoolConnection.IdleTimeout` | 300000 (`1.2`) | ms que um motor parado é guardado; 0 guarda para sempre |
+| `ShareConnection` | ligado (`1.2`) | clientes iguais dividem uma conexão (NetHTTP, OkHttp, QUIC) |
 | `HTTPVersion` | `rhvDefault` | `rhv2` pede HTTP/2 ([HTTP/2](http2)) |
-| `KeepAliveInterval` | 0 (`1.2 🚧`) | ms entre testes de uma conexão HTTP/2 parada ([HTTP/2](http2)) |
+| `KeepAliveInterval` | 0 (`1.2`) | ms entre testes de uma conexão HTTP/2 parada ([HTTP/2](http2)) |
 | `MaxRedirects` | 3 | quantos redirecionamentos seguir |
 | `SSL` | o do motor | qual certificado aceitar ([HTTPS no cliente](https-cliente-ral)) |
 | `UserAgent` | `RALClient <versão>` | como o cliente se identifica |
@@ -133,7 +133,7 @@ para o próximo `BaseURL` e a repetição depois de um 401 são tentativas novas
 na thread do pedido, sem `Synchronize`: com `ebMultiThread`, não é a thread
 principal.
 
-## Threads e conexões `1.2 🚧`
+## Threads e conexões `1.2`
 
 - **Cada thread tem o seu `Request`.** Preencher numa thread e chamar em outra
   funciona: a primeira vez que outra thread lê `Request`, ela recebe uma cópia do que

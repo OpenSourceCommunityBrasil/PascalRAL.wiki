@@ -39,7 +39,7 @@ Por padrão uma rota aceita todos os métodos. Para limitar:
 Servidor.CreateRoute('clientes', ListarClientes).AllowedMethods := [amGET, amPOST];
 ```
 
-Atalho, desde a `1.2 🚧`, que permite encadear:
+Atalho, desde a `1.2`, que permite encadear:
 
 ```pascal
 Servidor.CreateRoute('clientes', ListarClientes).Allow([amGET, amPOST]).SkipAuth([amGET]);
@@ -47,7 +47,7 @@ Servidor.CreateRoute('clientes', ListarClientes).Allow([amGET, amPOST]).SkipAuth
 
 | Propriedade | O que faz |
 |---|---|
-| `AllowedMethods` / `Allow([...])` | métodos aceitos; os outros respondem **405** (antes da `1.2 🚧`, 404) |
+| `AllowedMethods` / `Allow([...])` | métodos aceitos; os outros respondem **405** (antes da `1.2`, 404) |
 | `SkipAuthMethods` / `SkipAuth([...])` | métodos que **não** pedem login, mesmo com [autenticação](autenticacao) ligada (ex.: GET público, POST com senha) |
 
 Métodos: `amGET`, `amPOST`, `amPUT`, `amPATCH`, `amDELETE`, `amHEAD`, `amOPTIONS`,
@@ -94,9 +94,9 @@ Servidor.CreateRoute('clientes', CriarCliente).AllowedMethods := [amPOST];
 
 ## Documentar os parâmetros
 
-`InputParams` (o que a rota recebe) e `OutputParams` (o que ela devolve, `1.2 🚧`)
+`InputParams` (o que a rota recebe) e `OutputParams` (o que ela devolve, `1.2`)
 listam os parâmetros na ordem certa. O [Swagger](swagger) mostra os de entrada. Na
-rota, `ARequest.Route` (`1.2 🚧`) dá acesso à rota que está respondendo.
+rota, `ARequest.Route` (`1.2`) dá acesso à rota que está respondendo.
 
 ## Rotas pelo Object Inspector
 
