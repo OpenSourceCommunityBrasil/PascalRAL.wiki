@@ -21,9 +21,9 @@ Deu erro? [Problemas comuns](problemas-comuns).
 
 | Versão | Situação |
 |---|---|
+| **2.0** | 🚧 em desenvolvimento (branch `2.0`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico), [SOAP](modulo-soap), [XML](xml) e [MQTT](mqtt) |
 | **1.2** | lançada em 27/10/2026 (branch `master`): [HTTP/2](http2), [QUIC](quic), [Android](android), segurança reforçada |
 | **1.1** | lançada em 19/09/2026 (branch `1.1`) |
-| **2.0** | 🚧 em desenvolvimento (branch `2.0`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico), [SOAP](modulo-soap), [XML](xml) e [MQTT](mqtt) |
 
 O que é marcado com 🚧 ainda não saiu numa versão lançada e **pode mudar**.
 Trocando de versão? [Atualizar de versão](atualizacao).
