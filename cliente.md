@@ -95,6 +95,10 @@ Só repete em outro servidor quando é seguro: falha de conexão (com qualquer m
 ou tempo esgotado em GET, PUT, DELETE. Um POST que já foi enviado **não** é
 repetido, para não gravar duas vezes.
 
+Na 2.0 🚧, `Retry` repete no mesmo servidor depois de um 503 ou 429, com espera
+crescente, e `CircuitBreaker` para de chamar um servidor que só falha: ver
+[Operação](operacao#no-cliente-repetir-e-desistir-retry-circuitbreaker).
+
 ## Propriedades úteis
 
 | Propriedade | Padrão | O que faz |
@@ -158,6 +162,7 @@ texto:
 | `rteTimeout` | conectou, mas não respondeu a tempo |
 | `rteCertificate` | o certificado do servidor foi recusado |
 | `rteCancelled` | `OnBeforeExecute` cancelou |
+| `rteCircuitOpen` | o `CircuitBreaker` está aberto: nada saiu (2.0 🚧) |
 
 ## Erros comuns
 

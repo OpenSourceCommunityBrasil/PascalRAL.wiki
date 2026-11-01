@@ -11,6 +11,7 @@
 - [Ler o pedido e responder](pedido-resposta)
 - [Resposta em fluxo](resposta-em-fluxo) 🚧
 - [Plugins](plugins) 🚧
+  - [Log, erros, limites, saúde](operacao) 🚧
 - [Autenticação](autenticacao)
 - [Banco de dados (DBWare)](dbware)
   - [Stored procedures](stored-procedures) 🚧

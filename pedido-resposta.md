@@ -107,6 +107,10 @@ Uma exceção não tratada vira **500** com o texto da exceção, e dispara o ev
 ao cliente (que pode ter nome de tabela e SQL), ligue `HideErrorDetails` no
 servidor (`1.2`). Ver [Segurança](seguranca).
 
+Na 2.0 🚧, `ErrorFormat := efProblemJSON` no servidor troca esses erros (e os 404,
+405, 413, 429, 503 do próprio RAL) pelo JSON padrão da RFC 9457, e `ExceptionMap`
+dá a cada exceção o seu status: ver [Operação](operacao#erros-num-formato-padrão-errorformat).
+
 Prefira responder o erro você mesmo, com o status certo:
 
 ```pascal

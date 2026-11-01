@@ -58,6 +58,9 @@ e roda na ordem certa sozinho. `Enabled := False` desliga sem desligar do servid
 | `TRALSecurityHeadersPlugin` (`RALSecurity`) | cabeçalhos de segurança em toda resposta | `Headers` (nosniff, frame, referrer, HSTS, CSP) |
 | `TRALConcurrencyPlugin` (`RALConcurrency`) | limita quantos pedidos rodam ao mesmo tempo; os demais esperam ou recebem 503 | `MaxConcurrent` (0 = 2× processadores), `MaxQueueWait` (ms), `RetryAfter` |
 | `TRALSelfSignedPlugin` (`RALSelfSigned`) | cria, liga e renova sozinho um certificado HTTPS | ver [Certificado automático](certificado-automatico) |
+| log, rastreio, métricas, saúde (`RALObservability`, 2.0 🚧) | uma linha por pedido, `traceparent`, `/metrics`, `/health/live` e `/health/ready` | ver [Operação](operacao) |
+| limite de pedidos, HTTPS forçado, manutenção, method override (`RALTraffic`, 2.0 🚧) | 429 por cliente, 301/308 para HTTPS, 503 de manutenção | ver [Operação](operacao) |
+| cache de respostas e ETag (`RALResponseCache`, 2.0 🚧) | responde GET repetido da memória, 304 com `If-None-Match` | ver [Operação](operacao) |
 | autenticação: `TRALServerBasicAuth`, `TRALServerJWTAuth`, `TRALServerDigest`, `TRALServerOAuth2` | pedem login | ver [Autenticação](autenticacao) |
 
 A autenticação também é plugin: a propriedade `Authentication` do servidor
@@ -96,5 +99,6 @@ qualquer um que aceitar libera o pedido.
 | 503 com `Retry-After` | a fila do `TRALConcurrencyPlugin` encheu | aumente `MaxConcurrent` ou `MaxQueueWait` |
 
 ## Veja também
+- [Operação: log, erros, limites, saúde](operacao) 🚧
 - [Segurança para produção](seguranca)
 - [Criar um plugin](criar-plugin) (avançado)

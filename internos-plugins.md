@@ -55,3 +55,32 @@ O que vale como tentativa é o autenticador que diz (`AttemptOf`, que devolve
 `TRALAuthAttempt`): segredo errado conta contra o endereço, certo zera a contagem, e
 nenhum dos dois quando não veio credencial (não é tentativa) ou o token venceu
 (ninguém adivinha token).
+
+## Plugins que olham a resposta pronta (operação)
+
+Não há fase depois do módulo. Log, métricas, rastreio e cache registram, na passagem
+de antes do módulo, um aviso no pedido (`TRALRequest.AddFinishHandler`) ou na resposta
+(`TRALResponse.AddWireHandler`, que roda uma vez no início de `TakeWireStream`/
+`TakeWireString`, antes de o corpo sair). O pedido guarda o que o fim precisa:
+`StartTick` (posto em `ValidateRequest`), `ResponseStatus` e `BytesSent` (postos ao
+entregar a resposta ao motor; -1 numa resposta em fluxo) e `TraceId`.
+
+Três restrições moldaram o código:
+
+- **Os parâmetros do pedido somem antes do fim.** `ProcessCommands` limpa
+  `ARequest.Params` ao terminar. Cabeçalhos, agente, usuário e corpo que o log quer,
+  e a chave, o TTL e o `If-None-Match` que o cache quer, são copiados na passagem de
+  antes (o log num retrato por pedido; o cache num objeto por pedido cujo aviso de
+  resposta faz o trabalho e cujo aviso de fim o libera).
+- **O aviso não pode ser método do plugin.** Um formulário libera os componentes em
+  qualquer ordem, e um pedido pode terminar depois de o plugin ter ido embora. O aviso
+  é método de um objeto com contagem de referência (`TRALLogSink`,
+  `TRALMetricsRegistry`, `TRALTraceCollector`): o plugin e cada pedido em curso
+  seguram uma referência, e o destrutor do plugin só desliga o objeto (não escreve
+  mais) e solta a sua.
+- **Uma resposta abaixo de 400 em `ppValidate` não encerra o pedido.** Só >= 400
+  encerra ali; por isso o redirecionamento para HTTPS responde em `ppProcess` com
+  `AHandled := True`, e o cache também é `ppProcess`.
+
+O corpo de texto de uma resposta não é um parâmetro `ral_body`: quem lê a resposta
+pronta usa `AResponse.Params.SingleBody`.
