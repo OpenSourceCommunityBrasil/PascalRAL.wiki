@@ -94,8 +94,17 @@ Ver [Colocar no ar](producao).
 | Atalhos `Allow([...])` e `SkipAuth([...])` | `1.2` |
 | Verbo não permitido responde 405 com `Allow` | `1.2` |
 | Parâmetros de entrada e saída declarados (`InputParams`, `OutputParams`) | `1.2` (saída) |
+| Parâmetro tipado e com restrições (`:id<int:range(1,99)>`, regex) | `2.0 🚧` |
+| Parâmetro opcional (`:status?`) e curinga (`*caminho`) | `2.0 🚧` |
+| Grupos de rotas com prefixo, eventos e `SkipAuthMethods` | `2.0 🚧` |
+| Plugin limitado a caminhos (`IncludePaths`, `ExcludePaths`) | `2.0 🚧` |
+| Método `QUERY` (GET com corpo), servidor e cliente | `2.0 🚧` |
+| Versões da API (caminho, cabeçalho, query, tipo de mídia), `Deprecation`/`Sunset` | `2.0 🚧` |
+| `PathBase` para servidor atrás de proxy num subcaminho | `2.0 🚧` |
+| Rota com procedimento anônimo (`Servidor.Get('/ping', procedure ...)`) | `2.0 🚧` (Delphi, FPC 3.3.1) |
+| Expressões regulares próprias, tempo linear (`RALRegex`) | `2.0 🚧` |
 
-Ver [Rotas e parâmetros](rotas).
+Ver [Rotas e parâmetros](rotas) e [Rotas avançadas](rotas-avancadas).
 
 ## Cliente
 

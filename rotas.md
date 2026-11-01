@@ -51,7 +51,8 @@ Servidor.CreateRoute('clientes', ListarClientes).Allow([amGET, amPOST]).SkipAuth
 | `SkipAuthMethods` / `SkipAuth([...])` | métodos que **não** pedem login, mesmo com [autenticação](autenticacao) ligada (ex.: GET público, POST com senha) |
 
 Métodos: `amGET`, `amPOST`, `amPUT`, `amPATCH`, `amDELETE`, `amHEAD`, `amOPTIONS`,
-`amTRACE`, `amALL` (todos). Precisa de `RALTypes` no `uses`.
+`amTRACE`, `amALL` (todos). Precisa de `RALTypes` no `uses`. Na 2.0 🚧 há também
+`amQUERY` (um GET com corpo): veja [Rotas avançadas](rotas-avancadas).
 
 > [!NOTE]
 > `OPTIONS` é respondido pelo próprio RAL para o [CORS](plugins): você não
@@ -72,6 +73,10 @@ begin
   AResponse.Answer(HTTP_OK, Format('{"id":%d}', [vId]), rctAPPLICATIONJSON);
 end;
 ```
+
+Na 2.0 🚧 o parâmetro pode conferir o próprio tipo (`'clientes/:id<int>'`), ter
+restrições, ser opcional (`:status?`) ou pegar o resto do caminho (`*caminho`): veja
+[Rotas avançadas](rotas-avancadas).
 
 ## Parâmetro na URL: `/clientes?cidade=Recife`
 

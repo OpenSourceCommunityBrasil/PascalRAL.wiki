@@ -158,6 +158,40 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
   o texto do `Allow`, que o CORS pede a cada pedido. O caminho do pedido é dividido uma
   vez só.
 - `Find[]` procura pelo `Name` da rota, não pelo caminho.
+- **Peso e desempate**: entre as rotas que casam, ganha a de menor peso: 10 por pedaço
+  além da rota (`AllowURIParams`), 2 por opcional que faltou, 1 + 10 por pedaço que o
+  curinga pegou. Empate vai para a primeira da coleção. A árvore só reduz as
+  candidatas; quem escolhe é a mesma regra, por isso a escolha não muda com ela.
+- **A árvore** (`TRALRouteTree`): um nó por pedaço, filhos literais ordenados (busca
+  binária sem alocar, comparando sem diferença de maiúsculas ASCII, como `RALSameName`)
+  e um filho para todo parâmetro. Uma rota fica no nó onde termina (`Ends`), ou em
+  `Prefix` quando aceita caminhos mais longos (`AllowURIParams`, curinga); a opcional
+  fica também em cada nó onde o pedido pode parar. É montada na primeira procura depois
+  de uma mudança (`Update` da coleção, `UpdateSegments`, `AllowURIParams`) e lida sem
+  trava; a anterior só é liberada com a coleção, porque outra thread pode estar lendo.
+  Abaixo de `RALRouteTreeAbove` rotas (16) testar todas é mais barato.
+- **O caminho é dividido uma vez por pedido**: `TRALRequest.SetPathSegments` guarda a
+  divisão com o caminho de onde saiu; cada módulo pergunta, e só um novo `Query`
+  divide de novo.
+- **Parâmetro tipado não casa**: o tipo e as restrições do `URIParams` são conferidos
+  dentro do casamento (`MatchRoute`), para que outra rota do mesmo caminho possa
+  responder. O texto `<...>` da rota é lido só no `SetRoute`; o caminho completo
+  (`GetFullRoute`) sai limpo (`:id`), que é o que o Swagger lê.
+- **Eventos de grupo e de rota** rodam dentro do `ProcessRequest` do módulo, depois do
+  `BeforeExecute` dele. O `BeforeExecute` do módulo não interrompe a rota (nunca
+  interrompeu); os eventos novos interrompem com status 400 ou mais.
+- **`amQUERY` fica antes de `amUNKNOWN`**: o quadro do QUIC leva o ordinal do método, e
+  um RAL anterior lê esse ordinal como desconhecido e responde 501. Os conjuntos de
+  métodos vão para o `.dfm` por nome.
+- **`PathBase` e a versão da API** são tirados do caminho no `ValidateRequest`, antes
+  dos plugins: todo o resto do servidor vê o caminho da aplicação.
+- **`RALRegex`**: o padrão vira uma NFA de Thompson; "casa ou não" roda num DFA
+  montado sob demanda (estados criados conforme o texto pede, até 4096, guardados sob
+  uma trava que quem a encontra ocupada não espera: roda a NFA); as capturas rodam numa
+  Pike VM, com prioridade de threads que dá o "primeiro à esquerda" do Perl; um literal
+  obrigatório é procurado antes de tudo. Retrovisor e lookaround exigem retroceder, por
+  isso são recusados. Laços que podem casar vazio (`(\b|a)*`) seguem o RE2, que nisso
+  difere do Perl.
 
 ## Servidor (`RALServer`)
 

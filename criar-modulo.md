@@ -129,6 +129,11 @@ end;
 
 Com `Domain := '/saudacao'`, um `GET /saudacao/ola/ana` responde `ola ana ola ana`.
 
+O exemplo completo, pronto para rodar, está nos Samples da 2.0:
+`Delphi/Console/ModuleExample` (Indy) e `Lazarus/Console/ModuleExample` (fpHTTP). Ele
+acrescenta `BeforeExecute`, `HandleException`, `DefaultContentType`, o ciclo de vida e uma
+rota com o handler do núcleo no mesmo módulo.
+
 ### O que saber antes de escrever o seu
 
 - **`overload` no `Answer` novo.** Com a diretiva, o `Answer` da classe do
