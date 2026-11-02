@@ -65,3 +65,12 @@ e clientes WebSocket depois). As restrições:
   do WebSocket é uma propriedade (`Protocol`), não uma constante.
 - Valores de enumeração publicados mantêm o nome antigo (`mtv12`, `mpkHTTP`): os
   formulários gravam o nome do valor.
+- **O laço de eventos é da rede, o protocolo é do dono** (`TRALSocketLoop`, em
+  `RALSocketLoop`): uma thread aceita nos sockets que o dono escuta, N threads de `poll`
+  ficam cada uma com uma fatia das conexões (a nova vai para a que tem menos), e um
+  relógio chama o dono a cada `TimerInterval`. Só a thread dona lê e escreve o canal de
+  uma conexão; as outras enfileiram e chamam `Wake`, que manda um datagrama para a
+  própria thread e encerra a espera. O dono desce de `TRALSocketLoopConnection` e dá o
+  protocolo em `Serve` (uma passada: ler, responder, prazos), `HandleError`,
+  `FlushOutput`, `HasOutput` e `Stopping` (as últimas palavras quando o servidor para).
+  O broker MQTT é o primeiro dono.
