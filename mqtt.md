@@ -11,7 +11,7 @@ cliente e gateway MQTT-SN e uma ponte para o servidor REST, tudo em Pascal, nos
 mesmos componentes de arrastar e soltar do resto do RAL.
 
 **Você vai precisar:** RAL 2.0 com o pacote `RALModuleMQTTPackage` instalado (e o
-`RALModuleMQTTDsgn` para a IDE). Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável
+`RALModuleMQTTDsgn` para a IDE); ele requer o `RALNetPackage`, os sockets próprios do RAL. Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável
 ([dependências](guia_dependencias)). Nenhuma outra biblioteca.
 
 ## MQTT ou REST?

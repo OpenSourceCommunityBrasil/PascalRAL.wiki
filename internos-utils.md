@@ -44,3 +44,24 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
   empurra uma potência de dois exata para o próximo grânulo de 64 KB. Blocos de 1 MB
   reservam 6,4% a mais que o corpo, e de 256 KB, 25%; de 1023 KB e 255 KB, 0,4%. O
   tamanho do bloco não muda a velocidade do gzip entre 64 KB e 64 MB.
+
+## A rede própria (`RALNetPackage`, `src/net`) 🚧
+
+Socket, TLS, WebSocket e proxy que o RAL usa sem motor (o MQTT hoje; e-mail, balanceador
+e clientes WebSocket depois). As restrições:
+
+- **Um código só para todo sistema.** Só as declarações de onde vem cada função (ws2_32
+  ou a libc) e um punhado de constantes mudam, todas num bloco no começo da
+  implementação de `RALSocket`. Esperar é sempre `poll` (`WSAPoll` no Windows): o socket
+  é não bloqueante por baixo, e `Connect`/`WaitFor` esperam com prazo.
+- **Um relógio só** (`RALSocketNow`, milissegundos que só andam para frente): os prazos
+  dos sockets e os do protocolo de cima (o `RALMQTTNow` devolve o mesmo) se comparam.
+- **A OpenSSL é carregada em execução**, 1.1.1 ou 3.x, para que o pacote não dependa de
+  nada na compilação; o TLS é um canal de camada (`TRALLayerChannel`) que entra por cima
+  de um canal aberto, e é assim que o `STARTTLS` funciona.
+- **A rede não conhece o protocolo de cima.** Ela levanta `ERALSocketError`,
+  `ERALTLSError` e `ERALWebSocketError` (com o `CloseCode` que a falha pede); quem está
+  em cima traduz (o broker MQTT manda o DISCONNECT com o motivo certo). O subprotocolo
+  do WebSocket é uma propriedade (`Protocol`), não uma constante.
+- Valores de enumeração publicados mantêm o nome antigo (`mtv12`, `mpkHTTP`): os
+  formulários gravam o nome do valor.
