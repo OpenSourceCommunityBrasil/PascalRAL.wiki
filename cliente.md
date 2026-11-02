@@ -118,7 +118,8 @@ crescente, e `CircuitBreaker` para de chamar um servidor que só falha: ver
 | `ShareConnection` | ligado (`1.2`) | clientes iguais dividem uma conexão (NetHTTP, OkHttp, QUIC) |
 | `HTTPVersion` | `rhvDefault` | `rhv2` pede HTTP/2 ([HTTP/2](http2)) |
 | `KeepAliveInterval` | 0 (`1.2`) | ms entre testes de uma conexão HTTP/2 parada ([HTTP/2](http2)) |
-| `MaxRedirects` | 3 | quantos redirecionamentos seguir |
+| `MaxRedirects` | 3 | quantos redirecionamentos seguir; 0 não segue nenhum (o 3xx é a resposta) |
+| `KeepCookies` | ligado (2.0 🚧) | guarda os cookies que o servidor manda e os devolve; desligue num cliente que chama em nome de vários usuários, como um proxy |
 | `SSL` | o do motor | qual certificado aceitar ([HTTPS no cliente](https-cliente-ral)) |
 | `UserAgent` | `RALClient <versão>` | como o cliente se identifica |
 

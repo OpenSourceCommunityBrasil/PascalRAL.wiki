@@ -22,6 +22,8 @@
 - [Criptografia ponto a ponto](criptografia-externa)
 - [Segurança para produção](seguranca)
 - [Colocar no ar](producao)
+  - [Atrás de um proxy](atras-de-proxy) 🚧
+  - [Balanceador e proxy reverso](balanceador) 🚧
 - [Desempenho](desempenho)
 
 **MQTT** 🚧

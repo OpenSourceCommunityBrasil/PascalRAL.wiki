@@ -360,6 +360,19 @@ tipado); `RequestClass`/`ResponseClass` com `ExecuteContext`; `HandleException`;
   escolheu (Indy 3, mORMot2 3, fpHTTP 255, netHTTP o do `THTTPClient`).
 - **`AcceptEncoding`** é o que o cliente *lê*; `CompressType` é o que ele *envia*. Um
   `Accept-Encoding` posto no `Request` vence os dois.
+- **`MaxRedirects = 0`** desliga o seguir em todo motor (fpHTTP `AllowRedirect`, Indy
+  `HandleRedirects`, netHTTP `HandleRedirects`): sem isso, 0 era "excedeu o limite" e o
+  3xx virava erro. Um proxy precisa devolver o 3xx como veio.
+- **A cabeça de uma resposta lida em pedaços** (`ReadStreamHead`, chamado pelo
+  `TRALClientStreamSink` no primeiro pedaço) arquiva também os cabeçalhos e cookies, para
+  quem lê os pedaços (um proxy) repassá-los antes do corpo; o fim da chamada não arquiva
+  de novo (`HeadRead`). Num redirecionamento seguido, a cabeça anterior é descartada.
+- **`TRALParams.SetCookieLines`** guarda cada `Set-Cookie` recebido inteiro: o cookie
+  vira parâmetro só com nome e valor, e um proxy perderia `HttpOnly`, `Secure`, `Path`.
+- **`KeepCookies = False`** responde jar nenhum (`CookieJar = nil`), como um motor que não
+  tem jar: um cliente compartilhado entre usuários nunca devolve o cookie de um ao outro.
+- **`TRALClient.Execute`** (qualquer método, com `OnReceiveData` opcional) existe para
+  quem repassa pedidos; os outros métodos públicos são um por verbo.
 - **Jar de cookies** (`CookieJar`): é do `TRALClient`, não do motor. Os motores que o
   cliente empresta veem os cookies uns dos outros, e dois clientes nunca, nem dividindo
   transporte. O motor usa o tipo de jar da sua biblioteca (regras de domínio, caminho e

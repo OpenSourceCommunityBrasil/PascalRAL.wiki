@@ -14,7 +14,8 @@ Linux) e acessível pela rede.
 | **Serviço do Windows** | servidor Windows, sobe com a máquina | abaixo |
 | **Daemon no Linux (systemd)** | servidor Linux | abaixo |
 | **CGI** | hospedagem que só aceita CGI (IIS, Apache, nginx) | assistente do RAL, opção CGI ([Primeiro servidor](quick-examples)) |
-| **Atrás do nginx** | domínio público, HTTPS do Let's Encrypt, vários serviços na mesma porta | [HTTPS na frente, com nginx](https-externo) |
+| **Atrás do nginx** | domínio público, HTTPS do Let's Encrypt, vários serviços na mesma porta | [HTTPS na frente, com nginx](https-externo) e [o IP real do cliente](atras-de-proxy) 🚧 |
+| **Vários servidores RAL** | um servidor na frente repartindo os pedidos entre outros | [Balanceador e proxy reverso](balanceador) 🚧 |
 
 ## Serviço do Windows (Delphi)
 

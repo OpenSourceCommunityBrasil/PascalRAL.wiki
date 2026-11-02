@@ -73,6 +73,9 @@ Agora que seu servidor está configurado, faça o teste no navegador e veja se e
 
 ## Configurar proxy-pass para servidor RAL
 
+> Na 2.0 🚧, ligue o [`TRALForwardedPlugin`](atras-de-proxy) no servidor RAL, com o
+> endereço do NGINX em `TrustedProxies`: sem ele, o RAL vê todo pedido vindo do NGINX.
+
 Agora que você aprendeu a configurar o NGINX e aprendeu a configurar o HTTPS, só precisa de um último detalhe, que é o redirecionamento, onde você vai montar seu servidor RAL sem https e fazer com que toda requisição que chegue no NGINX seja reencaminhada para o servidor RAL interno.
 
 Para isso basta modificar o arquivo `nginx.conf` adicionando as seguintes informações:

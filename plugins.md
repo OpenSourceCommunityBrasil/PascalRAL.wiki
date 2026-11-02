@@ -61,6 +61,7 @@ e roda na ordem certa sozinho. `Enabled := False` desliga sem desligar do servid
 | log, rastreio, métricas, saúde (`RALObservability`, 2.0 🚧) | uma linha por pedido, `traceparent`, `/metrics`, `/health/live` e `/health/ready` | ver [Operação](operacao) |
 | limite de pedidos, HTTPS forçado, manutenção, method override (`RALTraffic`, 2.0 🚧) | 429 por cliente, 301/308 para HTTPS, 503 de manutenção | ver [Operação](operacao) |
 | cache de respostas e ETag (`RALResponseCache`, 2.0 🚧) | responde GET repetido da memória, 304 com `If-None-Match` | ver [Operação](operacao) |
+| `TRALForwardedPlugin` (`RALForwarded`, 2.0 🚧) | atrás de um proxy, põe no pedido o IP, o esquema e o host do cliente | ver [Atrás de um proxy](atras-de-proxy) |
 | autenticação: `TRALServerBasicAuth`, `TRALServerJWTAuth`, `TRALServerDigest`, `TRALServerOAuth2` | pedem login | ver [Autenticação](autenticacao) |
 
 A autenticação também é plugin: a propriedade `Authentication` do servidor
