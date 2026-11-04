@@ -72,3 +72,37 @@ fica em memória e manda tudo no fim - correto, só não é ao vivo.
   256 KB do padrão do zlib) e descarrega (`Z_SYNC_FLUSH`) a cada `Send`. O Delphi antes
   do XE2 não tem `deflateInit2`/`inflateInit2`: lá não há compressão nem descompressão aos
   pedaços.
+
+## O heap do FPC e os servidores 🚧
+
+O heap padrão do FPC 3.2 (`rtl/inc/heap.inc`) é por thread. Blocos de até 544 bytes saem
+de "OS chunks" de um tamanho só (32 KB, crescendo até 256 KB conforme a thread pede mais);
+os maiores, de chunks de 256 KB divididos sob medida. Quando um chunk esvazia, ele vai
+para uma lista de reaproveitamento - mas só cabem `MaxKeptOSChunks` (4) nela: do quinto em
+diante o chunk volta ao sistema (`munmap`), e o próximo bloco desse tamanho mapeia outro
+(`mmap`) e o formata bloco a bloco.
+
+Um pedido do RAL termina com tudo o que alocou liberado. Numa thread que só serve aquela
+conexão - o `smThreads` do mORMot2 é uma thread por conexão mantida -, cada classe de
+tamanho que só aquele pedido usou esvazia o seu chunk: um `/ping` esvazia 7, e algumas
+voltam ao sistema a cada pedido. Por isso o efeito parece vir do pedido: um `Host` com 13
+caracteres em vez de 12 move uma string para outra classe e muda quantos chunks são
+devolvidos (de ~1 para ~3 `mmap`+`munmap` por pedido), e o servidor cai de ~35 mil para
+~12 mil pedidos por segundo, com quase todo o tempo dentro do kernel. O mORMot2 puro não
+sofre porque aloca quase nada por pedido; com `cmem` ou com o `fpcx64mm` do mORMot2 o RAL
+serve os mesmos ~200 mil em qualquer tamanho de cabeçalho.
+
+`TRALServer.SetActive(True)` sobe `MaxKeptOSChunks` para `RALHeapKeptChunks` (16): os
+chunks esvaziados ficam na lista, com os blocos ainda nas listas livres, e o pedido
+seguinte os reusa sem chamar o sistema. O custo é a memória que cada thread guarda depois
+do pico, no máximo 16 chunks. Não abaixa um valor maior que o programa já tenha posto, só
+existe no FPC (`{$IF DECLARED(MaxKeptOSChunks)}`) e não muda nada com outro gerenciador de
+memória. O trunk (3.3.1) tem um heap novo (o antigo ficou em `oldheap.inc`, sob `LEGACYHEAP`),
+que não lê a constante e devolve as arenas vazias ao heap da própria thread, não ao
+sistema; lá o ajuste é inofensivo.
+
+Para medir: `perf` costuma estar bloqueado (`perf_event_paranoid`); `strace -f -c -e
+trace=mmap,munmap` sobre o servidor, dividido pelo número de pedidos, mostra o efeito
+direto, e um `gdb -batch -ex "thread apply all bt"` repetido (o servidor chamando
+`prctl(PR_SET_PTRACER)` quando o `ptrace_scope` é 1) mostra as threads em
+`ALLOC_OSCHUNK`/`FPMMAP`/`FPMUNMAP`.

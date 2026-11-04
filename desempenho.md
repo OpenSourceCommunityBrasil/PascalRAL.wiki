@@ -33,6 +33,34 @@ RALConcurrencyPlugin1.RetryAfter := 1;        // segundos sugeridos ao cliente n
 
 O pedido recusado antes (senha, IP, tamanho) nem entra na fila.
 
+## Servidor no Lazarus (FPC) `2.0 🚧`
+
+O gerenciador de memória do FPC 3.2 guarda, por thread, só 4 blocos de memória vazios
+para reaproveitar; o resto ele devolve ao sistema e pede de novo no pedido seguinte. Um
+pedido do RAL usa mais tamanhos de bloco que isso, e sem ajuste um servidor em
+`smThreads` (uma thread por conexão) fica 5 a 15 vezes mais lento - e um cabeçalho um
+byte maior pode ser o que passa do limite.
+
+Ao ativar, o servidor sobe esse limite (`MaxKeptOSChunks` do FPC) para
+`RALHeapKeptChunks` (16). Ele nunca é baixado, e cada thread guarda no máximo esses 16
+blocos vazios (de 32 KB a 256 KB cada).
+
+```pascal
+uses RALServer;
+
+RALHeapKeptChunks := 32;  // antes de ativar; 0 = não mexer no heap do FPC
+```
+
+Para o máximo, troque o gerenciador de memória do programa - ele precisa ser a
+**primeira** unidade do `uses` do `.lpr`, antes até do `cthreads`:
+
+| Gerenciador | Como |
+|---|---|
+| `cmem` (o `malloc` da libc) | `uses cmem, cthreads, ...` |
+| o do mORMot2 (x86_64) | `uses cthreads, mormot.core.fpcx64mm, ...` e defina `FPC_X64MM` (`FPCMM_SERVER` para serviços) |
+
+Com qualquer um dos dois, `RALHeapKeptChunks` não faz diferença.
+
 ## No cliente
 
 | Ajuste | Onde | Quando |
