@@ -16,6 +16,7 @@ Linux) e acessível pela rede.
 | **CGI** | hospedagem que só aceita CGI (IIS, Apache, nginx) | assistente do RAL, opção CGI ([Primeiro servidor](quick-examples)) |
 | **Atrás do nginx** | domínio público, HTTPS do Let's Encrypt, vários serviços na mesma porta | [HTTPS na frente, com nginx](https-externo) e [o IP real do cliente](atras-de-proxy) 🚧 |
 | **Vários servidores RAL** | um servidor na frente repartindo os pedidos entre outros | [Balanceador e proxy reverso](balanceador) 🚧 |
+| **Um balanceador no lugar do nginx** | só repartir tráfego (HTTP, HTTPS, WebSocket ou TCP), com arquivo de configuração | [Balanceador dedicado](balanceador-dedicado) e [RALProxy](ralproxy) 🚧 |
 
 ## Serviço do Windows (Delphi)
 

@@ -74,3 +74,60 @@ e clientes WebSocket depois). As restrições:
   protocolo em `Serve` (uma passada: ler, responder, prazos), `HandleError`,
   `FlushOutput`, `HasOutput` e `Stopping` (as últimas palavras quando o servidor para).
   O broker MQTT é o primeiro dono.
+- **O laço não decide o que esperar: a conexão diz** (`PollEvents`). O padrão é o que o
+  canal quer mais `RALPollOut` com saída pendente; um dono devolve menos para parar de
+  ler (contrapressão) ou só `RALPollOut` enquanto um connect termina. `Returned` diz o
+  que o `poll` trouxe naquela passada, para `Serve` não ler à toa. `Attach` entrega uma
+  conexão à mesma thread de outra: duas que conversam (os dois lados de um proxy) nunca
+  precisam de trava. `Thread.Context` guarda um objeto do dono por thread.
+- **Connect sem esperar** (`ConnectStart` + `PendingError`) para quem está num laço: o
+  socket fica gravável quando termina e o `SO_ERROR` diz se deu. No Windows, para um
+  endereço de loopback, o SYN não é repetido (`SIO_TCP_INITIAL_RTO`): sem isso uma porta
+  fechada só falha depois de ~2 s, porque o Windows insiste antes de aceitar o RST.
+- **Retomada de sessão TLS do cliente.** Os contextos são um por conexão, então as
+  sessões ficam fora deles, em `RALTLSSessions`, pela chave de `RALTLSSessionKey`: o
+  nome conferido, o host e a porta, e o certificado do cliente - uma sessão só volta
+  para o mesmo servidor e a mesma identidade. Ela chega pelo retorno de chamada de sessão
+  nova, porque no TLS 1.3 o ticket vem depois do handshake, com a primeira leitura. A
+  regra do certificado roda de novo numa conexão retomada (a sessão guarda o
+  certificado do servidor).
+- **Um certificado por nome no servidor** (`AddCertificate`): cada nome ganha um
+  contexto filho, e o retorno de chamada de SNI troca o contexto da conexão
+  (`SSL_set_SSL_CTX`). O filho responde o ALPN do pai e copia a confiança dos
+  certificados de cliente (a verificação usa a loja do contexto em vigor).
+  `StrictServerName` recusa com o alerta `unrecognized_name`.
+- **Ler o ClientHello sem abrir o TLS** (`RALTLSPeekClientHello`, sem OpenSSL;
+  `RALTLSPeekServerName` com `MSG_PEEK`): um handshake pode vir partido em vários
+  registros, e o que foi espiado continua no socket para a OpenSSL.
+- **Fim sem `close_notify` é fim.** A OpenSSL 1.1.1 avisa isso como `SSL_ERROR_SYSCALL`
+  (lido como fechamento); a 3.x, como erro. O contexto liga
+  `SSL_OP_IGNORE_UNEXPECTED_EOF` só na 3.x (o valor `0x80` era outra coisa antes), e os
+  protocolos de cima delimitam as próprias mensagens.
+- **O SCRAM é cripto pura** (`RALSCRAM`, em `src/crypto`, no pacote-base): nenhum
+  transporte; o MQTT (e depois SMTP, IMAP) leva as mensagens do seu jeito e traduz
+  `ERALSCRAMError` no erro dele. Um usuário desconhecido percorre os mesmos passos com
+  valores inventados: a resposta não conta quem existe.
+
+## O balanceador dedicado (`RALBalancer`) 🚧
+
+- **Os dois lados de uma conexão são duas conexões do laço, na mesma thread**
+  (`Attach`): um lê direto no buffer de saída do outro, sem trava e sem cópia
+  intermediária. Quem não esvazia o próprio buffer faz o outro parar de ler.
+- **As rotas que as threads leem são uma cópia** (`TRALBalancerRouting`), trocada inteira
+  por `Reload` e guardada até o balanceador parar: um pedido em curso continua com a
+  regra e o upstream que pegou. Pelo mesmo motivo os upstreams que saem de uso não são
+  liberados pelo balanceador.
+- **As conexões mantidas com os servidores de trás são da thread** (um
+  `TRALBalancerPool` em `Thread.Context`): o lado do cliente só pode usar uma conexão da
+  sua thread. Uma ociosa que fica legível foi fechada pelo outro lado e sai.
+- **O enquadramento é lido, não refeito:** o `chunked` passa como veio e só é seguido até
+  o fim, para saber onde a mensagem termina; bytes depois do fim de um pedido são o
+  próximo pedido (pipelining) e voltam para a fila do cliente. Por isso as regras de
+  contrabando são estritas: o balanceador e o servidor de trás têm de concordar sobre
+  onde cada pedido acaba.
+- **Uma resposta de erro fecha devagar** (o *lingering close* do NGINX): o que o cliente
+  ainda manda depois é lido e jogado fora por até 2 s. Fechar com bytes não lidos faz o
+  sistema mandar RST, e o cliente perde a resposta (no Windows sempre).
+- No Windows, escutar em todos os endereços numa porta que outro programa tem só em
+  `127.0.0.1` dá certo (no Linux, não): o teste de porta ocupada usa uma escuta em todos
+  os endereços.

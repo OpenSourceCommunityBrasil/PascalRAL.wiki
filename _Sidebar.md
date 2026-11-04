@@ -24,6 +24,8 @@
 - [Colocar no ar](producao)
   - [Atrás de um proxy](atras-de-proxy) 🚧
   - [Balanceador e proxy reverso](balanceador) 🚧
+  - [Balanceador dedicado](balanceador-dedicado) 🚧
+  - [RALProxy](ralproxy) 🚧
 - [Desempenho](desempenho)
 
 **MQTT** 🚧

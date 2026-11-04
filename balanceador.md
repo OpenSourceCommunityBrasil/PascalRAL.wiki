@@ -11,7 +11,12 @@ servidores de trás, escolhendo um por vez (pesos, menos conexões, hash), tiran
 o que caiu e voltando com ele quando responde: um "API gateway" dentro da sua aplicação.
 
 **Você vai precisar:** o pacote `RALModuleProxyPackage` (componentes `TRALUpstream` e
-`TRALProxyModule`, paleta `RAL - Modules`).
+`TRALProxyModule`, paleta `RAL - Modules`), que requer o `RALNetPackage`.
+
+O mesmo `TRALUpstream` serve ao [balanceador dedicado (`TRALBalancer`)](balanceador-dedicado),
+que escuta sozinho numa porta, e ao [RALProxy](ralproxy). Na IDE, o verbo **Testar
+servidores** do `TRALUpstream` pede o caminho de saúde a cada servidor agora
+(`TestServers` em código).
 
 ## O básico
 
@@ -91,8 +96,9 @@ rota (autenticação ou lista de IPs).
 O custo é o do motor da frente mais uma chamada de `TRALClient` por pedido (conexão
 mantida com cada servidor de trás). Medido nesta máquina de desenvolvimento, servidor
 mORMot2 na frente e três atrás, `/ping`: cerca de 60% do que o NGINX faz na mesma
-bancada. Bom para um gateway dentro da aplicação; para só balancear muito tráfego, use um
-balanceador dedicado na frente.
+bancada. Bom para um gateway dentro da aplicação; para só balancear muito tráfego, use o
+[balanceador dedicado (`TRALBalancer`)](balanceador-dedicado), com rede própria, ou o
+[RALProxy](ralproxy), o programa pronto com arquivo de configuração no modelo do NGINX.
 
 ## Erros comuns
 
@@ -105,6 +111,8 @@ balanceador dedicado na frente.
 | um usuário recebe o cookie de outro | (não acontece com o `TRALProxyModule`) | um proxy feito à mão com `TRALClient` precisa de `KeepCookies := False` |
 
 ## Veja também
+- [Balanceador dedicado (`TRALBalancer`)](balanceador-dedicado)
+- [RALProxy](ralproxy)
 - [Atrás de um proxy](atras-de-proxy)
 - [Operação: log, erros, limites, saúde](operacao)
 - [O cliente](cliente)

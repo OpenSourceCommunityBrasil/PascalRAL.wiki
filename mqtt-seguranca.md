@@ -19,6 +19,8 @@ decide; sem ele, um pin de `SSL.Pins` que valha para aquele endereço; sem pin, 
 OpenSSL (cadeia e nome). Para um broker com certificado autoassinado, ponha em
 `SSL.Pins` a impressão digital SHA-256 dele. `SSL.CAFile` aceita uma autoridade sua.
 Certificado do cliente (TLS mútuo): `SSL.CertFile` e `SSL.KeyFile`.
+`SSL.ResumeSession` (ligado por padrão) retoma a sessão TLS da conexão anterior ao mesmo
+broker: uma reconexão não paga o handshake inteiro, e o certificado é conferido de novo.
 
 ## O cliente se identifica
 
