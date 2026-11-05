@@ -13,6 +13,9 @@
 - [Plugins](plugins) 🚧
   - [Log, erros, limites, saúde](operacao) 🚧
 - [Autenticação](autenticacao)
+  - [Papéis e políticas](autorizacao) 🚧
+  - [OpenID Connect (Google, Microsoft, Keycloak)](oidc) 🚧
+  - [Senhas, revogação e TOTP](senhas) 🚧
 - [Banco de dados (DBWare)](dbware)
   - [Stored procedures](stored-procedures) 🚧
 - [Servir site e arquivos](web-module)

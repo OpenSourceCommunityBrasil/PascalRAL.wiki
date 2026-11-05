@@ -191,6 +191,14 @@ Removido na `2.0 🚧`: nunca funcionou e não é o antecessor do OAuth2.
 | 403 depois de várias tentativas | proteção contra força bruta bloqueou o IP | espere `ExpirationTime`, ou libere o IP; ver [Segurança](seguranca) |
 | `WWW-Authenticate: Bearer error="invalid_token"` | token vencido, assinatura errada ou recusado em `OnValidate` | a descrição do erro diz qual |
 
+## Depois do login `2.0 🚧`
+
+- [Papéis e políticas](autorizacao): `Roles` e `Policy` na rota, com qualquer esquema.
+- [OpenID Connect](oidc): login pelo Google, Microsoft, Keycloak, Auth0, Okta.
+- [Senhas, revogação e TOTP](senhas): Argon2id/bcrypt, revogar e trocar a chave do JWT,
+  códigos de aplicativo autenticador.
+
 ## Veja também
+- [Papéis e políticas](autorizacao)
 - [Segurança para produção](seguranca)
 - [HTTPS](https)
