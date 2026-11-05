@@ -22,6 +22,7 @@ Abra `http://localhost:8000/swagger` no navegador.
 |---|---|
 | `/swagger` | a página |
 | `/swagger/swagger.json` | a descrição OpenAPI 3.0 (para outras ferramentas) |
+| `/swagger/swagger.yaml` | a mesma descrição em YAML `2.0 🚧` |
 | `/swagger/postman.json` | a coleção do Postman (com `PostmanTag := True`) |
 
 ## Propriedades
@@ -42,6 +43,10 @@ Abra `http://localhost:8000/swagger` no navegador.
 Cada rota, com o método, a descrição (o terceiro parâmetro de `CreateRoute`) e os
 `InputParams` ([Rotas](rotas)). Descreva as rotas e os parâmetros para a página
 ficar útil.
+
+`2.0 🚧` Uma rota com `BodyClass` ou `ResponseClass` ([objetos no corpo](objetos)) traz o
+esquema da classe em `components/schemas`, com as [regras de validação](validacao) como
+restrições (`required`, `maxLength`, `pattern`...), e as respostas 400 e 422.
 
 > [!NOTE]
 > A página carrega o Swagger UI de um CDN (unpkg.com), com verificação de

@@ -9,6 +9,9 @@
 - [Rotas e parâmetros](rotas)
 - [Rotas avançadas: tipos, grupos, versões](rotas-avancadas) 🚧
 - [Ler o pedido e responder](pedido-resposta)
+- [Objetos no corpo](objetos) 🚧
+  - [Validação](validacao) 🚧
+  - [Controllers por atributos](controllers) 🚧
 - [Resposta em fluxo](resposta-em-fluxo) 🚧
 - [Plugins](plugins) 🚧
   - [Log, erros, limites, saúde](operacao) 🚧
