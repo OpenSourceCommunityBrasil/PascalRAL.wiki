@@ -20,6 +20,9 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **Rotas demoradas** (consultas longas, chamadas a outros serviços) | mORMot2 `smThreads`, Indy, ou Sagui com `ThreadPerConnection` (`2.0 🚧`) | — | DBWare com [pool de conexões](dbware) |
 | **Lazarus no Linux** | mORMot2 ou fpHTTP (fpHTTP não precisa de nada além do FPC) | fpHTTP ou mORMot2 | `cthreads` primeiro no `uses` |
 | **Hospedagem que só aceita CGI** | CGI | — | assistente, opção CGI |
+| **Atrás do nginx/Apache sem abrir porta HTTP**, processo que fica vivo | FastCGI `2.0 🚧` | — | [FastCGI](fastcgi) |
+| **Dentro do IIS ou do Apache** (DLL/módulo) | WebBroker `2.0 🚧` | — | [IIS e Apache](iis-apache) |
+| **Testes de integração** sem porta | InProc `2.0 🚧` | InProc | [Testes em memória](testes-em-memoria) |
 | **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
 | **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
 | **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2` | MsQuic ou Kwik `1.2` | [QUIC](quic) |
@@ -38,6 +41,9 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | NetHTTP | não | sim | XE8+ | não | sim (do sistema) | cliente, no Windows | nada | no fim |
 | CGI | sim | não | sim | sim | do servidor da frente | não | IIS, Apache ou nginx | Lazarus |
 | UniGUI | sim | não | sim | não | do UniGUI | não | UniGUI | no fim |
+| FastCGI `2.0 🚧` | sim | não | sim | sim | do servidor da frente | do servidor da frente | nginx, Apache ou IIS | ao vivo |
+| WebBroker `2.0 🚧` | sim (ISAPI, Apache) | não | sim | Apache | do IIS/Apache | do IIS/Apache | IIS ou Apache 2.4 | no fim |
+| InProc `2.0 🚧` | sim | sim | sim | sim | — | — | nada (só testes) | no fim |
 | MsQuic `1.2` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) | no fim |
 | OkHttp `1.2` | não | Android | sim | não | sim | sim | 2 jars | no fim |
 | Kwik `1.2` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars | no fim |

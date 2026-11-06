@@ -13,6 +13,15 @@ O RAL põe um pool de threads (`TRALfpHttpWorker`) no lugar: o laço de accept e
 conexão e um trabalhador livre a pega; um trabalhador novo só nasce quando nenhum está
 livre, então uma rota que trava não segura a próxima conexão.
 
+**`Active := True` só volta com a porta ouvindo.** O fcl-web abre a porta dentro da
+thread do servidor (`Bind`, `Listen` e o laço de accept, que não devolve o controle), e
+essa thread só olha o `Active` a cada 50 ms: um cliente que conectava logo depois do
+`Active` levava "connection refused" na hora (no loopback o cliente fpHTTP não repete o
+SYN). A primeira volta do accept roda com `AcceptIdleTimeout` de 1 ms; a chamada de
+ociosidade (ou a primeira conexão perguntada em `OnAllowConnect`) avisa que a porta
+ouve e devolve o tempo configurado. `SetActive` espera esse aviso; se a porta não abre
+(ocupada), levanta o erro e o servidor fica parado.
+
 O gancho muda de versão para versão do fcl-web, e o código testa o que o fcl-web tem,
 não o número do FPC (o trunk é 3.3.1 há anos, com APIs diferentes):
 

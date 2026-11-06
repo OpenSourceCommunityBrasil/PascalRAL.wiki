@@ -32,7 +32,13 @@
   - [Balanceador e proxy reverso](balanceador) 🚧
   - [Balanceador dedicado](balanceador-dedicado) 🚧
   - [RALProxy](ralproxy) 🚧
+  - [Serviço e daemon](servico) 🚧
+  - [Configuração externa](configuracao) 🚧
+  - [Agendador](agendador) 🚧
+  - [FastCGI](fastcgi) 🚧
+  - [IIS e Apache](iis-apache) 🚧
 - [Desempenho](desempenho)
+- [Testes em memória](testes-em-memoria) 🚧
 
 **MQTT** 🚧
 - [O que é e quando usar](mqtt) 🚧
