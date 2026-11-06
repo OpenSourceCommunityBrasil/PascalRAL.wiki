@@ -44,6 +44,10 @@ macOS e iOS: não testados.
 
 ## Bibliotecas JSON
 
+Na 2.0 🚧 o JSON é do próprio RAL (`RALJson`), o mesmo código em todo compilador:
+nenhuma biblioteca da tabela abaixo é usada, e os defines `RALlkJSON`/`RALuJSON`
+deixaram de existir. A tabela vale para a 1.x.
+
 | Biblioteca | Delphi | Lazarus | Lazarus Unleashed |
 |---|:---:|:---:|:---:|
 | DBXJSON | ✔ 2010 ~ XE5 | — | — |

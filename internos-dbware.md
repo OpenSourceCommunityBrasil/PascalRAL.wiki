@@ -36,7 +36,7 @@ Na 1.x estas funções ficam em `RALDBTypes`; na 2.0 a unit é `RALStorageTypes`
 - **Dois valores viajam exatos.** NUMERIC/DECIMAL (`ftBCD`, `ftFMTBcd`) vão como
   `sftBCD`, com os dígitos em texto: como double, `12345678901234.5678` chegaria
   `12345678901234.6` fora do caminho nativo do FireDAC. E os milissegundos das datas
-  vão no storage BSON (o kxBSON grava segundos inteiros) e no tempo Unix (`dtfUnix`,
+  vão no storage BSON (o formato antigo, do kxBSON, gravava segundos inteiros; a leitura aceita os dois) e no tempo Unix (`dtfUnix`,
   com decimais do segundo). Um leitor antigo não lê nenhum dos dois:
   `RALLegacyWire := True` grava o formato antigo para um lado cujos pares são mais
   velhos. A leitura aceita os dois formatos.

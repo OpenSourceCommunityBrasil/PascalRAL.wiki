@@ -27,9 +27,9 @@ que vai junto do seu programa precisa ser respeitada.
 | Brotli (Google) | compressão br | MIT | |
 | pascal_brotli | compressão br | MIT | |
 | Zstandard (Facebook) | compressão zstd | BSD (ou GPL 2) | |
-| kxBSON | formato BSON | MIT | |
-| lkJSON | JSON no Delphi 7~2009 | [BSD](https://sourceforge.net/projects/lkjson/) | |
-| uJSON | JSON no Delphi 7~2009 | [MIT](https://sourceforge.net/projects/is-webstart/) | |
+| kxBSON | formato BSON (1.x; a 2.0 tem o próprio) | MIT | |
+| lkJSON | JSON no Delphi 7~2009 (1.x) | [BSD](https://sourceforge.net/projects/lkjson/) | |
+| uJSON | JSON no Delphi 7~2009 (1.x) | [MIT](https://sourceforge.net/projects/is-webstart/) | |
 | Zeos | DBWare | LGPL 2.1 | |
 
 > [!NOTE]

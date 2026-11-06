@@ -68,7 +68,7 @@ instalado**.
 | `base\plugins` | `plugins` (os do núcleo), `plugins\auth`, `plugins\tls` |
 | `base\modules` | `common` (o que era utilitário do núcleo), `modules\web`, `modules\swagger` |
 | `utils` | `common`, `compress`, `crypto`, `storage` |
-| `others` (units do RAL + submódulos) | `others` só com os submódulos (`ZSTD`, `pascal_brotli`, `kxBSON`); as units do RAL foram para `bindings`, `compress\zstd`, `compress\brotli`, `storage\bson` |
+| `others` (units do RAL + submódulos) | `others` só com os submódulos (`ZSTD`, `pascal_brotli`); as units do RAL foram para `bindings`, `compress\zstd`, `compress\brotli`, `storage\bson`, e o BSON não precisa mais do `kxBSON` |
 | `database`, `database\FireDAC`... | os mesmos |
 | `engine\<motor>` | os mesmos; o MsQuic e o Sagui também precisam de `bindings` |
 
@@ -85,6 +85,27 @@ um submódulo que não foi baixado: `git submodule update --init --recursive`.
 Quem compila os fontes direto (sem pacotes) e esquece uma pasta vê
 `F2613 Unit 'RALAuthentication' not found` (ou outra unit): a tabela acima diz
 de qual pasta ela é.
+
+## JSON, BSON, erros e bibliotecas
+
+- **JSON próprio.** `RALJson` é o parser e o gravador do RAL, iguais no Delphi e no
+  FPC; não há mais fpJSON, `System.JSON`, lkJSON ou uJSON por baixo, nem os defines
+  `RALlkJSON`/`RALuJSON` no `PascalRAL.inc`. Os nomes de antes continuam
+  (`TRALJSONValue`, `AsInteger`, `AsFloat`, `JsonType`, `TRALJSON.ParseJSON`); o que
+  saiu é o acesso ao objeto da biblioteca de baixo (`JsonObject`, `GetJsonObj`,
+  `SetJsonObj`). Os nomes novos são `Kind`, `AsInt64`, `AsNumber`.
+- **BSON próprio.** `RALBSON` (`TRALBSON.Encode`, `Parse`, `SaveToStream`) lê e grava
+  BSON por cima do `TRALJSON`; o storage BSON usa ele e não precisa mais do submódulo
+  `kxBSON` (tire `others\kxBSON\Source` do *library path*). No modo canônico, o
+  padrão do `Parse`, um Int64 volta como `{"$numberLong": "..."}`; `Parse(dados, False)`
+  devolve o número.
+- **Erros com código.** As exceções do RAL são `ERALException` (`RALExceptions`), com
+  `ErrorCode` estável (`RALErrorCodes`), e a mensagem de um erro com código começa por
+  `[RAL <código>]`. Quem compara o texto de `E.Message` passa a comparar o
+  `ErrorCode`; `on E: Exception` continua pegando tudo.
+- **Bibliotecas dinâmicas.** `RALExternalsLibraries` saiu; quem carregava uma DLL ou
+  `.so` por ela usa `TRALDynLibs` (`RALDynLibs`): `Create(nome)` carrega ou levanta
+  `ERALException`, `Bind`/`TryBind` resolvem cada função.
 
 ## Units que mudaram de nome
 

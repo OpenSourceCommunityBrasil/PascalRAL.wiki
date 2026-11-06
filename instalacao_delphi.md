@@ -134,7 +134,7 @@ $(PascalRAL)\core;$(PascalRAL)\common;$(PascalRAL)\compress;$(PascalRAL)\crypto;
 | `modules\web`, `modules\swagger`, `modules\xml`, `modules\soap` | os módulos que usar |
 | `database` + `database\FireDAC` ou `database\Zeos` | banco de dados |
 | `compress\zstd`, `compress\brotli` | zstd, brotli |
-| `others\ZSTD`, `others\pascal_brotli`, `others\kxBSON` | os submódulos de zstd, brotli e BSON |
+| `others\ZSTD`, `others\pascal_brotli` | os submódulos de zstd e brotli (o BSON da 2.0 é do próprio RAL) |
 
 ## Erros comuns
 

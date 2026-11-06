@@ -32,7 +32,8 @@ Usa TortoiseGit, SourceTree ou outro programa? Marque a opção **Recursive** /
 > [!WARNING]
 > O `.zip` **não traz os submódulos**. Se for usar brotli, zstd ou BSON, baixe cada
 > um no repositório de origem e coloque em `src\others\pascal_brotli`,
-> `src\others\ZSTD` e `src\others\kxBSON`.
+> `src\others\ZSTD` e `src\others\kxBSON`. Na 2.0 🚧 o BSON é do próprio RAL e
+> não precisa do `kxBSON`.
 
 Qual versão baixar?
 

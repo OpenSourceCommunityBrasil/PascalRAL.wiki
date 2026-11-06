@@ -16,6 +16,29 @@ registros - e o `TRALStorageLink` chama `RALStorageLoaded` no fim, porque o que
 um storage traz é dado, não mudança a aplicar. No Delphi as duas não fazem
 nada.
 
+## JSON, BSON, erros e bibliotecas (`src/common`) 🚧
+
+- **Um JSON só.** `RALJson` é parser e gravador do RAL nos dois compiladores: o mesmo
+  texto sai igual em toda plataforma, e nenhum pacote depende de fpJSON ou de
+  `System.JSON`. Números que vão para o fio continuam saindo pelo
+  `TRALJSONTextWriter` e pelo `RALJSONNumberText` (forma curta com `.`), não pelo
+  `ToJSON` do valor.
+- **BSON canônico.** `TRALBSON.Parse` devolve, por padrão, os tipos do BSON que o
+  JSON não tem como JSON estendido (`$numberLong`, datas): é o que deixa uma ida e
+  volta BSON → JSON → BSON sem perder o tipo. O storage BSON lê os dois formatos de
+  data (o antigo, em segundos, e o de milissegundos).
+- **Código antes da mensagem.** `ERALException` guarda o `ErrorCode` e põe
+  `[RAL <código>]` na frente da mensagem traduzida (`RALErrorCodes` liga código e
+  texto nos três idiomas). Uma exceção que precisa descender da exceção de outra
+  biblioteca fica fora disso: `ERALfpConnectionClosed` é um `EHTTPClient`, porque o
+  `SendUrl` do fpHTTP a testa antes da `EHTTPClient` genérica; ela leva o texto puro
+  e quem a pega monta a mensagem com a URL.
+- **Carregar biblioteca.** `TRALDynLibs` é um carregamento por objeto, com
+  `TryBind` deixando `nil` o símbolo que falta: quem chama decide sem o que não
+  vive. O `RALTLS` tem por cima dele o carregador por lista de nomes
+  (`libssl-3-x64.dll`, `libssl.so.3`, ...): o primeiro que carrega vale, e os
+  ponteiros resolvidos voltam a `nil` quando a biblioteca é liberada.
+
 ## Texto em bytes (`RALTypes`)
 
 **`StringToBytesUTF8` é uma cópia direta, sem `TEncoding`**: `StringRAL` já é UTF-8.
