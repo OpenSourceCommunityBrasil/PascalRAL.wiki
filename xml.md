@@ -12,7 +12,7 @@ Pascal puro, iguais em todos os compiladores e plataformas - é o que o
 direto.
 
 **Você vai precisar:** o pacote `RALModuleXMLPackage` (units `RALXMLReader`,
-`RALXMLWriter`, `RALXML`).
+`RALXMLWriter`, `RALXML`; `RALXMLC14N` para a forma canônica).
 
 ## Montar um documento
 
@@ -106,6 +106,41 @@ Com isso a "bomba de bilhões de risadas" para no limite, e o XXE (ler arquivo
 ou URL por entidade externa) não acontece sem você pedir. No [SOAP](modulo-soap)
 o `DOCTYPE` é recusado de vez.
 
+## Forma canônica (C14N)
+
+Dois XML iguais para quem lê podem diferir em bytes: aspas simples ou duplas,
+ordem dos atributos, `<a/>` ou `<a></a>`, namespaces repetidos. A forma
+canônica escreve um jeito só, e é o que se assina ou se compara por hash
+(assinatura XML, WS-Security). `RALXMLC14N` faz a Canonical XML 1.0 (RFC 3076)
+e a exclusiva, com e sem comentários:
+
+```pascal
+uses RALXML, RALXMLC14N;
+
+Doc := TRALXMLDocument.Create;
+Doc.PreserveWhitespace := True;   // os brancos entre elementos fazem parte
+Doc.LoadFromString(Texto);
+Bytes := RALXMLCanonicalize(Doc.DocumentNode);                   // documento inteiro, 1.0
+Corpo := RALXMLCanonicalize(Doc.GetNode('//Body'), xcmExclusive); // uma subárvore, exclusiva
+```
+
+| Escolha | O que muda |
+|---|---|
+| `xcmInclusive` | C14N 1.0: a subárvore leva todos os namespaces em escopo e os `xml:*` (lang, space, base) dos ancestrais |
+| `xcmExclusive` | só os namespaces que a subárvore usa: o trecho assinado não muda quando é posto em outro envelope |
+| `AWithComments` | mantém os comentários (os algoritmos `#WithComments`) |
+| `AInclusivePrefixes` | na exclusiva, prefixos tratados como na 1.0 (`'ds #default'`: a `PrefixList` do `InclusiveNamespaces`) |
+
+`TRALXMLCanonicalizer.SetAlgorithm` aceita o URI do algoritmo que vem num
+documento assinado (`RALC14NInclusive`, `RALC14NExclusive` e os `...Comments`).
+A saída é UTF-8, sem declaração XML nem `DOCTYPE`; os atributos com valor padrão
+do `DOCTYPE` e as entidades já vêm expandidos pelo leitor.
+
+> [!NOTE]
+> O documento precisa ser lido com `PreserveWhitespace := True`: sem isso, o
+> texto só de brancos entre elementos já foi descartado e a forma canônica sai
+> diferente da de quem assinou.
+
 ## O leitor sozinho
 
 Para documentos grandes, `TRALXMLReader` lê token a token sem montar a árvore:
@@ -125,3 +160,4 @@ end;
 ## Veja também
 - [Storage XML](storage-xml)
 - [Servidor SOAP](modulo-soap) e [Cliente SOAP](cliente-soap)
+- [WS-Security](ws-security)

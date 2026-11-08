@@ -24,6 +24,7 @@
 - [Servir site e arquivos](web-module)
 - [Swagger e Postman](swagger)
 - [Servidor SOAP](modulo-soap) 🚧
+- [WS-Security](ws-security) 🚧
 - [HTTPS](https)
 - [Criptografia ponto a ponto](criptografia-externa)
 - [Segurança para produção](seguranca)

@@ -109,6 +109,8 @@ da operação. Uma falha de rede (servidor fora do ar) também chega como
 | `EnvelopeContentType` | troca o `Content-Type` dos envelopes (padrão: o da versão) |
 | `Operations` | as operações |
 | `OnFault`, `OnSOAPResponse` | eventos de todas as operações sem evento próprio |
+| `Security` | login WS-Security (UsernameToken) em todo envelope; ver [WS-Security](ws-security) |
+| `OnBuildHeader` | recebe o `soap:Header` de cada envelope, para blocos de cabeçalho seus |
 | `CompressType` | `ctNone` no SOAP: servidores SOAP quase nunca leem um pedido comprimido. A resposta comprimida continua aceita |
 
 Cada operação: `Name`, `Namespace`, `SOAPAction`, `Style` (document ou rpc),
@@ -140,5 +142,6 @@ Writeln(Cliente.Operations['Somar'].Results.ValueOf('SomarResult'));
 
 ## Veja também
 - [Servidor SOAP](modulo-soap)
+- [WS-Security](ws-security)
 - [O cliente](cliente)
 - [XML](xml)

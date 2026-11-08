@@ -117,6 +117,7 @@ Ver [Rotas e parâmetros](rotas) e [Rotas avançadas](rotas-avancadas).
 | Reaproveitar a conexão entre chamadas | `1.2` |
 | HTTP/2 e Android (OkHttp, Kwik, MsQuic) | `1.2` |
 | Cliente SOAP 1.1 e 1.2, importando o WSDL | `2.0 🚧` |
+| WS-Security UsernameToken (texto e resumo) no cliente e no servidor ([WS-Security](ws-security)) | `2.0 🚧` |
 | Cliente MQTT 3.1.1 e 5.0 e MQTT-SN 1.2 e 2.0 | `2.0 🚧` |
 
 Ver [O cliente](cliente).
@@ -129,5 +130,6 @@ Ver [O cliente](cliente).
 | Pacotes separados por motor, banco e compressão | ✔ |
 | Conversão de dataset para JSON (`ToJSON`, `DataSetToJSON`) | ✔ |
 | XML: leitor, documento com API fluente e caminhos ([XML](xml)) | `2.0 🚧` |
+| XML canônico: C14N 1.0 e exclusiva ([XML](xml#forma-canônica-c14n)) | `2.0 🚧` |
 | Dataset em XML: DBWare, RAW, DataPacket (ClientDataSet) e ADO ([Storage XML](storage-xml)) | `2.0 🚧` |
 | Migração do REST Dataware | [RESTDW2RAL](lista-plugins) |

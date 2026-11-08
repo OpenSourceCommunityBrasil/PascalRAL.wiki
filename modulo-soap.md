@@ -172,6 +172,10 @@ expansão de entidades). Um envelope com `DOCTYPE` ou instrução de
 processamento é recusado sempre (a norma do SOAP 1.2 proíbe), o que fecha as
 bombas de entidades e o XXE. Ver [Segurança para produção](seguranca).
 
+Login: qualquer [autenticação](autenticacao) HTTP (Basic, JWT, Digest, OAuth2)
+vale para as operações; o login dentro do envelope (`wsse:Security`,
+UsernameToken) é o `TRALServerWSSecurityAuth`, em [WS-Security](ws-security).
+
 ## Em código (console)
 
 ```pascal
@@ -188,5 +192,6 @@ Servidor.Active := True;
 
 ## Veja também
 - [Cliente SOAP](cliente-soap)
+- [WS-Security](ws-security)
 - [XML](xml) e [Storage XML](storage-xml)
 - [Criar um módulo](criar-modulo)

@@ -17,7 +17,7 @@ O que muda de uma para outra: [Atualizar de versão](atualizacao).
 | Item | Situação |
 |---|---|
 | HTTP/3 | planejado |
-| Módulo SOAP | 🚧 feito na 2.0: [servidor](modulo-soap), [cliente](cliente-soap) |
+| Módulo SOAP | 🚧 feito na 2.0: [servidor](modulo-soap), [cliente](cliente-soap), [WS-Security](ws-security) (UsernameToken) e a [forma canônica](xml#forma-canônica-c14n); assinatura XML ainda não |
 | Módulo MQTT | 🚧 feito na 2.0: [cliente](cliente-mqtt), [broker](broker-mqtt), [MQTT-SN](mqtt-sn), [ponte REST](mqtt-rest); MQTT sobre QUIC planejado |
 | Módulo MCP | planejado: pacote próprio, como o SOAP |
 | Motores IOCP/epoll (Delphi-Cross-Socket, AdvancedHTTPServer) | planejado |

@@ -16,6 +16,7 @@ manda a senha legível pela rede: em produção, use [HTTPS](https).
 | **JWT** | o cliente troca usuário e senha por um *token* e envia o token em cada pedido | o mais comum em APIs e apps |
 | **Digest** `2.0 🚧` | a senha nunca viaja, só um resumo dela | equipamentos e clientes que já falam Digest |
 | **OAuth2** `2.0 🚧` | um servidor de autorização emite tokens para vários sistemas | integração entre empresas, login de terceiros |
+| **WS-Security** `2.0 🚧` | usuário e senha dentro do envelope SOAP | serviços SOAP que pedem `wsse:Security`; ver [WS-Security](ws-security) |
 
 Em todos, o servidor tem um componente `TRALServer...` (paleta **RAL - Server**) e
 o cliente o par `TRALClient...` (paleta **RAL - Client**). Ligue o do servidor em
@@ -200,5 +201,6 @@ Removido na `2.0 🚧`: nunca funcionou e não é o antecessor do OAuth2.
 
 ## Veja também
 - [Papéis e políticas](autorizacao)
+- [WS-Security](ws-security) (login no envelope SOAP)
 - [Segurança para produção](seguranca)
 - [HTTPS](https)
