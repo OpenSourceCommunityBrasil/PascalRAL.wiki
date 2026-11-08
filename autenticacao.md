@@ -198,6 +198,8 @@ Removido na `2.0 🚧`: nunca funcionou e não é o antecessor do OAuth2.
 - [OpenID Connect](oidc): login pelo Google, Microsoft, Keycloak, Auth0, Okta.
 - [Senhas, revogação e TOTP](senhas): Argon2id/bcrypt, revogar e trocar a chave do JWT,
   códigos de aplicativo autenticador.
+- [Broker MQTT](broker-mqtt): Basic e JWT ligados ao broker decidem o login MQTT
+  (o token vai como senha); ver [Segurança no MQTT](mqtt-seguranca).
 
 ## Veja também
 - [Papéis e políticas](autorizacao)

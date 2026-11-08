@@ -23,6 +23,8 @@ um pedaço da mensagem.
 | 🚧 2.0: `Required package 'RALDBFireDACLink' not found` (ou outro nome da 1.x) | pacote seu que exige um pacote renomeado | troque pelo nome novo ([Migrar para a 2.0](migrar-para-2.0)) |
 | 🚧 2.0: `File not found: 'RALServer.dcu'` com o *library path* da 1.x | as pastas `base` e `utils` não existem mais | troque pelas pastas da 2.0 ([Migrar para a 2.0](migrar-para-2.0)) |
 | `Runtime error 232` no Linux (Lazarus) | falta `cthreads` no início do `uses` | `{$IFDEF UNIX}cthreads,{$ENDIF}` como primeira unit |
+| `Internal error 200309041` em `RALMD5` (FPC 32 bits, `-O2`) | defeito do FPC 3.2 no i386 | atualize o RAL (`2.0 🚧` já contorna), ou compile com `-O1` |
+| 🚧 2.0: `Undeclared identifier: 'PAnsiChar'` no Delphi 10.2 para Linux | o compilador Linux do 10.2 não tem `AnsiString` | use o Delphi 10.3 ou mais novo para Linux ([Compatibilidade](Compatibilidade)) |
 
 ## Servidor
 

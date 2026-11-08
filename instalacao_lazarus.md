@@ -80,6 +80,9 @@ design (`...dsgn`) se instala, e o de "runtime e design" também.
 | 12 | `Compression\ralcompressbrotlipackage.lpk`, `Compression\ralcompresszstdpackage.lpk` | **Compile** e **Install** | para brotli/zstd |
 | 13 | `Modules\ralmodulexmlpackage.lpk` | **Compile** e **Install** | para [XML](xml) e [Storage XML](storage-xml) |
 | 14 | `Modules\ralmodulesoappackage.lpk` + `Modules\ralmodulesoapdsgn.lpk` | **Compile** o primeiro; **Install** o segundo | para SOAP ([servidor](modulo-soap), [cliente](cliente-soap)) |
+| 15 | `Net\ralnetpackage.lpk` | **Compile** | os sockets próprios do RAL: exigido pelo MQTT e pelo [balanceador](balanceador) |
+| 16 | `Modules\ralmodulemqttpackage.lpk` + `Modules\ralmodulemqttdsgn.lpk` | **Compile** o primeiro; **Install** o segundo | para [MQTT](mqtt) |
+| 17 | `Modules\ralmodulemqttdbpackage.lpk` | **Compile** e **Install** | o `TRALMQTTDataSetLink` (exige `raldbpackage`) |
 
 Um projeto exige os pacotes das units que usa: `ralpluginauthpackage` para
 `RALAuthentication`, `ralstoragepackage` para `RALStorageBIN`,

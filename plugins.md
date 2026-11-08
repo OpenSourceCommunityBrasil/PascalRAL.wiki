@@ -41,6 +41,9 @@ end;
 A ordem em que você liga não importa: cada plugin tem uma prioridade (`Priority`)
 e roda na ordem certa sozinho. `Enabled := False` desliga sem desligar do servidor.
 
+O [broker MQTT](broker-mqtt) `2.0 🚧` também é um servidor: as listas branca e negra, a
+força bruta e as autenticações ligadas a ele julgam cada `CONNECT` MQTT.
+
 ## Os plugins
 
 | Plugin (unit) | Para que serve | Propriedades principais |

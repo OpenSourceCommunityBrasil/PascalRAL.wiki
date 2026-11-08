@@ -83,6 +83,21 @@ com todo motor de servidor e de cliente.
 O XML nativo do FireDAC no DBWare usa o MSXML no Windows, que o RAL inicia
 sozinho em cada thread que precisa dele.
 
+## MQTT `2.0 🚧`
+
+O [MQTT](mqtt) (cliente, broker, MQTT-SN, ponte REST) usa os sockets do próprio RAL
+(`RALNetPackage`), sem motor HTTP e sem biblioteca externa; o TLS e o DTLS carregam a
+OpenSSL 1.1.1 ou 3.x em tempo de execução, só quando ligados.
+
+| | Verificado |
+|---|---|
+| Delphi | compila do XE2 ao 13 (XE2, XE5, 10.1, 10.2, 10.3, 10.4, 11, 12, 13) em Win32, e XE2, 10.4 e 13 em Win64; roda no 13 (Win32 e Win64). XE não estava disponível |
+| Delphi Linux64 | compila e roda a partir do 10.3. O 10.2 não serve: o compilador dele para Linux não tem `AnsiString`/`PAnsiChar` |
+| Lazarus/FPC | FPC 3.2.3: roda no Linux x64; compila para Win32 e Win64 |
+| Outros sistemas | cliente RAL contra Mosquitto 2.0.18 e amqtt; broker RAL com `mosquitto_pub`/`mosquitto_sub` e o paho do Python (3.1.1 e 5.0, TCP, TLS, WebSocket) |
+| Não verificado | Android, iOS, macOS, Linux ARM; os componentes abertos numa IDE (paleta, verbos "Testar conexão/portas") |
+
+
 ## Bancos de dados (DBWare)
 
 | Componente de acesso | Delphi | Lazarus | Bancos (`DatabaseType`) |

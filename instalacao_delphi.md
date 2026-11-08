@@ -115,6 +115,9 @@ está em [Migrar para a 2.0](migrar-para-2.0).
 | 13 | `RALCompressBrotliPackage`, `RALCompressZStdPackage` | `Compression` | **Build** e **Install** | para brotli/zstd |
 | 14 | `RALModuleXMLPackage` | `Modules` | **Build** e **Install** | para [XML](xml) e [Storage XML](storage-xml) (exige o `RALStoragePackage`) |
 | 15 | `RALModuleSOAPPackage` + `RALModuleSOAPDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | para SOAP ([servidor](modulo-soap), [cliente](cliente-soap)) |
+| 16 | `RALNetPackage` | `Net` | **Build** | os sockets próprios do RAL: exigido pelo MQTT e pelo [balanceador](balanceador) |
+| 17 | `RALModuleMQTTPackage` + `RALModuleMQTTDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | para [MQTT](mqtt) (exige `RALNetPackage` e `RALPluginAuthPackage`) |
+| 18 | `RALModuleMQTTDBPackage` | `Modules` | **Build** e **Install** | o `TRALMQTTDataSetLink` (mensagens num dataset; exige `RALDBPackage`) |
 
 O grupo `PascalRALComponents.groupproj` já está nessa ordem. Não há pacote de CGI no
 Delphi: o Delphi não deixa as units do Web Broker entrarem num pacote, então um
@@ -132,6 +135,7 @@ $(PascalRAL)\core;$(PascalRAL)\common;$(PascalRAL)\compress;$(PascalRAL)\crypto;
 | `plugins\auth`, `plugins\tls` | autenticação, certificado automático |
 | `storage`, `storage\bson` | storages, BSON |
 | `modules\web`, `modules\swagger`, `modules\xml`, `modules\soap` | os módulos que usar |
+| `net`, `modules\mqtt`, `modules\mqtt\db` | MQTT (`net` também para o balanceador) |
 | `database` + `database\FireDAC` ou `database\Zeos` | banco de dados |
 | `compress\zstd`, `compress\brotli` | zstd, brotli |
 | `others\ZSTD`, `others\pascal_brotli` | os submódulos de zstd e brotli (o BSON da 2.0 é do próprio RAL) |

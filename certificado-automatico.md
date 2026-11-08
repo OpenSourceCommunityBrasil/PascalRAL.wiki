@@ -81,6 +81,8 @@ vGen.Free;
   rodar **como administrador** (como o `netsh`). A reserva da URL (`netsh http add
   urlacl`) continua sendo sua.
 - Ligado a um servidor que já está rodando em `http`, reinicia em `https`.
+- **Broker MQTT** `2.0 🚧`: ligado ao `TRALMQTTBroker`, o certificado serve a
+  `TLSPort` (8883) e é trocado com as conexões abertas; ver [Segurança no MQTT](mqtt-seguranca).
 
 ## Eventos
 
