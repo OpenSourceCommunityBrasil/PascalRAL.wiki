@@ -30,6 +30,8 @@
 
     Diretiva de compilação (`{$IFDEF}`, `{$ENDIF}`...) não se move: a ordem vale dentro de cada trecho entre duas diretivas, e nenhum membro entra ou sai de um `{$IFDEF}`. Enumerados, sets, constantes inicializadas e records não são reordenados.
 
+    `class var` também não se move: depois de um `class var` todo campo da seção é campo de classe, então um campo comum nunca pode cair abaixo dele. O `class var` fica no fim da seção, depois dos métodos, sozinho na linha (`class var` e, na linha de baixo, o campo).
+
 - A Identação padrão é a mesma definida pela IDE Delphi ou Lazarus com as seguintes alterações:
     - Margem direita 90
     - Diretivas seguem identação

@@ -68,6 +68,114 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
   reservam 6,4% a mais que o corpo, e de 256 KB, 25%; de 1023 KB e 255 KB, 0,4%. O
   tamanho do bloco não muda a velocidade do gzip entre 64 KB e 64 MB.
 
+## Compressão (`src/compress`) 🚧
+
+- **A classe de cada formato fica guardada no registro.** `RegisterCompress` recebe a
+  classe e `CompressClasses` guarda o ponteiro: a escolha do formato (`GetBestCompress`,
+  várias vezes por pedido) não passa por `GetClass`, que trava o registro global de
+  classes do RTL. `CompressDefs` existe só para a lista por nome do design.
+- **`ctDeflate` é deflate cru nos dois compiladores**, que é o que o FPC grava; o
+  Delphi usa `windowBits` -15. Na leitura, `StartsWithZlibHeader` olha os dois primeiros
+  bytes: o "deflate" do HTTP é zlib (RFC 9110 8.4.1.2), e o RAL e alguns servidores
+  mandam cru. A leitura de gzip no FPC pula o cabeçalho e confere o trailer (CRC e
+  tamanho) à mão, porque a zlib do FPC não lê o enquadramento gzip; a janela passada a
+  ela é uma fatia do stream de quem chama, que pode ser a vista somente leitura do
+  buffer de um motor.
+- **Um corpo vazio sai comprimido mesmo assim**: um gzip, um zlib ou um deflate de
+  nada ainda é um stream (20, 8 e 2 bytes), e um decodificador estrito recusa um corpo
+  de zero bytes debaixo de um `Content-Encoding`. O `Decompress` aceita o vazio como
+  vazio.
+- **Janela e `memLevel` pelo tamanho do corpo** (`ZLibSizes`), com os pedaços na
+  pilha: uma resposta pequena comprime sem alocar os 64 KB que o
+  `TCompressionStream` alocaria, e blocos desse tamanho o gerenciador de memória
+  serve debaixo de uma trava só.
+- **O brotli é conduzido direto**, um codificador para o corpo inteiro: o
+  `TBrotliCompressionStream` do pascal_brotli perde 1 KB por stream no `Flush` e cria
+  um codificador por `Write`, que é a coisa mais cara que o brotli faz (e pedaços
+  comprimidos à parte comprimem pior). A saída é um stream brotli padrão.
+- **O zstd e o brotli se desregistram no `finalization`**: o `RALCompress` guarda o
+  ponteiro da classe, e o pacote pode ser descarregado pela IDE sem ele.
+
+## Criptografia (`src/crypto`) 🚧
+
+- **AES-CBC com IV aleatório por mensagem e HMAC-SHA256**: IV (16), texto cifrado com
+  PKCS#7, MAC (32) sobre IV e texto cifrado. As quatro formas de passar o corpo pela
+  cifra trabalham com dois buffers de `DEFAULTBUFFERSTREAMSIZE` e assinam com o HMAC
+  incremental, sem guardar uma segunda cópia da mensagem; o decifrar escreve cada
+  pedaço em cima do texto cifrado de onde ele saiu, porque a leitura anda sempre à
+  frente da escrita.
+- **Sem threads.** O CBC não se paraleliza na cifragem (cada bloco precisa do
+  anterior), e um corpo pequeno pagaria a criação das threads.
+- **A chave derivada (`rkdPBKDF2`) fica em cache por texto de chave**: uma cifra é
+  criada para cada corpo, e as 100 mil rodadas são caras de propósito. Ela é calculada
+  fora da trava; duas threads que encontram a mesma chave nova ao mesmo tempo calculam
+  as duas, o que custa tempo e mais nada. Sem derivação (`rkdNone`, o padrão), a chave
+  curta é completada com zeros até o tamanho do AES.
+- **Os hashes desligam overflow e range check na unit inteira**: a aritmética é
+  módulo 2^32 / 2^64 por definição, e um build Debug com `{$Q+}` levantaria
+  `EIntOverflow` em todo bloco. Um pedaço que não completa o bloco soma ao que o bloco
+  já tem (`HashUpdate`): 16 + 16 bytes têm de dar o mesmo resumo que 32 de uma vez.
+- **JWT**: só um objeto é cabeçalho (um array, um texto ou um número deixam o cabeçalho
+  como estava, como texto que não interpreta); um texto que não é token não deixa nada
+  do token anterior; uma claim gravada duas vezes é substituída, porque a lista é
+  ordenada pela linha `chave=valor` inteira e uma chave repetida é JSON inválido; as
+  datas (`exp`, `iat`, `nbf`) passam por `RALDateTimeToGMT` antes de virar tempo Unix.
+- **Basic**: uma credencial que não é base64 é uma credencial errada (401), não uma
+  exceção do decodificador (500).
+- **`RandomBytes` usa a fonte criptográfica do sistema** (`RtlGenRandom` no Windows,
+  `/dev/urandom` com o handle guardado nos outros): nonce, id de token e IV do AES não
+  podem ser adivinháveis.
+- **`RALOpenSSL` e `RALCriptoOpenSSL` ficam em modo Delphi no FPC**: as funções do
+  OpenSSL são variáveis procedurais, e no ObjFPC `EVP_sha256` sem parênteses devolveria
+  a variável em vez de chamar a função. Antes do OpenSSL 1.1.0 toda operação passa por
+  uma trava (`BeginOperation`), porque a biblioteca não é thread-safe sozinha.
+- **O certificado do `RALX509` segue a receita do certificado de desenvolvimento do
+  ASP.NET Core**: folha (`cA FALSE`), `digitalSignature` + `keyEncipherment`,
+  `serverAuth`, nomes e endereços no `subjectAltName` e os identificadores de chave. Um
+  autoassinado com `cA TRUE` é recusado pelo Firefox como certificado de servidor, e um
+  sem `subjectAltName` por todo navegador atual. O PKCS#12 é o que o OpenSSL 3 grava
+  (PBES2 com PBKDF2-HMAC-SHA256 e AES-256-CBC, MAC HMAC-SHA256), que o SChannel lê a
+  partir do Windows 10 1709.
+
+## Streams, texto e o que vem do fio (`src/common`, `src/storage`) 🚧
+
+- **`TRALChunkedStream`** guarda o corpo em blocos de `BlockSize`: acrescentar nunca
+  move o que já está lá, e com `ReleaseOnRead` cada bloco lido volta na hora, então uma
+  transformação segura entrada e saída ao custo de um bloco. O `Read` enche o pedido
+  inteiro atravessando blocos, porque o RAL lê um tamanho com um `Read` só.
+- **Toda leitura de tamanho fixo confere o que leu** (`ReadExact` do
+  `TRALBinaryWriter` e do `TRALStorageBIN`): esses valores vêm da rede, e uma leitura
+  curta deixaria o valor com o lixo da pilha. Um byte que vira enumerado é conferido
+  antes do cast (`ReadEnum`, `RALIsFieldTypeOrdinal`), e uma contagem que o resto do
+  stream não comporta é recusada antes de alocar.
+- **O memo viaja como texto UTF-16 little-endian no BIN**, seja qual for a codificação
+  do campo (ANSI no `ftMemo` do Delphi, UTF-8 no do FPC), porque o leitor o carrega num
+  `ftWideMemo`. No JSON e no CSV o memo é o texto.
+- **Os leitores de storage devolvem os campos somente leitura e reativam os controles
+  num `finally`**: um registro que falha no meio não pode deixar o dataset aberto para
+  escrita.
+- **CSV**: o stream é lido byte a byte (um `Char` tem dois bytes no Delphi), o separador
+  é o de `FormatOptions`, aspas dentro de um valor saem dobradas (RFC 4180) e o BOM é
+  escrito como três bytes - um array dinâmico passado a um parâmetro `const` sem tipo
+  é o ponteiro dele.
+- **Multipart**: o delimitador é `--` mais o boundary e nada mais (RFC 2046), como o
+  `Content-Type` o anuncia; o parser do libmicrohttpd (Sagui) ancora o delimitador no
+  início da linha e descarta o corpo que difere. O boundary é aleatório, não do
+  relógio: um boundary previsível deixa um valor forjado encerrar o multipart. Um
+  boundary entre aspas (`boundary="..."`, o que o `HttpClient` do .NET manda) perde as
+  aspas.
+- **`TRALMIMEType` procura a extensão num hash** (endereçamento aberto, potência de
+  dois, no máximo meio cheio), porque `GetMIMEType` roda para cada arquivo servido, e a
+  lista é ordenada por `AnsiCompareText`, que no Windows ignora hífen: uma busca binária
+  byte a byte não acharia uma extensão com hífen.
+- **`TRALStringListSafe.IsEmpty` lê sem a trava**: `Count` é um campo, e a resposta já
+  está velha no instante em que volta, com trava ou sem; quem chama a usa como dica.
+  As listas de segurança, vazias na maioria dos servidores, são perguntadas em todo
+  pedido.
+- **`FixRoute`** devolve o mesmo texto quando o caminho já está certo (os motores e a
+  busca de rota perguntam os dois) e junta barras repetidas numa passada só: linear no
+  tamanho, seja quantas barras a URI tiver.
+
 ## A rede própria (`RALNetPackage`, `src/net`) 🚧
 
 Socket, TLS, WebSocket e proxy que o RAL usa sem motor (o MQTT hoje; e-mail, balanceador
