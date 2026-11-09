@@ -98,3 +98,51 @@ Na 1.x estas funções ficam em `RALDBTypes`; na 2.0 a unit é `RALStorageTypes`
 - **O nome do parâmetro de rota é `ral_procname`**, não `name`: os parâmetros da
   procedure chegam pela query string também, e uma procedure pode ter um parâmetro
   chamado `name`.
+
+## Drivers, pool e datasets remotos 🚧
+
+- **SQLite espera o arquivo ocupado.** O SQLite recusa na hora uma segunda conexão
+  que toca um arquivo ocupado ("database is locked"). O FireDAC espera até 10 s por
+  padrão; o driver sqldb põe o mesmo `sqlite3_busy_timeout` no handle logo depois de
+  abrir, e o Zeos pede o mesmo nas propriedades quando a aplicação não pediu outro.
+  Assim um SQLite no pool se comporta igual em todo driver.
+- **sqldb abre uma conexão por vez** (`gOpenLock`): abrir carrega a biblioteca cliente
+  e conta referências nela (`sqlite3dyn`, `ibase60dyn`, o `SQLDBLibraryLoader`), e essa
+  contagem não é thread-safe. Uma abertura por vez não custa nada perto do pedido.
+- **sqldb grava cada comando na hora**, como o FireDAC e o Zeos com `AutoCommit`: um
+  commit que falha (constraint adiada, conflito de serialização) tem de chegar à
+  resposta, e não depois dela.
+- **O pool separa a conexão morta sem liberá-la debaixo da trava**: liberar desconecta,
+  o que é E/S de rede (um banco que caiu espera um timeout de TCP), e todo `Acquire` e
+  `Release` ficaria na fila. Conectar também fica fora da trava; quem solta a trava
+  chama `FreeDead`. Uma conexão que não está conectada é desconectada antes de
+  reconectar, porque o Zeos guarda o handle de uma conexão que caiu e não reabre com
+  ele lá.
+- **A query de um pedido é liberada ali mesmo quando algo falha** (param desconhecido,
+  valor que não converte, comando recusado): ninguém mais a segura, e o pool mantém a
+  conexão viva.
+- **O `faReadonly` não é copiado para a memtable do Zeos**: o servidor marca toda coluna
+  sem coluna de origem (um `CAST(x) AS`, um `SUM()`, qualquer expressão), e o
+  `TZMemTable` aplica o somente leitura em toda escrita, inclusive na carga do storage.
+  O `Required` é copiado: ele é sobre o dado, não sobre quem escreve.
+- **Stream nativo do FireDAC traz o próprio esquema**: a memtable descarta os campos
+  que adivinhou pelo mapa de tipos do RAL e deixa o FireDAC usar os do stream
+  (`FLoadingNative`); BCD nativo carregado num campo de outro tipo é lido como lixo. Os
+  campos persistentes do Fields Editor ficam, porque são do form: um persistente criado
+  com o tipo errado para uma coluna NUMERIC para a carga com erro de tipo, e tem de ser
+  recriado com o tipo certo.
+- **Sem exportação nativa no Zeos de fábrica**: o ZeosLib vem com
+  `ZMEMTABLE_ENABLE_STREAM_EXPORT_IMPORT` comentado no `Zeos.inc`, então no Delphi o
+  `TZMemTable` não importa stream. O driver responde que não exporta nativo, e o servidor
+  usa o formato de storage do RAL, que os dois lados leem.
+- **`AffectedRows` é lido por nome e depois sem nome** no DAO do FireDAC: o
+  `applyupdates` e o `execsql` respondem com um param de corpo só, que viaja cru e chega
+  como `ral_body`; o `opensql` responde com dois params, e o multipart guarda os nomes.
+- **Um 200 que não é resposta de query vira erro pelo `OnError`**, como um 500: levantado
+  dentro do callback ele se perderia na thread da resposta (ou escaparia do `Open`) e
+  deixaria o dataset marcado como carregando, sem poder abrir de novo. O mesmo vale para
+  uma exceção antes do pedido (sem `Client`, motor não registrado): a marca é baixada num
+  `finally`.
+- **Os datasets remotos guardam o último `/getsqlfields`** e o SQL que ele descreve
+  (`FSchema`), para um `Open` não perguntar de novo antes do `/opensql`; trocar de
+  conexão ou de SQL descarta o cache.
