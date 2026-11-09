@@ -433,3 +433,10 @@ tipado); `RequestClass`/`ResponseClass` com `ExecuteContext`; `HandleException`;
   pedido comprimido (o WCF responde 400). Uma chamada em thread monta o envelope na
   thread de quem chamou - os `Params` são do formulário - e entrega a resposta pelo
   `OnTerminate`, na thread principal; o destrutor espera as chamadas pendentes.
+
+## WebModule
+- `DocumentRoot` vazio não serve nada: cair na pasta do executável publicaria o `.ini` e os certificados numa rota que pula a autenticação (`UseApplicationPathAsRoot` liga isso de propósito).
+- A resolução de caminho (juntar, expandir, conferir a raiz, as extensões bloqueadas, os nomes de dispositivo) é trabalho só de texto e depende só das configurações: fica num cache por slot (`TRALWebPathCache`), que nunca cresce, válido para a geração das configurações em que foi resolvido. As configurações que os pedidos leem são publicadas inteiras (`TRALWebSettings`, snapshot): um pedido lê raiz, lista bloqueada e geração da mesma versão.
+- Windows: um segmento que termina em ponto ou espaço é o mesmo arquivo sem eles (`x.ini.` é `x.ini`); nomes de dispositivo (`CON`, `COM1`...) resolvem dentro de qualquer pasta e não são arquivos; `x.ini::$DATA` é `x.ini` sem extensão e `C:x` é relativo a uma unidade. Nenhum byte abaixo de 32 faz parte de um arquivo servido: `x.ini`#0`.txt` passaria na checagem como `.txt` e abriria `x.ini`.
+- O arquivo sai lido aos pedaços enquanto vai, sem carregar inteiro na memória. A existência, o tamanho e a data vêm de uma só chamada ao sistema.
+- O nome da sessão é a credencial: 24 bytes do gerador do sistema, em hexa (`CreateGUID` não promete qualidade criptográfica em toda plataforma). As sessões ficam em listas separadas pelo primeiro caractere, cada uma com sua trava; as vencidas saem no máximo uma vez por segundo e são liberadas sem trava.
