@@ -21,6 +21,7 @@
   - [Senhas, revogação e TOTP](senhas) 🚧
 - [Banco de dados (DBWare)](dbware)
   - [Stored procedures](stored-procedures) 🚧
+  - [Recursos REST sobre tabelas (data API)](dbware-recursos) 🚧
 - [Servir site e arquivos](web-module)
   - [Templates (Mustache)](templates) 🚧
 - [JSON-RPC 2.0](jsonrpc) 🚧

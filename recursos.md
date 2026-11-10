@@ -136,4 +136,5 @@ Ver [O cliente](cliente).
 | XML: leitor, documento com API fluente e caminhos ([XML](xml)) | `2.0 🚧` |
 | XML canônico: C14N 1.0 e exclusiva ([XML](xml#forma-canônica-c14n)) | `2.0 🚧` |
 | Dataset em XML: DBWare, RAW, DataPacket (ClientDataSet) e ADO ([Storage XML](storage-xml)) | `2.0 🚧` |
+| REST pronto sobre tabelas e views: filtros, RQL, ETag, multi-inquilino ([Recursos DBWare](dbware-recursos)) | `2.0 🚧` |
 | Migração do REST Dataware | [RESTDW2RAL](lista-plugins) |
