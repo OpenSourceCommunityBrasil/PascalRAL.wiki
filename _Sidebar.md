@@ -22,6 +22,8 @@
 - [Banco de dados (DBWare)](dbware)
   - [Stored procedures](stored-procedures) 🚧
 - [Servir site e arquivos](web-module)
+  - [Templates (Mustache)](templates) 🚧
+- [JSON-RPC 2.0](jsonrpc) 🚧
 - [Swagger e Postman](swagger)
 - [Servidor SOAP](modulo-soap) 🚧
 - [WS-Security](ws-security) 🚧

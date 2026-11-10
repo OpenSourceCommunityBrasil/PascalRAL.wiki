@@ -106,7 +106,7 @@ está em [Migrar para a 2.0](migrar-para-2.0).
 | 4 | `RALPluginAuthPackage` | `Plugins` | **Build** e **Install** | para Basic, JWT, Digest, OAuth2 |
 | 5 | `RALPluginTLSPackage` | `Plugins` | **Build** e **Install** | para o [certificado automático](certificado-automatico) |
 | 6 | `RALStoragePackage` | `Storage` | **Build** e **Install** | para storages e banco de dados |
-| 7 | `RALModuleWebPackage`, `RALModuleSwaggerPackage` | `Modules` | **Build** e **Install** | para [servir arquivos](web-module) e [Swagger](swagger) (este exige o `RALPluginAuthPackage`) |
+| 7 | `RALModuleWebPackage`, `RALModuleSwaggerPackage` | `Modules` | **Build** e **Install** | para [servir arquivos](web-module), [templates](templates) e [Swagger](swagger) (este exige o `RALPluginAuthPackage`) |
 | 8 | `RALWizardDsgn` | `Wizard` | **Build** e **Install** | não: assistente de novo projeto |
 | 9 | `RALDBPackage` + `RALDBDsgn` | `Database` | **Build** o primeiro; **Build** e **Install** o segundo | para [DBWare](dbware) |
 | 10 | `RALDBFireDACPackage` + `RALDBFireDACDsgn`, ou `RALDBZeosPackage` + `RALDBZeosDsgn` | `Database` | idem | com o DBWare |
