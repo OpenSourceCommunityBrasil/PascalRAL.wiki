@@ -24,11 +24,13 @@
 - [Servir site e arquivos](web-module)
   - [Templates (Mustache)](templates) 🚧
 - [JSON-RPC 2.0](jsonrpc) 🚧
+- [Servidor MCP (IA)](mcp) 🚧
 - [Swagger e Postman](swagger)
 - [Servidor SOAP](modulo-soap) 🚧
 - [WS-Security](ws-security) 🚧
 - [HTTPS](https)
 - [Criptografia ponto a ponto](criptografia-externa)
+  - [Curvas, HKDF e AES-GCM](criptografia-curvas) 🚧
 - [Segurança para produção](seguranca)
 - [Colocar no ar](producao)
   - [Atrás de um proxy](atras-de-proxy) 🚧

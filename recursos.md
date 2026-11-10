@@ -24,6 +24,8 @@ desenvolvimento, ainda não lançado e **pode mudar**.
 | Servir site e arquivos ([WebModule](web-module)) | 1.0 | cache HTTP, faixas de bytes, página índice: `1.2` |
 | Páginas HTML com [templates Mustache](templates) (`TRALMustacheEngine`) | `2.0 🚧` | |
 | Chamadas de procedimento em [JSON-RPC 2.0](jsonrpc) (servidor, cliente, lotes, objeto por RTTI) | `2.0 🚧` | |
+| Servidor [MCP](mcp) para assistentes de IA (ferramentas, recursos, prompts; stdio e HTTP; cliente) | `2.0 🚧` | só a revisão `2026-07-28` |
+| [X25519, Ed25519, HKDF e AES-GCM](criptografia-curvas) em Pascal puro | `2.0 🚧` | |
 | Banco de dados pela rede ([DBWare](dbware)) | 1.0 | pool de conexões: 1.1 |
 | Documentação Swagger (OpenAPI 3.0) e exportação Postman | 1.0 | ver [Swagger](swagger) |
 | [Plugins](plugins) (cada recurso é um componente que se liga ao servidor) | `2.0 🚧` | |
