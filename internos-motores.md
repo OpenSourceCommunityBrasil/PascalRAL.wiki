@@ -82,6 +82,39 @@ fica em memória e manda tudo no fim - correto, só não é ao vivo.
   do XE2 não tem `deflateInit2`/`inflateInit2`: lá não há compressão nem descompressão aos
   pedaços.
 
+## WebSocket: como cada motor entrega a conexão 🚧
+
+O núcleo só sabe passar a conexão adiante (`src/core/RALUpgrade.pas`); os quadros são do
+`TRALWSCodec` (`src/net/RALWebSocket.pas`) e o resto do pacote `RALModuleWebSocketPackage`.
+
+1. A rota responde 101 e põe um `TRALUpgradeHandler` em `TRALResponse.Upgrade`.
+2. Depois do `FinishStream`, o motor chama `TakeUpgrade`: o pedido termina ali (o slot do
+   `TRALConcurrencyPlugin` volta; uma conexão WebSocket nunca segura slot).
+3. O motor escreve `UpgradeHead` direto no socket (a biblioteca não pode escrever nada
+   depois), embrulha a conexão num `TRALUpgradeTransport` e:
+   - **thread que bloqueia** (Indy, fpHTTP, mORMot2 `smThreads`):
+     `TRALBlockingUpgradeTransport.Run` espera leitura, lê sob a trava do transporte (o
+     TLS tem um estado só para os dois sentidos) e entrega ao handler (`Feed`);
+   - **laço de eventos** (mORMot2 `smAsync`): `OnRead` empurra os bytes com `Feed`, e
+     `OnClose` chama `Detached`.
+4. No fim, `Release` no handler.
+
+Armadilhas encontradas:
+
+- **fcl-web** escreve a resposta quando o handler volta: o RAL troca a resposta por uma
+  `TRALfpHttpResponse` que fica muda depois do 101. Fechar é `shutdown`, nunca `close`: o
+  handle é do fcl-web.
+- **mORMot2 `smThreads`**: o socket chega ao `OnRequest` por uma threadvar
+  (`TRALThreadHttpServer.Process`). O que o mORMot2 já leu junto com os cabeçalhos fica no
+  `SockIn`: lê-se com `SockInPending(-1)` e `SockInRead(..., False)`; com
+  `UseOnlySockIn = True` ele fica em laço esperando encher o buffer.
+- **mORMot2 `smAsync`**: o pipeline roda no `DecodeHeaders` (só para caminhos de rota
+  WebSocket, `IsWebSocketPath`), como o WebSocket do próprio mORMot2. O `AfterWrite` tem de
+  olhar `fHttp.State = hrsUpgraded`, não o handler: o 101 é escrito antes de o handler ser
+  guardado, e o `AfterWrite` herdado fecharia a conexão.
+- **http.sys** guarda o socket e tem uma API própria de WebSocket (outra URL, fora do
+  pipeline, sem deflate): o `smHttpSys` responde `WebSocketAvailable = False`.
+
 ## O heap do FPC e os servidores 🚧
 
 O heap padrão do FPC 3.2 (`rtl/inc/heap.inc`) é por thread. Blocos de até 544 bytes saem

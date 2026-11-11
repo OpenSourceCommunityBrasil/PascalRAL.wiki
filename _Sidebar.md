@@ -26,6 +26,8 @@
   - [Templates (Mustache)](templates) 🚧
 - [JSON-RPC 2.0](jsonrpc) 🚧
 - [Servidor MCP (IA)](mcp) 🚧
+- [WebSocket](websocket) 🚧
+- [Hubs (WebSocket)](hubs) 🚧
 - [Swagger e Postman](swagger)
 - [Servidor SOAP](modulo-soap) 🚧
 - [WS-Security](ws-security) 🚧
