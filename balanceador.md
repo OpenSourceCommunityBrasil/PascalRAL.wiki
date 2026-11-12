@@ -91,6 +91,19 @@ curso, pedidos, erros e latência p50/p95/p99, em JSON, ou no formato do Prometh
 `?format=prometheus` (`ral_upstream_up`, `ral_upstream_requests_total`...). Proteja essa
 rota (autenticação ou lista de IPs).
 
+## HTTP/2 lá fora, HTTP/1.1 atrás
+
+Ponha o `TRALProxyModule` num [`TRALNgHttp2Server`](motor-nghttp2) (`2.0 🚧`): os navegadores
+falam HTTP/2 com ele e os servidores de trás continuam em HTTP/1.1, cada um no motor que já
+tem. As respostas em pedaços passam ao vivo.
+
+```pascal
+Frente := TRALNgHttp2Server.Create(Self);   // h2 com SSL.Enabled, ou h2c
+Upstream.Servers.AddServer('http://10.0.0.5:8000');
+Proxy.Rules.AddRule('/', Upstream);
+Proxy.Server := Frente;
+```
+
 ## Desempenho
 
 O custo é o do motor da frente mais uma chamada de `TRALClient` por pedido (conexão

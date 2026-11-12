@@ -26,6 +26,7 @@ OpenSSL 1.1.1 ou 3.x ao lado do programa ([dependências](guia_dependencias)).
 | WebSocket | não | sim, como túnel |
 | TCP puro (banco, MQTT, TLS sem abrir) | não | sim (`Mode := bmTCP`) |
 | vazão | a do motor | perto da de um NGINX |
+| HTTP/2 lá fora | sim, sobre o [motor NgHttp2](motor-nghttp2) (`2.0 🚧`) | não (HTTP/1.1) |
 
 ## O básico
 
