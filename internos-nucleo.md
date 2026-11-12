@@ -19,7 +19,8 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
   ele pode ter rodado lá, então só método idempotente (`RALIdempotentMethods`) vai para
   outro.
 - **`TRALHTTPVersion` é um pedido**: o RAL não implementa HTTP/2, quem o faz é a
-  plataforma sob o motor (WinHTTP no Windows, OkHttp no Android). O que o ALPN negociou
+  plataforma sob o motor (WinHTTP no Windows, OkHttp no Android); a exceção é o motor
+  NgHttp2 `2.0 🚧` ([Motor NgHttp2](motor-nghttp2)), que usa a biblioteca nghttp2 sobre os sockets do RAL. O que o ALPN negociou
   volta em `ProtocolVersion`. Pedir `rhv2` a um motor sem `SupportsHTTP2` levanta no
   primeiro pedido em vez de cair para 1.1 calado. `rhv10` só existe do lado observado:
   o servidor recebe 1.0, e nenhum motor consegue pedir.

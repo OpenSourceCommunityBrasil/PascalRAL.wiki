@@ -21,7 +21,7 @@ Deu erro? [Problemas comuns](problemas-comuns).
 
 | Versão | Situação |
 |---|---|
-| **2.0** | 🚧 em desenvolvimento (branch `2.0`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico), [SOAP](modulo-soap), [XML](xml) e [MQTT](mqtt) |
+| **2.0** | 🚧 em desenvolvimento (branch `2.0`): [plugins](plugins), Digest e OAuth2, [certificado automático](certificado-automatico), [SOAP](modulo-soap), [XML](xml), [MQTT](mqtt), [gRPC](grpc) e [HTTP/2 próprio](motor-nghttp2) |
 | **1.2** | lançada em 27/10/2026 (branch `master`): [HTTP/2](http2), [QUIC](quic), [Android](android), segurança reforçada |
 | **1.1** | lançada em 19/09/2026 (branch `1.1`) |
 

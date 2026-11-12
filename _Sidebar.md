@@ -30,6 +30,8 @@
   - [Antivírus em uploads](uploads-antivirus) 🚧
 - [JSON-RPC 2.0](jsonrpc) 🚧
 - [Servidor MCP (IA)](mcp) 🚧
+- [Protocol Buffers](protobuf) 🚧
+  - [gRPC](grpc) 🚧
 - [WebSocket](websocket) 🚧
 - [Hubs (WebSocket)](hubs) 🚧
 - [Swagger e Postman](swagger)
@@ -74,6 +76,7 @@
 - [Compatibilidade](compatibilidade)
 - [Recursos](recursos)
 - [QUIC](quic)
+- [Motor NgHttp2 (HTTP/2)](motor-nghttp2) 🚧
 
 **Avançado**
 - [XML](xml) 🚧

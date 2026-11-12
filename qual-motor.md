@@ -25,7 +25,8 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **Testes de integração** sem porta | InProc `2.0 🚧` | InProc | [Testes em memória](testes-em-memoria) |
 | **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
 | **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
-| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2` | MsQuic ou Kwik `1.2` | [QUIC](quic) |
+| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | NgHttp2 `2.0 🚧` | sim (só HTTP/2) | sim (só HTTP/2) | sim | sim | sim (OpenSSL 3) | sim ([Motor NgHttp2](motor-nghttp2)) | `nghttp2` (.dll/.so) | ao vivo |
+| MsQuic `1.2` | MsQuic ou Kwik `1.2` | [QUIC](quic) |
 | **Servidor dentro do celular** | MsQuic `1.2` (Android 9+) | — | [Android](android) |
 | **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `2.0 🚧` |
 | **Resposta aos pedaços** (progresso, SSE, MCP) | Indy, fpHTTP, Sagui ou mORMot2 `smThreads` | Indy, fpHTTP ou mORMot2 | [Resposta em fluxo](resposta-em-fluxo) `2.0 🚧` |

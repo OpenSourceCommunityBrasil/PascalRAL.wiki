@@ -11,7 +11,7 @@ dentro de HTTPS: num `http://` é sempre HTTP/1.1.
 
 ## Quem fala HTTP/2
 
-O RAL não implementa HTTP/2: ele pede à biblioteca por baixo do motor.
+O RAL **não** faz o enquadramento HTTP/2: ele pede à biblioteca por baixo do motor. Na `2.0 🚧` há uma exceção, o [motor NgHttp2](motor-nghttp2): o RAL conduz os próprios sockets e usa só a biblioteca nghttp2 para os quadros, em servidor e cliente.
 
 | Lado | Motor | HTTP/2 |
 |---|---|---|
@@ -19,6 +19,8 @@ O RAL não implementa HTTP/2: ele pede à biblioteca por baixo do motor.
 | cliente | `OkHttp` no Android | sim ([Android](android)) |
 | cliente | Indy, mORMot2, fpHTTP | não |
 | servidor | mORMot2 com `Mode := smHttpSys` (Windows) | sim |
+| cliente | NgHttp2 `2.0 🚧` (`EngineType := 'NgHttp2'`) | sim, sempre ([Motor NgHttp2](motor-nghttp2)) |
+| servidor | `TRALNgHttp2Server` `2.0 🚧` | sim, só HTTP/2 ([Motor NgHttp2](motor-nghttp2)) |
 | servidor | mORMot2 `smThreads`/`smAsync`, Indy, fpHTTP, Sagui, CGI, UniGUI | não |
 
 ## Cliente
@@ -102,3 +104,5 @@ Manual completo (inglês): `src/engine/HTTP2.md` no repositório.
 ## Veja também
 - [O cliente](cliente)
 - [HTTPS](https)
+- [Motor NgHttp2](motor-nghttp2) `2.0 🚧`: HTTP/2 nos sockets do RAL.
+- [gRPC](grpc) `2.0 🚧`
