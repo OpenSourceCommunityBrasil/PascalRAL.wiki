@@ -24,6 +24,10 @@
   - [Recursos REST sobre tabelas (data API)](dbware-recursos) 🚧
 - [Servir site e arquivos](web-module)
   - [Templates (Mustache)](templates) 🚧
+  - [Páginas e HTMX](paginas) 🚧
+  - [Sessões](sessoes) 🚧
+  - [Proteção CSRF](csrf) 🚧
+  - [Antivírus em uploads](uploads-antivirus) 🚧
 - [JSON-RPC 2.0](jsonrpc) 🚧
 - [Servidor MCP (IA)](mcp) 🚧
 - [WebSocket](websocket) 🚧

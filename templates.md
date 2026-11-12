@@ -139,6 +139,34 @@ Para montar HTML por código, a unit `RALHtml` oferece: `RALHtmlEscape` (texto e
 tags), `RALHtmlAttrEscape` (valor de atributo), `RALJsEscape` (dentro de string
 JavaScript) e `RALUrlEscape` (segmento de URL ou query).
 
+## HTML de terceiros: o sanitizador
+
+`TRALHtmlSanitizer` (unit `RALHtml`) reduz um HTML qualquer (comentário de usuário, texto de editor) ao que a política permite; a saída é bem formada, com texto e valores escapados.
+
+```pascal
+Limpo := RALSanitizeHtml(Entrada);            // política padrão
+
+San := TRALHtmlSanitizer.Create;
+San.AllowedTags.Add('figure');
+San.AllowedAttributes.Add('img.title');
+Limpo := San.Sanitize(Entrada);
+```
+
+| propriedade | |
+|---|---|
+| `AllowedTags` | tags mantidas (padrão: texto, listas, tabelas, `a`, `img`...) |
+| `AllowedAttributes` | `attr` (qualquer tag permitida) ou `tag.attr`; `on*` nunca passa; sem `style` nem `class` por padrão |
+| `AllowedSchemes` | esquemas de URL aceitos, sem os dois-pontos; URL relativa sempre passa |
+| `DropContentTags` | tags removidas **com** o conteúdo (`script`, `style`, `iframe`...) |
+
+Use o resultado com `{{{ }}}`. Não altere as listas enquanto outras threads sanitizam.
+
+## User-Agent
+
+`RALParseUserAgent(texto)` e `RALUserAgentOf(ARequest)` (unit `RALUserAgent`) devolvem um `TRALUserAgentInfo`: `Browser`, `BrowserVersion`, `OS`, `OSVersion`, `Device` (`rdkDesktop`, `rdkMobile`, `rdkTablet`, `rdkBot`, `rdkUnknown`), `IsBot`, `IsMobile`. Campos que o texto não diz ficam vazios.
+
+Limites: é a leitura de um texto que o cliente escolhe, então serve para estatística e ajuste de página, não para segurança; o iPad em modo desktop se apresenta como macOS e é lido assim.
+
 ## O que não tem
 
 Funções lambda (`{{#fn}}`) não são executadas; calcule o valor antes e entregue
@@ -161,6 +189,7 @@ com `Streamed` a página também sai sem ser montada inteira.
 
 ## Veja também
 
+- [Páginas e HTMX](paginas)
 - [Servir site e arquivos](web-module)
 - [Rotas](rotas)
 - [Criar um módulo](criar-modulo)

@@ -63,6 +63,8 @@ end;
 `RALWebModule1.Session[ARequest]` só procura (devolve `nil` se não houver). O cookie
 da sessão vai `HttpOnly`, `SameSite=Lax` e `Secure` sob HTTPS.
 
+Na 2.0 🚧 a sessão também pode ficar num armazém compartilhado ou no cookie: ver [Sessões](sessoes).
+
 ## Erros comuns
 
 | O que acontece | Causa | O que fazer |
@@ -76,3 +78,4 @@ da sessão vai `HttpOnly`, `SameSite=Lax` e `Secure` sob HTTPS.
 - [Segurança para produção](seguranca)
 - [Ler o pedido e responder](pedido-resposta)
 - [Templates (Mustache)](templates) 🚧
+- [Páginas e HTMX](paginas) 🚧 · [Sessões](sessoes) 🚧 · [Proteção CSRF](csrf) 🚧 · [Antivírus em uploads](uploads-antivirus) 🚧
