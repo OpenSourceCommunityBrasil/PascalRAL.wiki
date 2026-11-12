@@ -101,5 +101,6 @@ para lá também (5xx como erro, 4xx como aviso).
 
 - [Configuração externa](configuracao)
 - [Agendador](agendador)
+- [Fila de jobs](fila-de-jobs)
 - [Colocar no ar](producao)
 - Exemplo: `ServiceExample` no repositório de exemplos (Delphi e Lazarus)

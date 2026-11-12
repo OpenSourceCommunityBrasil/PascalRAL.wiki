@@ -47,6 +47,7 @@
   - [Serviço e daemon](servico) 🚧
   - [Configuração externa](configuracao) 🚧
   - [Agendador](agendador) 🚧
+  - [Fila de jobs](fila-de-jobs) 🚧
   - [FastCGI](fastcgi) 🚧
   - [IIS e Apache](iis-apache) 🚧
 - [Desempenho](desempenho)

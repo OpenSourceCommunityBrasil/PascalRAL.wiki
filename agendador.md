@@ -66,3 +66,4 @@ pronto".
 
 - [Serviço e daemon](servico)
 - [Log, erros, limites, saúde](operacao)
+- [Fila de jobs](fila-de-jobs): trabalho que precisa sobreviver a um reinício e ser tentado de novo
