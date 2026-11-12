@@ -43,6 +43,10 @@ Sozinho, desde a `1.2`: `ETag` e `Last-Modified` (o navegador recebe **304** e n
 baixa de novo), pedaços de arquivo (`Range`, para vídeo e downloads retomáveis),
 `HEAD`, e o arquivo é lido do disco aos poucos em vez de inteiro na memória.
 
+O arquivo é lido conforme sai, com memória constante em qualquer motor. No motor **Sagui**
+`2.0 🚧` ele vai direto do disco para o socket (`sendfile` do sistema, sem TLS): num arquivo
+de 2 GB no Linux o servidor gastou 0,11 s de CPU, contra 4,25 s lendo em pedaços.
+
 ## Sessões
 
 Para guardar algo por visitante (carrinho, usuário logado numa página):
