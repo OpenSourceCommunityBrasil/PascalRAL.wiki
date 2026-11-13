@@ -15,6 +15,7 @@
 - [Resposta em fluxo](resposta-em-fluxo) 🚧
 - [Plugins](plugins) 🚧
   - [Log, erros, limites, saúde](operacao) 🚧
+- [Serviços (contêiner de dependências)](servicos) 🚧
 - [Autenticação](autenticacao)
   - [Papéis e políticas](autorizacao) 🚧
   - [OpenID Connect (Google, Microsoft, Keycloak)](oidc) 🚧
@@ -77,6 +78,11 @@
 **Chatbot** 🚧
 - [O robô e os canais](chatbot) 🚧
 - [Telegram](chatbot-telegram) 🚧
+- [Gateways REST (WhatsApp não oficial)](chatbot-gateway) 🚧
+- [Discord](chatbot-discord) 🚧
+- [Slack](chatbot-slack) 🚧
+- [Microsoft Teams](chatbot-teams) 🚧
+- [Conversa em etapas](chatbot-fluxo) 🚧
 
 **Cliente**
 - [O cliente](cliente)
