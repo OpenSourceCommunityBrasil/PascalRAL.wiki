@@ -18,6 +18,7 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **Muitas conexões abertas e paradas** (apps que ficam conectados) | mORMot2 | — | `Mode := smAsync` (`1.2`: conexão parada custa só o socket, não uma thread) e `MaxConnections` |
 | **Windows Server com HTTP/2** e certificado do Windows | mORMot2 | netHTTP com `HTTPVersion := rhv2` | `Mode := smHttpSys` (`1.2`, [HTTP/2](http2)) |
 | **Rotas demoradas** (consultas longas, chamadas a outros serviços) | mORMot2 `smThreads`, Indy, ou Sagui com `ThreadPerConnection` (`2.0 🚧`) | — | DBWare com [pool de conexões](dbware) |
+| **Servidor assíncrono no Delphi 11+**, sem depender do mORMot2 | XSocket `2.0 🚧` ([Motor XSocket](motor-xsocket)) | XSocket ou Indy | `PoolCount`; HTTPS com PEM sem senha de chave |
 | **Lazarus no Linux** | mORMot2 ou fpHTTP (fpHTTP não precisa de nada além do FPC) | fpHTTP ou mORMot2 | `cthreads` primeiro no `uses` |
 | **Hospedagem que só aceita CGI** | CGI | — | assistente, opção CGI |
 | **Atrás do nginx/Apache sem abrir porta HTTP**, processo que fica vivo | FastCGI `2.0 🚧` | — | [FastCGI](fastcgi) |
@@ -25,8 +26,7 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **Testes de integração** sem porta | InProc `2.0 🚧` | InProc | [Testes em memória](testes-em-memoria) |
 | **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
 | **App Android** consumindo API | — | netHTTP (simples) ou OkHttp `1.2` (HTTP/2, pin) | `ebMultiThread` sempre ([Android](android)) |
-| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | NgHttp2 `2.0 🚧` | sim (só HTTP/2) | sim (só HTTP/2) | sim | sim | sim (OpenSSL 3) | sim ([Motor NgHttp2](motor-nghttp2)) | `nghttp2` (.dll/.so) | ao vivo |
-| MsQuic `1.2` | MsQuic ou Kwik `1.2` | [QUIC](quic) |
+| **Rede ruim / celular trocando de Wi-Fi para 4G**, RAL nos dois lados | MsQuic `1.2` | MsQuic ou Kwik `1.2` | [QUIC](quic) |
 | **Servidor dentro do celular** | MsQuic `1.2` (Android 9+) | — | [Android](android) |
 | **HTTPS sem preparar certificado** | qualquer um com HTTPS próprio | — | [Certificado automático](certificado-automatico) `2.0 🚧` |
 | **Resposta aos pedaços** (progresso, SSE, MCP) | Indy, fpHTTP, Sagui ou mORMot2 `smThreads` | Indy, fpHTTP ou mORMot2 | [Resposta em fluxo](resposta-em-fluxo) `2.0 🚧` |
@@ -45,6 +45,9 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | FastCGI `2.0 🚧` | sim | não | sim | sim | do servidor da frente | do servidor da frente | nginx, Apache ou IIS | ao vivo |
 | WebBroker `2.0 🚧` | sim (ISAPI, Apache) | não | sim | Apache | do IIS/Apache | do IIS/Apache | IIS ou Apache 2.4 | no fim |
 | InProc `2.0 🚧` | sim | sim | sim | sim | — | — | nada (só testes) | no fim |
+| NgHttp2 `2.0 🚧` | sim (só HTTP/2) | sim (só HTTP/2) | sim | sim | sim (OpenSSL 3) | sim ([Motor NgHttp2](motor-nghttp2)) | `nghttp2` (.dll/.so) | ao vivo |
+| XSocket `2.0 🚧` | sim | sim | 11+ | não | sim (OpenSSL 3; o cliente não confere o certificado) | não | Delphi-Cross-Socket (fontes) | ao vivo no servidor |
+| AdvancedHTTP `2.0 🚧` (experimental) | sim | não | não | só FPC 3.3.1+ | sim (OpenSSL; defeitos no Windows) | não | AdvancedHTTPServer (fontes) | ao vivo, menos em TLS no Windows |
 | MsQuic `1.2` | sim | sim | sim | sim | obrigatório | — (QUIC) | `msquic` (.dll/.so) | no fim |
 | OkHttp `1.2` | não | Android | sim | não | sim | sim | 2 jars | no fim |
 | Kwik `1.2` | não | Android 8+ | sim | não | obrigatório | — (QUIC) | 5 jars | no fim |

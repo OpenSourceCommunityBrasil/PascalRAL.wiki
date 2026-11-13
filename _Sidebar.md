@@ -64,6 +64,11 @@
 - [Segurança](mqtt-seguranca) 🚧
 - [Rede ruim](mqtt-confiabilidade) 🚧
 
+**E-mail** 🚧
+- [Mensagens](email) 🚧
+- [Enviar](email-envio) 🚧
+- [Receber](email-servidor) 🚧
+
 **Cliente**
 - [O cliente](cliente)
 - [HTTP/2](http2)
@@ -77,6 +82,8 @@
 - [Recursos](recursos)
 - [QUIC](quic)
 - [Motor NgHttp2 (HTTP/2)](motor-nghttp2) 🚧
+- [Motor XSocket](motor-xsocket) 🚧
+- [Motor AdvancedHTTP (experimental)](motor-advancedhttp) 🚧
 
 **Avançado**
 - [XML](xml) 🚧
