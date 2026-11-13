@@ -29,6 +29,9 @@ Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável ([dependências](guia_depend
 | `TRALIMAPClient` | RAL - Client | ler e organizar uma caixa postal por IMAP ([caixa postal](email-caixa)) |
 | `TRALPOP3Client` | RAL - Client | baixar e apagar mensagens por POP3 ([caixa postal](email-caixa)) |
 | `TRALDNSResolver` | RAL - Client | consultas de DNS (A, AAAA, MX, TXT) com cache ([verificação](email-verificacao#dns)) |
+| `TRALMailStore` | RAL - Server | caixas postais em disco ([servir caixas](email-caixas-servidor)) |
+| `TRALPOP3Server`, `TRALIMAPServer` | RAL - Server | servir as caixas por POP3 e IMAP ([servir caixas](email-caixas-servidor)) |
+| `TRALSMIME` | RAL - Client | assinar, cifrar, conferir e abrir S/MIME ([S/MIME](email-smime)) |
 
 ## A mensagem
 

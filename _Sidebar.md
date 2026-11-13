@@ -70,6 +70,8 @@
 - [Receber](email-servidor) 🚧
 - [Ler a caixa postal](email-caixa) 🚧
 - [Verificar o que chega](email-verificacao) 🚧
+- [Servir caixas postais](email-caixas-servidor) 🚧
+- [S/MIME](email-smime) 🚧
 
 **Cliente**
 - [O cliente](cliente)
