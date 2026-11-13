@@ -32,6 +32,7 @@ Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável ([dependências](guia_depend
 | `TRALMailStore` | RAL - Server | caixas postais em disco ([servir caixas](email-caixas-servidor)) |
 | `TRALPOP3Server`, `TRALIMAPServer` | RAL - Server | servir as caixas por POP3 e IMAP ([servir caixas](email-caixas-servidor)) |
 | `TRALSMIME` | RAL - Client | assinar, cifrar, conferir e abrir S/MIME ([S/MIME](email-smime)) |
+| `TRALOpenPGP` | RAL - Client | assinar, cifrar, conferir e abrir OpenPGP/PGP-MIME ([OpenPGP](email-openpgp)) |
 
 ## A mensagem
 

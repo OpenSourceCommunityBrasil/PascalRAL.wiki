@@ -72,6 +72,7 @@
 - [Verificar o que chega](email-verificacao) 🚧
 - [Servir caixas postais](email-caixas-servidor) 🚧
 - [S/MIME](email-smime) 🚧
+- [OpenPGP](email-openpgp) 🚧
 
 **Cliente**
 - [O cliente](cliente)
