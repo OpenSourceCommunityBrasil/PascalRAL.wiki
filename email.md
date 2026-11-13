@@ -25,6 +25,10 @@ Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável ([dependências](guia_depend
 | `TRALDKIMSigner` | RAL - Client | assinar o que sai com DKIM ([envio](email-envio#dkim)) |
 | `TRALSMTPServer` | RAL - Server | receber e-mail ([servidor](email-servidor)) |
 | `TRALDKIMVerifier` | RAL - Server | conferir a assinatura DKIM do que chega ([servidor](email-servidor#dkim)) |
+| `TRALMailVerifier` | RAL - Server | SPF, DKIM e DMARC do que chega ([verificação](email-verificacao)) |
+| `TRALIMAPClient` | RAL - Client | ler e organizar uma caixa postal por IMAP ([caixa postal](email-caixa)) |
+| `TRALPOP3Client` | RAL - Client | baixar e apagar mensagens por POP3 ([caixa postal](email-caixa)) |
+| `TRALDNSResolver` | RAL - Client | consultas de DNS (A, AAAA, MX, TXT) com cache ([verificação](email-verificacao#dns)) |
 
 ## A mensagem
 
@@ -75,4 +79,6 @@ end;
 
 - [Enviar e-mail](email-envio): `TRALSMTPClient`, fila e DKIM
 - [Receber e-mail](email-servidor): `TRALSMTPServer`
+- [Ler a caixa postal](email-caixa): IMAP e POP3
+- [Verificar o que chega](email-verificacao): SPF, DKIM e DMARC
 - [Fila de jobs](fila-de-jobs): a fila em que a de e-mail se apoia

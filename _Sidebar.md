@@ -68,6 +68,8 @@
 - [Mensagens](email) 🚧
 - [Enviar](email-envio) 🚧
 - [Receber](email-servidor) 🚧
+- [Ler a caixa postal](email-caixa) 🚧
+- [Verificar o que chega](email-verificacao) 🚧
 
 **Cliente**
 - [O cliente](cliente)
