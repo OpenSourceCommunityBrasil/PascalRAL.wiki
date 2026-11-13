@@ -74,6 +74,10 @@
 - [S/MIME](email-smime) 🚧
 - [OpenPGP](email-openpgp) 🚧
 
+**Chatbot** 🚧
+- [O robô e os canais](chatbot) 🚧
+- [Telegram](chatbot-telegram) 🚧
+
 **Cliente**
 - [O cliente](cliente)
 - [HTTP/2](http2)
