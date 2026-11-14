@@ -16,6 +16,7 @@
 - [Plugins](plugins) 🚧
   - [Log, erros, limites, saúde](operacao) 🚧
 - [Serviços (contêiner de dependências)](servicos) 🚧
+- [Barramento de eventos](eventos) 🚧
 - [Autenticação](autenticacao)
   - [Papéis e políticas](autorizacao) 🚧
   - [OpenID Connect (Google, Microsoft, Keycloak)](oidc) 🚧
