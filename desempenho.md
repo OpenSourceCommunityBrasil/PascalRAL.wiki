@@ -19,6 +19,7 @@ ou corpos grandes.
 | **Compressão** | `TRALCompressPlugin` (`2.0 🚧`) / `CompressType` | respostas de texto grandes; imagem e zip não são recomprimidos |
 | **Corpo grande em disco** `2.0 🚧` | `TRALLimitsPlugin.SpoolAbove` (bytes) | uploads de centenas de MB; ver [Corpo sem cópias](corpo-unico) |
 | **Responder sem copiar** `2.0 🚧` | `Answer(status, stream, tipo, True)` ou `AResponse.BodyStream` | arquivos e relatórios gerados na rota |
+| **Afinidade de CPU** `2.0 🚧` | `TRALBalancer.CPUAffinity` | máquina dedicada ao [balanceador](balanceador-dedicado), conexões mantidas: cada thread fica num processador (cerca de 5% a mais de pedidos por segundo) |
 
 ### `TRALConcurrencyPlugin` `2.0 🚧`
 
@@ -32,6 +33,45 @@ RALConcurrencyPlugin1.RetryAfter := 1;        // segundos sugeridos ao cliente n
 ```
 
 O pedido recusado antes (senha, IP, tamanho) nem entra na fila.
+
+### Afinidade de CPU `2.0 🚧`
+
+```pascal
+uses RALBalancer;
+
+RALBalancer1.ThreadCount := 0;      // uma thread por processador
+RALBalancer1.CPUAffinity := True;   // antes de ativar
+```
+
+A thread N fica presa ao processador N. Ajuda quando a máquina roda quase só o
+balanceador. Se ela divide os processadores com outros programas, deixe desligado: uma
+thread presa não troca de processador quando o seu está ocupado. No macOS a opção não
+faz nada (o sistema não prende threads). Quem escreve um servidor próprio sobre o laço de
+sockets do RAL acha a mesma opção em `TRALSocketLoop.CPUAffinity`.
+
+## Onde o tempo vai `2.0 🚧`
+
+O `TRALMetricsPlugin` já mede o tempo total de cada rota
+(`ral_http_request_duration_seconds`). Com `PhaseTimes` ligado, ele separa esse tempo em
+três fases (`ral_http_request_phase_seconds`):
+
+| Fase | O que conta |
+|---|---|
+| `before` | do pedido aceito até o handler começar: plugins, autenticação, os `BeforeExecute` |
+| `handler` | o handler da rota (até ele terminar ou levantar exceção) |
+| `after` | do fim do handler até a resposta pronta: os `AfterExecute`, compressão, cifra |
+
+```pascal
+uses RALObservability;
+
+RALMetricsPlugin1.Server := Servidor;
+RALMetricsPlugin1.PhaseTimes := True;
+```
+
+Uma rota lenta com `before` alto aponta para um plugin ou para a autenticação; com
+`after` alto, para a compressão ou a cifra. Só contam os pedidos em que um handler rodou
+(um 404 ou a resposta de um plugin não têm fases). Ligado, custa duas leituras do relógio
+por pedido; desligado, nada.
 
 ## Servidor no Lazarus (FPC) `2.0 🚧`
 
@@ -80,6 +120,22 @@ só com `SpoolAbove` (`2.0 🚧`), ou compile em 64 bits.
 Antes de mudar, meça: a mesma rota, a mesma máquina, várias rodadas. Ferramentas
 comuns: JMeter, `wrk`, `hey`, `ab`. O projeto mantém uma bateria própria
 (RALOrquestrador) usada nos testes de carga.
+
+Na `2.0 🚧` cada ajuste fino só entrou depois de medido na mesma bancada (Ryzen 5, 12
+threads, Linux, FPC); o que não deu ganho ficou de fora:
+
+| Ajuste | Medida | Ficou? |
+|---|---|---|
+| Afinidade de CPU no balanceador, conexões mantidas | mediana de 131 mil para 141 mil pedidos/s | sim, opcional (`CPUAffinity`) |
+| Afinidade de CPU, uma conexão por pedido | sem diferença | — |
+| `TCP_DEFER_ACCEPT` (Linux) | sem diferença no fpHTTP nem no laço de sockets | não |
+| Buffer de 64 KB do tamanho do corpo | corpo de 1 KB: de 2,8 µs para 0,3 µs por cópia | sim, sempre |
+| Pool de buffers de 64 KB por thread | pouco além do buffer do tamanho certo, e memória presa em cada thread | não |
+
+A mesma bancada achou um defeito no laço de sockets da `2.0 🚧` (balanceador, broker
+MQTT, servidores de e-mail, NgHttp2): uma conexão nova podia esperar 100 ms para ser
+atendida. Corrigido, uma conexão por pedido passou de 5 a 14 mil para cerca de 50 mil
+pedidos por segundo.
 
 ## Veja também
 - [Qual motor escolher?](qual-motor)

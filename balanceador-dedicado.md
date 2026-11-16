@@ -166,6 +166,7 @@ pelo balanceador (pedidos em curso podem usá-lo): libere depois de `Active := F
 | propriedade | padrão | para quê |
 |---|---|---|
 | `ThreadCount` | 0 (um por processador) | threads de `poll` |
+| `CPUAffinity` | False | prende cada thread de `poll` a um processador; numa máquina só do balanceador, com conexões mantidas, deu cerca de 5% a mais de pedidos por segundo ([Desempenho](desempenho)) |
 | `BufferSize` | 16384 | bytes por buffer (um por sentido e conexão) |
 | `MaxHeaderSize` | 16384 | maior cabeçalho de pedido e de resposta |
 | `HeaderTimeout` | 30000 ms | tempo para o cliente mandar o cabeçalho inteiro |

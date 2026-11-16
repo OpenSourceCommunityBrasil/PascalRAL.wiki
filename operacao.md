@@ -126,6 +126,9 @@ end;
   `ral_http_request_duration_seconds` (histograma) e `ral_http_requests_in_flight`. A
   rota é o padrão (`/users/:id`), nunca a URL, para não criar uma série por id.
   `OnCollect` acrescenta as suas.
+- Com `PhaseTimes := True` ele mede também `ral_http_request_phase_seconds`: o tempo
+  antes do handler (`before`), do handler (`handler`) e depois dele (`after`), por
+  método e rota. Mostra onde uma rota lenta perde tempo ([Desempenho](desempenho)).
 - As duas rotas são públicas: não pedem autenticação. Se elas não devem ficar
   expostas, limite por IP com o [`TRALWhiteListPlugin`](plugins) ou num proxy.
 
