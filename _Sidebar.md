@@ -19,6 +19,7 @@
 - [Serviços (contêiner de dependências)](servicos) 🚧
 - [Barramento de eventos](eventos) 🚧
 - [Tarefas em segundo plano](tarefas) 🚧
+- [Recursos com estado](recursos-com-estado) 🚧
 - [Autenticação](autenticacao)
   - [Papéis e políticas](autorizacao) 🚧
   - [OpenID Connect (Google, Microsoft, Keycloak)](oidc) 🚧
