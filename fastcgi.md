@@ -61,6 +61,7 @@ Só TCP por enquanto (o socket Unix fica para depois). Um pedido por vez em cada
 
 ## Veja também
 
+- [SCGI e uwsgi](scgi-uwsgi): os mesmos pedidos por protocolos mais simples
 - [IIS e Apache (ISAPI, módulo)](iis-apache)
 - [Atrás de um proxy](atras-de-proxy)
 - Exemplo: `FastCGIExample` (Delphi e Lazarus)

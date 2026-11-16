@@ -57,6 +57,7 @@
   - [Agendador](agendador) 🚧
   - [Fila de jobs](fila-de-jobs) 🚧
   - [FastCGI](fastcgi) 🚧
+  - [SCGI e uwsgi](scgi-uwsgi) 🚧
   - [IIS e Apache](iis-apache) 🚧
 - [Desempenho](desempenho)
 - [Testes em memória](testes-em-memoria) 🚧

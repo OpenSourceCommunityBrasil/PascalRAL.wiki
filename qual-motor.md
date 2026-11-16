@@ -21,7 +21,7 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | **Servidor assíncrono no Delphi 11+**, sem depender do mORMot2 | XSocket `2.0 🚧` ([Motor XSocket](motor-xsocket)) | XSocket ou Indy | `PoolCount`; HTTPS com PEM sem senha de chave |
 | **Lazarus no Linux** | mORMot2 ou fpHTTP (fpHTTP não precisa de nada além do FPC) | fpHTTP ou mORMot2 | `cthreads` primeiro no `uses` |
 | **Hospedagem que só aceita CGI** | CGI | — | assistente, opção CGI |
-| **Atrás do nginx/Apache sem abrir porta HTTP**, processo que fica vivo | FastCGI `2.0 🚧` | — | [FastCGI](fastcgi) |
+| **Atrás do nginx/Apache sem abrir porta HTTP**, processo que fica vivo | FastCGI `2.0 🚧` (ou SCGI, uwsgi) | — | [FastCGI](fastcgi), [SCGI e uwsgi](scgi-uwsgi) |
 | **Dentro do IIS ou do Apache** (DLL/módulo) | WebBroker `2.0 🚧` | — | [IIS e Apache](iis-apache) |
 | **Testes de integração** sem porta | InProc `2.0 🚧` | InProc | [Testes em memória](testes-em-memoria) |
 | **Sistema UniGUI** | UniGUI | — | o servidor é o do UniGUI |
@@ -43,6 +43,7 @@ todos. Escolha pelo cenário abaixo e troque depois, se precisar, mudando duas l
 | CGI | sim | não | sim | sim | do servidor da frente | não | IIS, Apache ou nginx | Lazarus |
 | UniGUI | sim | não | sim | não | do UniGUI | não | UniGUI | no fim |
 | FastCGI `2.0 🚧` | sim | não | sim | sim | do servidor da frente | do servidor da frente | nginx, Apache ou IIS | ao vivo |
+| SCGI, uwsgi `2.0 🚧` | sim | não | sim | sim | do servidor da frente | do servidor da frente | nginx ou Apache | ao vivo |
 | WebBroker `2.0 🚧` | sim (ISAPI, Apache) | não | sim | Apache | do IIS/Apache | do IIS/Apache | IIS ou Apache 2.4 | no fim |
 | InProc `2.0 🚧` | sim | sim | sim | sim | — | — | nada (só testes) | no fim |
 | NgHttp2 `2.0 🚧` | sim (só HTTP/2) | sim (só HTTP/2) | sim | sim | sim (OpenSSL 3) | sim ([Motor NgHttp2](motor-nghttp2)) | `nghttp2` (.dll/.so) | ao vivo |
