@@ -16,6 +16,7 @@
 - [Plugins](plugins) 🚧
   - [Log, erros, limites, saúde](operacao) 🚧
   - [Feature flags](feature-flags) 🚧
+  - [HAL, JSON:API e HTML](hipermidia) 🚧
 - [Serviços (contêiner de dependências)](servicos) 🚧
 - [Barramento de eventos](eventos) 🚧
 - [Tarefas em segundo plano](tarefas) 🚧
