@@ -97,6 +97,7 @@
 - [HTTP/2](http2)
 - [HTTPS no cliente](https-cliente-ral)
 - [Cliente SOAP](cliente-soap) 🚧
+- [LiveBindings (Delphi)](livebindings) 🚧
 - [Android](android)
 
 **Motores**
