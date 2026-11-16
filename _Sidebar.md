@@ -40,6 +40,7 @@
   - [gRPC](grpc) 🚧
 - [WebSocket](websocket) 🚧
 - [Hubs (WebSocket)](hubs) 🚧
+- [SignalR](signalr) 🚧
 - [Swagger e Postman](swagger)
 - [Servidor SOAP](modulo-soap) 🚧
 - [WS-Security](ws-security) 🚧
