@@ -15,6 +15,7 @@
 - [Resposta em fluxo](resposta-em-fluxo) 🚧
 - [Plugins](plugins) 🚧
   - [Log, erros, limites, saúde](operacao) 🚧
+  - [Feature flags](feature-flags) 🚧
 - [Serviços (contêiner de dependências)](servicos) 🚧
 - [Barramento de eventos](eventos) 🚧
 - [Autenticação](autenticacao)
