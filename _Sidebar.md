@@ -35,6 +35,7 @@
   - [Proteção CSRF](csrf) 🚧
   - [Antivírus em uploads](uploads-antivirus) 🚧
 - [JSON-RPC 2.0](jsonrpc) 🚧
+- [GraphQL](graphql) 🚧
 - [Servidor MCP (IA)](mcp) 🚧
 - [Protocol Buffers](protobuf) 🚧
   - [gRPC](grpc) 🚧
