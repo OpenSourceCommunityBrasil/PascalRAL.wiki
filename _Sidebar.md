@@ -76,6 +76,7 @@
 **E-mail** 🚧
 - [Mensagens](email) 🚧
 - [Enviar](email-envio) 🚧
+- [Enviar por REST e ação](email-rest) 🚧
 - [Receber](email-servidor) 🚧
 - [Ler a caixa postal](email-caixa) 🚧
 - [Verificar o que chega](email-verificacao) 🚧

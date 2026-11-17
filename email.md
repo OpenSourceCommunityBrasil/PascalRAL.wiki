@@ -22,6 +22,8 @@ Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável ([dependências](guia_depend
 | `TRALMailMessage` | (classe) | a mensagem: remetente, destinatários, assunto, texto, HTML, anexos |
 | `TRALSMTPClient` | RAL - Client | enviar por SMTP ([envio](email-envio)) |
 | `TRALMailQueue` | RAL - Client | enviar em segundo plano, com novas tentativas ([envio](email-envio#fila)) |
+| `TRALMailRestModule` | RAL - Modules | mandar e-mail por uma rota REST (`POST /mail/send`) ([REST e ação](email-rest)) |
+| `TRALSendMail` | ação (categoria RAL) | enviar uma mensagem de um botão ou de um handler ([REST e ação](email-rest#a-ação-tralsendmail)) |
 | `TRALDKIMSigner` | RAL - Client | assinar o que sai com DKIM ([envio](email-envio#dkim)) |
 | `TRALSMTPServer` | RAL - Server | receber e-mail ([servidor](email-servidor)) |
 | `TRALDKIMVerifier` | RAL - Server | conferir a assinatura DKIM do que chega ([servidor](email-servidor#dkim)) |
@@ -82,6 +84,7 @@ end;
 ## Veja também
 
 - [Enviar e-mail](email-envio): `TRALSMTPClient`, fila e DKIM
+- [Enviar por REST e por ação](email-rest): a rota `/mail/send` e `TRALSendMail`
 - [Receber e-mail](email-servidor): `TRALSMTPServer`
 - [Ler a caixa postal](email-caixa): IMAP e POP3
 - [Verificar o que chega](email-verificacao): SPF, DKIM e DMARC

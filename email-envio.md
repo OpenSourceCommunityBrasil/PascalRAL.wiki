@@ -143,6 +143,7 @@ Uma chave RSA nova: `openssl genrsa -out dkim.pem 2048`.
 
 ## Veja também
 
+- [Enviar por REST e por ação](email-rest): uma rota `/mail/send` e a ação `TRALSendMail`
 - [E-mail](email): a mensagem
 - [Receber e-mail](email-servidor)
 - [Fila de jobs](fila-de-jobs)
