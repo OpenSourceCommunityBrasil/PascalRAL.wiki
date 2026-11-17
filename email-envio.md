@@ -49,7 +49,7 @@ com o código (`Code`, 550 por exemplo) e o código estendido (`Enhanced`, `5.1.
 | `msNone` | 25 | sem TLS; só em rede interna |
 
 `Port` 0 usa a porta padrão do modo. O certificado do servidor é conferido como no
-[cliente REST](https-cliente-ral): `SSL.CAFile`, `SSL.ServerName`, `SSL.Verify`.
+[cliente HTTP](https-cliente-ral): `SSL.CAFile`, `SSL.ServerName`, `SSL.Verify`.
 
 ### Login
 

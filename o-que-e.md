@@ -3,9 +3,14 @@
 
 > Nível: iniciante · não precisa saber Pascal
 
-**Em uma frase:** um conjunto de componentes para Delphi e Lazarus que faz um
-programa **responder pedidos pela rede** (servidor) ou **fazer pedidos a outro
-programa** (cliente), no formato que a web usa: HTTP e REST.
+**Em uma frase:** a **Pascal Rapid API Library** (até a 1.2: Pascal REST API Lite) é um
+conjunto de componentes para Delphi e Lazarus que faz um programa **responder pedidos
+pela rede** (servidor) ou **fazer pedidos a outro programa** (cliente). É uma
+biblioteca de APIs: o caso mais comum é HTTP com REST, mas não o único.
+Na 2.0 o RAL também fala [WebSocket](websocket) e [SignalR](signalr), [gRPC](grpc),
+[GraphQL](graphql), [SOAP](modulo-soap), [JSON-RPC](jsonrpc) e [MCP](mcp), [MQTT](mqtt),
+[e-mail](email) (SMTP, IMAP, POP3), [chatbots](chatbot) e
+[proxy reverso e balanceador](balanceador).
 
 ## Para que serve
 
@@ -51,7 +56,8 @@ faz os dois lados.
 | **Rota** | o endereço que o servidor atende, como `/clientes`, ligado ao código que responde |
 | **Status** | o número da resposta: 200 ok, 401 sem login, 403 proibido, 404 não existe, 500 erro no servidor |
 | **JSON** | o formato de texto mais usado para trocar dados: `{"nome": "Ana", "idade": 30}` |
-| **REST / API** | um jeito organizado de expor dados por rotas HTTP; "API" é o conjunto dessas rotas |
+| **API** | o contrato que um programa oferece a outros: o que se pode pedir e o que volta. Vale para qualquer protocolo (HTTP, WebSocket, gRPC, SOAP, MQTT...) |
+| **REST** | um estilo de API sobre HTTP: recursos com endereço (`/clientes/7`) e os métodos como verbos. É o caso mais comum, mas é um estilo entre vários |
 | **Motor** (*engine*) | a biblioteca que de fato conversa com a rede (Indy, mORMot2, Sagui, fpHTTP, NetHTTP...). O seu código não muda quando você troca de motor |
 | **Módulo** | um componente que traz um grupo de rotas pronto: banco de dados (`TRALDBModule`), site (`TRALWebModule`), documentação (`TRALSwaggerModule`) |
 | **Plugin** | 🚧 2.0: um componente que adiciona um recurso ao servidor (compressão, CORS, login...), ver [Plugins](plugins) |

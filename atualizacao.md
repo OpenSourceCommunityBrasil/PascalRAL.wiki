@@ -3,6 +3,8 @@
 
 **Em uma frase:** o que muda no seu código ao trocar de versão do RAL, e o que fazer.
 
+Na 2.0 o projeto passou a se chamar **Pascal Rapid API Library**; o nome novo não muda nada no seu código.
+
 ## Como atualizar
 
 1. Feche o Delphi/Lazarus.

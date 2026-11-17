@@ -1,7 +1,10 @@
 # Recursos
 [Home](home) \> Recursos
 
-O que o RAL faz, e desde qual versão.
+O que a Pascal Rapid API Library (RAL) faz, e desde qual versão. Até a 1.2 era só HTTP e
+REST; a 2.0 acrescenta [WebSocket](websocket) e [SignalR](signalr), [gRPC](grpc),
+[GraphQL](graphql), [SOAP](modulo-soap), [JSON-RPC](jsonrpc) e [MCP](mcp), [MQTT](mqtt),
+[e-mail](email), [chatbots](chatbot) e [proxy reverso e balanceador](balanceador).
 
 Legenda: ✔ tem · ❔ não testado · 📅 planejado · `2.0 🚧` = em
 desenvolvimento, ainda não lançado e **pode mudar**.

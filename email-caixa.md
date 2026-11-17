@@ -118,7 +118,7 @@ uses RALMailMIME, RALSMTPClient, RALPOP3Client;
 ## Login e segurança
 
 Os dois clientes usam as mesmas propriedades do [envio](email-envio): `Security`
-(`msStartTLS`, `msImplicitTLS`...), `SSL` (as regras de certificado do cliente REST),
+(`msStartTLS`, `msImplicitTLS`...), `SSL` (as regras de certificado do cliente HTTP),
 `UserName`/`Password` ou `AccessToken` (XOAUTH2/OAUTHBEARER, Gmail e Microsoft 365) e
 `AuthMethod` (`maAuto` escolhe o mais forte que o servidor oferece; SCRAM-SHA-256
 quando há). `OnLog` mostra a conversa com a senha mascarada.

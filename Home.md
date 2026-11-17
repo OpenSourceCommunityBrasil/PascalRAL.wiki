@@ -2,9 +2,14 @@ Translate this wiki: <a href="https://github-com.translate.goog/OpenSourceCommun
 
 # PascalRAL
 
-Componentes para Delphi e Lazarus que fazem o seu programa **responder pedidos pela
-rede** (servidor de APIs) ou **chamar outras APIs** (cliente), com o mesmo código
-em vários motores: Indy, mORMot2, Sagui, fpHTTP, NetHTTP e outros.
+**Pascal Rapid API Library** (até a 1.2: Pascal REST API Lite): o framework Pascal mais
+rápido, mais leve e mais completo. Componentes para Delphi e Lazarus que fazem o seu
+programa **responder pedidos pela rede** (servidor de APIs) ou **chamar outras APIs**
+(cliente), com o mesmo código em vários motores: Indy, mORMot2, Sagui, fpHTTP, NetHTTP
+e outros. Na 2.0 vai além do HTTP e do REST: [WebSocket](websocket) e [SignalR](signalr),
+[gRPC](grpc), [GraphQL](graphql), [SOAP](modulo-soap), [JSON-RPC](jsonrpc) e [MCP](mcp),
+[MQTT](mqtt), [e-mail](email) (SMTP, IMAP, POP3), [chatbots](chatbot) e
+[proxy reverso e balanceador](balanceador).
 
 ## Comece por aqui
 

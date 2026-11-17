@@ -6,6 +6,8 @@
 
 > Nível: intermediário
 
+O nome também mudou na 2.0: o projeto agora é **Pascal Rapid API Library**. Não muda nada no código; a sigla RAL e o nome PascalRAL continuam.
+
 **Em uma frase:** a 2.0 reorganizou as pastas e os pacotes do RAL: o núcleo
 ficou menor, cada recurso opcional ganhou um pacote próprio, e alguns pacotes
 mudaram de nome, de uma vez, para não mudar mais.
