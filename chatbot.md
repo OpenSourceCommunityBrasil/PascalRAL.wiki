@@ -7,7 +7,7 @@
 > Nível: intermediário
 
 **Em uma frase:** o módulo de chat do RAL liga a sua aplicação a aplicativos de
-mensagem (Telegram, Discord, Slack, Teams e gateways de WhatsApp) com um robô só: as mensagens de todos os canais
+mensagem (Telegram, Discord, Slack, Teams, WhatsApp oficial, Messenger, Instagram e gateways de WhatsApp) com um robô só: as mensagens de todos os canais
 chegam no mesmo formato, os comandos e as respostas são escritos uma vez, e o que um
 canal não sabe mostrar vira texto.
 
@@ -24,6 +24,8 @@ um servidor RAL acessível pela internet com HTTPS ([HTTPS](https)).
 | `TRALChatWebhookModule` | RAL - Modules | recebe os webhooks dos canais em qualquer servidor RAL |
 | `TRALChatStore` | RAL - Modules | guarda as sessões das conversas num arquivo que sobrevive a queda de energia |
 | `TRALChatTelegram` | RAL - Modules | o canal do Telegram ([Telegram](chatbot-telegram)) |
+| `TRALChatWhatsApp` | RAL - Modules | o canal oficial do WhatsApp, a Cloud API da Meta ([WhatsApp e Meta](chatbot-whatsapp)) |
+| `TRALChatMeta` | RAL - Modules | Messenger e Instagram ([WhatsApp e Meta](chatbot-whatsapp)) |
 | `TRALChatGateway` | RAL - Modules | gateways REST: Evolution API, WPPConnect, Z-API ou outro ([gateways](chatbot-gateway)) |
 | `TRALChatDiscord` | RAL - Modules | o canal do Discord ([Discord](chatbot-discord)) |
 | `TRALChatSlack` | RAL - Modules | o canal do Slack ([Slack](chatbot-slack)) |
@@ -171,5 +173,6 @@ ou da primeira linha de um arquivo (`tsFile`).
 ## Veja também
 
 - [Telegram](chatbot-telegram), [Discord](chatbot-discord), [Slack](chatbot-slack),
-  [Teams](chatbot-teams), [gateways](chatbot-gateway), [conversa em etapas](chatbot-fluxo)
+  [Teams](chatbot-teams), [WhatsApp oficial, Messenger e Instagram](chatbot-whatsapp),
+  [gateways](chatbot-gateway), [conversa em etapas](chatbot-fluxo)
 - [Plugins de segurança](seguranca), [HTTPS](https)

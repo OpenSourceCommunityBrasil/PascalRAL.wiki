@@ -16,7 +16,7 @@ para receber.
 
 > [!WARNING]
 > Os gateways de WhatsApp não oficiais **violam os termos do WhatsApp**: o número
-> pode ser banido, mais ainda com envio em massa. Use um número reserva. Por isso os
+> pode ser banido, mais ainda com envio em massa. Use um número reserva, ou a [API oficial](chatbot-whatsapp). Por isso os
 > limites de envio vêm baixos (1 mensagem por segundo, 1 a cada 3 segundos por
 > conversa); aumente por sua conta e risco em `Rates`.
 
@@ -93,8 +93,8 @@ tipo em `Outgoing`.
 | webhook responde 401 | o gateway não manda o segredo, ou o IP não está na lista | configure o cabeçalho no gateway, ou use `gvIPList` |
 | aviso "sem verificação" no log a cada pedido | `gvNone` | só em teste; em produção, segredo ou lista de IPs |
 | envio dá 401/403 | token ou `Instance` errado | confira a apikey/token da instância |
-| número banido | envio em massa por gateway não oficial | API oficial (WhatsApp Cloud) para volume |
+| número banido | envio em massa por gateway não oficial | API oficial ([WhatsApp Cloud](chatbot-whatsapp)) para volume |
 
 ## Veja também
 
-- [Chatbot](chatbot), [Telegram](chatbot-telegram), [conversa em etapas](chatbot-fluxo)
+- [Chatbot](chatbot), [WhatsApp oficial](chatbot-whatsapp), [Telegram](chatbot-telegram), [conversa em etapas](chatbot-fluxo)

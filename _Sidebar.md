@@ -87,6 +87,7 @@
 **Chatbot** 🚧
 - [O robô e os canais](chatbot) 🚧
 - [Telegram](chatbot-telegram) 🚧
+- [WhatsApp oficial, Messenger e Instagram](chatbot-whatsapp) 🚧
 - [Gateways REST (WhatsApp não oficial)](chatbot-gateway) 🚧
 - [Discord](chatbot-discord) 🚧
 - [Slack](chatbot-slack) 🚧
