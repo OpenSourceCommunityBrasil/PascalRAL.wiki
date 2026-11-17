@@ -48,6 +48,9 @@ ficar útil.
 esquema da classe em `components/schemas`, com as [regras de validação](validacao) como
 restrições (`required`, `maxLength`, `pattern`...), e as respostas 400 e 422.
 
+`2.0 🚧` Os [recursos REST sobre tabelas](dbware-recursos#documentação-no-swagger) também
+aparecem, com o esquema do registro e do corpo lidos do catálogo do banco.
+
 > [!NOTE]
 > A página carrega o Swagger UI de um CDN (unpkg.com), com verificação de
 > integridade: o navegador de quem abre precisa de internet.

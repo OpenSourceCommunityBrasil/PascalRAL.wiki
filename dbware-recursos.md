@@ -70,6 +70,21 @@ Cada item de `Resources`:
 
 Papéis vêm da identidade do pedido; ver [autenticação](autenticacao).
 
+### Ler colunas
+
+Em vez de digitar `Fields` e `KeyFields` à mão, clique com o botão direito no
+`TRALDBCrudModule` e escolha **Ler colunas** (em inglês, *Read columns*). Para cada recurso
+com `TableName` ou `SelectSQL`, o verbo lê as colunas do catálogo do banco do `DBModule` e
+as põe em `Fields` (todas: apague depois as que não quiser servir) e, se `KeyFields` está
+vazio, preenche com a chave primária. A IDE mostra quantas colunas leu em cada recurso, ou
+o erro. Em código:
+
+```pascal
+N := Crud.ReadColumns(Res); // devolve a quantidade de colunas
+```
+
+`ReadColumns` levanta erro sem `DBModule` ou quando a tabela não existe.
+
 ## Rotas e códigos
 
 | pedido | faz | resposta |
@@ -149,6 +164,27 @@ Valor com vírgula ou parêntese vai entre aspas simples: `eq(nome,'a,b')`.
 `filter-syntax` (`simple` ou `rql`) ou o cabeçalho `X-RAL-Filter-Syntax`; o parâmetro
 vence o cabeçalho.
 
+## Documentação no Swagger
+
+Com um `TRALSwaggerModule` no mesmo servidor ([Swagger e Postman](swagger)), cada recurso
+aparece com o JSON Schema tirado do catálogo do banco:
+
+| pedido | esquema |
+|---|---|
+| `GET /rota` | array de registros |
+| `GET /rota/chave` | o registro |
+| `POST` | corpo com as colunas graváveis e `required` nas colunas `NOT NULL` sem valor padrão; resposta 201 |
+| `PUT` | o mesmo corpo, com `required`; resposta 200 |
+| `PATCH` | o mesmo corpo, sem `required` |
+| `DELETE` | resposta 204 |
+
+Ficam fora do corpo as colunas de autoincremento, `ReadOnlyFields`, `VersionField`,
+`TenantField` e as ocultas. Os tipos seguem o banco (OpenAPI 3.1): `integer` (`int64` para
+`bigint`), `number`, `boolean` e `string`; datas são `string` com `format: date-time`, blobs
+são `string` com `format: byte` (base64) e `varchar` leva `maxLength`. Coluna que aceita
+nulo vira `["tipo","null"]`; chave nunca é nula. Se a conexão falha na hora de gerar a
+documentação, ela sai sem os esquemas, nunca com erro.
+
 ## Concorrência otimista
 
 Com `VersionField` (uma coluna inteira, por exemplo `versao integer default 1`):
@@ -187,7 +223,8 @@ JSON.
 
 O catálogo (`RALDBTableInfo`) lê do banco as colunas, tipos, chave primária, se aceitam
 nulo, valor padrão e o que o próprio banco preenche (identidade, sequência, `auto_increment`,
-`rowid`). Cada banco tem seu dialeto para aspas, paginação e `LIKE` sem maiúsculas:
+`rowid`). No SQLite o tamanho e a escala vêm do tipo declarado (`varchar(60)`,
+`numeric(10,2)`). Cada banco tem seu dialeto para aspas, paginação e `LIKE` sem maiúsculas:
 
 | banco | paginação | detalhe |
 |---|---|---|
@@ -216,3 +253,4 @@ PostgreSQL e MySQL/MariaDB têm o dialeto escrito, mas ainda **sem teste contra 
 - [Banco de dados (DBWare)](dbware) e [Stored procedures](stored-procedures)
 - [Autenticação](autenticacao), para os papéis
 - [Swagger e Postman](swagger)
+- O exemplo `DataAPIExample` (PascalRAL-Samples) usa estes recursos e agora tem Swagger.

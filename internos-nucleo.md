@@ -178,6 +178,12 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
   dentro do casamento (`MatchRoute`), para que outra rota do mesmo caminho possa
   responder. O texto `<...>` da rota é lido só no `SetRoute`; o caminho completo
   (`GetFullRoute`) sai limpo (`:id`), que é o que o Swagger lê.
+- **A rota descreve a si mesma**: o Swagger pergunta `TRALBaseRoute.OpenAPISchemas(AMethod,
+  out ARequestSchema, AResponseSchema, out AStatus): boolean`. O padrão é `False` (rota
+  sem esquema); a classe de rota de um módulo que sabe o formato do corpo e da resposta
+  sobrescreve e devolve os JSON Schemas (OpenAPI 3.1; texto vazio = não descrito) e o
+  status de sucesso. O `TRALDBCrudRoute` faz assim, com o catálogo; se a conexão falha,
+  responde `False` e a documentação sai sem esquema.
 - **Eventos de grupo e de rota** rodam dentro do `ProcessRequest` do módulo, depois do
   `BeforeExecute` dele. O `BeforeExecute` do módulo não interrompe a rota (nunca
   interrompeu); os eventos novos interrompem com status 400 ou mais.
