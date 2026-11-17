@@ -97,6 +97,33 @@ ralcli limpar [--manter=2,3]
 Código de saída: 0 deu certo; 1 algo falhou; 2 uso errado; 3 nada mudou numa IDE porque o
 conjunto mínimo não compilou.
 
+## Criar um projeto (`ralcli novo`) 🚧
+
+```
+ralcli novo servidor Loja --plugins=cors,compress,log,health,metrics --crud --porta=8000
+ralcli novo cliente Consulta --porta=8000
+```
+
+Gera um projeto RAL 2.0 pronto para compilar, com os componentes num data module
+(`uDados.pas` + `.dfm`/`.lfm`): você ajusta o motor, os plugins e as rotas pelo Object
+Inspector, não pelo código.
+
+| opção | o que faz |
+|---|---|
+| `servidor` / `cliente` | o tipo (também `server` / `client`; `new` é sinônimo de `novo`) |
+| `--ide=delphi,lazarus` | as IDEs (padrão: as duas, cada uma na sua subpasta) |
+| `--motor=` | servidor: Delphi `indy` (padrão), `synopse`, `sagui`; Lazarus `fphttp` (padrão), `indy`, `synopse`, `sagui`. Cliente: Delphi `nethttp` (padrão), `indy`, `synopse`; Lazarus `fphttp` (padrão), `indy`, `synopse` |
+| `--plugins=` | `cors`, `compress`, `log`, `health`, `metrics` |
+| `--crud` | um recurso REST `/itens` sobre SQLite (`dados.sqlite`), com a tabela criada na primeira vez |
+| `--porta=` | a porta do servidor, ou a que o cliente chama (padrão 8000) |
+| `--pasta=` | onde criar a pasta do projeto (padrão: a atual) |
+| `--forcar` | escreve numa pasta que já tem arquivos |
+
+O servidor responde `/ping`; com os plugins, `/health/ready` e `/metrics`. O cliente chama
+`/ping` (ou a rota que receber como parâmetro). No Delphi o projeto precisa do RAL no
+library path (o instalador cuida disso); no Lazarus, dos pacotes do RAL instalados. Os
+modelos vêm dentro do `ralcli`; uma pasta `modelos` ao lado dele os substitui.
+
 ## Erros comuns
 
 | mensagem | causa | o que fazer |
