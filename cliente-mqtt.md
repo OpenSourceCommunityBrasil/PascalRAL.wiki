@@ -30,10 +30,12 @@ OpenSSL ao lado do executável.
 6. `Active := True` conecta ao abrir o formulário. Ou use as ações `TRALMQTTConnect` e
    `TRALMQTTDisconnect`.
 
-Quer as mensagens num grid? Instale o `RALModuleMQTTDBPackage`, coloque um
-`TRALMQTTDataSetLink` (paleta **RAL - DAO**), ligue `Client`, `DataSet` (um memtable
-com campos `Topic`, `Payload`, `QoS`, `Retain`, `Received`, os que quiser) e, se
-quiser só um filtro, `Subscription`. `MaxRows` (1000) limita as linhas.
+Quer as mensagens num grid? Instale o `RALModuleMQTTDBPackage` e o `RALModuleMQTTDBDsgn`,
+coloque um `TRALMQTTDataSetLink` (paleta **RAL - DAO**), ligue `Client`, `DataSet` (um
+memtable com campos `Topic`, `Payload`, `QoS`, `Retain`, `Received`, os que quiser) e, se
+quiser só um filtro, `Subscription`: o Object Inspector lista os filtros das
+`Subscriptions` do cliente, e aceita qualquer outro digitado. `MaxRows` (1000) limita as
+linhas.
 
 ## Por código
 

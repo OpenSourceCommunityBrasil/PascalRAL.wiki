@@ -117,7 +117,7 @@ está em [Migrar para a 2.0](migrar-para-2.0).
 | 15 | `RALModuleSOAPPackage` + `RALModuleSOAPDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | para SOAP ([servidor](modulo-soap), [cliente](cliente-soap)) |
 | 16 | `RALNetPackage` | `Net` | **Build** | os sockets próprios do RAL: exigido pelo MQTT e pelo [balanceador](balanceador) |
 | 17 | `RALModuleMQTTPackage` + `RALModuleMQTTDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | para [MQTT](mqtt) (exige `RALNetPackage` e `RALPluginAuthPackage`) |
-| 18 | `RALModuleMQTTDBPackage` | `Modules` | **Build** e **Install** | o `TRALMQTTDataSetLink` (mensagens num dataset; exige `RALDBPackage`) |
+| 18 | `RALModuleMQTTDBPackage` + `RALModuleMQTTDBDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | o `TRALMQTTDataSetLink` (mensagens num dataset; exige `RALDBPackage`) |
 
 O grupo `PascalRALComponents.groupproj` já está nessa ordem. Não há pacote de CGI no
 Delphi: o Delphi não deixa as units do Web Broker entrarem num pacote, então um
