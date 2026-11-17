@@ -128,6 +128,12 @@ com `Fallback = cfDegrade` (o padrão) o robô transforma os botões numa lista 
 e a resposta "2" volta como se a pessoa tivesse clicado no segundo botão. Com `cfRaise`
 o envio falha com `ERALChatError`.
 
+O mesmo vale para o tamanho: botões além de `Capabilities.MaxButtons` e uma lista com mais
+itens que `Capabilities.MaxListItems` também viram texto numerado, e "4" volta como o
+quarto item. Cada canal traz o limite da plataforma: WhatsApp 10 linhas, Messenger e
+Instagram 13 respostas rápidas, Discord 25 opções, Slack e Telegram 100. Uma enquete
+(`ckPoll`) não entra nessa conta: as opções dela não viram números.
+
 ## Sessões
 
 O robô guarda um estado por conversa (o passo de um cadastro, o carrinho):
@@ -169,6 +175,7 @@ ou da primeira linha de um arquivo (`tsFile`).
 | "access violation" ao mexer num controle da tela no evento | o evento roda numa thread do módulo | use `TThread.Queue` |
 | mensagem respondida duas vezes | duas instâncias do programa recebendo o mesmo canal | uma instância por canal, ou webhook em uma só |
 | botões chegam como lista numerada | o canal não tem botões | é o `Fallback`; use `Supports` para escolher outro texto |
+| uma lista chega como texto numerado | passou de `Capabilities.MaxListItems` do canal | divida em mensagens menores, ou aceite o texto (a resposta em número funciona igual) |
 
 ## Veja também
 

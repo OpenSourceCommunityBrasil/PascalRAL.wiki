@@ -166,6 +166,7 @@ Messenger e Instagram são iguais, trocando o canal:
 |---|---|---|
 | texto | até 4096 caracteres | até 2000 (Messenger) ou 1000 (Instagram) |
 | botões | até 3 como botões de resposta; 4 a 10 viram lista; mais que 10 viram texto numerado | respostas rápidas (*quick replies*), até 13 |
+| lista (`AddListItem`) | até 10 linhas; mais que isso vira texto numerado (botões e lista juntos passando de 10: o envio falha) | até 13 respostas rápidas; mais que isso vira texto numerado (botões e lista juntos também até 13) |
 | mídia | por link ou por envio (`UploadMedia`, id válido por 30 dias) | anexo por endereço, id ou envio |
 | localização, contatos | sim | não |
 | reações | `ReactionMessage` (enviar) e `OnReaction` (receber) | não |
