@@ -61,6 +61,18 @@ Eventos: `OnConnect` (aceitar ou recusar), `OnDisconnect`, `OnPublish` (recusar 
 descartar uma publicação), `OnSubscribe` (baixar o QoS ou recusar), `OnMessage` (só
 olhar o que passa).
 
+## Desempenho
+
+`2.0 🚧` Medido em 17/11/2026 numa máquina de 12 núcleos (Linux, FPC), mensagens de 64 bytes:
+um publicador e um assinante passam de 200 mil mensagens por segundo; uma publicação chega
+a 100 assinantes a 700 mil entregas por segundo; 10 000 clientes conectam e assinam em menos
+de 1 s, com cerca de 16 KB de memória cada.
+
+Esses números são com `Threads := 1`. Hoje o broker faz quase todo o trabalho sob uma trava
+só, então mais threads de E/S **deixam de ajudar**: com o padrão (uma por processador) a
+vazão cai a um terço. Até isso mudar, use `Threads := 1` num broker sem TLS; com TLS, onde o
+aperto de mão pesa no processador, meça os dois.
+
 ## Erros comuns
 
 | sintoma | causa | o que fazer |
@@ -69,6 +81,7 @@ olhar o que passa).
 | `TLSPort` não abre | `SSL.Enabled` desligado ou certificado faltando | **Testar portas** diz qual |
 | a porta não abre | outro programa (um Mosquitto?) já a usa | **Testar portas**; troque `Port` |
 | mensagens somem depois de reiniciar | `SessionStore = mskMemory` | `mskFile` |
+| vazão baixa com muitos núcleos | o padrão de `Threads` (um por processador) disputa a trava do broker | `Threads := 1` (veja [Desempenho](#desempenho)) |
 | um cliente derruba o outro | os dois usam o mesmo `ClientID` | o MQTT só deixa um por identificador: dê um a cada um |
 
 ## Veja também
