@@ -63,15 +63,25 @@ olhar o que passa).
 
 ## Desempenho
 
-`2.0 🚧` Medido em 17/11/2026 numa máquina de 12 núcleos (Linux, FPC), mensagens de 64 bytes:
-um publicador e um assinante passam de 200 mil mensagens por segundo; uma publicação chega
-a 100 assinantes a 700 mil entregas por segundo; 10 000 clientes conectam e assinam em menos
-de 1 s, com cerca de 16 KB de memória cada.
+`2.0 🚧` Medido em 17/11/2026 numa máquina de 12 núcleos (Linux, FPC), mensagens de 64 bytes,
+com o padrão de `Threads` (uma por processador) e os clientes no mesmo computador:
 
-Esses números são com `Threads := 1`. Hoje o broker faz quase todo o trabalho sob uma trava
-só, então mais threads de E/S **deixam de ajudar**: com o padrão (uma por processador) a
-vazão cai a um terço. Até isso mudar, use `Threads := 1` num broker sem TLS; com TLS, onde o
-aperto de mão pesa no processador, meça os dois.
+| cenário | vazão |
+|---|---|
+| um publicador, um assinante, QoS 0 | 210 mil mensagens/s |
+| um publicador, um assinante, QoS 1 | 69 mil mensagens/s |
+| uma publicação para 100 assinantes | 2 milhões de entregas/s |
+| 100 pares publicador/assinante | 140 mil mensagens/s |
+| 10 000 clientes conectam e assinam | menos de 1 s, cerca de 16 KB de memória cada |
+
+Cada mensagem é codificada uma vez e escrita direto na saída de cada assinante, e uma thread
+acorda as outras uma vez por passada, não uma vez por mensagem. Com `Threads := 1` o mesmo
+teste dá mais no QoS 1 (115 mil/s) e no fan-out (2,9 milhões/s): com mensagens pequenas e
+clientes na mesma máquina, passar a mensagem de uma thread a outra custa mais do que o
+paralelismo rende. Com clientes de verdade na rede, TLS ou WebSocket, meça os dois.
+
+Uma sessão limpa (`CleanStart` sem `SessionExpiry`, ou Clean Session no 3.1.1) não é gravada
+no diário: só as sessões que sobrevivem à conexão vão para o disco.
 
 ## Erros comuns
 
@@ -81,7 +91,6 @@ aperto de mão pesa no processador, meça os dois.
 | `TLSPort` não abre | `SSL.Enabled` desligado ou certificado faltando | **Testar portas** diz qual |
 | a porta não abre | outro programa (um Mosquitto?) já a usa | **Testar portas**; troque `Port` |
 | mensagens somem depois de reiniciar | `SessionStore = mskMemory` | `mskFile` |
-| vazão baixa com muitos núcleos | o padrão de `Threads` (um por processador) disputa a trava do broker | `Threads := 1` (veja [Desempenho](#desempenho)) |
 | um cliente derruba o outro | os dois usam o mesmo `ClientID` | o MQTT só deixa um por identificador: dê um a cada um |
 
 ## Veja também

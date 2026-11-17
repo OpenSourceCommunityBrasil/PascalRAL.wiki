@@ -201,7 +201,11 @@ e clientes WebSocket depois). As restrições:
   ficam cada uma com uma fatia das conexões (a nova vai para a que tem menos), e um
   relógio chama o dono a cada `TimerInterval`. Só a thread dona lê e escreve o canal de
   uma conexão; as outras enfileiram e chamam `Wake`, que manda um datagrama para a
-  própria thread e encerra a espera. O dono desce de `TRALSocketLoopConnection` e dá o
+  própria thread e encerra a espera. Um `Wake` dado de dentro de uma thread de `poll` do
+  mesmo laço espera o fim da passada dela: cada thread acordada recebe um datagrama só,
+  por mais pacotes que tenham ido para ela (num fan-out, um por passada em vez de um por
+  entrega), e a thread que acorda a si mesma só não espera no próximo `poll`. Por isso
+  `StopThreads` espera todas as threads antes de liberar qualquer uma. O dono desce de `TRALSocketLoopConnection` e dá o
   protocolo em `Serve` (uma passada: ler, responder, prazos), `HandleError`,
   `FlushOutput`, `HasOutput` e `Stopping` (as últimas palavras quando o servidor para).
   O broker MQTT é o primeiro dono.
