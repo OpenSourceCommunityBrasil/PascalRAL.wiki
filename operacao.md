@@ -180,7 +180,8 @@ Onde o limite de pedidos e o cache guardam as contas. Sem `Store`, cada plugin u
 própria memória. `TRALMemoryStore` é rápido e some quando o processo para;
 `TRALFileStore` grava um arquivo por chave em `Folder` (padrão: `ralstore` na pasta
 temporária) e serve a vários processos na mesma pasta (cada operação trava o arquivo,
-até `LockTimeout` ms).
+até `LockTimeout` ms). Para servidores em máquinas diferentes, o `TRALRedisStore` guarda
+as contas num [Redis ou Valkey](redis).
 
 ## No cliente: repetir e desistir (`Retry`, `CircuitBreaker`)
 

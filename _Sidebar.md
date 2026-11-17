@@ -21,6 +21,7 @@
 - [Barramento de eventos](eventos) 🚧
 - [Tarefas em segundo plano](tarefas) 🚧
 - [Recursos com estado](recursos-com-estado) 🚧
+- [Redis e Valkey](redis) 🚧
 - [Autenticação](autenticacao)
   - [Papéis e políticas](autorizacao) 🚧
   - [OpenID Connect (Google, Microsoft, Keycloak)](oidc) 🚧

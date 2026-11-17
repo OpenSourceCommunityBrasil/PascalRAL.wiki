@@ -10,7 +10,8 @@
 ficar na memória, num armazém compartilhado entre servidores ou no próprio cookie.
 
 **Você vai precisar:** `RALModuleWebPackage`; para `wssStore`, um `TRALKeyValueStore`
-(como o `TRALFileStore`).
+(como o `TRALFileStore` numa máquina, ou o `TRALRedisStore` do [Redis](redis) entre
+máquinas).
 
 ## Onde a sessão fica
 

@@ -97,6 +97,10 @@ Ao ativar o servidor o cliente conecta (se não estava) e assina o tópico; ao p
 `Channel` muda o nome do tópico (os servidores do mesmo cluster usam o mesmo). O
 `EmitExcept` e as respostas de `Invoke` ficam só no servidor local.
 
+Sem broker MQTT, o `TRALHubRedisBackplane` (pacote `RALModuleWebSocketRedisPackage`) faz o
+mesmo por um canal de pub/sub do [Redis ou Valkey](redis): `Client` aponta para um
+`TRALRedisClient`, e o canal é `ralhub:<nome do hub>`.
+
 ## O protocolo (para outros clientes)
 
 Uma mensagem de texto, um objeto JSON:
