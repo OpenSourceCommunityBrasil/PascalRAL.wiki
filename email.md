@@ -62,7 +62,12 @@ end;
 ```
 
 - Com `Text` e `HTML` a mensagem sai como `multipart/alternative`: cada programa de
-  e-mail mostra a versão que sabe mostrar.
+  e-mail mostra a versão que sabe mostrar. Só texto sai `text/plain`; imagens inline
+  ficam num `multipart/related` em volta do HTML, e os anexos num `multipart/mixed` em
+  volta de tudo. Na leitura, o primeiro `text/plain` e o primeiro `text/html` vão para
+  `Text` e `HTML`, e as outras partes para `Attachments`.
+- `Priority` (`mpHigh`, `mpLow`) escreve `X-Priority` e `Importance`; `mpNormal`, o
+  padrão, não escreve nenhum dos dois.
 - `Attachments.AddInline(arquivo, 'logo')` põe uma imagem dentro do HTML
   (`<img src="cid:logo">`).
 - Acentos no assunto, nos nomes e nos anexos são codificados como as normas pedem

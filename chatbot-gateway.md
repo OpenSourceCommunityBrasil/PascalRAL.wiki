@@ -70,6 +70,15 @@ Tudo que o perfil preenche fica editável:
   já escapados: `{chat}`, `{text}`, `{caption}`, `{media}`, `{mime}`, `{filename}`,
   `{latitude}`, `{longitude}`, `{buttons}`, `{rows}`... Na `Url`, `{instance}` e os
   demais entram codificados. Um tipo sem endereço vira texto pelo `Fallback` do robô.
+
+  A lista inteira: `chat`, `jid`, `isgroup`, `text`, `caption`, `title`, `footer`,
+  `buttontext`, `reply` (id da mensagem respondida), `target` (id da mensagem editada
+  ou apagada), `mediatype`, `mime`, `filename`, `extension`, `url`, `base64`,
+  `datauri`, `media` (a URL, ou o base64 quando não há URL), `mediauri` (a URL, ou o
+  data URI), `latitude`, `longitude`, `address`, `contactname`, `contactphone`,
+  `token`, `instance`, `instancekey`, `buttons` e `rows`. Os dois últimos são arrays
+  montados com `ButtonItem` e `RowItem`, cujos marcadores são `id`, `caption`, `url`,
+  `title` e `description`.
 - `AuthHeader`/`AuthValue` (com `{token}`), `Headers` extras.
 - `Incoming`: os caminhos no JSON do webhook (`TextPath`, `ChatIdPath`, `EventIdPath`,
   `SenderNamePath`, `MediaUrlPath`...), vários separados por ponto e vírgula (vale o

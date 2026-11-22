@@ -77,6 +77,13 @@ O `scgi_params` e o `uwsgi_params` vêm com o nginx (pasta `/etc/nginx`) e já m
   resposta; `MaxConnections` limita as conexões do servidor web; `ReadTimeout` é quanto
   uma conexão pode ficar calada no meio de um pedido.
 
+Os dois protocolos são escritos no próprio RAL, iguais no Delphi e no FPC:
+
+- **SCGI**: as variáveis CGI chegam como uma netstring de nomes e valores separados por
+  NUL (`70:CONTENT_LENGTH\0...\0,`), e o corpo vem depois;
+- **uwsgi**: uma cabeça de 4 bytes (modificador 0, tamanho do bloco em little endian,
+  modificador 0), as variáveis com prefixo de tamanho, e o corpo depois.
+
 Só TCP por enquanto (o socket Unix fica para depois). No uwsgi, só o modificador 0 (o
 pedido com as variáveis CGI): os outros pacotes do protocolo do uWSGI não se aplicam.
 

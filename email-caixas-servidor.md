@@ -67,6 +67,11 @@ end;
 
 - **IMAP** (IMAP4rev2 e rev1): pastas, busca, marcações, cópia, `MOVE`, `IDLE` (o
   programa de e-mail é avisado em menos de um segundo quando chega mensagem), `UIDPLUS`.
+  A lista completa que o `CAPABILITY` anuncia: `SASL-IR`, `LITERAL+`, `UIDPLUS`, `MOVE`,
+  `IDLE`, `UNSELECT`, `ENABLE`, `ID`, `NAMESPACE`, `CHILDREN` e `UTF8=ACCEPT`, mais
+  `STARTTLS` e os `AUTH=` do momento. Uma mensagem que o `TRALSMTPServer` entrega
+  (`Store.Deliver`) chega aos clientes da caixa como `EXISTS`, e na hora para quem está em
+  `IDLE`.
 - **POP3**: lista, baixa e apaga; o que foi marcado para apagar só some quando o
   programa encerra a sessão.
 - **Login**: como no servidor SMTP, passa pelos [plugins de autenticação](autenticacao)
