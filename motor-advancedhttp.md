@@ -16,6 +16,17 @@ AdvancedHTTPServer (a pasta `src`) no caminho de unidades e o **FPC 3.3.1 ou mai
 biblioteca usa funções anônimas. Em qualquer outro compilador a unit do motor compila **vazia**
 (o símbolo `RALHasAnonMethods` não existe) e o componente não aparece.
 
+**Onde está a biblioteca.** A AdvancedHTTPServer não tem pacote do Lazarus, e o
+`advancedhttpral.lpk` acha os fontes dela pela macro `$(AdvancedHTTPServer)`: a pasta que contém
+o `src` (o clone de `github.com/CynicRus/AdvancedHTTPServer`). Escolha um dos dois jeitos:
+
+- a variável de ambiente `ADVANCEDHTTPSERVER` com essa pasta, antes de abrir o Lazarus ou de
+  rodar o `lazbuild` (o Lazarus usa a variável quando a macro não tem valor);
+- ou, no projeto, *Project Options > Compiler Options > Additional and Overrides*, "Set macro
+  value" `AdvancedHTTPServer` = a pasta.
+
+O instalador não baixa esta biblioteca: o pacote é experimental e fica fora do grupo de pacotes.
+
 ## Defeitos conhecidos da biblioteca no Windows
 
 São da biblioteca, não do RAL, e foram observados no Windows; o Linux não foi verificado.
