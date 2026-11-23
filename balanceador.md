@@ -53,7 +53,8 @@ casa vence (`Path`, e `Host` quando preenchido).
 ## Quando um servidor cai
 
 - **Passivo:** `MaxFails` falhas (sem resposta) tiram o servidor por `FailTimeout` ms;
-  depois ele ganha outra chance.
+  depois ele ganha outra chance. Um grupo de um servidor só nunca o tira, como no nginx:
+  fora do ar, uma falha passageira viraria `FailTimeout` ms de pedidos recusados.
 - **Ativo:** `HealthCheck.Enabled` faz um GET em `HealthCheck.Path` de cada servidor a
   cada `Interval` ms; `Falls` falhas seguidas o tiram, `Rises` acertos o trazem de volta.
   Combina com o [`TRALHealthPlugin`](operacao) nos servidores de trás
