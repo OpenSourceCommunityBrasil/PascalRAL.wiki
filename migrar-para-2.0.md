@@ -97,6 +97,12 @@ de qual pasta ela é.
   (`TRALJSONValue`, `AsInteger`, `AsFloat`, `JsonType`, `TRALJSON.ParseJSON`); o que
   saiu é o acesso ao objeto da biblioteca de baixo (`JsonObject`, `GetJsonObj`,
   `SetJsonObj`). Os nomes novos são `Kind`, `AsInt64`, `AsNumber`.
+- **Texto que não é JSON levanta exceção.** Na 1.x o `TRALJSON.ParseJSON` de um texto
+  inválido (ou vazio) devolvia `nil` no Delphi; agora levanta `ERALException` com a
+  posição do byte onde o texto deixou de ser JSON, nos dois compiladores. Quem testava
+  `if vJSON = nil` passa a pegar a exceção. O `ParseJSON` de um stream continua lendo o
+  stream inteiro, desde o começo, qualquer que seja a posição; para ler só o resto, use
+  `TRALJSON.LoadFromStream`.
 - **BSON próprio.** `RALBSON` (`TRALBSON.Encode`, `Parse`, `SaveToStream`) lê e grava
   BSON por cima do `TRALJSON`; o storage BSON usa ele e não precisa mais do submódulo
   `kxBSON` (tire `others\kxBSON\Source` do *library path*). No modo canônico, o
