@@ -82,7 +82,7 @@ Dependência que já era sua (encontrada na IDE) nunca aparece.
 ## Depois de atualizar
 
 O link "Atualizar os meus projetos para a <versão>" abre o migrador de projetos, já com a
-versão de origem e a de destino. Veja [Atualizar de versão](atualizacao).
+versão de origem e a de destino. Veja [Migrador de projetos](migrador) e [Atualizar de versão](atualizacao).
 
 ## Linha de comando
 

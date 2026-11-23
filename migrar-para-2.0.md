@@ -19,7 +19,8 @@ para quem instala à mão, compila os fontes direto ou tem pacotes próprios que
 exigem os do RAL.
 
 As mudanças de código da 2.0 (servidor com plugins, corpo sem cópias...) estão em
-[Atualizar de versão](atualizacao#12--20-).
+[Atualizar de versão](atualizacao#12--20-). Os seus **projetos** (formulários, código e `.dproj`/`.lpi`)
+o [migrador de projetos](migrador) leva da 1.x para a 2.0 e diz o que ficou para você.
 
 ## O que saiu do núcleo
 

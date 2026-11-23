@@ -4,6 +4,7 @@
 - [Primeiro servidor e cliente](quick-examples)
 - [Atualizar de versão](atualizacao)
 - [Migrar para a 2.0](migrar-para-2.0) 🚧
+- [Migrador de projetos](migrador) 🚧
 
 **Servidor**
 - [Rotas e parâmetros](rotas)
