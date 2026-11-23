@@ -116,7 +116,8 @@ No Lazarus sem `{$MODE DELPHI}`, atribua com `@`:
 ## A ação TRALSendMail
 
 Na paleta de ações da IDE (categoria **RAL**, em listas de ações VCL, FMX e LCL),
-`TRALSendMail` envia uma mensagem sem código.
+`TRALSendMail` envia uma mensagem sem código. As ações existem no Lazarus e no Delphi XE3 ou
+mais novo (onde há `System.Actions`); no XE e no XE2 a unit compila vazia.
 
 | propriedade ou evento | para |
 |---|---|

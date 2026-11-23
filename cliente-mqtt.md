@@ -28,7 +28,7 @@ OpenSSL ao lado do executável.
    `Payload`, `QoS`, `Retain`). Num `TActionList`, crie uma ação `TRALMQTTPublish`,
    ligue `Client` e escolha a publicação em `Publication`; ligue a ação a um botão.
 6. `Active := True` conecta ao abrir o formulário. Ou use as ações `TRALMQTTConnect` e
-   `TRALMQTTDisconnect`.
+   `TRALMQTTDisconnect`. As ações existem no Lazarus e no Delphi XE3 ou mais novo.
 
 Quer as mensagens num grid? Instale o `RALModuleMQTTDBPackage` e o `RALModuleMQTTDBDsgn`,
 coloque um `TRALMQTTDataSetLink` (paleta **RAL - DAO**), ligue `Client`, `DataSet` (um

@@ -32,7 +32,7 @@ Nada mudou no `TRALClient`.
    Inspector, se quiser valores fixos.
 4. Para chamar sem código: coloque um `TActionList`, acrescente a ação
    **TRALSOAPExecute** (categoria **RAL**), aponte `Client` e `Operation` e ligue
-   um botão à ação.
+   um botão à ação. As ações existem no Lazarus e no Delphi XE3 ou mais novo.
 5. Se a resposta traz um dataset, ligue `ResultDataSet` da operação a um
    memtable do formulário: ele é carregado a cada resposta.
 
