@@ -80,6 +80,11 @@ Banco.TableName := 'ral_jobs';      // o padrão
 Fila.Store := Banco;
 ```
 
+Com um banco num servidor (PostgreSQL, MySQL, Firebird), ligue o pool do módulo
+(`MeuDBModule.PoolOptions.Enabled := True`): sem ele, cada operação da fila abre uma
+conexão nova, e um login a cada job deixa a fila em poucos jobs por segundo (medido no
+PostgreSQL 18: uns 13 por segundo sem o pool).
+
 Com `AutoCreate` (padrão `True`) a tabela é criada ao ligar; `CreateTableSQL` mostra o
 comando para criar à mão. Os tipos de coluna seguem o banco do módulo (SQLite,
 PostgreSQL, MySQL/MariaDB, Firebird); o payload é guardado em base64.

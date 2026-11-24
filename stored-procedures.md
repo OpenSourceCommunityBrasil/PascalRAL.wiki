@@ -35,7 +35,8 @@ na hora). O módulo escolhe a sintaxe pelo banco e pelo tipo da procedure:
 | Firebird | selecionável (`SUSPEND`) | `select * from NOME(...)` |
 | Firebird | executável | `execute procedure NOME(...)`; as saídas voltam como parâmetros |
 | PostgreSQL | `procedure` | `call NOME(...)`; `OUT`/`INOUT` voltam como parâmetros |
-| PostgreSQL | `function` | `select * from NOME(...)` |
+| PostgreSQL | `function` com `OUT`/`INOUT` | `select * from NOME(...)`; as saídas voltam como parâmetros |
+| PostgreSQL | `function` que devolve `TABLE` ou `SETOF`, ou um valor | `select * from NOME(...)`; as linhas voltam como dataset |
 | MySQL | `PROCEDURE` | `call NOME(...)`; `OUT`/`INOUT` voltam como parâmetros |
 | MySQL | `FUNCTION` | `select NOME(...)` |
 
@@ -199,6 +200,7 @@ if (type.startsWith('multipart/mixed')) {
 | `500` com `permission denied`/`no permission` | o usuário do banco não tem `GRANT EXECUTE` | é o banco dizendo não, como deve |
 | `This database has no stored procedures.` | SQLite | use outro banco |
 | `Stored procedure X has more than one signature...` | sobrecarga no PostgreSQL | mande os nomes de parâmetro que distinguem as versões |
+| conexão recusada com `invalid connection option "Port"` | RAL anterior a esta correção, driver sqldb com `Port` preenchido | atualize o RAL, ou deixe `Port` em 0 (5432) |
 | `RALLegacyWire is on...` | o formato antigo não leva chamada de procedure | desligue `RALLegacyWire` nesse lado |
 
 ## Veja também
