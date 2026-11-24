@@ -11,7 +11,10 @@
 com HTTPS pelo OpenSSL dela.
 
 **Você vai precisar:** o pacote `XSocketRAL`, o código-fonte da Delphi-Cross-Socket no caminho de
-bibliotecas do Delphi (as pastas `Net`, `Utils` e `DelphiToFPC`) e, para HTTPS, o OpenSSL 3.
+bibliotecas do Delphi (as pastas `Net`, `Utils` e `DelphiToFPC`), as units de criptografia do
+[CnPack](https://github.com/cnpack/cnvcl) (as pastas `Source/Crypto` e `Source/Common`, que a
+biblioteca usa desde outubro de 2026) e, para HTTPS, o OpenSSL 3. O instalador do RAL configura as
+duas bibliotecas.
 
 > [!NOTE]
 > A biblioteca **não compila no Delphi 10.4 nem em versões abaixo do 11**, e não existe para o
@@ -88,6 +91,7 @@ Cliente.BaseURL.Text := 'http://servidor:8080';
 | O que acontece | Causa | O que fazer |
 |---|---|---|
 | não compila (`Net.CrossSocket.Base` não encontrada) | a biblioteca não está no caminho do Delphi | adicione as pastas `Net`, `Utils` e `DelphiToFPC` |
+| não compila (`CnMD5` não encontrada) | falta o CnPack, que a Delphi-Cross-Socket usa desde 10/2026 | adicione `Source/Crypto` e `Source/Common` do CnPack ao caminho |
 | não compila no 10.4 | a biblioteca pede o Delphi 11 | use outro motor |
 | HTTPS não sobe | falta o OpenSSL 3, ou `CertFile`/`KeyFile` errados, ou chave com senha | confira as DLLs/`.so`, os caminhos e gere a chave sem senha |
 | cliente recusa o certificado com `svAlways` | o motor não confere certificado | use `svNever` em teste, ou outro motor |
