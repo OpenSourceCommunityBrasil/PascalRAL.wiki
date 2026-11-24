@@ -12,13 +12,29 @@ Legenda: ✔ testado e compatível · ❌ não funciona · ❔ não testado · �
 | Lazarus Unleashed (fpc-unleashed) | 0.12.5rc1 (oficialmente na 1.1) |
 | Oxygene, Blaise FPC, PascalABC.Net | — (no [roadmap](roadmap)) |
 
+### Os pisos da 2.0 `2.0 🚧`
+
+Compilação de todos os pacotes, conferida em 24/11/2026:
+
+| Compilador | Resultado |
+|---|---|
+| Lazarus 2.0.12 / FPC 3.2.0 (Linux) | todos, menos `RALDBZeosPackage`/`Dsgn` e `SynopseRAL`: o Zeos 8 e o mORMot2 atuais não compilam no FPC 3.2.0 |
+| Lazarus 5.0 / FPC 3.2.3 e Lazarus 5.99 / FPC 3.3.1 (Linux) | todos (no 3.3.1, menos `IndyRAL`: o Indy não compila nele) |
+| Delphi 13 (Win32 e Win64) | todos, menos Kwik, OkHttp e UniGUI (não conferidos aqui) |
+
+O que muda no FPC 3.2.0: o cliente fpHTTP não consegue julgar o certificado do servidor (o
+evento do fcl-net não deixa recusar), então um pin é recusado antes de conectar e
+`OnValidateServerCert` levanta erro; `SSL.Verify = svAlways` continua sendo a verificação do
+próprio OpenSSL. No Lazarus 2.0, o Object Inspector mostra todas as propriedades dos servidores e
+clientes, inclusive as que não se aplicam à configuração.
+
 ## Motores: versões
 
 | Motor | RAL | Servidor/Cliente | Versão da dependência | Delphi | Lazarus/FPC | Lazarus Unleashed |
 |---|---|---|---|---|---|---|
 | fpHTTP | 0.12+ | S+C | vem com o FPC | — | 2.0+ / 3.0+ | [0.1.1.53+](https://github.com/fpc-unleashed/installer/releases/tag/v0.1.1.53) |
 | Indy | 0.12+ | S+C | 10.6.2+ ([atualizar](atualizar_indy)) | 7+ | 2.0+ / 3.0+ | 0.1.1.53+ |
-| mORMot2 | 0.12+ | S+C | [2.3 stable+](https://github.com/synopse/mORMot2/releases) | 2009+ | 2.0+ / 3.0+ | 0.1.1.53+ |
+| mORMot2 | 0.12+ | S+C | [2.3 stable+](https://github.com/synopse/mORMot2/releases) | 2009+ | 2.0+ / 3.0+ (o mORMot2 de 11/2026 pede FPC acima do 3.2.0) | 0.1.1.53+ |
 | NetHTTP | 0.12+ | C | vem com o Delphi | XE8+ | — | — |
 | Sagui | 0.12+ | S | [libsagui 3.5.2+](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui) | 2009+ | 2.0+ / 3.0+ | 0.1.1.53+ |
 | CGI | 0.12+ | S | servidor da frente (IIS, Apache, nginx) | ✔ | ✔ | ❔ |
