@@ -26,6 +26,7 @@ um servidor RAL acessível pela internet com HTTPS ([HTTPS](https)).
 | `TRALChatTelegram` | RAL - Modules | o canal do Telegram ([Telegram](chatbot-telegram)) |
 | `TRALChatWhatsApp` | RAL - Modules | o canal oficial do WhatsApp, a Cloud API da Meta ([WhatsApp e Meta](chatbot-whatsapp)) |
 | `TRALChatMeta` | RAL - Modules | Messenger e Instagram ([WhatsApp e Meta](chatbot-whatsapp)) |
+| `TRALChatWhatsAppWeb` | RAL - Modules | WhatsApp **sem API oficial**, como aparelho vinculado (viola os termos; [WhatsApp Web](chatbot-whatsapp-web)) |
 | `TRALChatGateway` | RAL - Modules | gateways REST: Evolution API, WPPConnect, Z-API ou outro ([gateways](chatbot-gateway)) |
 | `TRALChatDiscord` | RAL - Modules | o canal do Discord ([Discord](chatbot-discord)) |
 | `TRALChatSlack` | RAL - Modules | o canal do Slack ([Slack](chatbot-slack)) |

@@ -90,6 +90,7 @@
 - [O robô e os canais](chatbot) 🚧
 - [Telegram](chatbot-telegram) 🚧
 - [WhatsApp oficial, Messenger e Instagram](chatbot-whatsapp) 🚧
+- [WhatsApp Web (sem API oficial)](chatbot-whatsapp-web) 🚧
 - [Gateways REST (WhatsApp não oficial)](chatbot-gateway) 🚧
 - [Discord](chatbot-discord) 🚧
 - [Slack](chatbot-slack) 🚧

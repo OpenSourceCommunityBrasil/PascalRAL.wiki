@@ -4,11 +4,6 @@
 > [!IMPORTANT]
 > **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
-> [!WARNING]
-> **Testado só contra uma Graph API falsa.** Falta o teste real, com o número de teste
-> da Meta, ainda por fazer. Até lá, trate os detalhes da plataforma (limites, códigos de
-> erro, preços) como conferidos na documentação, não na prática.
-
 > Nível: avançado
 
 **Em uma frase:** `TRALChatWhatsApp` (WhatsApp Cloud API) e `TRALChatMeta` (Messenger e
