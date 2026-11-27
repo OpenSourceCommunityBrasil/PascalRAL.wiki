@@ -57,6 +57,12 @@ systemctl stop MinhaAPI       # SIGTERM: Shutdown, os pedidos em curso terminam
 journalctl -u MinhaAPI        # as linhas do TRALSystemLog
 ```
 
+`systemctl stop` logo depois de um `reload` (um logrotate, por exemplo) para o serviço:
+a parada vence uma recarga pedida junto. Em código, `RequestStop` e `RequestReload`
+fazem o mesmo que `SIGTERM` e `SIGHUP` (no Windows, o "paramchange" do gerenciador de
+serviços). Os handlers de sinal só marcam o pedido e acordam o host por um pipe; o
+resto roda na thread do host.
+
 A unidade é `Type=notify`: o RAL avisa `READY=1` quando o servidor está no ar,
 `STOPPING=1` ao parar e, se a unidade pedir `WatchdogSec=`, manda o `WATCHDOG=1` sozinho.
 Para uma unidade de usuário (`~/.config/systemd/user`), aponte `UnitDir` para lá.

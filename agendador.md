@@ -60,7 +60,10 @@ semana forem restritos, vale qualquer um dos dois.
 Parar o servidor (inclusive `Shutdown`) espera as execuções em curso. Para mostrar o
 agendador no `/health/ready`, ligue `Agenda.HealthCheck` a um check do
 [plugin de saúde](operacao): um job cuja última execução falhou deixa o servidor "não
-pronto".
+pronto", e a saída diz qual job falhou e quando. A mensagem da exceção (que costuma
+trazer host, usuário de banco, caminho) só aparece quando o servidor do plugin de saúde
+(ou, sem ele, o do agendador) está com `HideErrorDetails := False`; no padrão ela fica
+no `LastError` e no `OnError`, para o log.
 
 ## Veja também
 

@@ -27,7 +27,7 @@ Senha := Config.Get('Db.Password');
 | camada | exemplo |
 |---|---|
 | padrão (`SetDefault`) | `Config.SetDefault('Server.Port', '8000')` |
-| arquivo (`.json`, `.ini` ou `.env`, pela extensão) | `{"Server": {"Port": 8080}}` |
+| arquivo (`.json`, `.ini` ou `.env`, pela extensão; UTF-8) | `{"Server": {"Port": 8080}}` |
 | ambiente (prefixo `EnvPrefix`, `RAL_`) | `RAL_SERVER__PORT=9090` (`__` vira `.`) |
 | linha de comando | `--Server.Port=9091` (e `--config=outro.json` troca o arquivo) |
 
@@ -35,12 +35,16 @@ As chaves não diferenciam maiúsculas. No JSON, objetos aninhados viram pontos
 (`Server.IPConfig.IPv4Bind`) e uma lista de valores vira texto com vírgulas. No INI,
 `[Server]` + `Port=8080` é `Server.Port`.
 
+O arquivo é lido em UTF-8, com ou sem BOM, em todos os compiladores; com BOM de UTF-16
+também. Um arquivo antigo salvo em ANSI (Windows-1252) precisa de `FileANSI := True`.
+
 ## Bind
 
 Aplica as chaves às propriedades **published** do componente e de suas
 subpropriedades (`SSL`, `IPConfig`), por `TypInfo`: números, textos, booleanos
 (`true`/`1`/`yes`/`on`), enumerados pelo nome (`smAsync`), conjuntos (`[amGET,amPOST]`),
-`TStrings` (texto com vírgulas). Componentes ligados (outro `TComponent`) ficam de fora.
+`TStrings` (texto com vírgulas: só a vírgula separa, e cada item perde os espaços das
+pontas - `Porto Alegre, Paris` são dois itens). Componentes ligados (outro `TComponent`) ficam de fora.
 
 ## Recarregar
 
@@ -70,6 +74,7 @@ end;
 | a variável de ambiente é ignorada | o nome tem um `_` só: `RAL_SERVER_PORT` é a chave `SERVER_PORT`; use `__` |
 | número com vírgula vira erro | escreva `1.5`; o arquivo não segue a configuração regional |
 | no Linux, uma variável definida pelo próprio programa não aparece | o FPC lê o ambiente com que o processo nasceu; defina-a antes de iniciar |
+| acentos chegam trocados (`SÃ©nha`) | o arquivo está em ANSI; salve em UTF-8 ou ligue `FileANSI` |
 
 ## Veja também
 

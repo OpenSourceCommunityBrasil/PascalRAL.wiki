@@ -50,6 +50,8 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 34 | **Cabeçalhos HPACK que incham** (um byte vira uma entrada inteira da tabela) no HTTP/2 | — | ligado: `TRALNgHttp2Server.MaxHeaderListSize` (64 KB), 431 |
 | 35 | **Cliente de endereço desconhecido tomado por local** no mORMot2 (a white list com o loopback o liberava) | — | automático: o IP fica vazio, nunca `127.0.0.1` |
 | 36 | **Texto da exceção no 500 do UniGUI** (falha fora do handler: plugin, compressão, escrita) | — | automático: segue o `HideErrorDetails`, como no Indy |
+| 37 | **Texto do erro de um job no `/health/ready`** do [agendador](agendador) (host, usuário de banco, caminho, numa rota pública) | — | ligado: com `HideErrorDetails` a saída diz só qual job falhou e quando |
+| 38 | **Id de job vindo do pedido** em `ReadJob`/`Requeue` da [fila de jobs](fila-de-jobs) (`*` ou `..\` alcançavam outro job ou um arquivo fora da pasta) | — | automático: só um Id de 32 dígitos hexadecimais (`RALIsJobId`) é aceito |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
