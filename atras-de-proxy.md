@@ -48,6 +48,12 @@ Uma linha que não é nada disso levanta um erro ao ser atribuída.
   parte que o seu proxy escreveu vem depois.
 - Põe o cliente em `ClientInfo.IP`, o esquema em `HttpVersion` (`HTTPS` quando o proxy
   diz `https`) e o host em `Host`.
+- O host só com `TrustForwardedHost` (padrão `False`), e só se for um `host[:porta]`
+  válido: muitos proxies repassam o valor que o próprio cliente mandou, e ele escolheria o
+  host dos links de troca de senha, dos redirecionamentos e do Swagger.
+  `TrustForwardedProto` (padrão `True`) faz o mesmo com o esquema.
+- Quando `X-Forwarded-Proto` ou `-Host` não têm tantos valores quanto o
+  `X-Forwarded-For`, vale o mais à direita (o do proxy mais perto), não o do cliente.
 - Pedido de quem não é proxy confiável: os cabeçalhos são ignorados e, com
   `StripUntrusted` (padrão), tirados do pedido, para nenhum código adiante acreditar
   neles.

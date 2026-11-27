@@ -48,7 +48,9 @@ casa vence (`Path`, e `Host` quando preenchido).
 - `Backup` num servidor: só recebe quando nenhum outro está disponível.
 - `Down`: tirado da roda à mão. `MaxConnections`: no máximo N pedidos em curso.
 - `Sticky.Enabled`: o proxy responde um cookie (`ralupstream`) e o cliente que o traz
-  volta ao mesmo servidor enquanto ele estiver no ar.
+  volta ao mesmo servidor enquanto ele estiver no ar. O valor é um HMAC sob
+  `Sticky.Secret` e não revela o endereço do servidor. Sem segredo, ele vale só para o
+  processo e até reiniciar: dê o mesmo `Secret` aos balanceadores de um serviço.
 
 ## Quando um servidor cai
 
@@ -81,7 +83,8 @@ casa vence (`Path`, e `Host` quando preenchido).
   ou `KeepForwardedChain` para acrescentar à cadeia em vez de trocar.
 - `Via` põe o cabeçalho `Via` nos dois sentidos.
 - Um redirecionamento do servidor de trás volta ao cliente como veio (não é seguido), com
-  o `Location` do servidor de trás tornado relativo ao proxy.
+  o `Location` do servidor de trás tornado relativo ao proxy. A origem só é cortada numa
+  fronteira (`/`, `?`, `#` ou o fim) e o resultado nunca começa com `//` (outro host).
 - Os `Set-Cookie` passam inteiros, com os atributos. Os cookies nunca ficam guardados no
   proxy: cada usuário recebe só os seus.
 

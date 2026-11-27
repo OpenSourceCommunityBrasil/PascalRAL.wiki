@@ -184,6 +184,25 @@ Na autenticação e na criptografia, cada mudança tem o seu jeito de voltar:
 | `TRALCriptoOpenSSL` | ECB, IV fixo (zeros), sem MAC | IV aleatório, CBC e HMAC-SHA256: o formato do `TRALCriptoAES` com `rkdNone` e sem o contexto da troca. `cotAES*_ECB` e a propriedade `IV` saíram | AES cru com IV próprio: `TRALOpenSSL.EncryptAESStream` |
 | Cliente SCRAM (MQTT, SMTP, IMAP, POP3) | aceitava qualquer número de iterações | de `MinIterations` (4096) a `MaxIterations` (1 000 000) | `TRALSCRAMClient.MinIterations := 1`; `MaxIterations := 0` tira o teto |
 
+Na rede, nos plugins e no WebSocket, o mesmo:
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| Conexões do [`TRALBalancer`](balanceador-dedicado) | sem limite | `MaxConnections` 10000 | `0` |
+| Cache de respostas | sem teto | `MaxEntries` 10000 e `MaxCacheSize` 64 MB por processo. A chave mudou de formato (esquema, host, nomes e valores codificados, params em ordem): o que está num store compartilhado deixa de ser achado uma vez | `0` em cada um |
+| Força bruta, flood e rate limit | cada endereço IPv6 é um cliente | um `/64` é um cliente; força bruta e flood guardam até `MaxEntries` (100000) clientes | `IPv6Prefix := 128`; `MaxEntries := 0` |
+| `rkUser` do rate limit | contava o nome | conta o nome junto do endereço de onde veio | — |
+| `TRALMethodOverridePlugin` | `?_method=` valia | `QueryParam` nasce vazio; o cabeçalho `X-HTTP-Method-Override` continua | `QueryParam := '_method'`, de preferência com [CSRF](csrf) |
+| `TRALForwardedPlugin` ([atrás de proxy](atras-de-proxy)) | o `Host` vinha do `X-Forwarded-Host` | só com `TrustForwardedHost` (nasce `False`); `TrustForwardedProto` (`True`) faz o mesmo com o esquema. Listas desiguais: vale o valor mais à direita | `TrustForwardedHost := True` |
+| `/metrics` do `TRALMetricsPlugin` | aberto | atrás da autenticação do servidor | `PublicPath := True` |
+| Exceção num método do [hub](hubs) | o texto ia ao cliente | "O método X falhou no servidor"; `ACall.Fail` vai como está | `DetailedErrors := True` |
+| Grupos que o cliente do hub entra sozinho | sem teto | `MaxClientGroups` 32; `OnJoin` pode recusar o `hub.join` | `MaxClientGroups := 0` |
+| Tokens do negotiate do [SignalR](signalr) | sem teto | `MaxPendingTokens` 10000 | `0` |
+| Rota [WebSocket](websocket) atrás de autenticação, `AllowedOrigins` vazio | qualquer origem | só a própria origem | `AllowedOrigins` com `*` |
+| `TRALConcurrencyPlugin` no balanceador, no broker MQTT e nos servidores de e-mail | esperava `MaxQueueWait` e parava a thread | 503 na hora (`TRALServer.RunsOnEventLoop`) | — |
+| Cliente [Redis](redis) | confiava no tamanho e na profundidade da resposta | string acima de `RALRedisMaxBulkSize` (512 MB) ou mais funda que `RALRedisMaxDepth` (64) é `ERALRedisError` | `RALRedisMaxBulkSize := 0`; aumente `RALRedisMaxDepth` |
+| Cookie `Sticky` do upstream ([balanceador](balanceador)) | hash do endereço do servidor | HMAC sob `Sticky.Secret`; sem segredo, vale só no processo e até ele reiniciar | dê o mesmo `Secret` aos balanceadores de um serviço |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |

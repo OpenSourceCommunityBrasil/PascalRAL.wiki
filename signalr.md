@@ -69,7 +69,9 @@ No .NET é o mesmo: `HubConnectionBuilder().WithUrl(...)`, `On<string,string>(..
 - `KeepAliveInterval` (15 s) manda um ping a quem ficou esse tempo sem ouvir nada: os
   clientes desistem depois de 30 s de silêncio.
 - `negotiate` (versões 0 e 1) entrega um token de uso único, válido por `TokenLifetime`
-  (60 s). `AllowSkipNegotiation` (ligado) aceita o cliente com `skipNegotiation`.
+  (60 s). No máximo `MaxPendingTokens` (10000; `0` sem limite) esperam o WebSocket ao
+  mesmo tempo: passado dele, sai o mais antigo. `AllowSkipNegotiation` (ligado) aceita o
+  cliente com `skipNegotiation`.
 - Ao parar o servidor, os clientes recebem o aviso de fechamento com `allowReconnect`: o
   `withAutomaticReconnect()` volta sozinho.
 

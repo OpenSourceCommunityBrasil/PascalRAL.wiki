@@ -32,6 +32,12 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 16 | **JSON aninhado sem fim** (um Bearer de cem mil `[`) | — | ligado: todo `ParseJSON`/`LoadFromStream` para em `RALJSONDefaultMaxDepth` (512) níveis, o BSON em `RALBSONDefaultMaxDepth`; `MaxDepth := 0` desliga, e mesmo assim liberar e escrever a árvore não usam a pilha |
 | 17 | **Parâmetro da rota sombreado** por cabeçalho, cookie, campo ou query de mesmo nome | — | automático: `ParamByName('id')` devolve o `:id` que a restrição da rota conferiu; `TRALParam.FromRoute` diz se um param veio do caminho |
 | 18 | **A página de status contando a versão** | — | automático: `/` responde só "Server OnLine"; quem quer o motor na página usa `%ralengine%` no próprio `ServerStatus` |
+| 19 | **Slowloris no balanceador**: o cabeçalho chega um byte por vez | — | [`TRALBalancer`](balanceador-dedicado): `HeaderTimeout` conta do primeiro byte e não renova a cada leitura; `MaxConnections` nasce em 10000 (`0` desliga) |
+| 20 | **IPv6 rotativo** contra força bruta, flood e rate limit (um `/64` tem endereços sem fim) | — | ligado: os três contam por prefixo (`IPv6Prefix` 64, `IPv4Prefix` 32); força bruta e flood guardam no máximo `MaxEntries` (100000) clientes, e sai o visto há mais tempo |
+| 21 | **Cache de respostas enchido** por query aleatória | — | ligado: `TRALResponseCachePlugin.MaxEntries` 10000 e `MaxCacheSize` 64 MB por processo; `KeyParams` na rota deixa os outros params fora da chave; a chave leva esquema, host, nomes e valores codificados |
+| 22 | **DTLS como amplificador UDP** (a origem forjada recebe a cadeia de certificados) | — | automático: o servidor DTLS responde `HelloVerifyRequest` até o ClientHello voltar com o cookie do endereço; o gateway [MQTT-SN](mqtt-sn) não guarda nada antes disso |
+| 23 | **`..` codificado**, que escapa do item 8 | — | automático: o balanceador responde 400 a segmento `.` ou `..` cru, em `%2e` ou depois de `\`; o `TRALPathTraversalPlugin` recusa as formas codificadas |
+| 24 | **WebSocket aberto por outro site** com os cookies do usuário (CSWSH) | — | automático: rota [WebSocket](websocket) atrás de autenticação, com `AllowedOrigins` vazio, aceita só a própria origem; `*` aceita todas |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 

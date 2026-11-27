@@ -82,7 +82,7 @@ autenticação recusa recebe o 401 e nunca vira WebSocket. Depois a rota confere
 
 | propriedade | padrão | o que faz |
 |---|---|---|
-| `AllowedOrigins` | vazio (qualquer) | origens de navegador aceitas, separadas por vírgula; um cliente sem `Origin` (não navegador) sempre passa |
+| `AllowedOrigins` | vazio | origens de navegador aceitas, separadas por vírgula; `*` aceita todas. Vazio numa rota atrás de autenticação aceita só a própria origem (outro site não abre a rota com os cookies do usuário); numa rota pública, qualquer uma. Um cliente sem `Origin` (não navegador) sempre passa |
 | `Protocols` | vazio | subprotocolos, na ordem de preferência; vale o primeiro que o cliente também oferece |
 | `Deflate` | False | aceita `permessage-deflate` (RFC 7692); cada mensagem é comprimida sozinha, sem memória guardada entre mensagens |
 | `MaxMessageSize` | 16 MB | maior mensagem aceita (também depois de descomprimir); acima fecha com 1009 |

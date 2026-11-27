@@ -18,7 +18,9 @@ certificado.
 1. Coloque um `TRALMQTTBroker` (paleta **RAL - Server**).
 2. `Port` é a porta MQTT (1883). `TLSPort` (8883) só abre com `SSL.Enabled`,
    `SSL.CertFile` e `SSL.KeyFile`. `WebSocketPort` abre MQTT sobre WebSocket
-   (`WebSocketTLS` para wss, caminho em `WebSocketPath`).
+   (`WebSocketTLS` para wss, caminho em `WebSocketPath`); ali o broker responde um
+   ping do WebSocket por vez (pings que chegam com o pong anterior ainda na fila ficam
+   sem resposta, como a RFC 6455 permite).
 3. Quem pode entrar: `AllowAnonymous` é False, como no Mosquitto 2. Ou liste
    `Users` (`nome=senha`, uma por linha), ou ligue um autenticador do RAL
    ([autenticação](autenticacao)) ao broker como a qualquer servidor, ou decida em

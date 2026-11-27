@@ -75,7 +75,8 @@ stream {
   erro diz o arquivo, a linha e a coluna: `ralproxy.conf:12:5: unknown directive "servr"
   in http`.
 - `include arquivo;` e `include pasta/*.conf;` (em ordem de nome) entram onde estão;
-  caminho relativo é relativo ao arquivo que inclui.
+  caminho relativo é relativo ao arquivo que inclui. Um `include` que alcança a si mesmo
+  (direto ou por curinga) é erro, com arquivo, linha e coluna.
 - Comentários com `#`; valores com espaço entre aspas.
 - Tempos: `500ms`, `30s`, `5m`, `1h`, `1d` (número sozinho é segundos). Tamanhos: `16k`,
   `1m`.

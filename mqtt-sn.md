@@ -18,7 +18,9 @@ qualquer gateway, e o `TRALMQTTSNGateway` põe esses aparelhos dentro do broker 
 1. Com um `TRALMQTTBroker` no formulário, coloque um `TRALMQTTSNGateway` (paleta
    **RAL - Server**) e ligue `Broker`.
 2. `Port` é a porta UDP (1884). `DTLSPort` abre UDP com DTLS, com o certificado do
-   broker.
+   broker. O gateway responde `HelloVerifyRequest` até o ClientHello voltar com o
+   cookie do endereço, e não guarda nada antes disso: uma origem forjada recebe poucos
+   bytes, não a cadeia de certificados.
 3. `Versions` diz quais versões aceita (1.2 e 2.0, juntas). `PredefinedTopics`
    lista os tópicos conhecidos dos dois lados (`7=casa/porta`).
 4. Ligue o broker: o gateway sobe com ele.

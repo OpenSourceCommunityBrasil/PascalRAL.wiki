@@ -80,9 +80,12 @@ Balanceador.SSL.Certificates.AddCertificate('*.api.exemplo.com', 'certs\api.pem'
   `KeepForwardedChain`); `Via` põe o cabeçalho `Via`. `PreserveHost` passa o `Host` do
   cliente em vez do do servidor de trás.
 - O `Location` de um redirecionamento do servidor de trás volta relativo (com o prefixo
-  da rota, quando foi tirado).
+  da rota, quando foi tirado). A origem só é cortada numa fronteira (`/`, `?`, `#` ou o
+  fim) e o resultado nunca começa com `//`: ele não vira outro host no navegador.
 - `Upgrade: websocket`: depois do `101` os dois lados viram um túnel.
 - Conexões com os servidores de trás são **mantidas** e reaproveitadas entre pedidos.
+- Os nomes dos servidores das rotas são resolvidos na partida e no `Reload`, e de novo a
+  cada 30 s numa thread própria: um DNS lento nunca para uma thread de `poll`.
 - Um pedido que falhou antes de qualquer resposta vai ao próximo servidor
   (`MaxAttempts`) só se é idempotente e sem corpo. Nenhum disponível: **503**; nenhum
   respondeu: **502**; o servidor ficou mudo além de `ServerTimeout` (ou do
@@ -98,6 +101,8 @@ nunca discordem de onde um pedido termina (contrabando de pedido):
 | `Content-Length` junto com `Transfer-Encoding` | 400 |
 | dois `Content-Length` diferentes | 400 |
 | `Transfer-Encoding` que não termina em `chunked`, ou num HTTP/1.0 | 400 |
+| outra codificação antes de `chunked` (`gzip, chunked`) | 501 |
+| segmento `.` ou `..` no caminho, cru, em `%2e` ou depois de `\` | 400 |
 | linha dobrada (começa com espaço), espaço antes dos dois pontos, `\r` ou `\n` solto no meio | 400 |
 | linhas terminadas só em `\n` | não é reconhecido: 408 depois de `HeaderTimeout` |
 | HTTP/1.1 sem `Host`, ou com dois | 400 |
@@ -133,7 +138,8 @@ Os plugins de validação ligados ao balanceador (`Plugin.Server := Balanceador`
 cada pedido antes do repasse: [listas de IP, força bruta, inundação](seguranca),
 [limite de pedidos](operacao), [`TRALForwardedPlugin`](atras-de-proxy) (para um
 balanceador atrás de outro). O que eles recusam é respondido ali. O
-`TRALConcurrencyPlugin` conta o pedido até a resposta terminar.
+`TRALConcurrencyPlugin` conta o pedido até a resposta terminar; cheio, responde 503 na
+hora, sem esperar `MaxQueueWait` (esperar pararia a thread de `poll` inteira).
 
 ## Log, estatística, teste
 
@@ -169,11 +175,11 @@ pelo balanceador (pedidos em curso podem usá-lo): libere depois de `Active := F
 | `CPUAffinity` | False | prende cada thread de `poll` a um processador; numa máquina só do balanceador, com conexões mantidas, deu cerca de 5% a mais de pedidos por segundo ([Desempenho](desempenho)) |
 | `BufferSize` | 16384 | bytes por buffer (um por sentido e conexão) |
 | `MaxHeaderSize` | 16384 | maior cabeçalho de pedido e de resposta |
-| `HeaderTimeout` | 30000 ms | tempo para o cliente mandar o cabeçalho inteiro |
+| `HeaderTimeout` | 30000 ms | tempo para o cliente mandar o cabeçalho inteiro, contado do primeiro byte (não renova a cada leitura) |
 | `IdleTimeout` | 75000 ms | conexão mantida quieta entre pedidos |
 | `ServerTimeout` | 0 (o `RequestTimeout` do upstream) | servidor de trás mudo |
 | `TunnelTimeout` | 600000 ms | TCP e WebSocket quietos nos dois sentidos |
-| `MaxConnections` | 0 (sem limite) | conexões de clientes ao mesmo tempo |
+| `MaxConnections` | 10000 (`0` desliga) | conexões de clientes ao mesmo tempo |
 
 ## Erros comuns
 
