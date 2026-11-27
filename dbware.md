@@ -31,7 +31,8 @@ Coloque um `TRALDBModule` (paleta **RAL - Modules**) e configure:
 | `CharacterSet` | vazio | vazio = o padrão do driver (UTF8 no Firebird) |
 | `ConnectionParams` | `busytimeout=10000` | parâmetros extras do driver, um por linha |
 | `Domain` | `db` | prefixo das rotas: `/db/opensql`... (vazio = na raiz) |
-| `OnValidateSQL` | — | **aprove ou recuse cada SQL** ([Segurança](seguranca)) |
+| `OnValidateSQL` | — | **aprove ou recuse cada SQL**, e a consulta de catálogo do `gettables`/`getfields` ([Segurança](seguranca)) |
+| `AllowAnySQL` `2.0 🚧` | `False` | `True`: sem `OnValidateSQL`, todo SQL do cliente roda (o comportamento do 1.x) |
 
 E no `uses` (ou arrastando o componente do link): `RALDBModule`, `RALDBBase` (para
 escrever `dtFirebird` no código) e o driver: `RALDBFireDAC`, `RALDBZeos` ou `RALDBSQLDB`.
@@ -40,8 +41,10 @@ O módulo cria as rotas `opensql`, `execsql`, `applyupdates`, `gettables`,
 `getfields` e `getsqlfields`.
 
 > [!WARNING]
-> Sem `OnValidateSQL`, qualquer cliente (logado, se houver
-> [autenticação](autenticacao)) roda qualquer SQL, inclusive `DROP TABLE`.
+> Na 2.0 o módulo **recusa o SQL do cliente** (403 `SQL from the client refused`) até
+> você dizer o que roda: uma regra no `OnValidateSQL`, ou `AllowAnySQL := True` no
+> Object Inspector. Com `AllowAnySQL` ligado e sem regra, qualquer cliente (logado, se
+> houver [autenticação](autenticacao)) roda qualquer SQL, inclusive `DROP TABLE`.
 
 ### Pool de conexões (desde a 1.1)
 
@@ -117,7 +120,9 @@ no `TRALDBConnection`, gravam um pedido inteiro ou nada. Tudo em
 `TRALFDConnection` no servidor e `TRALFDQuery` no cliente (paleta **RAL - DAO**,
 pacote `RALDBFireDACObjects`, `RALDBFireDACDAOPackage` na 2.0 🚧): o cliente usa um `TFDQuery` de verdade e o
 `ApplyUpdates` do próprio FireDAC. Só Delphi com FireDAC nos dois lados. Tem
-`OnValidateSQL` e, para o `ApplyUpdates`, `OnValidateApplyUpdates` (`1.2`).
+`OnValidateSQL` e, para o `ApplyUpdates`, `OnValidateApplyUpdates` (`1.2`). O
+`TRALFDConnection` tem o mesmo `AllowAnySQL`, desligado por padrão: sem
+`OnValidateSQL` nem ele, o SQL do `TRALFDQuery` é recusado com 403.
 
 ## Falando com RAL mais antigo
 
@@ -131,12 +136,17 @@ formato que versões anteriores não leem. Se o outro lado for mais velho:
 |---|---|---|
 | `Malformed string` (Firebird) com acentos | charset errado | deixe `CharacterSet` vazio (o RAL usa UTF8) |
 | 429 `Timed out waiting for a free database connection.` | o pool esgotou | aumente `MaxSize` ou `WaitTimeout` |
-| 500 `SQL rejected by OnValidateSQL.` | `OnValidateSQL` recusou | confira a sua regra |
+| 403 `SQL rejected by OnValidateSQL.` | `OnValidateSQL` recusou | confira a sua regra |
+| 403 `SQL from the client refused` `2.0 🚧` | 2.0 sem `OnValidateSQL` e com `AllowAnySQL` desligado | escreva a regra, ou ligue `AllowAnySQL` |
 | não acha a biblioteca do banco | `fbclient.dll`/`libpq.dll` fora do caminho | `LibLocation` |
 | `ApplyUpdates: a statement affected 0 records instead of 1...` | o registro mudou ou sumiu no banco desde o `Open` | reabra e refaça a alteração |
 | NUMERIC chega arredondado | cliente ou servidor anterior à `1.2` | atualize os dois, ou `RALLegacyWire` |
 | `Invalid structure version` num servidor antigo | cliente 2.0 🚧 falando com servidor 1.x | `RALLegacyWire := True` no cliente, ou atualize o servidor |
 | `Rolled back: another statement of the same request failed.` `2.0 🚧` | `AutoCommit` desligado ou a fila do cliente: outro comando falhou | o comando que falhou traz o erro de verdade |
+
+Na 2.0 🚧 a recusa do SQL é 403 com o motivo, também na resposta de cada comando do
+`applyupdates`; antes era 500 e, com o `HideErrorDetails` ligado por padrão, o motivo
+não chegava.
 
 ## Veja também
 - [Stored procedures](stored-procedures)

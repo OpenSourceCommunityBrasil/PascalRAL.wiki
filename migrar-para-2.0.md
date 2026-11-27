@@ -220,6 +220,15 @@ No [GraphQL](graphql) e no [RQL](dbware-recursos):
 | `variables` que não é JSON | 500 | erro do pedido (200 ou 400 conforme o `Accept`) | — |
 | Grupos `and`, `or` e `not` do RQL | sem teto | 64 níveis (`RALDBFilterMaxNesting`); mais fundo é 400 | — |
 
+No [DBWare](dbware), nas [stored procedures](stored-procedures) e na [Data API](dbware-recursos):
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| SQL do cliente sem `OnValidateSQL` (`TRALDBModule`, `TRALFDConnection`) | rodava qualquer SQL | recusado: 403 `SQL from the client refused` | `AllowAnySQL := True`, ou uma regra no `OnValidateSQL` |
+| SQL recusado pelo `OnValidateSQL` | 500, e com o `HideErrorDetails` ligado o motivo não chegava | 403 com o motivo, também em cada comando do `applyupdates` | — |
+| `ProcOptions.Schemas` vazio | qualquer esquema que viesse no nome (`esquema.nome`) | os esquemas que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`): `proc/pg_catalog.query_to_xml` é 404 | liste o esquema em `Schemas` |
+| Filtro ou `_sort` da Data API em coluna de `HiddenFields`, fora de `Fields` ou no `TenantField` | aceito | 400, como coluna que não existe | o `DefaultSort` pode usar qualquer coluna |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |

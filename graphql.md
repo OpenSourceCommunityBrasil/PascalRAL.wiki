@@ -106,6 +106,9 @@ cliente(id: ID!): Cliente
 
 - Os filtros são por igualdade de coluna, sempre com parâmetros; `orderBy` só aceita uma
   coluna da tabela com `asc` ou `desc`; `limit` nunca passa de `MaxRows`.
+- Um `NUMERIC`/`DECIMAL` responde com todos os dígitos (o `Float` do GraphQL leva o
+  texto, não um `Double`) e um argumento decimal vai ao banco com os dígitos que
+  vieram. No Firebird os campos têm os nomes do catálogo (`ID`, `NOME`).
 - O seu SDL pode acrescentar campos ao tipo gerado com `extend type Cliente { ... }` e
   ligar resolvers a eles (eles leem a linha em `AInfo.Parent`).
 - O catálogo é lido quando o esquema é montado (servidor subindo ou primeiro pedido):

@@ -24,7 +24,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 8 | **`../` no caminho** | `rsoPathTransvBlackList` | `TRALPathTraversalPlugin`; e o `FixRoute`, por onde passa todo caminho, resolve `.` e `..` como a RFC 3986 (`/a/../b` é `/b`, nada sobe acima de `/`) |
 | 9 | **Tamanho máximo do pedido** | `MaxRequestSize` (bytes) | `TRALLimitsPlugin.MaxRequestSize` |
 | 10 | **Compressão-bomba** (1 MB que vira 1 GB) | `RALMaxDecompressedSize := 512 * 1024 * 1024` (unit `RALCompress`) | ligado: `RALMaxDecompressedSize` nasce em 1 GB (`RALDefaultMaxDecompressedSize`); abaixe para o tamanho do seu maior corpo, ou `0` para desligar. Vale para toda descompressão do processo: corpo de pedido (que todo servidor infla pelo `Content-Encoding` antes da autenticação), resposta lida em pedaços, gRPC, OpenPGP |
-| 11 | **Banco pela rede**: aprovar cada SQL | `TRALDBModule.OnValidateSQL` | igual |
+| 11 | **Banco pela rede**: aprovar cada SQL | `TRALDBModule.OnValidateSQL` | ligado: sem `OnValidateSQL`, o SQL do cliente é recusado (403), também no `TRALFDConnection`; `AllowAnySQL := True` volta ao 1.x |
 | 12 | **Arquivos**: servir só a pasta certa | `TRALWebModule.DocumentRoot`, `BlockedExtensions`, `FollowLinks := False` | igual |
 | 13 | **Fila** de pedidos, para não cair com pico | — | `TRALConcurrencyPlugin` ([Desempenho](desempenho)) |
 | 14 | **Registrar os erros** | evento `OnServerError` do servidor | igual |
@@ -43,6 +43,8 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 27 | **Porta do [FastCGI](fastcgi), do [SCGI ou do uwsgi](scgi-uwsgi) aberta para a rede**: quem conecta diz o IP do cliente e se veio por HTTPS | — | ligado: escuta em `127.0.0.1` e só aceita os servidores web de `AllowedPeers` (vazio = esta máquina) |
 | 28 | **Certificado emitido para outro nome** aceito pelo cliente | — | `svAlways` e `ACert.Trusted` conferem também o nome do host, em todos os motores ([HTTPS no cliente](https-cliente-ral)) |
 | 29 | **Senha e cookies levados a outro site** por um redirect | — | automático: Indy, fpHTTP e netHTTP não levam o `Authorization` nem os cookies da aplicação para outra origem |
+| 30 | **Função do sistema pela rota de [procedures](stored-procedures)** (`pg_catalog.query_to_xml` roda qualquer SQL) | — | automático: com `Schemas` vazio nenhum esquema do sistema é alcançado (404); liste-o para alcançá-lo |
+| 31 | **Filtro ou `_sort` em coluna escondida** na [Data API](dbware-recursos) (adivinhar o valor pelo filtro) | — | automático: só colunas que o recurso deixa ler; `HiddenFields`, colunas fora de `Fields` e o `TenantField` dão 400 |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
@@ -81,8 +83,11 @@ sem login, token vencido e 403 da sua regra não contam. Libere seus próprios I
   e com `TRALLimitsPlugin.MaxRequestSize` responde 413 sem ler um pedido declarado
   maior.
 
-**`OnValidateSQL`** (banco pela rede, [DBWare](dbware)). Sem ele, qualquer cliente
-logado roda qualquer SQL, inclusive `DELETE`. Exemplo: só deixar `SELECT`:
+**`OnValidateSQL`** (banco pela rede, [DBWare](dbware)). Na 2.0, sem ele o módulo
+recusa todo SQL que vem do cliente, a não ser que `AllowAnySQL` esteja ligado; ligado
+e sem regra, qualquer cliente logado roda qualquer SQL, inclusive `DELETE`. O evento
+também julga a consulta de catálogo que o `gettables` e o `getfields` montam. Exemplo:
+só deixar `SELECT`:
 
 ```pascal
 procedure TForm1.ValidaSQL(ASender: TObject; ARequest: TRALRequest;

@@ -125,7 +125,7 @@ Os erros vêm como problema RFC 9457 (`application/problem+json`).
 | `nome_cont=ana` | contém |
 | `nome_sw=ana` | começa com |
 | `nome_ew=ana` | termina com |
-| `id_in=1,2,3` | está na lista |
+| `id_in=1,2,3` | está na lista (separada só por vírgula: `cidade_in=Sao Paulo,Recife` são dois valores) |
 | `id_nin=1,2` | não está na lista |
 | `email_null=true` | é nulo (`false`: não é nulo) |
 
@@ -138,7 +138,11 @@ Vários filtros se juntam com E. Controles (começam com `_`):
 | `_page=3` e `_per_page=10` | página por número |
 | `_fields=id,nome` | só essas colunas |
 
-O tamanho da página nunca passa de `MaxPageSize`. Com `TotalCount`, a lista responde o
+O tamanho da página nunca passa de `MaxPageSize`, e `_page` conta páginas desse
+tamanho: `_page=3` sozinho é a terceira página de `MaxPageSize` linhas.
+Filtros e `_sort` só aceitam colunas que o recurso deixa ler (nunca `HiddenFields`,
+colunas fora de `Fields` nem o `TenantField`): as outras dão 400, como uma coluna que
+não existe. O `DefaultSort`, que é seu, pode usar qualquer coluna. Com `TotalCount`, a lista responde o
 total sem paginar em `X-Total-Count`. Um `_` desconhecido é 400.
 
 ### RQL
@@ -186,7 +190,9 @@ Ficam fora do corpo as colunas de autoincremento, `ReadOnlyFields`, `VersionFiel
 `bigint`), `number`, `boolean` e `string`; datas são `string` com `format: date-time`, blobs
 são `string` com `format: byte` (base64) e `varchar` leva `maxLength`. Coluna que aceita
 nulo vira `["tipo","null"]`; chave nunca é nula. Se a conexão falha na hora de gerar a
-documentação, ela sai sem os esquemas, nunca com erro.
+documentação, ela sai sem os esquemas, nunca com erro. Um blob vai e volta em base64
+(texto que não é base64 dá 400), e um `NUMERIC`/`DECIMAL` com todos os dígitos, sem
+passar por `Double`.
 
 ## Concorrência otimista
 
@@ -236,8 +242,12 @@ nulo, valor padrão e o que o próprio banco preenche (identidade, sequência, `
 | MySQL e MariaDB | `LIMIT/OFFSET` | identificadores com crase |
 | SQLite | `LIMIT/OFFSET` | `upper(...) like upper(...)` |
 
-Testado de verdade com **SQLite**, em SQLDB (Lazarus) e FireDAC (Delphi). Firebird,
-PostgreSQL e MySQL/MariaDB têm o dialeto escrito, mas ainda **sem teste contra o banco**.
+Testado de verdade com **SQLite** e **Firebird** (pelo serviço), em SQLDB (Lazarus) e
+FireDAC (Delphi). No Firebird os nomes saem como o catálogo os escreve (`ID`, `NOME`,
+em maiúsculas para tabela criada sem aspas); a URL acha a coluna em qualquer caixa.
+No Lazarus o SQLDB do FPC 3.2.2 ainda grava um `NUMERIC(18,4)` do Firebird passando
+por `Double` (limite do `ibconnection`). PostgreSQL e MySQL/MariaDB têm o dialeto
+escrito, mas ainda **sem teste contra o banco**.
 
 ## Erros comuns
 
