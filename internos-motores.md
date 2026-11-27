@@ -6,6 +6,10 @@ não pode mudar sem quebrar algo. O código traz só a descrição curta de cada
 
 Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
 
+**Regra para todo motor:** um motor cuja biblioteca entrega o caminho já decodificado e
+a query à parte chama `TRALRequest.SetDecodedPath`, nunca `Query :=`, que leria um
+`%3F` decodificado como começo de query.
+
 ## fpHTTP: fcl-web 3.2 e 3.3
 
 O fcl-web serve uma requisição por conexão e, no 3.2, cria uma thread para cada uma.

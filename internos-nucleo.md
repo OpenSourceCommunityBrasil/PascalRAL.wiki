@@ -68,8 +68,11 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
 - **Índice por nome**: todo param lido do fio é buscado primeiro (query, form, headers,
   cookies), e uma busca linear daria N*N/2 comparações antes de qualquer autenticação.
   O índice nasce com o primeiro param e dobra ao encher; cada cadeia fica em ordem de
-  criação, então o primeiro param de um nome continua sendo o achado. O hash é FNV-1a
-  com `$20` em cada byte, para nomes que `RALSameName` considera iguais caírem juntos.
+  criação, então o primeiro param de um nome continua sendo o achado; só os params de
+  rota vêm antes (`AddRouteParam`, `FromRoute`), e por isso vencem um header ou uma
+  query de mesmo nome. O hash é `RALKeyedHash` (HalfSipHash-2-4 com uma chave sorteada
+  por processo, A..Z dobrados como em `RALSameName`): nomes que um cliente escolhe não
+  caem todos na mesma cadeia.
 - **Bloco de headers guardado como texto** (`FPending`): o motor entrega todo header
   que o cliente mandou, e a maioria nunca é lida. A busca por nome responde das linhas e
   cria só aquele param, no lugar que teria; qualquer outra coisa analisa o bloco inteiro
@@ -264,6 +267,11 @@ tipado); `RequestClass`/`ResponseClass` com `ExecuteContext`; `HandleException`;
   `ServerDeactivating` pode correr com pedidos ainda rodando, e a exceção vai para
   `OnServerError` - parar sempre termina. Nada dispara em design, carga ou destruição
   (`CanNotify`); um módulo lido do form com o servidor ativo ouve no próprio `Loaded`.
+- **Sair do servidor espera os pedidos**: módulo e plugin saem do servidor no
+  `BeforeDestruction`, e a saída espera os pedidos que entraram antes
+  (`TRALServer.QuiesceRequests`, até 60 s). Os módulos ligados são um snapshot publicado
+  (`TRALModuleSnapshot`). Mudar as rotas com o servidor no ar continua sem essa
+  proteção: mude com ele parado.
 - **Não publique `Routes` num módulo que cria as rotas no construtor**: o form as
   guardaria, e a carga as recriaria sem handler.
 

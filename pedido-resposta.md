@@ -111,6 +111,10 @@ Uma exceção não tratada vira **500** com o texto da exceção, e dispara o ev
 ao cliente (que pode ter nome de tabela e SQL), ligue `HideErrorDetails` no
 servidor (`1.2`). Ver [Segurança](seguranca).
 
+Na 2.0 🚧 `HideErrorDetails` já vem ligado: o 500 diz só `Internal Server Error`, e o
+`OnServerError` recebe a exceção inteira. Para ver a mensagem no desenvolvimento,
+desligue-o ou use `DeveloperMode` com o seu IP em `DeveloperIPs`.
+
 Na 2.0 🚧, `ErrorFormat := efProblemJSON` no servidor troca esses erros (e os 404,
 405, 413, 429, 503 do próprio RAL) pelo JSON padrão da RFC 9457, e `ExceptionMap`
 dá a cada exceção o seu status: ver [Operação](operacao#erros-num-formato-padrão-errorformat).
@@ -152,10 +156,10 @@ As propriedades que valem para todo motor (cada motor acrescenta as suas):
 | `IPConfig` | todos os IPv4 | `IPv4Bind`, `IPv6Bind`, `IPv6Enabled`: em que endereços ouvir |
 | `Routes` | | as rotas ([Rotas e parâmetros](rotas)) |
 | `Authentication` | vazio | login ([Autenticação](autenticacao)) |
-| `ShowServerStatus` | ligado | responde `/` com o texto de `ServerStatus` quando nenhuma rota responde |
+| `ShowServerStatus` | ligado | responde `/` com o texto de `ServerStatus` quando nenhuma rota responde. Na 2.0 🚧 a página padrão não mostra a versão do RAL nem a do motor |
 | `ResponsePages` | | a página HTML de cada status de erro |
 | `CookieLife` | 30 | minutos que um cookie enviado pelo servidor dura no navegador |
-| `HideErrorDetails` | desligado (`1.2`) | o 500 diz só `Internal Server Error` |
+| `HideErrorDetails` | desligado (`1.2`); **ligado** na 2.0 🚧 | o 500 diz só `Internal Server Error` |
 | `RaiseError` | desligado | sem `OnServerError`, deixa a exceção da rota subir |
 | `SessionTimeout` | 30000 | ms que uma conexão keep-alive parada fica aberta (mORMot2, fpHTTP). Não é a sessão do [WebModule](web-module) |
 

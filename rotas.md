@@ -78,6 +78,11 @@ Na 2.0 🚧 o parâmetro pode conferir o próprio tipo (`'clientes/:id<int>'`), 
 restrições, ser opcional (`:status?`) ou pegar o resto do caminho (`*caminho`): veja
 [Rotas avançadas](rotas-avancadas).
 
+Na 2.0 🚧 o valor do caminho vence. Se o cliente mandar também `?id=1` ou um
+cabeçalho `id:`, `ParamByName('id')` continua devolvendo o que veio no caminho (o que
+o `<int>` ou o `range` conferiu). A query de mesmo nome é descartada; o cabeçalho
+continua lá, em `GetHeader('id')`.
+
 ## Parâmetro na URL: `/clientes?cidade=Recife`
 
 Não precisa declarar nada: `ARequest.ParamByName('cidade').AsString`. O mesmo
@@ -114,6 +119,7 @@ escrever o código.
 | O que acontece | Causa | O que fazer |
 |---|---|---|
 | 404 | o endereço não bate com nenhuma rota | confira a grafia; `:id` precisa de um valor (`/clientes/7`) |
+| 404 em `/admin%20` (ou `/admin` com TAB no fim) | na 2.0 🚧 os segmentos do caminho não são mais aparados | o endereço tem de ser o da rota, sem brancos |
 | 405 | o método não está em `AllowedMethods` | acrescente o método |
 | 401 numa rota que devia ser pública | autenticação ligada no servidor | `SkipAuth([amGET])` na rota |
 | Access violation ao ler um parâmetro | `ParamByName` devolveu `nil` | teste antes de usar |

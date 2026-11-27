@@ -16,7 +16,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 |---|---|---|---|
 | 1 | **HTTPS** | [HTTPS](https) | igual, ou o [certificado automático](certificado-automatico) |
 | 2 | **Login** nas rotas que não são públicas | `Authentication` ([Autenticação](autenticacao)) | igual |
-| 3 | **Não mostrar o texto do erro** num 500 (pode ter nome de tabela e SQL) | `HideErrorDetails := True` (`1.2`) | igual |
+| 3 | **Não mostrar o texto do erro** num 500 (pode ter nome de tabela e SQL) | `HideErrorDetails := True` (`1.2`) | ligado: `HideErrorDetails` nasce `True` (antes, `False`); `DeveloperMode` mostra a exceção só aos `DeveloperIPs` |
 | 4 | **Cabeçalhos de segurança** | `SecurityHeaders := [rshContentTypeOptions, rshFrameOptions, rshReferrerPolicy, rshStrictTransport]` (`1.2`) | `TRALSecurityHeadersPlugin.Headers` |
 | 5 | **CORS** só para as origens que você conhece | `CORSOptions.AllowOrigin := 'https://meusite.com.br'` | `TRALCORSPlugin.Options.AllowOrigin` |
 | 6 | **Força bruta**: bloquear o IP depois de N senhas erradas | `Security.Options := [rsoBruteForceProtection]`, `Security.BruteForce` | `TRALBruteForcePlugin` (`MaxTry`, `ExpirationTime`) |
@@ -30,6 +30,8 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 14 | **Registrar os erros** | evento `OnServerError` do servidor | igual |
 | 15 | **XML que chega** (SOAP, storage XML) | — | os limites de `ReaderOptions`/`Options` ([XML](xml)); no SOAP o `DOCTYPE` é sempre recusado |
 | 16 | **JSON aninhado sem fim** (um Bearer de cem mil `[`) | — | ligado: todo `ParseJSON`/`LoadFromStream` para em `RALJSONDefaultMaxDepth` (512) níveis, o BSON em `RALBSONDefaultMaxDepth`; `MaxDepth := 0` desliga, e mesmo assim liberar e escrever a árvore não usam a pilha |
+| 17 | **Parâmetro da rota sombreado** por cabeçalho, cookie, campo ou query de mesmo nome | — | automático: `ParamByName('id')` devolve o `:id` que a restrição da rota conferiu; `TRALParam.FromRoute` diz se um param veio do caminho |
+| 18 | **A página de status contando a versão** | — | automático: `/` responde só "Server OnLine"; quem quer o motor na página usa `%ralengine%` no próprio `ServerStatus` |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 

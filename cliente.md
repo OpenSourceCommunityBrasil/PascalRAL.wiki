@@ -150,6 +150,12 @@ principal.
   dividirem a conexão, nos motores que sabem (netHTTP, OkHttp, QUIC).
 - **Objeto que passa um método seu como evento e pode morrer antes da resposta**
   chama `Cliente.DropCallbacks(Self)` no destrutor. Os datasets do DBWare já fazem.
+- **Liberar o cliente com pedidos em andamento** (2.0 🚧) cancela esses pedidos: um
+  fluxo SSE para no próximo pedaço, e não há nova tentativa nem outra `BaseURL`. O
+  `Free` espera as threads deles terminarem, sem prazo, então pode demorar até a
+  tentativa em curso acabar (a resposta que já vinha chegando, ou o tempo limite dela).
+  Nenhuma thread fica lendo um cliente liberado. `WaitPendingRequests` espera do mesmo
+  jeito, sem liberar.
 
 ## Saber por que falhou
 

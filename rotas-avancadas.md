@@ -104,7 +104,9 @@ Servidor.CreateRoute('estaticos/*caminho', Arquivos);       // /estaticos/css/si
 - `*nome` só como último pedaço: pega o resto do caminho, com as barras
   (`caminho` = `css/site.css`). Também casa sem nada depois (`/estaticos`), com valor vazio.
 - Uma rota exata ganha da opcional e do curinga: com `estaticos/logo.png` e
-  `estaticos/*caminho`, o pedido `/estaticos/logo.png` vai para a primeira.
+  `estaticos/*caminho`, o pedido `/estaticos/logo.png` vai para a primeira. Também
+  quando o curinga vem depois de um opcional ausente: com `a` e `a/:b?/*resto`, o
+  pedido `/a` vai para `a`.
 
 ## Grupos de rotas
 
@@ -154,8 +156,9 @@ PluginLimites.ExcludePaths.Text := '/health' + sLineBreak + '/api/*/publico';
 ```
 
 - `/api` vale para `/api` e tudo abaixo dele; `*` vale um pedaço qualquer.
-- Valem nas fases de validação e de processamento do plugin. A autenticação tem o
-  `SkipAuthMethods` de rota e de grupo.
+- Valem nas fases de validação e de processamento do plugin.
+- **Não valem para autenticadores**: a autenticação roda em toda rota que não a
+  dispensa. Para uma rota pública, use `SkipAuthMethods` na rota ou no grupo.
 
 ## O método QUERY
 

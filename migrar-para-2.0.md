@@ -154,6 +154,17 @@ folga; cada um se desliga com `0`.
   sem o segundo parâmetro, continua a regra de formulário. `EncodeHTML` só escapa
   `& < > " '`, e `DecodeHTML` lê referências numéricas e os nomes do HTML 4.
 - `TRALHexadecimal` aceita maiúsculas e levanta para dígito inválido ou ímpar.
+- `HideErrorDetails` nasce `True` (era `False`): o 500 diz só `Internal Server Error`,
+  e o `OnServerError` recebe a exceção inteira. No desenvolvimento, desligue-o ou use
+  `DeveloperMode` com o seu IP em `DeveloperIPs`.
+- `TRALMemoryStore.MaxKeys` nasce em 1 milhão de chaves (era sem teto): passado dele,
+  a chave nova empurra a mais antiga para fora.
+- O parâmetro da rota vence um cabeçalho, cookie, campo ou query de mesmo nome em
+  `ParamByName`; a query de mesmo nome é descartada.
+- Os segmentos do caminho não são mais aparados: `/admin%20` não acha a rota `admin`
+  (404).
+- A página de status (`/`) responde só "Server OnLine", sem a versão do RAL nem a do
+  motor; `%ralengine%` no seu `ServerStatus` põe o motor de volta.
 
 ## Units que mudaram de nome
 

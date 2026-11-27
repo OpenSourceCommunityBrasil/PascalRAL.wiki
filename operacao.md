@@ -183,6 +183,12 @@ temporária) e serve a vários processos na mesma pasta (cada operação trava o
 até `LockTimeout` ms). Para servidores em máquinas diferentes, o `TRALRedisStore` guarda
 as contas num [Redis ou Valkey](redis).
 
+`TRALMemoryStore.MaxKeys` (padrão 1 milhão, uns 140 MB) é o teto de chaves: passado
+dele, uma chave nova empurra a mais antiga para fora. Assim as chaves que um cliente
+inventa (endereços IPv6, usuários) não esgotam a memória. `0` guarda tudo, como na 1.x.
+As chaves ficam numa tabela hash com chave sorteada por processo: o custo de cada
+operação não cresce com o número de chaves.
+
 ## No cliente: repetir e desistir (`Retry`, `CircuitBreaker`)
 
 ```pascal
