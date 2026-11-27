@@ -109,6 +109,7 @@ Na rota, quem está logado: `ARequest.Authorization.AsAuthBearer.Payload.GetClai
 | `CookieSameSite` | `1.2`: o `SameSite` desse cookie |
 | `OnValidate` | regra extra a cada pedido (ex.: usuário bloqueado depois de logado) |
 | `OnRenewToken` | `1.2`: decidir a renovação e mudar as *claims* |
+| `Issuer`, `Audience` | `2.0 🚧`: o `iss` e o `aud` que o token tem de trazer; vazios, não são conferidos |
 
 > [!WARNING]
 > Não ponha a senha em `AddClaim` no servidor: o conteúdo do token é legível por
@@ -130,6 +131,9 @@ RALClientDigest1.UserName := 'admin';
 RALClientDigest1.Password := 'segredo';
 Cliente.Authentication := RALClientDigest1;
 ```
+
+O `uri` assinado é conferido com o pedido inteiro, query incluída. Atrás de um
+`PathBase`, vale o caminho que o cliente mandou (`TRALRequest.OriginalPath`).
 
 | Propriedade (servidor) | Padrão | O que faz |
 |---|---|---|
@@ -174,8 +178,24 @@ Cliente.Authentication := RALClientOAuth2_1;
 ```
 
 Escopo por rota (`RouteScopes`, uma linha `rota=escopos`) responde 403 a quem não
-tem o escopo. Para login de usuário num app de desktop, `TRALOAuth2Loopback` recebe
-o retorno do navegador em `127.0.0.1`.
+tem o escopo. Uma linha com rota que não existe impede o servidor de ativar
+(`ecOAuth2RouteScope`). Para login de usuário num app de desktop, `TRALOAuth2Loopback`
+recebe o retorno do navegador em `127.0.0.1`.
+
+Um cliente público (sem segredo) só usa `authorization_code` e `refresh_token`. Um
+segredo de cliente errado conta na força bruta também na introspecção e na revogação,
+não só no `/oauth/token`.
+
+O que o servidor busca fora (JWKS, introspecção) vai por HTTPS com o certificado
+conferido: `FetchSSL.Required` e `FetchSSL.Verify = svAlways` por padrão, com pin e
+`OnValidateFetchCert` aceitos. A introspecção tem limites próprios:
+
+| Propriedade | Padrão | O que faz |
+|---|---|---|
+| `IntrospectionCacheSize` | 10 000 | respostas guardadas; `0` pergunta toda vez |
+| `MaxIntrospections` | 16 | perguntas ao emissor ao mesmo tempo; `0` sem teto |
+
+Um Bearer fora do formato da RFC 6750 nem é perguntado.
 
 ## OAuth 1.0a
 

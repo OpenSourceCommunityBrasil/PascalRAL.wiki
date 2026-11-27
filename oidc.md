@@ -45,8 +45,14 @@ O plugin tem três rotas próprias, que não pedem autenticação:
 Registre no provedor a URL de retorno `https://seu-site/oidc/callback` (ou fixe
 `RedirectURI`). O que o callback confere: a assinatura (pelas chaves publicadas no
 `jwks_uri` do provedor, ou o `ClientSecret` para HS256), `iss`, `aud`, `azp`, `exp` e o
-`nonce`. O `state` só vale uma vez. `return` só aceita um caminho local (`/x`): nunca
-outro site.
+`nonce`. O `state` só vale uma vez, e só no navegador que começou o login (um cookie
+`raloidc_*` HttpOnly, `SameSite=Lax`). `return` só aceita um caminho local (`/x`), de
+até 2048 bytes, sem TAB, `\`, `//` nem byte de controle: nunca outro site.
+
+As buscas ao provedor (discovery, JWKS, token) vão por HTTPS com o certificado
+conferido: `FetchSSL.Required` e `FetchSSL.Verify = svAlways` por padrão, com pin e
+`OnValidateFetchCert` aceitos. Os logins em andamento têm teto: `MaxLoginsPerIP` (1000)
+e `MaxPendingLogins` (100 000); passado dele, 429. `0` desliga cada um.
 
 `OnLogin` recebe as claims e a identidade já preenchida, e pode recusar (`AAllow :=
 False`) ou mudar a página de destino. Sem `Session`, é ali que você cria a sua sessão.

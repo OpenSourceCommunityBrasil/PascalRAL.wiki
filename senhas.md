@@ -50,6 +50,11 @@ BasicAuth.Passwords := Lista;          // sem OnValidate, o Basic confere aqui
 `Lista.SetPassword('ana', 'nova senha')` cria ou troca; `Lista.Save` grava o arquivo.
 Usuário inexistente leva o mesmo tempo que senha errada: o tempo não entrega quem existe.
 
+O Argon2id é caro de propósito, e o Basic manda a senha em todo pedido. Por isso um
+login aceito vale `CacheSeconds` (60) sem refazer o hash (a lista guarda um HMAC dele,
+não a senha), e `MaxConcurrent` (16) limita os hashes calculados ao mesmo tempo. `0`
+desliga cada um.
+
 ## JWT: revogar e trocar a chave
 
 ```pascal
@@ -89,7 +94,8 @@ if Totp.Verify(Segredo, CodigoDigitado, 'ana') then
 
 Funciona com Google Authenticator, Microsoft Authenticator, Authy e afins (SHA-1, 6
 dígitos, 30 s). `Window` (padrão 1) aceita o código anterior e o próximo, para relógios
-um pouco fora. Num login JWT, peça o código no `OnGetToken` depois da senha.
+um pouco fora. Com `Store`, um código usado não serve de novo, nem em dois pedidos
+que chegam ao mesmo tempo. Num login JWT, peça o código no `OnGetToken` depois da senha.
 
 ## Erros comuns
 

@@ -43,7 +43,8 @@ vencer.
   autoassinado sai do [certificado automático](certificado-automatico).
 - Quem entra: `Users`, `AuthMethods` (SCRAM) ou os autenticadores do RAL ligados ao
   broker, como a qualquer servidor; com `PasswordIsToken` a senha vai a eles como
-  token (`TRALServerJWTAuth`).
+  token (`TRALServerJWTAuth`). No SCRAM, um usuário que não existe recebe sempre o
+  mesmo sal, como um real: a resposta não entrega quem existe.
 - Os plugins de segurança do servidor (lista branca e negra, força bruta, inundação)
   julgam cada CONNECT ([segurança](seguranca)).
 - `Permissions` limita o que cada um lê e escreve ([broker](broker-mqtt)).
@@ -55,6 +56,7 @@ vencer.
 | "certificate" ao conectar | autoassinado, ou o nome não bate | pin em `SSL.Pins`, ou `SSL.CAFile` |
 | "Every SSL.Pins line must end in the SHA-256" | pin em outro formato | 64 dígitos hexadecimais, com ou sem `:` |
 | SCRAM recusado no 3.1.1 | autenticação estendida é do 5.0 | `ProtocolVersion := mv50` |
+| SCRAM falha com um broker de terceiros (`2.0 🚧`) | o broker pede menos de 4096 iterações (ou mais de 1 milhão), e o cliente recusa: com poucas, a senha se adivinha fora do ar | suba as iterações no broker; `TRALSCRAMClient.MinIterations` e `MaxIterations` mudam o intervalo |
 
 ## Veja também
 

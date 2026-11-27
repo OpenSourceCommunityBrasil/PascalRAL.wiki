@@ -106,18 +106,24 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
 ## Criptografia (`src/crypto`) 🚧
 
 - **AES-CBC com IV aleatório por mensagem e HMAC-SHA256**: IV (16), texto cifrado com
-  PKCS#7, MAC (32) sobre IV e texto cifrado. As quatro formas de passar o corpo pela
-  cifra trabalham com dois buffers de `DEFAULTBUFFERSTREAMSIZE` e assinam com o HMAC
-  incremental, sem guardar uma segunda cópia da mensagem; o decifrar escreve cada
-  pedaço em cima do texto cifrado de onde ele saiu, porque a leitura anda sempre à
-  frente da escrita.
+  PKCS#7, MAC (32) sobre o contexto da troca (`AuthData`, com o tamanho na frente, para
+  dois contextos nunca darem os mesmos bytes), o IV e o texto cifrado. As quatro formas
+  de passar o corpo pela cifra trabalham com dois buffers de `DEFAULTBUFFERSTREAMSIZE`
+  e assinam com o HMAC incremental, sem guardar uma segunda cópia da mensagem; o
+  decifrar escreve cada pedaço em cima do texto cifrado de onde ele saiu, porque a
+  leitura anda sempre à frente da escrita.
 - **Sem threads.** O CBC não se paraleliza na cifragem (cada bloco precisa do
   anterior), e um corpo pequeno pagaria a criação das threads.
-- **A chave derivada (`rkdPBKDF2`) fica em cache por texto de chave**: uma cifra é
-  criada para cada corpo, e as 100 mil rodadas são caras de propósito. Ela é calculada
-  fora da trava; duas threads que encontram a mesma chave nova ao mesmo tempo calculam
-  as duas, o que custa tempo e mais nada. Sem derivação (`rkdNone`, o padrão), a chave
-  curta é completada com zeros até o tamanho do AES.
+- **A chave derivada (`rkdPBKDF2`, o padrão) fica em cache por texto de chave e
+  sal**: uma cifra é criada para cada corpo, e as 100 mil rodadas são caras de
+  propósito. Ela é calculada fora da trava; duas threads que encontram a mesma chave
+  nova ao mesmo tempo calculam as duas, o que custa tempo e mais nada. Sem derivação
+  (`rkdNone`), a chave curta é completada com zeros até o tamanho do AES.
+- **O AES em Pascal tem tempo que depende da chave** (risco documentado, não
+  corrigido): `TRALCriptoAES`, `RALAESGCM` e o PKCS#12 consultam tabelas indexadas por
+  bytes secretos, e um processo que divide a cache da CPU pode medir tempos e recuperar
+  bits da chave. Fica assim porque não depende de biblioteca. Para cifrar dados fora
+  do HTTP numa máquina dividida, `TRALCriptoOpenSSL` (mesmo formato, AES do OpenSSL).
 - **Os hashes desligam overflow e range check na unit inteira**: a aritmética é
   módulo 2^32 / 2^64 por definição, e um build Debug com `{$Q+}` levantaria
   `EIntOverflow` em todo bloco. Um pedaço que não completa o bloco soma ao que o bloco

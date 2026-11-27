@@ -166,6 +166,24 @@ folga; cada um se desliga com `0`.
 - A página de status (`/`) responde só "Server OnLine", sem a versão do RAL nem a do
   motor; `%ralengine%` no seu `ServerStatus` põe o motor de volta.
 
+Na autenticação e na criptografia, cada mudança tem o seu jeito de voltar:
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| [Cifra de corpo](criptografia-externa) com `Key` | opcional: corpo em claro passava | exigida nos dois sentidos: o servidor responde 415 a corpo em claro e 406 a pedido sem `Accept-Encription`; o cliente recusa resposta abaixo de 400 em claro (`ecCryptAnswerPlain`) | `TRALCriptoPlugin.Required := False` e `CriptoOptions.Required := False` |
+| Chave da cifra de corpo | usada crua (`rkdNone`) | PBKDF2 (`RALCriptoKeyDerivation = rkdPBKDF2`), sal em `RALCriptoKeySalt`; **as duas pontas com o mesmo sal e a mesma derivação** | `RALCriptoKeyDerivation := rkdNone` nas duas pontas, com chave do tamanho do AES |
+| MAC da cifra de corpo | só o corpo | amarrado à troca: direção, método, `Encription-Nonce` e status da resposta. Um RAL anterior não conversa com a 2.0 com a cifra ligada | atualize as duas pontas juntas |
+| Corpo cifrado repetido | aceito | nonce fora de `ReplayWindow` (300 s) ou já visto é 400 (`ReplayCacheSize` 1 000 000) | `ReplayWindow := 0` |
+| Buscas do OAuth2 e do OIDC (JWKS, introspecção, discovery, token) | Indy e fpHTTP não conferiam o certificado | `FetchSSL.Required` e `FetchSSL.Verify = svAlways`; pin e `OnValidateFetchCert` aceitos | `FetchSSL.Required := False` (http), `FetchSSL.Verify := svEngine` |
+| Logins [OIDC](oidc) em andamento | sem teto | `MaxLoginsPerIP` 1000 e `MaxPendingLogins` 100 000 (429) | `0` em cada um |
+| Introspecção de token | uma pergunta por Bearer desconhecido | Bearer fora do formato da RFC 6750 nem é perguntado; `IntrospectionCacheSize` 10 000, `MaxIntrospections` 16 ao mesmo tempo | `0` em cada um |
+| `TRALPasswordList` ([Basic](senhas)) | Argon2id a cada pedido | login aceito vale `CacheSeconds` (60), por um HMAC dele; `MaxConcurrent` 16 hashes ao mesmo tempo | `0` em cada um |
+| Chave RSA | qualquer tamanho e expoente | 1024 a `RALRSAMaxBits` (16384) bits, expoente ímpar de 3 a 2^32-1 | aumente `RALRSAMaxBits` |
+| Cliente público do OAuth2 (sem segredo) | recebia `client_credentials`, introspecção e revogação | só `authorization_code` e `refresh_token` | — |
+| `RouteScopes` com rota que não existe | a rota ficava sem escopo | o servidor não ativa (`ecOAuth2RouteScope`) | corrija a linha |
+| `TRALCriptoOpenSSL` | ECB, IV fixo (zeros), sem MAC | IV aleatório, CBC e HMAC-SHA256: o formato do `TRALCriptoAES` com `rkdNone` e sem o contexto da troca. `cotAES*_ECB` e a propriedade `IV` saíram | AES cru com IV próprio: `TRALOpenSSL.EncryptAESStream` |
+| Cliente SCRAM (MQTT, SMTP, IMAP, POP3) | aceitava qualquer número de iterações | de `MinIterations` (4096) a `MaxIterations` (1 000 000) | `TRALSCRAMClient.MinIterations := 1`; `MaxIterations := 0` tira o teto |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |

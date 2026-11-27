@@ -86,6 +86,13 @@ RALWebModule1.FollowLinks := False;                        // não seguir atalho
 **Chaves e senhas** (JWT, AES, certificado): fora do código-fonte e do `.dfm`.
 Leia de variável de ambiente ou de arquivo protegido ao iniciar.
 
+**AES em Pascal numa máquina dividida** (risco conhecido, não corrigido). O AES do RAL
+(`TRALCriptoAES` da [cifra de corpo](criptografia-externa), `RALAESGCM`, o PKCS#12) é
+Pascal puro e consulta tabelas pelos bytes da chave: um processo que divide a cache da
+CPU com o seu pode medir tempos e recuperar bits dela. Fica assim para não depender de
+biblioteca. Numa máquina com quem não é de confiança, a proteção é o HTTPS; para cifrar
+dados fora do HTTP, `TRALCriptoOpenSSL` (mesmo formato, AES do OpenSSL).
+
 **Swagger** público mostra todas as rotas: `RequireAuth := True` no
 `TRALSwaggerModule`. O mesmo vale para o WSDL do [servidor SOAP](modulo-soap):
 `WSDLRequireAuth := True`.

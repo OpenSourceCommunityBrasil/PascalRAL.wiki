@@ -59,6 +59,9 @@ LOGIN (a senha vai como está: use com TLS). Para Gmail e Microsoft 365 com OAut
 `AccessToken`, ou responda `OnGetAccessToken`, chamado a cada login, para entregar um
 token sempre válido.
 
+No SCRAM, o cliente recusa um servidor que pede menos de 4096 iterações (com poucas, a
+senha se adivinha fora do ar) ou mais de 1 milhão. O mesmo vale para IMAP, POP3 e MQTT.
+
 ### Mais rápido
 
 O cliente usa sozinho o que o servidor oferece; você não precisa ligar nada:
