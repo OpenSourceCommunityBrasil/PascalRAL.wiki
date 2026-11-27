@@ -146,10 +146,13 @@ Na 1.x estas funções ficam em `RALDBTypes`; na 2.0 a unit é `RALStorageTypes`
 - **Os datasets remotos guardam o último `/getsqlfields`** e o SQL que ele descreve
   (`FSchema`), para um `Open` não perguntar de novo antes do `/opensql`; trocar de
   conexão ou de SQL descarta o cache.
-- **Só INSERT e REPLACE pedem o `last_insert_id()` ao MySQL** (`RALDBIsInsert`, que
-  pula brancos e comentários): antes, todo `UPDATE`, `DELETE`, `CALL` ou `SET` custava
-  mais uma ida ao servidor, e um `ApplyUpdates` de 1000 comandos fazia 2000. O
-  `ALastInsertId` do `ExecSQL` é 0 depois dos outros comandos.
+- **O `last_insert_id()` só é pedido ao MySQL depois do que pode mudá-lo**
+  (`RALDBMaySetLastId`, que pula brancos e comentários): `INSERT`, `REPLACE`, `LOAD`,
+  `CALL` (uma procedure que insere), um texto que cita `LAST_INSERT_ID` (o idioma de
+  sequência `UPDATE seq SET id = LAST_INSERT_ID(id + 1)`) ou que traz dois comandos,
+  como na 1.x. Antes, todo comando custava mais uma ida ao servidor, e um `ApplyUpdates`
+  de 1000 comandos fazia 2000; um `UPDATE`, `DELETE` ou `SET` simples deixa de pedir, e
+  o `ALastInsertId` do `ExecSQL` é 0 depois dele.
 - **Conexão com estado de sessão desconhecido é fechada, não devolvida**:
   `TRALDBModule.ReleaseDatabase(ADatabase, True)` (e `TRALDBConnectionPool.Release`)
   fecha a conexão em vez de devolvê-la. A Data API usa quando o `reset search_path`

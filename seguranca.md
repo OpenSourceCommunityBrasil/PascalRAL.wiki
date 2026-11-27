@@ -43,7 +43,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 27 | **Porta do [FastCGI](fastcgi), do [SCGI ou do uwsgi](scgi-uwsgi) aberta para a rede**: quem conecta diz o IP do cliente e se veio por HTTPS | — | ligado: escuta em `127.0.0.1` e só aceita os servidores web de `AllowedPeers` (vazio = esta máquina) |
 | 28 | **Certificado emitido para outro nome** aceito pelo cliente | — | `svAlways` e `ACert.Trusted` conferem também o nome do host, em todos os motores ([HTTPS no cliente](https-cliente-ral)) |
 | 29 | **Senha e cookies levados a outro site** por um redirect | — | automático: Indy, fpHTTP e netHTTP não levam o `Authorization` nem os cookies da aplicação para outra origem |
-| 30 | **Função do sistema pela rota de [procedures](stored-procedures)** (`pg_catalog.query_to_xml` roda qualquer SQL) | — | automático: com `Schemas` vazio nenhum esquema do sistema é alcançado (404); liste-o para alcançá-lo |
+| 30 | **Função do sistema pela rota de [procedures](stored-procedures)** (`pg_catalog.query_to_xml` roda qualquer SQL) | — | automático: com `Schemas` vazio nenhum esquema do sistema é alcançado e nenhum nome com esquema passa (`proc/public.total` é 404; `proc/total` acha pelo `search_path`); liste o esquema para alcançá-lo |
 | 31 | **Filtro ou `_sort` em coluna escondida** na [Data API](dbware-recursos) (adivinhar o valor pelo filtro) | — | automático: só colunas que o recurso deixa ler; `HiddenFields`, colunas fora de `Fields` e o `TenantField` dão 400 |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.

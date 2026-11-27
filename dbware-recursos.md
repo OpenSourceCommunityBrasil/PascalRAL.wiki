@@ -91,7 +91,7 @@ N := Crud.ReadColumns(Res); // devolve a quantidade de colunas
 |---|---|---|
 | `GET /rota` | lista (com filtros) | 200, array JSON |
 | `GET /rota/chave` | lê um registro | 200 e `ETag` (com `VersionField`); 404 se não existe |
-| `POST /rota` | insere; o corpo é um objeto JSON | 201, `Location: /rota/chave` e o registro; 201 sem corpo quando o banco gerou uma chave que o módulo não consegue ler (veja [chave gerada](#chave-gerada)) |
+| `POST /rota` | insere; o corpo é um objeto JSON | 201, `Location: /rota/chave` e o registro; 201 sem corpo quando a chave gerada pelo banco não pode ser lida de volta (veja [chave gerada](#chave-gerada)): a linha entrou, não repita o pedido |
 | `PUT /rota/chave` | troca o registro; o que o corpo não traz vira nulo | 200 e o registro |
 | `PATCH /rota/chave` | altera só o que o corpo traz | 200 e o registro |
 | `DELETE /rota/chave` | apaga | 204; 404 se não existe |
@@ -122,9 +122,10 @@ banco gerou (identidade, sequência, default ou trigger), e o `Location` aponta 
 Um insert que um trigger faz em outra tabela não muda o que é lido (antes, no
 PostgreSQL, `lastval()` devolvia a sequência do trigger, e a resposta era outro
 registro). Chave composta enviada pela metade e chave texto com default também voltam.
-Quando não dá para saber a chave (MySQL sem coluna auto-incremento, tabela SQLite
-`WITHOUT ROWID`, recurso sem chave), a resposta é 201 sem corpo: o registro foi
-gravado.
+Quando não dá para saber a chave (MySQL sem coluna auto-incremento, recurso sem chave)
+ou a leitura de volta falha depois que a linha entrou (tabela SQLite `WITHOUT ROWID`
+com a chave vinda de um `DEFAULT`), a resposta é 201 sem corpo: o registro foi
+gravado, não repita o pedido.
 
 ## Filtros da URL
 
@@ -183,6 +184,10 @@ Valor com vírgula ou parêntese vai entre aspas simples: `eq(nome,'a,b')`.
 
 Os grupos `and`, `or` e `not` aninham no máximo 64 níveis (`RALDBFilterMaxNesting`):
 mais fundo é recusado com 400, em vez de estourar a pilha do servidor.
+
+`sort()` e `limit()` valem só no nível de fora, ao lado dos grupos
+(`rql=and(eq(categoria,a)),sort(-preco),limit(10)`); dentro de `and`, `or` ou `not`
+o pedido é recusado com 400.
 
 ### Escolher a sintaxe
 

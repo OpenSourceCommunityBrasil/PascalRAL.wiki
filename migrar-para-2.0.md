@@ -219,6 +219,7 @@ No [GraphQL](graphql) e no [RQL](dbware-recursos):
 | Exceção num resolver | o texto ia ao cliente | segue o `HideErrorDetails` (ligado): texto genérico; `AInfo.Fail` vai como está | `HideErrorDetails := False` |
 | `variables` que não é JSON | 500 | erro do pedido (200 ou 400 conforme o `Accept`) | — |
 | Grupos `and`, `or` e `not` do RQL | sem teto | 64 níveis (`RALDBFilterMaxNesting`); mais fundo é 400 | — |
+| `sort()` ou `limit()` dentro de `and()`, `or()` ou `not()` | access violation, 500 | 400 com a mensagem do parser | escreva-os fora do grupo: `rql=and(...),sort(-id)` |
 
 No [DBWare](dbware), nas [stored procedures](stored-procedures) e na [Data API](dbware-recursos):
 
@@ -226,7 +227,7 @@ No [DBWare](dbware), nas [stored procedures](stored-procedures) e na [Data API](
 |---|---|---|---|
 | SQL do cliente sem `OnValidateSQL` (`TRALDBModule`, `TRALFDConnection`) | rodava qualquer SQL | recusado: 403 `SQL from the client refused` | `AllowAnySQL := True`, ou uma regra no `OnValidateSQL` |
 | SQL recusado pelo `OnValidateSQL` | 500, e com o `HideErrorDetails` ligado o motivo não chegava | 403 com o motivo, também em cada comando do `applyupdates` | — |
-| `ProcOptions.Schemas` vazio | qualquer esquema que viesse no nome (`esquema.nome`) | os esquemas que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`): `proc/pg_catalog.query_to_xml` é 404 | liste o esquema em `Schemas` |
+| `ProcOptions.Schemas` vazio | qualquer esquema que viesse no nome (`esquema.nome`) | nome com esquema é 404, de qualquer esquema (`proc/public.total`, `mydb.total` num dataset); sem esquema, os que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`) | liste o esquema em `Schemas`, ou chame pelo nome curto |
 | Filtro ou `_sort` da Data API em coluna de `HiddenFields`, fora de `Fields` ou no `TenantField` | aceito | 400, como coluna que não existe | o `DefaultSort` pode usar qualquer coluna |
 
 ## Units que mudaram de nome
