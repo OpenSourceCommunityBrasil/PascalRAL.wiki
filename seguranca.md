@@ -39,12 +39,17 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 23 | **`..` codificado**, que escapa do item 8 | — | automático: o balanceador responde 400 a segmento `.` ou `..` cru, em `%2e` ou depois de `\`; o `TRALPathTraversalPlugin` recusa as formas codificadas |
 | 24 | **WebSocket aberto por outro site** com os cookies do usuário (CSWSH) | — | automático: rota [WebSocket](websocket) atrás de autenticação, com `AllowedOrigins` vazio, aceita só a própria origem; `*` aceita todas |
 | 25 | **Slowloris no Indy e no fpHTTP**: conexões abertas que não mandam nada | — | ligado: `SessionTimeout` (30 s) fecha a conexão calada; `MaxConnections` nasce em 1000 (`0` desliga). Ver "Indy e fpHTTP" abaixo |
-| 26 | **`Content-Length` enorme no fpHTTP** (reservar memória que o corpo nunca vai ocupar) | — | automático: o corpo é lido conforme chega; com `TRALLimitsPlugin.MaxRequestSize`, 413 sem ler |
+| 26 | **`Content-Length` enorme no fpHTTP** (reservar memória que o corpo nunca vai ocupar) | — | automático: o corpo é lido conforme chega; acima do teto (o `MaxRequestSize` do `TRALLimitsPlugin`, senão `RALMaxRequestBody`, 1 GB), 413 sem ler |
 | 27 | **Porta do [FastCGI](fastcgi), do [SCGI ou do uwsgi](scgi-uwsgi) aberta para a rede**: quem conecta diz o IP do cliente e se veio por HTTPS | — | ligado: escuta em `127.0.0.1` e só aceita os servidores web de `AllowedPeers` (vazio = esta máquina) |
 | 28 | **Certificado emitido para outro nome** aceito pelo cliente | — | `svAlways` e `ACert.Trusted` conferem também o nome do host, em todos os motores ([HTTPS no cliente](https-cliente-ral)) |
 | 29 | **Senha e cookies levados a outro site** por um redirect | — | automático: Indy, fpHTTP e netHTTP não levam o `Authorization` nem os cookies da aplicação para outra origem |
 | 30 | **Função do sistema pela rota de [procedures](stored-procedures)** (`pg_catalog.query_to_xml` roda qualquer SQL) | — | automático: com `Schemas` vazio nenhum esquema do sistema é alcançado e nenhum nome com esquema passa (`proc/public.total` é 404; `proc/total` acha pelo `search_path`); liste o esquema para alcançá-lo |
 | 31 | **Filtro ou `_sort` em coluna escondida** na [Data API](dbware-recursos) (adivinhar o valor pelo filtro) | — | automático: só colunas que o recurso deixa ler; `HiddenFields`, colunas fora de `Fields` e o `TenantField` dão 400 |
+| 32 | **Corpo gigante** guardado pelo motor antes de o RAL julgar o pedido (multipart de vários GB no Sagui, STDIN do FastCGI sem `CONTENT_LENGTH`) | — | ligado: `RALMaxRequestBody` (1 GB) ou o `MaxRequestSize` do `TRALLimitsPlugin`, aplicado enquanto o corpo chega |
+| 33 | **Resposta sem fim** de um servidor malicioso ou de um backend do proxy | — | ligado: `TRALClient.MaxResponseSize` (1 GB) |
+| 34 | **Cabeçalhos HPACK que incham** (um byte vira uma entrada inteira da tabela) no HTTP/2 | — | ligado: `TRALNgHttp2Server.MaxHeaderListSize` (64 KB), 431 |
+| 35 | **Cliente de endereço desconhecido tomado por local** no mORMot2 (a white list com o loopback o liberava) | — | automático: o IP fica vazio, nunca `127.0.0.1` |
+| 36 | **Texto da exceção no 500 do UniGUI** (falha fora do handler: plugin, compressão, escrita) | — | automático: segue o `HideErrorDetails`, como no Indy |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
@@ -80,8 +85,8 @@ sem login, token vencido e 403 da sua regra não contam. Libere seus próprios I
 - Indy e fpHTTP nascem com `MaxConnections = 1000` (cada conexão aberta segura uma
   thread); 0 volta a ser sem teto. **Mudança de comportamento** da 2.0.
 - O fpHTTP não reserva mais o `Content-Length` declarado: lê o corpo conforme chega,
-  e com `TRALLimitsPlugin.MaxRequestSize` responde 413 sem ler um pedido declarado
-  maior.
+  e responde 413 sem ler um pedido declarado maior que o teto (o
+  `TRALLimitsPlugin.MaxRequestSize`, senão `RALMaxRequestBody`, 1 GB).
 
 **`OnValidateSQL`** (banco pela rede, [DBWare](dbware)). Na 2.0, sem ele o módulo
 recusa todo SQL que vem do cliente, a não ser que `AllowAnySQL` esteja ligado; ligado

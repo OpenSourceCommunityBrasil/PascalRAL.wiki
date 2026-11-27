@@ -75,6 +75,11 @@ Cliente.BaseURL.Text := 'http://servidor:8080';
 - Uma resposta com status `>= 400` também fecha a conexão.
 - Respostas ao vivo (fluxo) simultâneas: no máximo `IoThreads - 1`; as demais são respondidas inteiras.
 - Só HTTP/1.1: sem HTTP/2 e sem `Upgrade`.
+- O `MaxPostDataSize` da biblioteca é o limite do corpo do RAL (`RALRequestBodyLimit`: o
+  `MaxRequestSize` do `TRALLimitsPlugin`, senão `RALMaxRequestBody`, 1 GB por padrão). Um
+  corpo `gzip` ou `deflate` é descomprimido pela própria biblioteca, fora do
+  `RALMaxDecompressedSize`: o teto vale para os bytes que chegaram. (Ainda **sem teste**:
+  não há o Delphi-Cross-Socket na máquina de teste.)
 
 ## Quando usar
 

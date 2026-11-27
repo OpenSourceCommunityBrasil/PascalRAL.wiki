@@ -111,6 +111,7 @@ crescente, e `CircuitBreaker` para de chamar um servidor que só falha: ver
 | `AcceptEncoding` | vazio (`1.2`) | o que o cliente aceita receber comprimido: vazio oferece tudo o que está no `uses`, `'identity'` pede sem compressão. Um `Accept-Encoding` posto em `Request` vence |
 | `SkipCompressedTypes` | ligado (`2.0 🚧`) | não comprime o que já vem comprimido (imagem, zip, pdf) ([Corpo sem cópias](corpo-unico)) |
 | `SpoolAbove` | 0 (`2.0 🚧`) | bytes acima dos quais a resposta é recebida em arquivo temporário |
+| `MaxResponseSize` | 1 GB (`2.0 🚧`) | teto do corpo da resposta como chega (antes de descomprimir); passado dele a chamada falha (`rteOther`, erro 6408); 0 = sem teto. Indy, fpHTTP, netHTTP, mORMot2 lendo aos pedaços, NgHttp2 e MsQuic param de ler ali; OkHttp, Kwik, XSocket, InProc e o mORMot2 lendo inteiro conferem quando o corpo chegou. Os pedaços entregues a `OnReceiveData` sem `KeepStreamBody` não contam |
 | `KeepAlive` | ligado | mantém a conexão aberta entre pedidos |
 | `PoolConnection.Enabled` | ligado (`1.2`) | reaproveita a conexão do mesmo servidor |
 | `PoolConnection.MaxIdle` | 32 (`1.2`) | quantos motores (e conexões) ficam guardados parados |

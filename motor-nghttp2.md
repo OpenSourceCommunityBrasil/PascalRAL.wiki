@@ -52,11 +52,14 @@ Servidor.Active := True;
 | `PollThreads` | 0 | threads que vigiam as conexões; 0 = uma por processador |
 | `PoolCount` | 0 | threads que executam os pedidos; 0 = quatro por processador |
 | `ExecuteInPollThread` | falso | executa o pedido na própria thread que o leu, sem passar a um trabalhador |
+| `MaxHeaderListSize` | 64 KB | cabeçalhos de um pedido (nome + valor + 32 por campo, depois do HPACK), anunciado no `SETTINGS_MAX_HEADER_LIST_SIZE`; passado dele, 431 sem passar pelos plugins; 0 = sem teto |
 | `LibraryName` | vazio | a biblioteca nghttp2 a carregar |
 
 **`ExecuteInPollThread`** é mais rápido para tratadores curtos, mas um tratador lento **trava as
-outras conexões daquela thread** (e um fluxo ao vivo espera nela). Deixe falso se há tratadores
-que demoram.
+outras conexões daquela thread**. Nada pode esperar na thread de poll: uma resposta com `Send`
+sai inteira quando o handler volta, `Detach` levanta exceção e o servidor responde
+`RunsOnEventLoop` (o `TRALConcurrencyPlugin` responde 503 na hora); rotas em fluxo ou SSE pedem
+os workers (a opção desligada). Deixe falso se há tratadores que demoram.
 
 O que mais vale neste motor:
 
@@ -64,7 +67,9 @@ O que mais vale neste motor:
 - **Trailers**: `Resposta.AddTrailer(nome, valor)` (lista em `Resposta.Trailers`) vai como trailers
   HTTP/2. É o que o [gRPC](grpc) nativo usa para o `grpc-status`.
 - **Proteções**: os limites do nghttp2 contra abusos (reinício rápido de streams, CONTINUATION
-  infinito) ficam ligados; o `MaxRequestSize` do [`TRALLimitsPlugin`](operacao) é respeitado.
+  infinito) ficam ligados. O corpo acima do teto (o `MaxRequestSize` do
+  [`TRALLimitsPlugin`](operacao), senão `RALMaxRequestBody`, 1 GB) responde 413 na hora, sem o
+  corpo (não mais `RST_STREAM REFUSED_STREAM`).
 
 ## Cliente: `EngineType := 'NgHttp2'`
 
@@ -104,7 +109,8 @@ trabalhadores. É uma ordem de grandeza, não uma promessa: depende do tratador 
 | TLS não sobe | falta o OpenSSL 3, ou `CertFile`/`KeyFile` errados | confira as DLLs/`.so` e os caminhos |
 | um navegador ou `curl --http1.1` não conecta | o servidor só fala HTTP/2 | use `curl --http2` (ou `--http2-prior-knowledge` em h2c) |
 | as outras conexões travam | tratador lento com `ExecuteInPollThread` | desligue a opção |
-| pedido grande recusado | `MaxRequestSize` do `TRALLimitsPlugin` | aumente o limite |
+| pedido grande recusado (413) | `MaxRequestSize` do `TRALLimitsPlugin`, ou `RALMaxRequestBody` (1 GB) sem ele | aumente o limite |
+| 431 | cabeçalhos acima de `MaxHeaderListSize` (64 KB) | aumente o limite |
 
 ## Veja também
 
