@@ -122,7 +122,11 @@ pacote `RALDBFireDACObjects`, `RALDBFireDACDAOPackage` na 2.0 🚧): o cliente u
 `ApplyUpdates` do próprio FireDAC. Só Delphi com FireDAC nos dois lados. Tem
 `OnValidateSQL` e, para o `ApplyUpdates`, `OnValidateApplyUpdates` (`1.2`). O
 `TRALFDConnection` tem o mesmo `AllowAnySQL`, desligado por padrão: sem
-`OnValidateSQL` nem ele, o SQL do `TRALFDQuery` é recusado com 403.
+`OnValidateSQL` nem ele, o SQL do `TRALFDQuery` é recusado com 403. Cada pedido do
+`TRALFDQuery` roda num clone do `TRALFDConnection` (`CloneConnection`), aberto e
+fechado ali: aponte o `ConnectionDefName` para uma definição de conexão do FireDAC com
+`Pooled=True` (e ponha `FireDAC.Stan.Pool` no `uses` da aplicação, senão o FireDAC
+recusa o pool), ou todo pedido conecta e faz login no banco.
 
 ## Falando com RAL mais antigo
 
