@@ -158,6 +158,9 @@ Na sintaxe RQL o filtro todo vai num parâmetro `rql`:
 
 Valor com vírgula ou parêntese vai entre aspas simples: `eq(nome,'a,b')`.
 
+Os grupos `and`, `or` e `not` aninham no máximo 64 níveis (`RALDBFilterMaxNesting`):
+mais fundo é recusado com 400, em vez de estourar a pilha do servidor.
+
 ### Escolher a sintaxe
 
 `FilterSyntaxes` diz quais valem no módulo. O pedido escolhe com o parâmetro

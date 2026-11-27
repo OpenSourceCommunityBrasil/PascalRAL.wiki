@@ -203,6 +203,18 @@ Na rede, nos plugins e no WebSocket, o mesmo:
 | Cliente [Redis](redis) | confiava no tamanho e na profundidade da resposta | string acima de `RALRedisMaxBulkSize` (512 MB) ou mais funda que `RALRedisMaxDepth` (64) é `ERALRedisError` | `RALRedisMaxBulkSize := 0`; aumente `RALRedisMaxDepth` |
 | Cookie `Sticky` do upstream ([balanceador](balanceador)) | hash do endereço do servidor | HMAC sob `Sticky.Secret`; sem segredo, vale só no processo e até ele reiniciar | dê o mesmo `Secret` aos balanceadores de um serviço |
 
+No [GraphQL](graphql) e no [RQL](dbware-recursos):
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| Tamanho do documento GraphQL | sem teto | `MaxTokens` 50000: o parser para antes de ocupar memória | `0` |
+| Erros da validação | todos | para em `MaxErrors` (100), com um erro a mais avisando | `0` |
+| Aninhamento do GraphQL | sem teto | acima de 256 níveis é recusado sempre (protege a pilha) | — |
+| Introspecção | sem teto | 500 campos, 20 níveis, e `__schema`, `__Type.fields`, `__Type.inputFields`, `__Type.interfaces` e `__Type.possibleTypes` uma vez cada por operação; a do GraphiQL passa | — |
+| Exceção num resolver | o texto ia ao cliente | segue o `HideErrorDetails` (ligado): texto genérico; `AInfo.Fail` vai como está | `HideErrorDetails := False` |
+| `variables` que não é JSON | 500 | erro do pedido (200 ou 400 conforme o `Accept`) | — |
+| Grupos `and`, `or` e `not` do RQL | sem teto | 64 níveis (`RALDBFilterMaxNesting`); mais fundo é 400 | — |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |
