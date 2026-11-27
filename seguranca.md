@@ -5,9 +5,10 @@
 
 **Em uma frase:** a lista do que ligar antes de pôr um servidor RAL na internet.
 
-Quase tudo vem **desligado** para não mudar o comportamento de quem atualiza. Ligar
-é com você. Na 1.2 são propriedades do servidor; na `2.0 🚧` são
-[plugins](plugins).
+Até a 1.2 quase tudo vem **desligado** para não mudar o comportamento de quem
+atualiza, e ligar é com você; lá são propriedades do servidor. Na `2.0 🚧` são
+[plugins](plugins), e os limites de proteção nascem **ligados**, com folga (a coluna
+da 2.0 diz quais); cada um se desliga com `0`.
 
 ## A lista
 
@@ -20,14 +21,15 @@ Quase tudo vem **desligado** para não mudar o comportamento de quem atualiza. L
 | 5 | **CORS** só para as origens que você conhece | `CORSOptions.AllowOrigin := 'https://meusite.com.br'` | `TRALCORSPlugin.Options.AllowOrigin` |
 | 6 | **Força bruta**: bloquear o IP depois de N senhas erradas | `Security.Options := [rsoBruteForceProtection]`, `Security.BruteForce` | `TRALBruteForcePlugin` (`MaxTry`, `ExpirationTime`) |
 | 7 | **Flood**: recusar quem pede rápido demais | `rsoFloodProtection`, `Security.FloodTimeInterval` | `TRALFloodPlugin.Interval` |
-| 8 | **`../` no caminho** | `rsoPathTransvBlackList` | `TRALPathTraversalPlugin` |
+| 8 | **`../` no caminho** | `rsoPathTransvBlackList` | `TRALPathTraversalPlugin`; e o `FixRoute`, por onde passa todo caminho, resolve `.` e `..` como a RFC 3986 (`/a/../b` é `/b`, nada sobe acima de `/`) |
 | 9 | **Tamanho máximo do pedido** | `MaxRequestSize` (bytes) | `TRALLimitsPlugin.MaxRequestSize` |
-| 10 | **Compressão-bomba** (1 MB que vira 1 GB) | `RALMaxDecompressedSize := 512 * 1024 * 1024` (unit `RALCompress`) | igual |
+| 10 | **Compressão-bomba** (1 MB que vira 1 GB) | `RALMaxDecompressedSize := 512 * 1024 * 1024` (unit `RALCompress`) | ligado: `RALMaxDecompressedSize` nasce em 1 GB (`RALDefaultMaxDecompressedSize`); abaixe para o tamanho do seu maior corpo, ou `0` para desligar. Vale para toda descompressão do processo: corpo de pedido (que todo servidor infla pelo `Content-Encoding` antes da autenticação), resposta lida em pedaços, gRPC, OpenPGP |
 | 11 | **Banco pela rede**: aprovar cada SQL | `TRALDBModule.OnValidateSQL` | igual |
 | 12 | **Arquivos**: servir só a pasta certa | `TRALWebModule.DocumentRoot`, `BlockedExtensions`, `FollowLinks := False` | igual |
 | 13 | **Fila** de pedidos, para não cair com pico | — | `TRALConcurrencyPlugin` ([Desempenho](desempenho)) |
 | 14 | **Registrar os erros** | evento `OnServerError` do servidor | igual |
 | 15 | **XML que chega** (SOAP, storage XML) | — | os limites de `ReaderOptions`/`Options` ([XML](xml)); no SOAP o `DOCTYPE` é sempre recusado |
+| 16 | **JSON aninhado sem fim** (um Bearer de cem mil `[`) | — | ligado: todo `ParseJSON`/`LoadFromStream` para em `RALJSONDefaultMaxDepth` (512) níveis, o BSON em `RALBSONDefaultMaxDepth`; `MaxDepth := 0` desliga, e mesmo assim liberar e escrever a árvore não usam a pilha |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 

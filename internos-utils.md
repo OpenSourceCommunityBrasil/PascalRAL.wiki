@@ -22,11 +22,18 @@ nada.
   texto sai igual em toda plataforma, e nenhum pacote depende de fpJSON ou de
   `System.JSON`. Números que vão para o fio continuam saindo pelo
   `TRALJSONTextWriter` e pelo `RALJSONNumberText` (forma curta com `.`), não pelo
-  `ToJSON` do valor.
+  `ToJSON` do valor. Liberar uma árvore e o `ToJSON` não são recursivos (uma lista e
+  uma pilha próprias), então nenhuma árvore aceita estoura a pilha; o `ToJSON` escreve
+  tudo num buffer só e escapa direto sobre os bytes UTF-8. O parser para em 512 níveis
+  por padrão. Um objeto acima de 8 membros guarda um hash FNV-1a dos nomes (só montado
+  nas mudanças: `Find` só lê). O `RALJSONNumberText` devolve os dígitos do número; só
+  o expoente passa pelo `Double` (15 dígitos quando releem igual, senão 17).
 - **BSON canônico.** `TRALBSON.Parse` devolve, por padrão, os tipos do BSON que o
   JSON não tem como JSON estendido (`$numberLong`, datas): é o que deixa uma ida e
   volta BSON → JSON → BSON sem perder o tipo. O storage BSON lê os dois formatos de
-  data (o antigo, em segundos, e o de milissegundos).
+  data (o antigo, em segundos, e o de milissegundos). Todo comprimento lido do
+  documento é limitado pelos bytes que o fluxo ainda tem (`Size - Position`): um
+  cabeçalho que declara 2 GB em 20 bytes é recusado antes de alocar.
 - **Código antes da mensagem.** `ERALException` guarda o `ErrorCode` e põe
   `[RAL <código>]` na frente da mensagem traduzida (`RALErrorCodes` liga código e
   texto nos três idiomas). Uma exceção que precisa descender da exceção de outra
@@ -171,10 +178,13 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
 - **`TRALStringListSafe.IsEmpty` lê sem a trava**: `Count` é um campo, e a resposta já
   está velha no instante em que volta, com trava ou sem; quem chama a usa como dica.
   As listas de segurança, vazias na maioria dos servidores, são perguntadas em todo
-  pedido.
+  pedido. A lista compara como o `RALSameName` (letras ASCII dobradas, o resto byte a
+  byte), sem a comparação de localidade do sistema a cada passo da busca.
 - **`FixRoute`** devolve o mesmo texto quando o caminho já está certo (os motores e a
-  busca de rota perguntam os dois) e junta barras repetidas numa passada só: linear no
-  tamanho, seja quantas barras a URI tiver.
+  busca de rota perguntam os dois) e, numa passada só sobre os segmentos, tira os
+  vazios (barras repetidas ou no fim) e resolve `.` e `..` como a `remove_dot_segments`
+  da RFC 3986 5.2.4, nunca acima de `/`: linear no tamanho, seja quantas barras a URI
+  tiver.
 
 ## A rede própria (`RALNetPackage`, `src/net`) 🚧
 

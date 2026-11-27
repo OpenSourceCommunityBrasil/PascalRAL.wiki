@@ -57,6 +57,10 @@ begin
 end;
 ```
 
+Na `2.0 🚧`, `FileName` já chega só com o último componente do nome que o navegador
+mandou, sem pasta, unidade, fluxo NTFS (`a:b`) nem byte de controle (RFC 7578 4.2).
+O nome cru, se precisar, está em `TRALMultipartFormData.RawFilename`.
+
 ## Responder
 
 | Quero responder | Como |

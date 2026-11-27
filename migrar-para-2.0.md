@@ -115,6 +115,45 @@ de qual pasta ela é.
 - **Bibliotecas dinâmicas.** `RALExternalsLibraries` saiu; quem carregava uma DLL ou
   `.so` por ela usa `TRALDynLibs` (`RALDynLibs`): `Create(nome)` carrega ou levanta
   `ERALException`, `Bind`/`TryBind` resolvem cada função.
+- **Profundidade com limite.** `TRALJSON.ParseJSON`, `LoadFromStream` e
+  `TRALJSONParser` param em `RALJSONDefaultMaxDepth` (512) níveis quando não se diz
+  outro `MaxDepth`; `TRALBSON.Parse`, `Encode` e `SaveToStream` em
+  `RALBSONDefaultMaxDepth` (o mesmo). Um documento mais fundo levanta
+  `ERALException` (2041 no JSON, 3013 no BSON); passe `MaxDepth = 0` para não ter
+  limite.
+- **`TRALJSONObject.GetName` fora da faixa** levanta `EListError`, como o
+  `TStringList` de antes; os nomes agora ficam em UTF-8, num índice de hash a partir
+  de 9 membros (buscar não muda nada: uma árvore lida por várias threads continua
+  segura).
+- **`RALJSONNumberText`** devolve os dígitos do próprio número (inteiro de qualquer
+  tamanho, decimal sem os zeros à direita); só um expoente passa por `Double`, e um
+  número fora da faixa do `Double` sai como foi escrito, não `-1`.
+- **`StringToStream` copia os bytes** do texto, também no Delphi (antes passava pela
+  página ANSI). O hash de um texto acentuado (`HashAsString`), as sobrecargas
+  binárias de Base64, hexadecimal e cifra, e um campo multipart dado por `AsString`
+  passam a ver UTF-8 no Delphi, o mesmo que o FPC sempre viu.
+
+## Limites e comportamentos que mudaram
+
+A 2.0 já quebra compatibilidade, então os limites de proteção nascem **ligados**, com
+folga; cada um se desliga com `0`.
+
+- `RALMaxDecompressedSize` nasce em 1 GB (era sem limite). Uma resposta comprimida
+  lida em pedaços conta inteira: um fluxo SSE comprimido que passe de 1 GB
+  descomprimido para; ponha `0` se for o seu caso.
+- Os storages BIN, JSON e BSON recusam um campo texto com `Size` acima de
+  `RALMaxStringFieldSize` (1 MB) ou uma escala decimal acima de 64
+  (`RALIsFieldSize`); texto maior viaja como memo.
+- O JSON RAW casa os valores pelo nome do membro e deixa nulo o que veio `null` ou
+  faltou; um valor que não é do tipo do campo levanta exceção em vez de virar `-1`.
+- O CSV guarda as quebras de linha e os espaços das pontas de um texto (entre aspas,
+  como a RFC 4180 permite).
+- `TRALStorageCSV.ReadLine` devolve `TRALCSVValues` (array de `StringRAL`), não um
+  `TStringList`: só afeta quem herda do storage CSV.
+- `TRALHTTPCoder.DecodeURL(texto, False)` mantém o `+` (caminho e userinfo de URI);
+  sem o segundo parâmetro, continua a regra de formulário. `EncodeHTML` só escapa
+  `& < > " '`, e `DecodeHTML` lê referências numéricas e os nomes do HTML 4.
+- `TRALHexadecimal` aceita maiúsculas e levanta para dígito inválido ou ímpar.
 
 ## Units que mudaram de nome
 
