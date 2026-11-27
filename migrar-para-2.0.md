@@ -246,6 +246,19 @@ Na [configuração](configuracao), no [agendador](agendador) e na [fila de jobs]
 | Erro de um job no `/health/ready` | a mensagem da exceção ia na saída | só qual job falhou e quando; a mensagem fica no `LastError` e no `OnError` | `HideErrorDetails := False` no servidor do plugin de saúde |
 | `ReadJob` e `Requeue` com algo que não é um Id | o store de arquivos punha o texto numa máscara e num caminho: `*`, um pedaço do Id ou `..\` alcançavam outro job ou um arquivo fora da pasta | só um Id de 32 dígitos hexadecimais (`RALIsJobId`); o resto devolve `False` | — |
 
+No [broker MQTT](broker-mqtt) e na [ponte REST](mqtt-rest):
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| Conexão antes do CONNECT | sem teto de tamanho nem de conexões por endereço; prazo fixo | `MaxConnectSize` 256 KB, `MaxPendingPerAddress` 256 (IPv4, ou IPv6 por /64), `ConnectTimeout` 30 s; o endereço passa pelos plugins no accept (inundação e rate limit contam a conexão duas vezes) | `0` em cada um |
+| Usuário das `Permissions` e do `%u` | o `UserName` que o CONNECT declara | o que a autenticação provou (autenticador, `Users`, SCRAM); `UserName` diferente é recusado (0x86); sem autenticação, o usuário vazio | quem autentica no `OnConnect` põe o usuário em `AClient.User` |
+| Nomes em `Users` | maiúsculas não importavam | diferenciam maiúsculas | — |
+| `ClientID` de uma sessão | qualquer cliente retomava, derrubava ou limpava a sessão | só o usuário dela; outro recebe 0x85 | — |
+| `%u` e `%c` nas `Permissions` | o valor entrava no filtro como viesse (um ClientID `#` virava curinga) | um nível literal; valor vazio ou com `+`, `#` ou `/` deixa a regra de fora | — |
+| Will do CONNECT | aceito em qualquer tópico | em tópico que o usuário não pode escrever, 0x87; com curinga ou em tópico `$`, 0x90 (no 3.1.1 a conexão fecha sem CONNACK) | — |
+| Usuário da ponte REST | o do cabeçalho `Authorization`, mesmo sem ninguém conferir | o que um autenticador do servidor aceitou; sem autenticador, o usuário vazio | — |
+| Retido lido pela ponte REST | com o `Content-Type` do publicador | o do publicador só para JSON, texto puro, octet-stream, PNG e JPEG; o resto sai `application/octet-stream` (o original em `X-MQTT-Content-Type`); publicar em tópico `$` é 403 | — |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |

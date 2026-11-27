@@ -19,8 +19,8 @@ publicar no broker do RAL e consultá-lo, pelas rotas de um servidor RAL comum.
 
 | rota | faz |
 |---|---|
-| `POST /mqtt/publish/<tópico>` | publica o corpo; `qos` e `retain` na query (ou nos cabeçalhos `X-MQTT-QoS`, `X-MQTT-Retain`); responde 204 |
-| `GET /mqtt/retained/<tópico>` | a mensagem retida do tópico, ou 404 |
+| `POST /mqtt/publish/<tópico>` | publica o corpo; `qos` e `retain` na query (ou nos cabeçalhos `X-MQTT-QoS`, `X-MQTT-Retain`); responde 204; tópico `$` é 403 |
+| `GET /mqtt/retained/<tópico>` | a mensagem retida do tópico, ou 404; o `Content-Type` é o do publicador só para JSON, texto puro, octet-stream, PNG e JPEG, senão `application/octet-stream`; o original vai em `X-MQTT-Content-Type`, sempre com `X-Content-Type-Options: nosniff` |
 | `GET /mqtt/clients` | os clientes conectados, em JSON |
 | `GET /mqtt/stats` | os contadores do broker, em JSON |
 
@@ -30,14 +30,18 @@ RALClient1.Post('/mqtt/publish/sala/luz?qos=1&retain=true', vResposta);
 ```
 
 Os plugins e a autenticação do servidor valem para essas rotas, e o tópico passa pelas
-`Permissions` do broker com o usuário do HTTP (o nome do Basic ou o `sub` do token).
+`Permissions` do broker com o usuário que um autenticador do servidor aceitou (o nome
+do Basic ou o `sub` do token); sem autenticador, o usuário é vazio - um `Authorization`
+que ninguém conferiu não é usuário de ninguém. O tipo do retido é escolha de qualquer
+cliente que publica naquele tópico, e a resposta sai da origem do servidor HTTP: por
+isso só tipos que o navegador não roda como página passam.
 
 ## Erros comuns
 
 | resposta | causa |
 |---|---|
 | 400 | tópico com `+` ou `#`, ou `qos` fora de 0 a 2 |
-| 403 | as `Permissions` do broker não deixam esse usuário nesse tópico |
+| 403 | as `Permissions` do broker não deixam esse usuário nesse tópico, ou o tópico começa com `$` (é do broker) |
 | 503 | o módulo está sem `Broker` |
 
 ## Veja também

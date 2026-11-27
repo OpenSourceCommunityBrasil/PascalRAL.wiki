@@ -46,7 +46,11 @@ vencer.
   token (`TRALServerJWTAuth`). No SCRAM, um usuário que não existe recebe sempre o
   mesmo sal, como um real: a resposta não entrega quem existe.
 - Os plugins de segurança do servidor (lista branca e negra, força bruta, inundação)
-  julgam cada CONNECT ([segurança](seguranca)).
+  julgam cada conexão quando ela é aceita e cada CONNECT ([segurança](seguranca)); a
+  senha errada contra `Users` e o SCRAM recusado contam na força bruta como a de um
+  autenticador.
+- O usuário das permissões é o que a autenticação provou, e o `ClientID` é dele
+  ([broker](broker-mqtt)).
 - `Permissions` limita o que cada um lê e escreve ([broker](broker-mqtt)).
 
 ## Erros comuns

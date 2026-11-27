@@ -52,6 +52,10 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 36 | **Texto da exceção no 500 do UniGUI** (falha fora do handler: plugin, compressão, escrita) | — | automático: segue o `HideErrorDetails`, como no Indy |
 | 37 | **Texto do erro de um job no `/health/ready`** do [agendador](agendador) (host, usuário de banco, caminho, numa rota pública) | — | ligado: com `HideErrorDetails` a saída diz só qual job falhou e quando |
 | 38 | **Id de job vindo do pedido** em `ReadJob`/`Requeue` da [fila de jobs](fila-de-jobs) (`*` ou `..\` alcançavam outro job ou um arquivo fora da pasta) | — | automático: só um Id de 32 dígitos hexadecimais (`RALIsJobId`) é aceito |
+| 39 | **Usuário declarado no CONNECT** do [broker MQTT](broker-mqtt) (um token de `sensor1` com `UserName` `admin`), **sessão de outro usuário tomada pelo `ClientID`**, ou `%u`/`%c` com curinga (um ClientID `#`, o CVE-2017-7650 do Mosquitto) | — | automático: as `Permissions` julgam o usuário provado (`UserName` diferente é 0x86), o `ClientID` é do usuário da sessão (0x85 para outro), e `%u`/`%c` valem só como nível literal |
+| 40 | **Will em tópico que o usuário não pode escrever** (ou com curinga, ou em `$`) no broker MQTT | — | automático: recusado já no CONNECT (0x87; 0x90) |
+| 41 | **Conexões que nunca mandam o CONNECT** no broker MQTT, ou CONNECT gigante | — | ligado: `MaxConnectSize` (256 KB), `MaxPendingPerAddress` (256), `ConnectTimeout` (30 s); endereço da lista negra fechado no accept |
+| 42 | **Retido servido como página** pela [ponte REST](mqtt-rest) (quem publica escolhe `text/html`, e a página sai da origem do servidor HTTP) | — | automático: tipo fora da lista segura sai `application/octet-stream`, com `X-Content-Type-Options: nosniff`; tópico `$` é 403 |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
