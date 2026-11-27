@@ -234,10 +234,11 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
   a recusa não derrubar um servidor no ar.
 - **Método desconhecido é 501** (RFC 9110 9.1), em `ValidateRequest`, depois dos plugins
   `ppValidate`: o flood conta o pedido como qualquer outro.
-- **`SessionTimeout`** é quanto o mORMot2 mantém uma conexão keep-alive ociosa (0
-  desliga ali); o Indy o passa à própria lista de sessões, que o RAL deixa desligada, e
-  o fpHTTP ao período em que o laço de accept acorda ocioso. Não é a sessão do
-  WebModule.
+- **`SessionTimeout`** (30 s) é quanto uma conexão pode ficar calada: no mORMot2, a
+  keep-alive ociosa (0 desliga ali); no Indy, o `ReadTimeout` de cada conexão, posto
+  quando ela abre; no fpHTTP, o `IOTimeout` da conexão (`CreateConnection`). Nesses dois
+  vale antes do pedido, no meio dele e entre dois pedidos mantidos (slowloris); 0 é sem
+  prazo. Não é a sessão do WebModule.
 - **`DecodeAuthValue` usa `RALTrim` e `Pos` em `StringRAL`**: no Delphi, `Trim` e
   `Pos(' ')` passam por UTF-16, com alocações a cada pedido que traz credencial.
 - **Certificado em DER** (`TRALTLSCertificate`): existe também para que o motor que

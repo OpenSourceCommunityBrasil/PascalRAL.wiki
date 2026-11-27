@@ -38,6 +38,11 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 22 | **DTLS como amplificador UDP** (a origem forjada recebe a cadeia de certificados) | — | automático: o servidor DTLS responde `HelloVerifyRequest` até o ClientHello voltar com o cookie do endereço; o gateway [MQTT-SN](mqtt-sn) não guarda nada antes disso |
 | 23 | **`..` codificado**, que escapa do item 8 | — | automático: o balanceador responde 400 a segmento `.` ou `..` cru, em `%2e` ou depois de `\`; o `TRALPathTraversalPlugin` recusa as formas codificadas |
 | 24 | **WebSocket aberto por outro site** com os cookies do usuário (CSWSH) | — | automático: rota [WebSocket](websocket) atrás de autenticação, com `AllowedOrigins` vazio, aceita só a própria origem; `*` aceita todas |
+| 25 | **Slowloris no Indy e no fpHTTP**: conexões abertas que não mandam nada | — | ligado: `SessionTimeout` (30 s) fecha a conexão calada; `MaxConnections` nasce em 1000 (`0` desliga). Ver "Indy e fpHTTP" abaixo |
+| 26 | **`Content-Length` enorme no fpHTTP** (reservar memória que o corpo nunca vai ocupar) | — | automático: o corpo é lido conforme chega; com `TRALLimitsPlugin.MaxRequestSize`, 413 sem ler |
+| 27 | **Porta do [FastCGI](fastcgi), do [SCGI ou do uwsgi](scgi-uwsgi) aberta para a rede**: quem conecta diz o IP do cliente e se veio por HTTPS | — | ligado: escuta em `127.0.0.1` e só aceita os servidores web de `AllowedPeers` (vazio = esta máquina) |
+| 28 | **Certificado emitido para outro nome** aceito pelo cliente | — | `svAlways` e `ACert.Trusted` conferem também o nome do host, em todos os motores ([HTTPS no cliente](https-cliente-ral)) |
+| 29 | **Senha e cookies levados a outro site** por um redirect | — | automático: Indy, fpHTTP e netHTTP não levam o `Authorization` nem os cookies da aplicação para outra origem |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
@@ -64,6 +69,17 @@ WebModule e sem Swagger). Páginas de um WebModule precisam de uma política pr�
 **Força bruta.** Desde a `1.2` só conta senha **conferida e recusada**: pedido
 sem login, token vencido e 403 da sua regra não contam. Libere seus próprios IPs
 (lista branca) para não se bloquear.
+
+**Indy e fpHTTP** (`2.0 🚧`).
+
+- `SessionTimeout` (30 s por padrão) é quanto uma conexão pode ficar calada - antes
+  do pedido, no meio dele ou entre dois pedidos mantidos - no Indy e no fpHTTP; 0 é
+  sem prazo. Protege contra cliente que abre conexões e não manda nada (slowloris).
+- Indy e fpHTTP nascem com `MaxConnections = 1000` (cada conexão aberta segura uma
+  thread); 0 volta a ser sem teto. **Mudança de comportamento** da 2.0.
+- O fpHTTP não reserva mais o `Content-Length` declarado: lê o corpo conforme chega,
+  e com `TRALLimitsPlugin.MaxRequestSize` responde 413 sem ler um pedido declarado
+  maior.
 
 **`OnValidateSQL`** (banco pela rede, [DBWare](dbware)). Sem ele, qualquer cliente
 logado roda qualquer SQL, inclusive `DELETE`. Exemplo: só deixar `SELECT`:

@@ -12,7 +12,7 @@ ou corpos grandes.
 |---|---|---|
 | **Atualize o RAL** | — | o Indy e o fpHTTP tinham uma espera fixa de ~40 ms por pedido, corrigida na 1.1; a `1.2` e a `2.0 🚧` cortaram cópias de memória e travas por pedido |
 | **Modo do mORMot2** `1.2` | `Mode := smAsync` | muitas conexões abertas (ver [Qual motor](qual-motor)) |
-| **Limite de conexões** | `MaxConnections` (Indy; Sagui, fpHTTP e mORMot2 `smAsync`/`smHttpSys` na `1.2`) | proteger a máquina; passou do limite, a conexão nova é recusada |
+| **Limite de conexões** | `MaxConnections` (Indy; Sagui, fpHTTP e mORMot2 `smAsync`/`smHttpSys` na `1.2`; Indy e fpHTTP nascem com 1000 na `2.0 🚧`) | proteger a máquina; passou do limite, a conexão nova é recusada |
 | **Keep-alive no mORMot2** `1.2` | `MaxKeepAliveConnections` (`smThreads`) | acima do limite, as conexões deixam de ser mantidas: tudo funciona, mais devagar |
 | **Fila de pedidos** `2.0 🚧` | `TRALConcurrencyPlugin` | picos: limita quantos pedidos rodam ao mesmo tempo; o resto espera ou recebe 503 |
 | **Pool do banco** | `TRALDBModule.PoolOptions` | toda API com banco ([DBWare](dbware)) |

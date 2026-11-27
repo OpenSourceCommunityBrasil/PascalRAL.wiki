@@ -184,7 +184,7 @@ Na autenticação e na criptografia, cada mudança tem o seu jeito de voltar:
 | `TRALCriptoOpenSSL` | ECB, IV fixo (zeros), sem MAC | IV aleatório, CBC e HMAC-SHA256: o formato do `TRALCriptoAES` com `rkdNone` e sem o contexto da troca. `cotAES*_ECB` e a propriedade `IV` saíram | AES cru com IV próprio: `TRALOpenSSL.EncryptAESStream` |
 | Cliente SCRAM (MQTT, SMTP, IMAP, POP3) | aceitava qualquer número de iterações | de `MinIterations` (4096) a `MaxIterations` (1 000 000) | `TRALSCRAMClient.MinIterations := 1`; `MaxIterations := 0` tira o teto |
 
-Na rede, nos plugins e no WebSocket, o mesmo:
+Na rede, nos motores, nos plugins e no WebSocket, o mesmo:
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
@@ -202,6 +202,11 @@ Na rede, nos plugins e no WebSocket, o mesmo:
 | `TRALConcurrencyPlugin` no balanceador, no broker MQTT e nos servidores de e-mail | esperava `MaxQueueWait` e parava a thread | 503 na hora (`TRALServer.RunsOnEventLoop`) | — |
 | Cliente [Redis](redis) | confiava no tamanho e na profundidade da resposta | string acima de `RALRedisMaxBulkSize` (512 MB) ou mais funda que `RALRedisMaxDepth` (64) é `ERALRedisError` | `RALRedisMaxBulkSize := 0`; aumente `RALRedisMaxDepth` |
 | Cookie `Sticky` do upstream ([balanceador](balanceador)) | hash do endereço do servidor | HMAC sob `Sticky.Secret`; sem segredo, vale só no processo e até ele reiniciar | dê o mesmo `Secret` aos balanceadores de um serviço |
+| Conexões do Indy e do fpHTTP | sem limite | `MaxConnections` 1000 (cada conexão aberta segura uma thread) | `0` |
+| Conexão calada no Indy e no fpHTTP (antes do pedido, no meio dele ou entre dois mantidos) | sem prazo | fechada depois de `SessionTimeout` (30 s) | `SessionTimeout := 0` |
+| Porta do [FastCGI](fastcgi), do [SCGI e do uwsgi](scgi-uwsgi) | qualquer endereço, qualquer servidor web | escuta em `127.0.0.1` e só aceita `AllowedPeers` (vazio = esta máquina) | `IPConfig.IPv4Bind` e o IP do servidor web em `AllowedPeers` (`*` = qualquer um) |
+| `svAlways` e `ACert.Trusted` no cliente ([HTTPS no cliente](https-cliente-ral)) | no Indy e no fpHTTP, só cadeia e datas | também o nome do host: um `OnValidateServerCert` que responde `ACert.Trusted` recusa um certificado válido de outro nome | um pin para aquele certificado |
+| Redirect para outra origem (Indy, fpHTTP, netHTTP) | levava o `Authorization` e os cookies da aplicação | só os cookies que o jar guarda para o destino | — |
 
 No [GraphQL](graphql) e no [RQL](dbware-recursos):
 

@@ -161,7 +161,7 @@ As propriedades que valem para todo motor (cada motor acrescenta as suas):
 | `CookieLife` | 30 | minutos que um cookie enviado pelo servidor dura no navegador |
 | `HideErrorDetails` | desligado (`1.2`); **ligado** na 2.0 🚧 | o 500 diz só `Internal Server Error` |
 | `RaiseError` | desligado | sem `OnServerError`, deixa a exceção da rota subir |
-| `SessionTimeout` | 30000 | ms que uma conexão keep-alive parada fica aberta (mORMot2, fpHTTP). Não é a sessão do [WebModule](web-module) |
+| `SessionTimeout` | 30000 | ms que uma conexão pode ficar calada: a keep-alive parada no mORMot2; no Indy e no fpHTTP também antes do pedido e no meio dele 🚧. `0` = sem prazo. Não é a sessão do [WebModule](web-module) |
 
 | Evento | Quando |
 |---|---|
