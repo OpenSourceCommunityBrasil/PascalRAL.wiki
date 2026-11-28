@@ -182,7 +182,7 @@ Na autenticação e na criptografia, cada mudança tem o seu jeito de voltar:
 | Cliente público do OAuth2 (sem segredo) | recebia `client_credentials`, introspecção e revogação | só `authorization_code` e `refresh_token` | — |
 | `RouteScopes` com rota que não existe | a rota ficava sem escopo | o servidor não ativa (`ecOAuth2RouteScope`) | corrija a linha |
 | `TRALCriptoOpenSSL` | ECB, IV fixo (zeros), sem MAC | IV aleatório, CBC e HMAC-SHA256: o formato do `TRALCriptoAES` com `rkdNone` e sem o contexto da troca. `cotAES*_ECB` e a propriedade `IV` saíram | AES cru com IV próprio: `TRALOpenSSL.EncryptAESStream` |
-| Cliente SCRAM (MQTT, SMTP, IMAP, POP3) | aceitava qualquer número de iterações | de `MinIterations` (4096) a `MaxIterations` (1 000 000) | `TRALSCRAMClient.MinIterations := 1`; `MaxIterations := 0` tira o teto |
+| Cliente SCRAM (MQTT, SMTP, IMAP, POP3) | aceitava qualquer número de iterações e um sucesso sem prova do servidor | de `MinIterations` (4096) a `MaxIterations` (1 000 000); um sucesso sem a assinatura `v=` do servidor (RFC 5802) recusa o login | `TRALSCRAMClient.MinIterations := 1`; `MaxIterations := 0` tira o teto |
 
 Na rede, nos motores, nos plugins e no WebSocket, o mesmo:
 
@@ -287,6 +287,9 @@ No [e-mail](email), nos servidores [SMTP](email-servidor), [IMAP e POP3](email-c
 | `SEARCH` do IMAP | sem teto | 256 níveis de aninhamento e 1000 chaves; acima, `BAD` | — |
 | Login com token nos servidores SMTP, IMAP e POP3 (`PasswordIsToken`, `XOAUTH2`, `OAUTHBEARER`) | o token aceito valia para o usuário que o cliente desse | o `sub` do token tem de ser o usuário do login (e o `user=`/`a=` do cliente, quando vem); token sem `sub` não entra | — |
 | Nomes em `Users` dos servidores de e-mail | maiúsculas não importavam | diferenciam maiúsculas (`Ana` e `ana` são usuários e caixas diferentes) | — |
+| Login por senha ou token dos clientes [SMTP](email-envio), [IMAP e POP3](email-caixa) sem TLS (PLAIN, LOGIN, USER/PASS, XOAUTH2, OAUTHBEARER) | o segredo ia em claro, também quando quem está no caminho apagava o `STARTTLS` (`msStartTLSIfOffered`) | `ERALException` 6453 (`ecMailAuthNeedsTLS`) antes de mandar qualquer coisa; SCRAM-SHA-256 continua entrando sem TLS | `AllowPlainAuthWithoutTLS := True` |
+| Linha que o servidor manda aos clientes SMTP, IMAP e POP3 | sem teto | `MaxLineLength` 16 MB (no IMAP, com os literais guardados em memória); passou, a conexão fecha com `ERALException` 6452 | `MaxLineLength := 0` |
+| Endereço do envelope em `Send`, `SendRaw` e na fila com CR, LF, `<`, `>` ou fora da sintaxe do RFC 5321 | ia ao servidor como estava (um `a@b.com>` + quebra de linha + `RCPT TO:` virava outro destinatário) | `ERALException` 6454 (`ecMailBadAddress`) antes de qualquer comando; UTF-8 vale | — |
 
 ## Units que mudaram de nome
 

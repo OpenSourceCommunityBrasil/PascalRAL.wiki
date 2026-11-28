@@ -58,6 +58,13 @@ end;
   com os UIDs e as marcações. Reiniciar o programa mantém tudo, com os mesmos UIDs.
 - O índice é gravado num arquivo novo e trocado de uma vez: um programa que cai no meio
   não corrompe a caixa; se o índice se perder, ele é refeito a partir das mensagens.
+  Entre uma gravação e outra, cada mudança (mensagem entregue, marcação, exclusão) só
+  acrescenta uma linha num diário (`index.log`) ao lado do índice; ao abrir a caixa, o
+  diário é repassado e o índice regravado inteiro. Por isso marcar como lida uma
+  mensagem de uma caixa com 100 mil custa uma linha, não o índice todo, e um FETCH de
+  muitas mensagens grava o `\Seen` delas de uma vez.
+- As assinaturas (LSUB) ficam em UTF-8 no disco: caixas com nomes em qualquer língua
+  voltam iguais.
 - Os métodos (`Append`, `Deliver`, `ListMessages`, `OpenMessage`, `CopyMessages`,
   `MoveMessages`, `Expunge`...) servem também para o seu próprio código: um painel web
   que mostra a caixa, por exemplo.

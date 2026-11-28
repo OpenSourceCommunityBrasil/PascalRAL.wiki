@@ -43,7 +43,7 @@ com o código (`Code`, 550 por exemplo) e o código estendido (`Enhanced`, `5.1.
 
 | `Security` | porta padrão | o que faz |
 |---|---|---|
-| `msStartTLSIfOffered` (padrão) | 25 | liga o TLS se o servidor oferecer |
+| `msStartTLSIfOffered` (padrão) | 25 | liga o TLS se o servidor oferecer; sem TLS, senha e token não saem (veja Login) |
 | `msStartTLS` | 587 | exige o TLS (STARTTLS); falha se o servidor não oferecer |
 | `msImplicitTLS` | 465 | TLS desde o primeiro byte ("SMTPS") |
 | `msNone` | 25 | sem TLS; só em rede interna |
@@ -59,8 +59,31 @@ LOGIN (a senha vai como está: use com TLS). Para Gmail e Microsoft 365 com OAut
 `AccessToken`, ou responda `OnGetAccessToken`, chamado a cada login, para entregar um
 token sempre válido.
 
+**Sem TLS, senha e token não saem** (2.0, mudança de comportamento): PLAIN, LOGIN,
+XOAUTH2 e OAUTHBEARER numa conexão sem TLS levantam `ERALException` 6453
+(`ecMailAuthNeedsTLS`) antes de mandar qualquer coisa. É o que protege o
+`msStartTLSIfOffered`: quem está no caminho pode apagar o `STARTTLS` da resposta do
+servidor, e antes disso o cliente mandava a senha em claro. SCRAM-SHA-256 não manda
+segredo e continua entrando sem TLS. Para um servidor interno que só aceita PLAIN em
+claro, ligue `AllowPlainAuthWithoutTLS` (vale igual no IMAP e no POP3).
+
 No SCRAM, o cliente recusa um servidor que pede menos de 4096 iterações (com poucas, a
-senha se adivinha fora do ar) ou mais de 1 milhão. O mesmo vale para IMAP, POP3 e MQTT.
+senha se adivinha fora do ar) ou mais de 1 milhão, e recusa o login quando o servidor
+responde sucesso sem provar que conhece a senha (a assinatura `v=` do RFC 5802): um
+impostor não passa por servidor. O mesmo vale para IMAP, POP3 e MQTT.
+
+### Limites
+
+- `MaxLineLength` (16 MB; 0 desliga): a linha mais longa que o servidor pode mandar.
+  Uma maior fecha a conexão e levanta `ERALException` 6452 (`ecMailLineTooLong`): um
+  servidor que manda bytes sem fim de linha não esgota a memória. Vale nos três
+  clientes; no IMAP conta a linha com os literais guardados em memória (o corpo de um
+  FETCH que vai para o seu stream não conta).
+- Endereços do envelope: `Send`, `SendRaw` e a fila recusam com `ERALException` 6454
+  (`ecMailBadAddress`), antes de mandar qualquer comando, um endereço com CR, LF, `<`,
+  `>` ou fora da sintaxe do RFC 5321 (UTF-8 vale, como no SMTPUTF8). Um endereço vindo
+  de formulário com `a@b.com>` + quebra de linha + `RCPT TO:<...>` não vira um
+  destinatário a mais. Quebras de linha em `Subject`, nomes e cabeçalhos viram espaço.
 
 ### Mais rápido
 

@@ -164,9 +164,11 @@ begin
 end;
 ```
 
-A ação mantém uma cópia de `Client` por thread, então vários pedidos podem chamar
-`Send` ao mesmo tempo. Se `OnPrepare` muda a mensagem, ela muda a **cópia**, nunca a
-`Message` da ação.
+A ação pega uma cópia de `Client` de um pool a cada envio e a devolve depois: até 8
+cópias ficam paradas com a conexão aberta para o próximo envio, e as outras fecham.
+Vários pedidos podem chamar `Send` ao mesmo tempo, e as threads que terminam não deixam
+cliente nem conexão para trás. Se `OnPrepare` muda a mensagem, ela muda a **cópia**,
+nunca a `Message` da ação.
 
 No Lazarus sem `{$MODE DELPHI}`, use `@` nos eventos:
 `SendMail1.OnPrepare := @SendMail1Prepare;`.
