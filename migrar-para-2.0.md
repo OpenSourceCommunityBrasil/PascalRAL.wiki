@@ -255,7 +255,7 @@ No [WebModule](web-module), nos [recursos com estado](recursos-com-estado), no [
 | Página e JSON do `TRALSwaggerModule` | públicos (`RequireAuth` nascia `False`): o mapa de rotas e o esquema das tabelas do `TRALDBCrudModule` saíam a qualquer um | passam pela autenticação do servidor (`RequireAuth` nasce `True`; um formulário que deixou o `False` antigo, que não ia para o `.dfm`, carrega `True`); sem plugin de autenticação, continuam abertos | `RequireAuth := False` |
 | `Headers` de uma operação SOAP | um nome local valia para o bloco de qualquer namespace, sem diferenciar maiúsculas: um bloco `mustUnderstand` de outro namespace passava sem ser lido | `{namespace}Nome`, diferenciando maiúsculas; um nome sozinho vale só no namespace da operação, e o bloco de outro responde `MustUnderstand` | escreva `{urn:outro}Nome` |
 
-No [JSON-RPC](jsonrpc), no [gRPC](grpc) e no [Protobuf](protobuf):
+No [JSON-RPC](jsonrpc), no [gRPC](grpc), no [Protobuf](protobuf) e no [MCP](mcp):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
@@ -263,6 +263,10 @@ No [JSON-RPC](jsonrpc), no [gRPC](grpc) e no [Protobuf](protobuf):
 | Métodos de `RALJSONRPCRegisterObject` | todo método público do objeto, também os herdados (`Close`, `Show`, `Add`, `Terminate`, `AfterConstruction`... de um `TForm`, `TStringList` ou `TThread`) | só os que a própria classe do objeto declara, sem `override` de método herdado | passe em `AUpTo` a última classe ancestral sua |
 | Mensagem gRPC com gzip (`TRALGrpcModule`, `TRALGrpcClient`) | só o frame comprimido era medido: poucos KB inflavam até o `RALMaxDecompressedSize` do processo | `MaxMessageSize` (4 MB) vale também depois de inflar: passou, `RESOURCE_EXHAUSTED` (no cliente, não mais `UNAVAILABLE`) | `MaxMessageSize := 0` (fica o `RALMaxDecompressedSize`) |
 | `string` de proto3 e de editions com bytes que não são UTF-8 bem formado | chegava como veio | a mensagem é recusada (`Protobuf: string field with invalid UTF-8`); proto2 e `features.utf8_validation = NONE` continuam como vêm. Rode o `ralprotoc` de novo: as units geradas antes não conferem | `bytes` no `.proto` para binário |
+| Tarefas do `TRALMCPServer` | sem limite: cada tarefa ganhava uma thread, a que esperava dados esperava para sempre, e as terminadas ficavam até `TaskTTL` contado da criação | `MaxTasks` 256 rodando (passou, -32603 *Too many tasks* com HTTP 503), `TaskInputTimeout` 10 min (depois, *Input timed out*), `MaxKeptTasks` 10000 terminadas, cada uma até `TaskTTL` depois do fim | `0` em cada um |
+| Dono de uma tarefa MCP | `tasks/get`, `tasks/update`, `tasks/cancel` e `subscriptions/listen` achavam a tarefa só pelo id: quem soubesse o id lia o resultado de outro usuário, respondia seus dados ou a cancelava | só a mesma identidade que a criou (e com os `Roles` da ferramenta) a encontra; para outra ela não existe (-32602), e a chave no `TaskStore` leva o dono | — |
+| `requestState` do MCP (`SetState`/`State`) | só assinado: o cliente lia o que a ferramenta guardou e podia levá-lo a outra chamada ou outro usuário dentro do `StateLife` | cifrado e assinado (AES-256 com HMAC) e só serve à mesma chamada (método, nome ou URI, argumentos) e ao mesmo usuário | — |
+| `AllowedOrigins` vazia no `TRALMCPModule` | aceitava a `Origin` que nomeasse o Host do pedido: com DNS rebinding a página do atacante chamava as ferramentas de um servidor em `localhost` | só páginas desta máquina (`localhost`, `127.x.x.x`, `[::1]`) e a origem do `ResourceURL`; pedido sem `Origin` passa como antes | ponha a origem da página em `AllowedOrigins` |
 
 No [broker MQTT](broker-mqtt), no [gateway MQTT-SN](mqtt-sn), no [cliente MQTT](cliente-mqtt) e na [ponte REST](mqtt-rest):
 

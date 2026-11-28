@@ -61,9 +61,11 @@ begin
 end;
 ```
 
-`Unsubscribe(id)` e `UnsubscribeObject` esperam terminar uma chamada do handler que
+`Unsubscribe(id)` e `UnsubscribeObject` esperam terminar toda chamada do handler que
 esteja rodando em outra thread, e eventos que ainda estavam na fila não chegam mais:
-depois deles, o objeto pode ser liberado com segurança. `WaitIdle` espera as threads
+depois deles, o objeto pode ser liberado com segurança. Chamados de dentro do próprio
+handler, não esperam a chamada em que estão (nem as aninhadas na mesma thread), só as das
+outras threads - então não libere o objeto dentro do handler. `WaitIdle` espera as threads
 entregarem tudo.
 
 ## Handlers anônimos (Delphi 2010 em diante)
