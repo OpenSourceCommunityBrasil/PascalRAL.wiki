@@ -39,6 +39,7 @@ end;
 
 procedure TCarrinho.Adicionar(ARequest: TRALRequest; AResponse: TRALResponse);
 begin
+  StartSession;                                        // guarda esta instância como a sessão do usuário
   FItens.Add(ARequest.ParamByName('item').AsString);   // campo comum, sem trava
   AResponse.Answer(200, IntToStr(FItens.Count) + ' itens', rctTEXTPLAIN);
 end;
@@ -59,14 +60,21 @@ initialization
 | `Lifetime` | quanto vive a instância |
 |---|---|
 | `mlShared` | uma só, para todos os pedidos, criada quando o servidor sobe |
-| `mlPerSession` (padrão) | uma por sessão de usuário; liberada `SessionTimeout` segundos (padrão 1200) depois do último pedido dela |
+| `mlPerSession` (padrão) | uma por sessão de usuário, liberada `SessionTimeout` segundos (padrão 1200) depois do último pedido dela. Um pedido sem sessão roda numa instância só dele, liberada no fim, a não ser que o handler chame `StartSession` |
 | `mlPerRequest` | uma nova a cada pedido, liberada no fim dele |
 
 - A sessão é um cookie próprio (`CookieName`, padrão `ralres`; `HttpOnly`,
-  `SameSite=Lax`, `Secure` com HTTPS). Um cookie desconhecido ou vencido começa uma
-  sessão nova.
-- `MaxSessions` (padrão 10000) limita as sessões vivas; no limite, sai a que está parada
-  há mais tempo.
+  `SameSite=Lax`, `Secure` com HTTPS). Ela só nasce quando um handler chama
+  `StartSession` (antes do primeiro `Send` de uma resposta em fluxo): é ele que guarda
+  a instância, dá o `SessionId` e manda o cookie. Um pedido sem cookie, ou com um
+  desconhecido ou vencido, que não chama `StartSession` não deixa nada para trás - quem
+  só lê (uma vitrine, um robô) não custa sessão.
+- `MaxSessions` (padrão 10000; 0 = sem limite) limita as sessões vivas. No limite,
+  `StartSession` responde `False` e a instância vale só para aquele pedido: nenhuma
+  sessão viva é descartada para dar lugar a outra.
+- Parar o servidor com uma chamada em andamento não libera a instância debaixo dela:
+  a chamada termina, a instância sai quando ela acaba, e um pedido que chega enquanto o
+  servidor para recebe 503. As rotas do recurso são refeitas ao religar.
 - `OnCreateResource` e `OnFreeResource` avisam quando uma instância nasce e quando vai ser
   liberada (para gravar o carrinho num banco, por exemplo).
 - Pedidos da mesma sessão ao mesmo tempo (duas abas) esperam um pelo outro; sessões
@@ -79,6 +87,13 @@ initialization
 | "não está registrada (RALRegisterResource)" | falta registrar a classe | `RALRegisterResource` na `initialization` |
 | o carrinho some a cada pedido | o cliente não devolve o cookie | confira o cliente (um navegador devolve; num programa, guarde e mande o cookie) |
 | estado some depois de um tempo parado | `SessionTimeout` | aumente, ou grave no `OnFreeResource` |
+| o carrinho não guarda nada entre os pedidos | o handler não chamou `StartSession` (2.0) | chame `StartSession` no handler que grava o estado |
+
+## Vindo de uma 2.0 anterior
+
+Um recurso `mlPerSession` que guardava estado desde o primeiro pedido precisa chamar
+`StartSession` no handler que grava. Antes, toda requisição sem cookie criava uma
+sessão, e no `MaxSessions` a sessão parada havia mais tempo era descartada.
 
 ## Veja também
 

@@ -20,7 +20,8 @@ Solte um `TRALMustacheEngine` no formulário (ou crie por código) e ajuste:
 |---|---|
 | `TemplateRoot` | pasta dos arquivos de modelo; relativa ao executável se não for absoluta. Vazia: só `AddTemplate` e `OnLoadTemplate` |
 | `Extension` | acrescentada ao nome sem extensão (`.html` por padrão) |
-| `WatchFiles` | `True` (padrão): relê o arquivo quando a data muda; desligue em produção para poupar a checagem |
+| `WatchFiles` | `True` (padrão): relê o arquivo quando a data muda (olhada no máximo uma vez por `WatchInterval`) |
+| `WatchInterval` | ms em que a data de um arquivo vale sem perguntar ao disco (2000; 0 = a cada busca, uma por parcial de cada item de lista). Uma mudança no arquivo aparece até esse tempo depois |
 | `Layout` | nome do modelo em que toda página respondida entra, no bloco `content` |
 | `Streamed` | envia a página aos poucos enquanto monta, em vez de inteira |
 | `AllowFilters` | liga os filtros `{{nome \| filtro}}` (desligado por padrão) |
@@ -174,8 +175,11 @@ pronto. Lógica (`if`, comparações) também não: é da natureza do Mustache.
 
 ## Desempenho
 
-O modelo é compilado uma vez e guardado; o arquivo só é relido quando a data muda
-(`WatchFiles`). Pode renderizar de várias threads ao mesmo tempo. Um `TDataSet` grande
+O modelo é compilado uma vez e guardado numa tabela que as renderizações leem sem trava;
+o arquivo só é relido quando a data muda, e a data é olhada no máximo uma vez por
+`WatchInterval`. Uma lista de 1000 itens com um parcial vindo de arquivo, 4 threads x 100
+páginas, levava 36 s (uma consulta ao disco por item, todas na mesma trava) e leva 0,4 s.
+Pode renderizar de várias threads ao mesmo tempo. Um `TDataSet` grande
 usa memória constante, porque cada registro vira uma visão que é liberada em seguida;
 com `Streamed` a página também sai sem ser montada inteira.
 

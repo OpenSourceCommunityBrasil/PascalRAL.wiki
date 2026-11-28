@@ -52,6 +52,7 @@ end;
 | propriedade / método | |
 |---|---|
 | `SessionTimeout` | ms parada antes de cair (30 min); 0 = nunca |
+| `MaxSessions` | máximo de sessões `wssMemory` guardadas ao mesmo tempo (100000; 0 = sem limite). Passado o limite, `OpenSession` para um navegador sem sessão levanta `ecWebSessionLimit` (6438), que uma rota do módulo responde 503 com `Retry-After`; nenhuma sessão viva é descartada. `wssStore` é limitado pelo armazém; `wssCookie` não guarda nada no servidor |
 | `SessionStore`, `SessionSecret` | exigidos por `wssStore` e `wssCookie` |
 | `SessionCookieMaxSize` | maior cookie de sessão em bytes (4000); um valor que passe disso levanta exceção |
 | `OpenSession` | acha ou cria a sessão e envia o cookie |
@@ -76,6 +77,7 @@ gravado), então `Objects` levanta exceção fora de `wssMemory`. Guarde **texto
 |---|---|---|
 | sessão por cookie não some no logout em outro aparelho | o servidor não guarda nada: uma cópia do cookie vale até `SessionTimeout` | use `wssStore` se precisa revogar |
 | exceção ao gravar em `Session[ARequest]` | no modo cookie ela é só leitura | use `OpenSession` para alterar |
+| 503 em `OpenSession` sob carga de visitantes sem cookie | `MaxSessions` atingido | abra a sessão só onde ela é preciso (login, carrinho), não em toda página; aumente o limite se a memória deixa |
 | valor não chega ao navegador | gravado depois do primeiro `Send` de uma resposta em fluxo | grave antes do primeiro `Send` |
 | todos deslogados ao trocar de servidor | `SessionSecret` diferente ou vazio | mesmo segredo em todos; trocar encerra todas as sessões |
 | exceção ao iniciar | `wssStore` sem `SessionStore`, `wssCookie` sem `SessionSecret` | preencha |

@@ -72,6 +72,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 56 | **Senha do cliente de [e-mail](email-envio) em claro** quando quem está no caminho apaga o `STARTTLS` da resposta, ou **servidor impostor** que dá o SCRAM por bom sem conhecer a senha | — | automático: sem TLS, PLAIN, LOGIN, USER/PASS, XOAUTH2 e OAUTHBEARER levantam 6453 antes de mandar (`AllowPlainAuthWithoutTLS` para rede interna); o SCRAM exige a assinatura `v=` do servidor |
 | 57 | **Servidor de e-mail que manda bytes sem fim de linha** aos clientes SMTP, IMAP e POP3 | — | ligado: `MaxLineLength` (16 MB, também a resposta inteira de várias linhas do SMTP), erro 6452 |
 | 58 | **Destinatário a mais injetado pelo endereço** (`a@b.com>` + quebra de linha + `RCPT TO:` vindo de um formulário) | — | automático: `Send`, `SendRaw` e a fila recusam com 6454 um endereço com CR, LF, `<`, `>` ou fora do RFC 5321 |
+| 59 | **Memória enchida por sessões** de visitantes sem cookie (um script que nunca devolve o cookie) no [WebModule](web-module) e nos [recursos com estado](recursos-com-estado) | — | ligado: `TRALWebModule.MaxSessions` (100 000 sessões em memória; o navegador novo recebe 503 e ninguém perde a sua); automático: o `TRALStatefulModule` só guarda sessão quando o handler chama `StartSession`, e o `MaxSessions` dele (10 000) não descarta sessão viva |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
@@ -129,7 +130,9 @@ No DAO do FireDAC (`TRALFDConnection`), o `ApplyUpdates` tem o seu próprio:
 
 **WebModule.** Desde a `1.2`, `DocumentRoot` vazio não serve nada (antes servia a
 pasta do executável, com `.ini`, certificados e banco). Aponte para uma pasta só
-de arquivos públicos e bloqueie extensões perigosas:
+de arquivos públicos e bloqueie extensões perigosas. Na 2.0, com `Domain` só a pasta dele
+é servida, e no Windows os nomes de dispositivo (`CON`, `NUL.tar.gz`, `COM1`...) são
+recusados em qualquer trecho do caminho:
 
 ```pascal
 RALWebModule1.DocumentRoot := 'www';                      // pasta ao lado do .exe

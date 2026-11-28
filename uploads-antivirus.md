@@ -53,11 +53,11 @@ end;
 |---|---|---|
 | `Scanner` | nil | quem examina; nil deixa a decisão ao `OnScanUpload` |
 | `OnScanUpload` | | por arquivo, depois do scanner; pode trocar `AVerdict` |
-| `ScanFailAction` | `sfaReject` | arquivo que não pôde ser examinado: `sfaReject` responde 503 com `Retry-After: 30`; `sfaAccept` deixa passar |
+| `ScanFailAction` | `sfaReject` | arquivo que não pôde ser examinado: `sfaReject` responde 503 com `Retry-After: 30`; `sfaAccept` deixa passar. O 503 só conta o motivo (endereço e porta do clamd, erro do sistema) com o `HideErrorDetails` do servidor desligado; com ele ligado (o padrão) diz só que o arquivo não pôde ser examinado. O motivo inteiro chega ao `OnScanUpload` |
 | `ScanBody` | `False` | examina também o corpo inteiro cru (um PUT de arquivo) |
 | `TRALClamAVScanner.Host` / `Port` | — / 3310 | endereço do clamd |
 | `Timeout` | 30000 | ms para conectar e a cada etapa |
-| `ChunkSize` | 65536 | bytes por pedaço do `INSTREAM` |
+| `ChunkSize` | 65536 | bytes por pedaço do `INSTREAM`; o stream é lido até o fim (até `Read` devolver 0), mesmo que entregue menos que um pedaço por vez, como um pipe |
 
 Métodos do scanner: `Ping` (True se o clamd responde PONG) e `Version`. Vereditos:
 `uvClean`, `uvInfected` (422), `uvError` (ver `ScanFailAction`). Prioridade 450, fase

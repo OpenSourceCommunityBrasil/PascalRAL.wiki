@@ -28,20 +28,25 @@ Com `www\index.html` e `www\css\site.css`, os endereços ficam
 | Propriedade | Padrão | O que faz |
 |---|---|---|
 | `DocumentRoot` | vazio | a pasta servida. Relativa = ao lado do executável |
-| `Domain` | vazio | prefixo: com `site`, os arquivos ficam em `/site/...`. Desde a `1.2` o módulo só responde dentro dele |
+| `Domain` | vazio | prefixo: com `site`, os arquivos ficam em `/site/...`. Desde a `1.2` o módulo só responde dentro dele, e só serve arquivos da pasta do Domain: `/site/..\config.ini` (barra invertida, no Windows) não sobe para o resto da raiz |
 | `IndexFile` `1.2` | `index.html` | o arquivo do endereço raiz |
 | `BlockedExtensions` `1.2` | vazio | extensões nunca servidas, uma por linha (`ini`, `db`, `key`) |
 | `FollowLinks` `1.2` | ligado | `False` recusa arquivos alcançados por atalho/link simbólico |
 | `CacheControl` `1.2` | vazio | cache no navegador por extensão: `css=max-age=31536000`, `html=no-cache`, `*=...` |
-| `ServePrecompressed` `1.2` | desligado | entrega `site.css.br` / `site.css.gz` prontos, se existirem |
+| `ServePrecompressed` `1.2` | desligado | entrega `site.css.br` / `site.css.gz` prontos, se existirem; a cópia passa por `FollowLinks` e `MaxFileSize` como o próprio arquivo |
 | `MaxFileSize` `1.2` | 0 (sem limite) | arquivo maior que isso é tratado como inexistente |
 | `FileCacheTime` `1.2` | 0 | ms que o módulo lembra se um arquivo existe (menos disco, vê mudanças mais tarde) |
 | `SessionTimeout` | 30 min (ms) | validade de uma sessão parada |
+| `MaxSessions` | 100000 | sessões em memória ao mesmo tempo; no limite um navegador novo recebe 503 e ninguém perde a sua (ver [Sessões](sessoes)) |
 | `Routes` | vazio | rotas suas dentro do módulo |
 
 Sozinho, desde a `1.2`: `ETag` e `Last-Modified` (o navegador recebe **304** e não
 baixa de novo), pedaços de arquivo (`Range`, para vídeo e downloads retomáveis),
 `HEAD`, e o arquivo é lido do disco aos poucos em vez de inteiro na memória.
+
+No Windows o módulo recusa os nomes de dispositivo em qualquer trecho do caminho e com
+qualquer extensão: `CON`, `PRN`, `AUX`, `NUL`, `COM0`-`COM9`, `LPT0`-`LPT9`, `COM¹`-`COM³`,
+`LPT¹`-`LPT³`, `CONIN$`, `CONOUT$` e `CLOCK$` (`NUL.tar.gz` também é `NUL`).
 
 O arquivo é lido conforme sai, com memória constante em qualquer motor. No motor **Sagui**
 `2.0 🚧` ele vai direto do disco para o socket (`sendfile` do sistema, sem TLS): num arquivo

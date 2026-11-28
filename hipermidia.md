@@ -41,16 +41,27 @@ Para `GET /clientes/7`, cujo handler responde `{"id":7,"nome":"Ana"}`:
 
 | `Accept` | resposta |
 |---|---|
-| (nenhum) ou `application/json` | `{"id":7,"nome":"Ana"}`, como o handler respondeu |
+| (nenhum), `application/json` ou `*/*` | `{"id":7,"nome":"Ana"}`, como o handler respondeu |
 | `application/hal+json` | `{"id":7,"nome":"Ana","_links":{"self":{"href":"/clientes/7"},"pedidos":{"href":"/clientes/7/pedidos"}}}` |
 | `application/vnd.api+json` | `{"links":{...},"data":{"type":"clientes","id":"7","attributes":{"nome":"Ana"}}}` |
 | `text/html` | uma página com os campos e os links; com `Template` e `Templates`, o seu template [Mustache](templates) |
+| `text/html;q=0, application/json` | o JSON: `q=0` recusa o formato |
+| `application/hal+json;q=0.5, application/vnd.api+json` | JSON:API: o peso vence a ordem |
+| `text/*` | a página HTML: é o único dos tipos que o cliente aceita |
+
+A escolha segue a RFC 9110 (12.5.1): cada formato pesa o `q` do intervalo mais
+específico que o casa (`text/html` antes de `text/*` antes de `*/*`), vence o maior peso
+e, entre formatos de mesmo peso, o que vem primeiro no `Accept`. O JSON da rota fica como
+está quando pesa igual ao formato, a menos que o cliente tenha nomeado o formato; um
+curinga sozinho nunca reescreve a resposta.
 
 - Uma lista vira `_embedded` no HAL e `data` com um item por objeto no JSON:API, cada
   um com o seu link (`ItemHref`).
 - Só respostas 2xx em JSON são reescritas: um erro sai como o handler respondeu.
 - A resposta leva `Vary: Accept`, para os caches guardarem uma cópia por formato.
 - `Formats` escolhe quais dos três o servidor oferece.
+- Um JSON que já traz `_links` (um proxy de outra API em HAL) mantém os links dele e
+  ganha só as relações do recurso que faltam.
 
 ## Erros comuns
 

@@ -246,10 +246,12 @@ Na [configuração](configuracao), no [agendador](agendador) e na [fila de jobs]
 | Erro de um job no `/health/ready` | a mensagem da exceção ia na saída | só qual job falhou e quando; a mensagem fica no `LastError` e no `OnError` | `HideErrorDetails := False` no servidor do plugin de saúde |
 | `ReadJob` e `Requeue` com algo que não é um Id | o store de arquivos punha o texto numa máscara e num caminho: `*`, um pedaço do Id ou `..\` alcançavam outro job ou um arquivo fora da pasta | só um Id de 32 dígitos hexadecimais (`RALIsJobId`); o resto devolve `False` | — |
 
-No [Swagger](swagger) e no [SOAP](modulo-soap):
+No [WebModule](web-module), nos [recursos com estado](recursos-com-estado), no [Swagger](swagger) e no [SOAP](modulo-soap):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
+| [Sessões](sessoes) `wssMemory` do `TRALWebModule` | sem teto: cada navegador sem cookie que chegava ao `OpenSession` ganhava uma sessão guardada por `SessionTimeout` | `MaxSessions` 100000; passado, `OpenSession` levanta 6438 (`ecWebSessionLimit`), que a rota do módulo responde 503 com `Retry-After`; nenhuma sessão viva sai | `MaxSessions := 0` |
+| Sessão do `TRALStatefulModule` (`mlPerSession`) | todo pedido sem cookie conhecido ganhava uma instância guardada como sessão, e no `MaxSessions` saía a parada havia mais tempo | a sessão só nasce quando o handler chama `StartSession`; um pedido sem sessão roda numa instância só dele, liberada no fim; no `MaxSessions` (10000) `StartSession` responde `False` e ninguém perde a sua | chame `StartSession` no handler que grava o estado |
 | Página e JSON do `TRALSwaggerModule` | públicos (`RequireAuth` nascia `False`): o mapa de rotas e o esquema das tabelas do `TRALDBCrudModule` saíam a qualquer um | passam pela autenticação do servidor (`RequireAuth` nasce `True`; um formulário que deixou o `False` antigo, que não ia para o `.dfm`, carrega `True`); sem plugin de autenticação, continuam abertos | `RequireAuth := False` |
 | `Headers` de uma operação SOAP | um nome local valia para o bloco de qualquer namespace, sem diferenciar maiúsculas: um bloco `mustUnderstand` de outro namespace passava sem ser lido | `{namespace}Nome`, diferenciando maiúsculas; um nome sozinho vale só no namespace da operação, e o bloco de outro responde `MustUnderstand` | escreva `{urn:outro}Nome` |
 
