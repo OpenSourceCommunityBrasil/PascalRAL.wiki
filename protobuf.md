@@ -31,6 +31,10 @@ ralprotoc [-I<pasta>]... [-out=<pasta>] [-unit=<Nome>] [-nogrpc] [-imports] arqu
 São aceitos `proto2`, `proto3` e `edition 2023`. Os `import "google/protobuf/..."` já vêm de
 dentro do RAL (`RALProtobufWKT`): não precisa ter esses arquivos na máquina.
 
+> Depois de atualizar o RAL, rode o `ralprotoc` de novo nas suas units: as geradas antes
+> continuam funcionando, mas só as novas conferem o UTF-8 das strings do proto3 e leem os
+> maps em tempo linear.
+
 ## Usar as mensagens
 
 ```protobuf
@@ -79,8 +83,13 @@ Toda mensagem descende de `TRALProtoMessage`: `Encode`/`Decode` (bytes), `Encode
 | `message` | uma classe `T<Nome>` (aninhada: `T<Pai>_<Nome>`) |
 | `enum` | `type Integer` mais constantes (`Pai_VALOR`); um número fora da lista continua sendo guardado |
 | `oneof` | os campos viram propriedades, e `<Nome>Case` diz qual está preenchido (`..._NotSet` se nenhum); `Clear<Nome>` esvazia |
-| `map<K, V>` | uma lista de entradas com `Find(chave)` (nil se não tem) e `Put(chave)` (cria se não tem) |
+| `map<K, V>` | uma lista de entradas com `Find(chave)` (nil se não tem) e `Put(chave)` (cria se não tem). Lendo do fio ou do JSON, as entradas entram como vêm e, no fim da mensagem, as anteriores de uma chave repetida saem numa passada só (a última vence), em tempo linear |
 | `optional` (e campos de mensagem) | `Has<Campo>` diz se foi preenchido; `Clear<Campo>` desfaz |
+
+- Uma `string` de proto3 (e de editions, salvo `features.utf8_validation = NONE`) tem o
+  UTF-8 conferido na leitura: bytes que não são UTF-8 bem formado recusam a mensagem
+  (`Protobuf: string field with invalid UTF-8`), como manda a especificação; binário vai em
+  `bytes`. No proto2 a string chega como veio.
 
 Campos que a classe não conhece (a mensagem veio de um `.proto` mais novo) **são guardados e
 escritos de volta** (`UnknownFields`): um programa feito sobre um `.proto` velho repassa a
@@ -132,7 +141,13 @@ o `ralprotoc` gera registram suas mensagens sozinhas (`RALProtoRegisterMessage`)
 - O binário foi conferido contra o **protobufjs**: os mesmos bytes nos dois sentidos.
 - Não são tratados: grupos e extensões (são pulados, não dão erro), e `Any` de um tipo que
   nenhuma unit registrou.
-- A leitura limita o aninhamento (100 níveis, `TRALProtoReader.MaxDepth`).
+- A leitura limita o aninhamento (100 níveis, `TRALProtoReader.MaxDepth`), e os `Any` um
+  dentro do outro **dividem o mesmo limite**: o valor de um `Any` é lido abaixo de todos os
+  níveis do `Any` que o contém, no fio e no JSON.
+- Um `type_url` sem `/` antes do nome do tipo não é um tipo (`Unpack` devolve nil), como o
+  protobuf lê.
+- Campos repetidos e desconhecidos crescem com folga enquanto a mensagem é lida (cortados
+  no fim): um milhão de valores, ou de enums sem nome, leva milissegundos.
 
 ## Erros comuns
 

@@ -34,7 +34,7 @@ Inspector, `Methods` é a lista de métodos: cada item tem `Name` (diferencia ma
 | `Methods` | os métodos respondidos |
 | `OnUnknownMethod` | atende os métodos que não estão em `Methods`; marque `AHandled := True`, ou o chamador recebe *Method not found* |
 | `ErrorDetails` | `True`: a mensagem de uma exceção qualquer do método vai no `data` do erro (desligado por padrão, para não vazar detalhes) |
-| `MaxBatch` | o máximo de chamadas num lote; acima disso é *Invalid Request*. 0 = sem limite |
+| `MaxBatch` | o máximo de chamadas num lote; acima disso é *Invalid Request*. **1000 por padrão** (na 1.x e no começo da 2.0 era 0, sem limite); 0 = sem limite. As chamadas de um lote rodam uma depois da outra na thread do pedido, e os plugins do servidor (rate limit, flood, força bruta) contam o pedido HTTP uma vez só, não cada chamada: um método de login num lote de 1000 é tentado 1000 vezes por pedido |
 
 Cada parâmetro declarado tem `Name`, `ParamType` (`jptAny`, `jptString`, `jptNumber`,
 `jptInteger`, `jptBoolean`, `jptObject`, `jptArray`) e `Required` (verdadeiro por padrão).
@@ -131,20 +131,33 @@ antes. O valor pertence ao lote.
 
 ## Um objeto inteiro, por RTTI (Delphi 2010 em diante)
 
-`RALJSONRPCRegisterObject` declara um método para cada método público do objeto
-(`prefixo.Nome`, ou só `Nome` sem prefixo). Os tipos dos parâmetros vêm da RTTI e os
-inválidos viram *Invalid params*.
+`RALJSONRPCRegisterObject` declara um método para cada método público ou publicado **que a
+própria classe do objeto declara** (`prefixo.Nome`, ou só `Nome` sem prefixo). Os métodos
+herdados não entram: nem os de `TObject`, `TPersistent`, `TComponent` e `TInterfacedObject`,
+nem os de classes da RTL/VCL/FMX no meio do caminho (um `TForm`, um `TStringList`, um
+`TThread` teriam `Close`, `Show`, `Add`, `Terminate`... chamáveis pela rede), nem um
+`override` de um método que a classe acima já tem (`AfterConstruction`, `ToString`...).
+Para expor também os métodos das suas classes ancestrais, passe a última delas em `AUpTo`:
 
 ```pascal
 uses RALJSONRPCObjects;
 
-RALJSONRPCRegisterObject(Modulo.Dispatcher, Calculadora, 'calc');  // calc.Somar ...
+RALJSONRPCRegisterObject(Modulo.Dispatcher, Calculadora, 'calc');                   // só TCalculadora
+RALJSONRPCRegisterObject(Modulo.Dispatcher, Calculadora, 'calc', TCalculadoraBase); // e a base
 // ...
-RALJSONRPCUnregisterObject(Modulo.Dispatcher, Calculadora);        // antes de liberar
+RALJSONRPCUnregisterObject(Modulo.Dispatcher, Calculadora);                          // antes de liberar
 ```
+
+Um `AUpTo` que não é ancestral do objeto vale como `nil` (só a própria classe). Os tipos dos
+parâmetros vêm da RTTI e os inválidos viram *Invalid params*. Um parâmetro enumerado (que
+não seja `Boolean`) aceita o nome do valor, em qualquer caixa (`"corVerde"`, `"CORVERDE"`),
+ou o ordinal (`1`); o resultado enumerado volta pelo nome.
 
 Desregistre antes de liberar o objeto. No Lazarus/FPC não existe; declare os métodos
 por `AddMethod`.
+
+> Mudou na 2.0: antes os métodos públicos dos ancestrais também eram registrados. Quem
+> dependia disso passa `AUpTo` com a última classe sua.
 
 ## Códigos de erro padrão
 
