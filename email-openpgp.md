@@ -26,6 +26,11 @@ uses RALMailMIME, RALOpenPGP;
 
 - `KeyRing` guarda as chaves: `Import` (texto), `ImportFile`, `ImportBytes`; `Find`
   (impressão digital, ID ou e-mail), `FindByEmail`.
+- Ao importar, cada autoassinatura é verificada: um user ID sem certificação válida da
+  chave primária e uma subchave sem vínculo válido ficam de fora, uma revogação que
+  não confere é ignorada, e um certificado sem nenhuma autoassinatura válida não entra.
+  Uma subchave só assina quando o vínculo traz a assinatura de volta dela (0x19), como
+  o GnuPG faz.
 - Gerar uma chave nova: `KeyRing.GenerateEd25519('Ana <ana@exemplo.com>', ...)` (chave
   curta, o padrão do GnuPG atual) ou `GenerateRSA` (3072 bits); exporte e publique a
   parte pública.
@@ -49,6 +54,10 @@ uses RALMailMIME, RALOpenPGP;
 - `TRALPGPInfo` diz se veio assinada e se confere (`SignatureValid`), quem assinou
   (`SignerEmail`, `SignerFingerprint`, `SignerKnown`), se a chave expirou ou foi
   revogada, e se veio cifrada.
+- Uma mensagem pode trazer um pacote comprimido (um só; comprimido dentro de comprimido
+  é recusado), descomprimido até `MaxDecompressedSize` (256 MB de fábrica; 0 deixa só o
+  `RALMaxDecompressedSize` do processo): acima disso a leitura levanta `ERALOpenPGP`
+  com o código 6451.
 - Para dados fora de e-mail (um arquivo, um texto): `SignData`, `EncryptData`,
   `DecryptData`, `VerifyDetached` e `VerifyClearSigned` (o texto
   `-----BEGIN PGP SIGNED MESSAGE-----`).

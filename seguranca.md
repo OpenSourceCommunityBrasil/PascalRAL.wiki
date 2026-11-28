@@ -60,6 +60,11 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 44 | **Gateway MQTT-SN enchido** por aparelhos, ids de tópico ou fila | — | ligado: `MaxClients` (1000), `MaxTopics` (1000 ids por sessão) e o `MaxQueuedMessages` do broker |
 | 45 | **Senha do [cliente MQTT](cliente-mqtt) em claro** depois de um redirecionamento do broker (`FollowRedirect` para `mqtt://` ou `ws://`) | — | automático: de uma conexão TLS o cliente só segue para outra TLS |
 | 46 | **Cliente MQTT inundado** por um broker mais rápido que a thread principal | — | ligado: `MaxPendingMessages` (10000); passou, o QoS 0 é descartado e o QoS 1 e 2 esperam |
+| 47 | **Cabeçalho de [e-mail](email) sem fim** (de qualquer tamanho, guardado por quem lê a mensagem: POP3, IMAP, S/MIME, OpenPGP, um `OnMessage`) | — | ligado: `TRALMailMessage.MaxHeaderSize` (1 MB por bloco de cabeçalhos), erro 6450 |
+| 48 | **Nome de anexo que sai da pasta** (`..\..\x.exe`, um drive, caracteres de controle) | — | automático: `FileName` é só o último componente; o nome como veio fica em `RawFileName` |
+| 49 | **Assinatura [S/MIME](email-smime) de qualquer um** (certificado autoassinado com o e-mail de outro, ou emitido por quem não é autoridade, ou mensagem reenviada com outro `From`) | — | automático: `Valid` exige `TrustedCertificates`, uma cadeia de autoridades que podem emitir, um certificado para e-mail, válido agora, e um `From` que o certificado nomeia (`FromMatches`) |
+| 50 | **Chave [OpenPGP](email-openpgp) adulterada** (user ID, subchave ou revogação sem autoassinatura que confere) ou **pacote comprimido-bomba** | — | automático: só entra o que a autoassinatura confere; ligado: `MaxDecompressedSize` (256 MB), um pacote comprimido por mensagem, erro 6451 |
+| 51 | **`From` forjado que o DMARC não julgava** (sem `From`, dois, vários domínios, ou numa forma que o leitor aceita e o verificador não) | — | automático: o [verificador](email-verificacao) lê o cabeçalho como o `TRALMailMessage`; autor ilegível é `permerror` e `ShouldReject` |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 

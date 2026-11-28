@@ -76,6 +76,12 @@ end;
 - `Bcc` nunca vai no cabeçalho: só no envelope do envio.
 - `LoadFromFile`/`LoadFromStream` leem uma mensagem recebida (`.eml`); um anexo
   grande vai para um arquivo temporário em vez da memória (acima de `SpoolAbove`).
+  O bloco de cabeçalhos da mensagem e o de cada parte vão até `MaxHeaderSize` (1 MB de
+  fábrica; 0 desliga): acima disso a leitura levanta `ERALException` com o código 6450.
+- O nome de um anexo recebido (`FileName`) é só o último componente do que o remetente
+  escreveu, sem pastas, drive nem caracteres de controle (`..` vira vazio);
+  `RawFileName` guarda o nome como veio. Mesmo assim, trate o nome como dado de fora:
+  `Anexo.SaveToFile(Pasta + Anexo.FileName)` grava dentro de `Pasta`.
 - `MessageID` e `Date` vazios são preenchidos quando a mensagem é gravada ou enviada.
 
 ## Erros comuns
@@ -85,6 +91,7 @@ end;
 | a mensagem chega como lixo (`=C3=A9`) | um programa que exibe o texto cru | abra com um programa de e-mail; o RAL segue a norma |
 | anexo chega sem nome | o nome tinha caracteres que o programa do destinatário não entende | ele vem codificado pela RFC 2231; programas antigos ignoram |
 | o destinatário vê o Bcc | (não acontece) | o RAL nunca escreve o cabeçalho Bcc |
+| `ERALException` 6450 ao ler uma mensagem | o bloco de cabeçalhos passa de `MaxHeaderSize` (1 MB) | aumente `MaxHeaderSize` (ou 0) se a mensagem for legítima |
 
 ## Veja também
 

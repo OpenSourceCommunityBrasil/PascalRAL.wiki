@@ -264,6 +264,19 @@ No [broker MQTT](broker-mqtt), no [gateway MQTT-SN](mqtt-sn), no [cliente MQTT](
 | Mensagens esperando a thread principal no cliente MQTT | sem teto | `MaxPendingMessages` 10000: passou, o QoS 0 novo é descartado (`DroppedMessages`); QoS 1 e 2 esperam | `MaxPendingMessages := 0` |
 | `FollowRedirect` do cliente MQTT numa conexão TLS | seguia também um `mqtt://` ou `ws://` | só segue para outra conexão TLS; o redirecionamento em claro é ignorado e vale a lista de brokers | — |
 
+No [e-mail](email), no [S/MIME](email-smime), no [OpenPGP](email-openpgp) e na [verificação](email-verificacao):
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| Cabeçalhos de uma mensagem lida (`TRALMailMessage`) | sem teto | `MaxHeaderSize` 1 MB por bloco (o da mensagem e o de cada parte); passou, `ERALException` 6450 | `MaxHeaderSize := 0` |
+| `FileName` de um anexo recebido | o nome como o remetente escreveu, com pastas | só o último componente, sem drive nem caracteres de controle (`..` vira vazio) | `RawFileName` |
+| `Valid` do S/MIME | verdadeiro sem `TrustedCertificates` (bastava a assinatura conferir); o `From` não contava | exige `ChainTrusted` (logo, `TrustedCertificates`) e um `From` (ou `Sender`) que o certificado nomeia (`FromMatches`) | — |
+| `CertificateValid` do S/MIME | julgado na data `signingTime` que o assinante escreve | julgado agora | — |
+| `ChainTrusted` do S/MIME | qualquer certificado que nomeasse o emissor e conferisse servia de elo | só autoridades que podem emitir (`basicConstraints` cA, `keyCertSign`, `pathLenConstraint`); o assinante precisa poder assinar e-mail (emailProtection quando há `extKeyUsage`) | confie diretamente no certificado do assinante (o de `RALCreateCertificate`, serverAuth, só assim) |
+| Chave importada no `KeyRing` do OpenPGP | user ID, subchave e revogação entravam sem conferir a autoassinatura | só o que a autoassinatura confere; subchave que assina precisa da assinatura de volta (0x19) | — |
+| Pacote comprimido do OpenPGP | sem teto próprio; comprimido dentro de comprimido aceito | `MaxDecompressedSize` 256 MB e um pacote comprimido por mensagem; passou, `ERALOpenPGP` 6451 | `MaxDecompressedSize := 0` (fica o `RALMaxDecompressedSize`) |
+| `ShouldReject` do DMARC sem um `From` que dê para julgar (nenhum, dois, endereço sem domínio, cabeçalho acima de 1 MB) | DMARC `none`: a mensagem era entregue | `permerror`, `DMARCDisposition` `dmpReject` e `ShouldReject` verdadeiro (RFC 7489 6.6.1); vários endereços no `From` julgam cada domínio, fica o pior | — |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |
