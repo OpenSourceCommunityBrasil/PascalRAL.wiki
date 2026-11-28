@@ -85,6 +85,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 69 | **Lista de IPs do [canal de gateway](chatbot-gateway) burlada** por um `X-Forwarded-For` que o próprio chamador escreve (`IPHeader`) | — | automático: `gvIPList` julga o endereço que o servidor vê; `IPHeader` saiu (atrás de proxy, um `TRALForwardedPlugin` com `TrustedProxies`) |
 | 70 | **Token do robô do [Teams](chatbot-teams) mandado a outro host** (um anexo ou `serviceUrl` em qualquer `*.trafficmanager.net`) ou **atividade com `serviceUrl` forjado** (token sem o claim `serviceurl`, canal `emulator` sem endosso), e **busca das chaves a cada pedido** com um `kid` desconhecido | — | automático: o token só vai aos conectores de `ServiceHosts`; o claim `serviceurl` é obrigatório e igual ao da atividade, o endosso vale para todo canal, e as chaves são buscadas no máximo a cada 5 minutos, uma busca por vez |
 | 71 | **Download de um canal de [chatbot](chatbot) sem teto real ou levado a outro host** (o arquivo inteiro na memória antes do `MaxDownloadSize`; um redirecionamento a qualquer lugar levando o token) | — | ligado: `MaxDownloadSize` vale enquanto o arquivo chega; automático: cada redirecionamento passa pela lista de hosts do canal, e o token e os cabeçalhos só vão à primeira origem |
+| 72 | **Memória enchida pela fila de saída do [chatbot](chatbot)** quando uma plataforma para de responder | — | ligado: `MaxQueued` (100 000 mensagens esperando); passou, `Send`, `Reply` e `SendWait` levantam `ERALChatError` |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 

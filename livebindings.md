@@ -20,7 +20,8 @@ caminho é o dataset do [DBWare](dbware).
 1. Solte um `TRALClient` (BaseURL da API) e um `TRALJSONBindSourceAdapter`: aponte `Client`
    e `Route` (por exemplo `clientes`).
 2. Em `FieldDefs`, liste os campos, um por linha: `nome`, `idade:integer`,
-   `saldo:float`, `ativo:boolean` (sem tipo é texto). Assim eles aparecem no designer antes
+   `saldo:float`, `ativo:boolean` (sem tipo é texto; `integer` é de 64 bits: cabem datas
+   Unix em milissegundos e ids grandes). Assim eles aparecem no designer antes
    de haver dados.
 3. Solte um `TAdapterBindSource` e ponha o adaptador em `Adapter`.
 4. No designer de LiveBindings, ligue a grade e os campos ao `AdapterBindSource1`.
@@ -37,10 +38,11 @@ Memo1.Lines.Text := RALJSONBindSourceAdapter1.ToJSON;   // o JSON com as ediçõ
   lista dentro: `RootPath := 'data.items'`.
 - `LoadFromJSON(texto)` carrega de qualquer lugar, sem `Client`.
 - Sem `FieldDefs`, os campos saem dos dados: todo membro que aparece em algum registro, com
-  o tipo dos valores (inteiro, real, booleano; texto quando misturam). Um membro que falta num
-  registro aparece vazio.
+  o tipo dos valores (inteiro de 64 bits, real, booleano; texto quando misturam). Um membro
+  que falta num registro aparece vazio.
 - Editar, incluir e apagar (pela grade ou pelo `TBindNavigator`) mudam o JSON guardado;
-  `ToJSON` devolve o resultado para mandar de volta à API.
+  `ToJSON` devolve o resultado para mandar de volta à API. Incluir e apagar mexem só no
+  registro, sem copiar os outros: a grade aguenta exclusões em lote em milhares de linhas.
 
 ## Erros comuns
 

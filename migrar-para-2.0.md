@@ -319,7 +319,7 @@ No [e-mail](email), nos servidores [SMTP](email-servidor), [IMAP e POP3](email-c
 | Linha que o servidor manda aos clientes SMTP, IMAP e POP3 | sem teto | `MaxLineLength` 16 MB (no IMAP, com os literais guardados em memória; no SMTP, também a resposta inteira de várias linhas); passou, a conexão fecha com `ERALException` 6452 | `MaxLineLength := 0` |
 | Endereço do envelope em `Send`, `SendRaw` e na fila com CR, LF, `<`, `>` ou fora da sintaxe do RFC 5321 | ia ao servidor como estava (um `a@b.com>` + quebra de linha + `RCPT TO:` virava outro destinatário) | `ERALException` 6454 (`ecMailBadAddress`) antes de qualquer comando; UTF-8 vale | — |
 
-No [chatbot](chatbot) e nos seus canais:
+No [chatbot](chatbot), nos seus canais e no [LiveBindings](livebindings):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
@@ -329,6 +329,9 @@ No [chatbot](chatbot) e nos seus canais:
 | Para onde o [Teams](chatbot-teams) manda o token do robô | ia com qualquer anexo cujo endereço tivesse `.trafficmanager.net` (até no caminho ou na query), e `MediaHosts` aceitava todo `*.trafficmanager.net`, que qualquer assinante do Azure cria | só aos conectores de `ServiceHosts` (host inteiro ou fim de nome); a resposta a um `serviceUrl` fora deles falha sem ser enviada, e o anexo fora deles é baixado sem o token | ponha o host do emulador ou do conector de teste em `ServiceHosts` |
 | JWT de uma atividade do Teams | sem o claim `serviceurl` valia o `serviceUrl` que o corpo (sem assinatura) dissesse, e o endosso da chave era pulado para o canal `emulator`; um `kid` desconhecido buscava as chaves pela rede a cada pedido | o claim `serviceurl` é obrigatório e igual ao da atividade, o endosso vale para todo canal; as chaves são buscadas no máximo a cada 5 minutos (30 s sem nenhuma carregada), uma busca por vez | — |
 | Arquivo baixado por um canal (Teams, Slack, Discord, Meta, gateway, Telegram) | lido inteiro na memória antes de comparar o `MaxDownloadSize`; só o primeiro endereço era conferido contra os hosts, e o cliente seguia redirecionamentos para qualquer lugar levando o token; cada chamada do canal esperava a anterior, um download de 100 MB inclusive | para no `MaxDownloadSize` enquanto chega, num cliente só dele; cada redirecionamento passa pela lista de hosts (sem trocar de esquema, a não ser de http para https), e o token e os cabeçalhos só vão à primeira origem | — |
+| Fila de saída de um canal (`TRALChatBot.MaxQueued`, `TRALChatOutbox.MaxPending`) | sem teto: uma plataforma que parou de responder enchia a memória | 100000 mensagens esperando; passou, `Send`, `Reply` e `SendWait` levantam `ERALChatError` e a mensagem não entra | `MaxQueued := 0` |
+| Chaves do `TRALChatStore` (sessões, eventos já vistos, conversas lembradas) | maiúsculas não importavam: dois ids que diferiam só na caixa dividiam uma entrada | diferenciam maiúsculas, como os ids das plataformas; uma chave procurada noutra caixa não é achada | escreva as suas chaves sempre na mesma caixa |
+| Campo `integer` do `TRALJSONBindSourceAdapter` | 32 bits: um valor acima de 2^31 (data Unix em milissegundos, id de 64 bits) era cortado, e o valor cortado voltava ao JSON | 64 bits (`Int64`) | — |
 
 ## Units que mudaram de nome
 
