@@ -55,7 +55,13 @@ vencer.
 - `Permissions` limita o que cada um lê e escreve ([broker](broker-mqtt)).
 - O gateway MQTT-SN julga o CONNECT dos aparelhos do mesmo jeito (1.2 é anônimo; 2.0
   entra por `PLAIN` ou SCRAM), e o QoS -1 como o usuário `QoSMinusOneUser`
-  ([MQTT-SN](mqtt-sn)).
+  ([MQTT-SN](mqtt-sn)). A porta UDP comum (`Port`) não prova a origem: senha PLAIN
+  errada ali não conta na força bruta (um datagrama forjado bloquearia o endereço que
+  ele cita), então a força bruta não protege o PLAIN na porta comum. Para login com
+  senha use a `DTLSPort` (o cookie prova a origem e a força bruta conta) ou SCRAM, e
+  ponha `Port` 0 onde só DTLS deve valer.
+- A [ponte REST](mqtt-rest) sem autenticador no servidor HTTP é anônima, como um
+  cliente MQTT sem credencial.
 
 ## Erros comuns
 

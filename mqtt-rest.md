@@ -32,7 +32,9 @@ RALClient1.Post('/mqtt/publish/sala/luz?qos=1&retain=true', vResposta);
 Os plugins e a autenticação do servidor valem para essas rotas, e o tópico passa pelas
 `Permissions` do broker com o usuário que um autenticador do servidor aceitou (o nome
 do Basic ou o `sub` do token); sem autenticador, o usuário é vazio - um `Authorization`
-que ninguém conferiu não é usuário de ninguém. O tipo do retido é escolha de qualquer
+que ninguém conferiu não é usuário de ninguém. Sem autenticador no servidor HTTP, o
+cliente é anônimo e só publica ou lê onde o broker aceita anônimos (`AllowAnonymous`,
+sem autenticador no broker); senão, 403. O tipo do retido é escolha de qualquer
 cliente que publica naquele tópico, e a resposta sai da origem do servidor HTTP: por
 isso só tipos que o navegador não roda como página passam.
 
@@ -40,8 +42,9 @@ isso só tipos que o navegador não roda como página passam.
 
 | resposta | causa |
 |---|---|
-| 400 | tópico com `+` ou `#`, ou `qos` fora de 0 a 2 |
-| 403 | as `Permissions` do broker não deixam esse usuário nesse tópico, ou o tópico começa com `$` (é do broker) |
+| 400 | tópico com `+` ou `#`, com mais níveis que `MaxTopicLevels`, ou `qos` fora de 0 a 2 |
+| 403 | as `Permissions` do broker não deixam esse usuário nesse tópico, o tópico começa com `$` (é do broker), ou o cliente é anônimo e o broker não aceita anônimos |
+| 507 | retido além de `MaxRetainedMessages` ou `MaxRetainedSize` do broker (Insufficient Storage) |
 | 503 | o módulo está sem `Broker` |
 
 ## Veja também

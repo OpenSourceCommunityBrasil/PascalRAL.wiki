@@ -50,8 +50,12 @@ O usuário que as `Permissions` julgam é o que a autenticação provou, nunca o
 `UserName` que o cliente declara: o `Identity.Name` do autenticador ligado (o `sub`
 de um token com `PasswordIsToken`), o nome de `Users` cuja senha conferiu, ou o
 usuário do SCRAM. Um `UserName` diferente do provado é recusado (0x86). Sem
-autenticação nenhuma (`AllowAnonymous`), o cliente é o usuário vazio; um `OnConnect`
-ou `OnAuthChallenge` que autentica por conta própria põe o usuário em `AClient.User`.
+autenticação nenhuma (`AllowAnonymous`), o cliente é o usuário vazio. Um `OnConnect`
+ou `OnAuthChallenge` que autentica por conta própria pode pôr o usuário em
+`AClient.User`; quando o `OnConnect` aceita um cliente que nada mais provou e deixa
+`AClient.User` vazio, o `UserName` declarado vira o usuário (a aplicação julgou aquele
+nome), e as regras por usuário, o `%u`, o dono do `ClientID` e o `MaxSessionsPerUser`
+valem para ele.
 
 O `ClientID` é do usuário cuja sessão o usa: outro usuário não retoma, não derruba e
 não limpa essa sessão (0x85, "Client Identifier not valid"); o mesmo usuário assume
@@ -133,9 +137,9 @@ cliente faz crescer. Todos já vêm ligados, com valores folgados, e 0 desliga:
 
 | limite | padrão | passou dele |
 |---|---|---|
-| `MaxOutboxSize` | 16 MB por conexão | QoS 0 é descartado (contado em `Statistic(RALMQTTStatDropped)`), QoS 1 e 2 esperam na fila da sessão até o cliente ler metade, e quem manda pacotes sem ler as respostas recebe DISCONNECT 0x97 (Quota exceeded; no 3.1.1 a conexão só fecha) |
+| `MaxOutboxSize` | 16 MB por conexão | as mensagens do próprio broker (QoS 0, a fila, um PUBREL de novo) ocupam no máximo a metade: passou disso, QoS 0 é descartado (contado em `Statistic(RALMQTTStatDropped)`) e QoS 1 e 2 esperam na fila da sessão até o cliente ler até um quarto. A outra metade é das respostas (PUBACK, PINGRESP): quem manda pacotes sem ler e passa dela recebe DISCONNECT 0x97 (Quota exceeded; no 3.1.1 a conexão só fecha). Uma fila QoS 1 maior que o limite não derruba quem lê |
 | `MaxSessions` | 100 000 | o CONNECT que precisa de mais uma sessão recebe 0x97 (3.1.1: Server unavailable; MQTT-SN 1.2: Congestion) |
-| `MaxSessionsPerUser` | 10 000 | idem; clientes anônimos contam como um usuário só. Uma frota que usa uma credencial só precisa subir este número |
+| `MaxSessionsPerUser` | 10 000 | idem; clientes anônimos contam como um usuário só. Uma frota que usa uma credencial só precisa subir este número. Reivindicar uma sessão de um diário antigo (sem usuário) conta como abrir uma |
 | `MaxSubscriptions` | 10 000 por sessão | o filtro a mais recebe 0x97 no SUBACK (3.1.1: Failure); repetir um filtro que já existe não conta |
 | `MaxRetainedMessages` | 100 000 | o PUBLISH retido a mais recebe 0x97 (o 3.1.1 fecha, como em toda recusa de PUBLISH); um will retido a mais é entregue e não fica guardado; o `Publish` da aplicação levanta |
 | `MaxRetainedSize` | 1 GB (tópicos e conteúdos) | idem |
@@ -153,13 +157,36 @@ Com `SessionStore = mskFile` o broker grava num arquivo (`<Name>-<Port>.broker` 
 identificadores de QoS 2 recebidos e ainda sem PUBREL, as mensagens na fila ou em voo e
 as retidas. Uma mensagem para muitas sessões é gravada uma vez só, e cada sessão
 aponta para ela. Com `SyncWrites` (o padrão) o que um PUBACK, PUBREC ou PUBCOMP
-confirma está no disco antes da resposta.
+confirma está no disco antes da resposta. Sob o lock do broker o diário só sela os
+registros na memória; fora dele uma gravação e um fsync servem todas as conexões que
+esperam (*group commit*), então o disco não segura o broker inteiro. QoS 0 e o resto
+chegam ao arquivo dentro do segundo do timer. `MaxSessionExpiry` vale também para as
+sessões que o diário guardou (as 3.1.1 "para sempre", as de versão anterior).
 
 O arquivo cresce até quatro vezes o que a última compactação deixou; aí uma thread
 própria reescreve o estado vivo em `<arquivo>.new` sem segurar o broker, e uma gravação
 seguinte troca os dois arquivos de uma vez. Uma queda ou uma falha no meio deixa sempre
 um diário inteiro. O formato é o `RALMQB02`; um diário `01` de uma versão anterior é
 lido e regravado no formato novo (que uma versão anterior recusa, em vez de ler errado).
+
+## Vindo da 1.x
+
+O que uma aplicação da 1.x precisa mudar:
+
+- cliente sem autenticação é o usuário vazio: regras escritas para o nome declarado
+  deixam de casar, `%u` não vale e todos dividem o `MaxSessionsPerUser` e os `ClientID`.
+  Use um autenticador, `Users`, ou um `OnConnect` que aceita o cliente;
+- MQTT-SN 1.2 não leva credencial: com `AllowAnonymous` False (o padrão) é recusado.
+  Ligue `AllowAnonymous` ou use 2.0 com PLAIN ou SCRAM. O QoS -1 só publica com um
+  `QoSMinusOneUser` que as `Permissions` deixam, ou com `AllowAnonymous`;
+- a [ponte REST](mqtt-rest) sem autenticador no servidor HTTP é um cliente anônimo: 403
+  se o broker não aceita anônimos;
+- os nomes de `Users` diferenciam maiúsculas;
+- uma extensão chama `AttachSession` com o usuário que provou (`''` para anônimo) e tem
+  a sobrecarga com `AReasonCode`.
+
+Os limites que nasceram ligados estão em [Limites](#limites); a lista completa do que
+mudou, em [Migrar para a 2.0](migrar-para-2.0).
 
 ## Erros comuns
 
@@ -172,9 +199,10 @@ lido e regravado no formato novo (que uma versão anterior recusa, em vez de ler
 | um cliente derruba o outro | os dois usam o mesmo `ClientID`, com o mesmo usuário | o MQTT só deixa um por identificador: dê um a cada um |
 | um cliente recebe "Client Identifier not valid" (0x85) | o `ClientID` é de uma sessão de outro usuário | dê um identificador a cada usuário, ou limpe a sessão com o usuário dono |
 | um cliente recebe "Bad user name or password" com a senha certa | o `UserName` não é o usuário que a senha ou o token provou (ex.: token de `sensor1` com UserName `admin`), ou difere só em maiúsculas de `Users` | mande o nome provado, ou não mande `UserName` com token |
-| regras por usuário pararam de valer sem autenticação | sem autenticador nem `Users`, o usuário é vazio | ligue `Users` ou um autenticador, ou ponha `AClient.User` no `OnConnect` |
+| regras por usuário pararam de valer sem autenticação | sem autenticador, `Users` nem `OnConnect`, o usuário é vazio | ligue `Users` ou um autenticador, ou um `OnConnect` que aceita o cliente (o `UserName` declarado vira o usuário) |
 | um cliente recebe "Quota exceeded" (0x97) no CONNECT | `MaxSessions` ou `MaxSessionsPerUser` cheios (sessões persistentes que ninguém retoma) | suba o limite, ou diminua `MaxSessionExpiry` para elas expirarem antes |
 | um cliente lento perde mensagens QoS 0 | ele não lê e passou de `MaxOutboxSize` | QoS 1 para o que não pode perder, ou suba `MaxOutboxSize` |
+| um cliente cai com 0x97 sem ter lido pouco | ele manda pacotes sem ler as respostas e passou da metade de `MaxOutboxSize` que é das respostas | leia as respostas, ou suba `MaxOutboxSize` |
 | a sessão 3.1.1 sumiu depois de uma semana | `MaxSessionExpiry` (7 dias) | suba, ou 0 para nunca expirar |
 
 ## Veja também

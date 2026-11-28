@@ -48,6 +48,17 @@ as `Permissions` julgam esse usuário.
 - O `ClientID` é de quem o usou primeiro: outro usuário não o toma. Quando o mesmo
   usuário conecta com esse `ClientID` de outro endereço (ou por TCP), o aparelho antigo
   recebe DISCONNECT (no 2.0, com o código 0x8E, sessão tomada).
+- A porta UDP comum (`Port`) não prova a origem: senha PLAIN errada ali não conta na
+  força bruta (um datagrama forjado bloquearia o endereço que ele cita), então a força
+  bruta não protege o PLAIN na porta comum. Para login com senha use a `DTLSPort` (o
+  cookie prova a origem e a força bruta conta) ou SCRAM, e ponha `Port` 0 onde só DTLS
+  deve valer.
+- O QoS -1 é julgado só pelas listas de endereços do servidor (lista branca e negra),
+  nunca pela inundação nem pelo rate limit.
+- Um CONNECT recusado não guarda registro no gateway: CONNECTs forjados não ocupam o
+  lugar de clientes novos.
+- Uma sessão MQTT-SN que um cliente TCP assume é liberada; o que uma conexão TCP tinha
+  em voo chega ao cliente MQTT-SN que retoma a sessão.
 - Limites: `MaxClients` (1000) aparelhos conectados, e até outro tanto de registros de
   endereços ainda conectando; `MaxTopics` (1000) ids de tópico por aparelho em uma
   sessão (passou, o REGISTER recebe "congestionamento"); a fila de cada aparelho
