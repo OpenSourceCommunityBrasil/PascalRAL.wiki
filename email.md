@@ -79,7 +79,10 @@ end;
   O bloco de cabeçalhos da mensagem e o de cada parte vão até `MaxHeaderSize` (1 MB de
   fábrica; 0 desliga): acima disso a leitura levanta `ERALException` com o código 6450.
 - O nome de um anexo recebido (`FileName`) é só o último componente do que o remetente
-  escreveu, sem pastas, drive nem caracteres de controle (`..` vira vazio);
+  escreveu, sem pastas, drive, caracteres de controle nem pontos e espaços no fim
+  (`x.exe.` vira `x.exe`, `..` vira vazio), e com `_` na frente de um nome de
+  dispositivo do Windows (`CON`, `NUL`, `COM1`, `con.txt` viram `_CON`, `_NUL`,
+  `_COM1`, `_con.txt`);
   `RawFileName` guarda o nome como veio. Mesmo assim, trate o nome como dado de fora:
   `Anexo.SaveToFile(Pasta + Anexo.FileName)` grava dentro de `Pasta`.
 - `MessageID` e `Date` vazios são preenchidos quando a mensagem é gravada ou enviada.

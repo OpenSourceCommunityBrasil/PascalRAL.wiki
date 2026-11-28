@@ -61,8 +61,9 @@ begin
 
 `TRALSMIMEInfo` diz se veio assinada (`Signed`, `SignatureValid`), se o certificado do
 assinante vale agora (`CertificateValid`: a data `signingTime` é só a palavra do
-assinante e não conta), se ele é confiável (`ChainTrusted`), se o `From` (ou o
-`Sender`) é um endereço do certificado (`FromMatches`), quem assinou (`SignerSubject`,
+assinante e não conta), se ele é confiável (`ChainTrusted`), se o `Sender`, ou cada
+endereço do `From`, da mensagem aberta (também os que vêm de dentro da parte assinada)
+é um endereço do certificado (`FromMatches`), quem assinou (`SignerSubject`,
 `SignerEmail`) e se veio cifrada (`Encrypted`, `ContentCipher`). **Só `Valid` diz que a
 mensagem pode ser acreditada**: ele exige as quatro coisas, então sem
 `TrustedCertificates` nenhuma assinatura é `Valid` (a assinatura pode conferir, mas

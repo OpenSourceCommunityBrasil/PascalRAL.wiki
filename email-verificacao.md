@@ -51,11 +51,15 @@ end;
 - `DMARC`: o domínio do `From` alinhado ao do SPF ou do DKIM aprovado, e a política
   publicada (`DMARCPolicy`, `DMARCDisposition`). O cabeçalho é lido como o
   `TRALMailMessage` lê (até 1 MB), então o `From` julgado é o que o leitor mostra; um
-  `From` com vários endereços julga cada domínio e fica com o pior resultado.
+  `From` com vários endereços julga cada domínio, até `MaxAuthorDomains` (4 de
+  fábrica; cada domínio custa até duas consultas DNS), e fica com o pior resultado (para
+  no primeiro `fail` com `reject`, que já é o pior).
   `ShouldReject` é verdadeiro quando a política manda rejeitar e a mensagem falhou, e
   também quando a mensagem não tem exatamente um `From` que o DMARC consiga julgar (sem
-  `From`, dois `From`, endereço sem domínio, cabeçalho de mais de 1 MB): aí `DMARC` é
+  `From`, dois `From`, endereço sem domínio, mais de `MaxAuthorDomains` domínios de
+  autor, decidido sem consulta DNS, cabeçalho de mais de 1 MB): aí `DMARC` é
   `permerror` com `DMARCDisposition` `dmpReject` (RFC 7489 6.6.1).
+  `MaxAuthorDomains := 1` recusa todo `From` de dois domínios (o que o Gmail faz).
 - `Verify(IP, HELO, MAIL FROM, dados, resultado)` faz o mesmo fora do servidor SMTP.
 
 ## DNS
@@ -76,7 +80,7 @@ e outros); se o seu caso não estiver nela, responda `OnOrganizationalDomain`.
 | tudo `temperror` | o DNS não responde | confira `Servers` ou a rede |
 | `spf=softfail` de um parceiro conhecido | o SPF dele não lista o servidor que enviou | é dele corrigir; não rejeite por `softfail` |
 | DMARC `fail` com DKIM `pass` | a assinatura é de outro domínio (um serviço de envio) | normal; o remetente precisa assinar com o domínio do `From` |
-| `permerror` e `ShouldReject` numa mensagem sem política publicada | a mensagem não tem `From`, tem dois, ou um endereço sem domínio | é a regra do DMARC para autor ilegível; corrija o remetente |
+| `permerror` e `ShouldReject` numa mensagem sem política publicada | a mensagem não tem `From`, tem dois, um endereço sem domínio, ou mais de `MaxAuthorDomains` domínios de autor | é a regra do DMARC para autor ilegível; corrija o remetente |
 
 ## Veja também
 

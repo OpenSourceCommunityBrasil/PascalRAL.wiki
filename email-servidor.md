@@ -95,11 +95,21 @@ de endereços e pela inundação antes da saudação.
 | `ssaPlain`, `ssaLogin` | só depois do TLS (`AllowPlainAuthWithoutTLS` só para testes) |
 | `ssaXOAuth2`, `ssaOAuthBearer` | o token vai ao plugin de autenticação como `Bearer` |
 
-Com plugin de autenticação, o usuário da sessão é o que o plugin provou: o `sub` do
-token (ou o usuário do Basic) tem de ser o nome que o cliente deu, senão o login é
-recusado; um token sem `sub` não entra. No `XOAUTH2`/`OAUTHBEARER` o `user=`/`a=` do
-cliente, quando vem, tem de ser o do token. Os nomes de `Users` diferenciam maiúsculas
-(`Ana` e `ana` são usuários e caixas diferentes), como o SASL e o armazenamento.
+Com plugin de autenticação, o usuário da sessão é o que o plugin provou: num login por
+token (`XOAUTH2`, `OAUTHBEARER`, ou PLAIN/LOGIN com `PasswordIsToken`), o valor da
+claim `TokenUserClaim` do token, `email` de fábrica (o RFC 7628 manda o usuário no
+`user=`/`a=`, e os clientes padrão mandam o e-mail da conta, enquanto o `sub` dos
+provedores de identidade é um id); num Basic, o usuário do Basic. O nome que o cliente
+deu, quando vem, tem de ser esse, byte a byte, senão o login é recusado. Um token sem
+a claim, ou com `email_verified` falso, vale pelo `sub`; `TokenUserClaim` vazio usa
+sempre o `sub`; um token que não nomeia ninguém não entra. Os nomes de `Users`
+diferenciam maiúsculas (`Ana` e `ana` são usuários e caixas diferentes), como o SASL
+e o armazenamento.
+
+**Ao atualizar de uma 2.0 anterior**: logins por token passam a ser o `email` do
+token, não o `sub`; onde os usuários têm o nome do `sub` e o token também traz
+`email`, ponha `TokenUserClaim := 'sub'`. E `Users` não aceita mais o nome com outra
+caixa de letras.
 
 `RequireTLS` exige STARTTLS antes do `MAIL` em todas as portas; `RequireAuth` exige
 login também na 25.

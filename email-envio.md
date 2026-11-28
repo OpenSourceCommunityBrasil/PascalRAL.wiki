@@ -74,7 +74,8 @@ impostor não passa por servidor. O mesmo vale para IMAP, POP3 e MQTT.
 
 ### Limites
 
-- `MaxLineLength` (16 MB; 0 desliga): a linha mais longa que o servidor pode mandar.
+- `MaxLineLength` (16 MB; 0 desliga): a linha mais longa que o servidor pode mandar,
+  e também a resposta inteira de várias linhas (`250-...`).
   Uma maior fecha a conexão e levanta `ERALException` 6452 (`ecMailLineTooLong`): um
   servidor que manda bytes sem fim de linha não esgota a memória. Vale nos três
   clientes; no IMAP conta a linha com os literais guardados em memória (o corpo de um

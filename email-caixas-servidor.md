@@ -84,12 +84,22 @@ end;
 - **Login**: como no servidor SMTP, passa pelos [plugins de autenticação](autenticacao)
   e de [segurança](seguranca) do servidor; sem plugin, vale `Users`. SCRAM-SHA-256 é
   aceito sem TLS (a senha não atravessa a rede); PLAIN, LOGIN e USER/PASS só com TLS.
-  Com plugin de autenticação, a caixa aberta é a do usuário que o plugin provou: com
-  `PasswordIsToken`, o `sub` do JWT tem de ser o usuário do `LOGIN` (o token do bob não
-  abre a caixa da alice), e um token sem `sub` não entra. `Users` diferencia maiúsculas.
+  Com plugin de autenticação, a caixa aberta é a do usuário que o plugin provou. Com
+  `PasswordIsToken`, esse usuário é o valor da claim `TokenUserClaim` do token (`email`
+  de fábrica, o que Thunderbird, Outlook e os provedores de identidade usam; o `sub`
+  deles é um id): o usuário do `LOGIN` tem de ser esse valor, byte a byte (o token do
+  bob não abre a caixa da alice). Um token sem a claim, ou com `email_verified` falso,
+  vale pelo `sub`; `TokenUserClaim` vazio usa sempre o `sub` (para caixas com o nome do
+  `sub` de tokens que também têm `email`, ponha `'sub'`). Um token que não nomeia
+  ninguém não entra. `Users` diferencia maiúsculas: `alice=senha` não aceita `Alice`.
   `MaxAuthFailures` (10; 0 desliga) fecha a conexão depois de tantos logins errados.
 - **Conexões que não seguem as regras**: `SendTimeout` (5 minutos; 0 desliga) fecha a
   conexão cujas respostas não andam; com 1 MB esperando, o servidor para de ler.
+  Uma linha de comando sem fim depois de 256 KB recebe `* BYE command too long` no
+  IMAP (`-ERR line too long` no POP3, a partir de 2 KB) na hora, e a conexão fecha
+  depois de a resposta sair: o servidor encerra o envio e descarta o que o cliente
+  ainda mandar por até 2 s, para o Windows não derrubar a conexão com a resposta no
+  caminho.
   `CommandTimeout` (30 minutos) conta o tempo sem byte nenhum nos dois sentidos e vale
   também para o `IDLE`: o RFC 2177 deixa o servidor encerrar o IDLE parado depois de 30
   minutos, e os programas de e-mail o renovam a cada 29. Um download lento que anda não
