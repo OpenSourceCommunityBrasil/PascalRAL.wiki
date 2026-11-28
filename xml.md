@@ -95,16 +95,23 @@ O leitor segue o XML 1.0 e o Namespaces 1.0, e recusa com `ERALXMLError`
 | Opção | Padrão |
 |---|---|
 | `MaxDepth` | 256 níveis |
-| `MaxAttributes` | 256 por elemento |
+| `MaxAttributes` | 256 por elemento, contando os atributos padrão que o `ATTLIST` do DTD acrescenta |
 | `MaxNameLength` | 1024 |
 | `MaxEntityDepth` | 8 entidades uma dentro da outra |
-| `MaxEntityExpansion` | 65 536 bytes produzidos por entidades no documento inteiro |
+| `MaxEntityExpansion` | 65 536 bytes produzidos por entidades no documento inteiro: gerais e de parâmetro, cada vez que uma é lida (uma referência repetida dentro de entidades aninhadas paga por cada cópia) |
+| `AllowDocType` | `True`: lê o `DOCTYPE`; `False` recusa `<!DOCTYPE` antes de ler qualquer parte dele (o SOAP usa `False`) |
 | `ProcessInternalEntities` | `True`: entidades do `DOCTYPE` são expandidas, dentro dos limites |
 | `OnResolveEntity` | entidade externa: só é lida se você resolver aqui; sem o evento, nunca |
 
-Com isso a "bomba de bilhões de risadas" para no limite, e o XXE (ler arquivo
-ou URL por entidade externa) não acontece sem você pedir. No [SOAP](modulo-soap)
-o `DOCTYPE` é recusado de vez.
+Com isso a "bomba de bilhões de risadas" para no limite por qualquer caminho - entidades
+gerais no texto e nos atributos, entidades de parâmetro entre as declarações (inclusive o
+`%` escrito como `&#37;`), cópias de uma entidade de parâmetro dentro de outra no DTD
+externo - e o XXE (ler arquivo ou URL por entidade externa) não acontece sem você pedir.
+Entidades, declarações de atributo e prefixos de namespace são achados por um índice com
+hash de chave por processo, não por varredura: um DTD ou um escopo de namespaces grande
+custa o seu tamanho, não o quadrado dele. No [SOAP](modulo-soap) o `DOCTYPE` é recusado
+antes de ser lido (`AllowDocType = False` nas `ReaderOptions` do módulo e nas respostas
+que o cliente lê).
 
 ## Forma canônica (C14N)
 

@@ -107,7 +107,11 @@ A resposta sai na mesma versão do pedido.
   `400` e as outras `500`.
 - Um bloco do `Header` marcado `mustUnderstand` que a operação não processa
   responde `MustUnderstand`. Liste em `Headers` da operação os blocos que ela
-  trata.
+  trata, um por linha, pelo namespace e nome local: `{urn:empresa}Sessao`; um nome
+  sozinho (`Sessao`) vale para o bloco no namespace da própria operação. A comparação
+  diferencia maiúsculas. Na 1.x e no começo da 2.0 o nome local bastava, de qualquer
+  namespace: um `Headers` com nome sozinho para um bloco de outro namespace precisa
+  virar `{namespace}Nome`.
 
 ## Content-Type
 
@@ -128,7 +132,7 @@ não são envelope (padrão `application/xml`) e `WSDLContentType` o do WSDL
 | `Versions` | versões aceitas (padrão 1.1 e 1.2); outra responde `VersionMismatch` |
 | `WSDLFile` | serve este arquivo como WSDL em vez do gerado |
 | `WSDLRequireAuth` | `True`: o WSDL também pede o login do servidor (padrão: livre) |
-| `ReaderOptions` | limites do leitor para os envelopes que chegam ([XML](xml)) |
+| `ReaderOptions` | limites do leitor para os envelopes que chegam ([XML](xml)); `AllowDocType` nasce `False`: o `DOCTYPE` é recusado antes de ser lido |
 | `EnvelopeContentType`, `ContentType`, `WSDLContentType` | ver acima |
 
 Cada operação (`Operations`): `Name`, `Namespace`, `SOAPAction`, `Style`
@@ -169,7 +173,8 @@ ele, a BOM ou a declaração `encoding` do XML decidem.
 
 O envelope é lido com os limites de `ReaderOptions` (profundidade, atributos,
 expansão de entidades). Um envelope com `DOCTYPE` ou instrução de
-processamento é recusado sempre (a norma do SOAP 1.2 proíbe), o que fecha as
+processamento é recusado sempre (a norma do SOAP 1.2 proíbe), o `DOCTYPE` antes
+de ser lido (`TRALSOAPReaderOptions.AllowDocType = False`), o que fecha as
 bombas de entidades e o XXE. Ver [Segurança para produção](seguranca).
 
 Login: qualquer [autenticação](autenticacao) HTTP (Basic, JWT, Digest, OAuth2)

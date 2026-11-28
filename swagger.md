@@ -33,7 +33,7 @@ Abra `http://localhost:8000/swagger` no navegador.
 | `Title`, `SystemVersion`, `SystemDescription` | título, versão e texto de apresentação |
 | `EMail`, `License`, `TermsOfService` | dados de contato e licença |
 | `ServersUrl` | endereços do servidor que a página oferece para testar, um por linha |
-| `RequireAuth` | `True`: a página e o JSON pedem o login do servidor (padrão: públicos) |
+| `RequireAuth` | `True` (padrão na 2.0): a página e o JSON pedem o login do servidor; `False`: públicos, como na 1.x |
 | `PostmanTag` | publica `/postman.json` |
 | `SwaggerFile`, `PostmanFile` | grava os JSON nesses arquivos |
 | `ShowCustomNames` | mostra o `Name` da rota |
@@ -54,6 +54,16 @@ aparecem, com o esquema do registro e do corpo lidos do catálogo do banco.
 > [!NOTE]
 > A página carrega o Swagger UI de um CDN (unpkg.com), com verificação de
 > integridade: o navegador de quem abre precisa de internet.
+
+## Vindo da 1.x
+
+Na 1.x o Swagger era público por padrão. Na 2.0 ele pede o login do servidor
+(`RequireAuth = True`); quem quer o comportamento antigo põe `RequireAuth := False`. Um
+formulário salvo com `RequireAuth = True` não muda; um que deixou o `False` antigo (o
+padrão, que não ia para o `.dfm`) passa a carregar `True`.
+
+Duas rotas no mesmo caminho (`Server.Get('/x')` e `Server.Post('/x')`) saem num item de
+caminho só, com os métodos das duas. O `postman.json` não traz mais `_exporter_id`.
 
 ## Veja também
 - [Rotas e parâmetros](rotas)

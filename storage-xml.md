@@ -45,7 +45,10 @@ cliente usa.
 
 A leitura reconhece qualquer um dos quatro pela raiz, seja qual for o
 `XMLType`. No RAW sem tipos declarados, o tipo de cada campo é deduzido dos
-valores (`xsi:type`, quando vier, ganha).
+valores (`xsi:type`, quando vier, ganha). Cada registro do RAW guarda só os campos que
+escreveu: um primeiro registro de muitas colunas seguido de registros vazios não reserva
+memória para todas elas em cada um. Um campo repetido no mesmo registro fica com o
+último valor.
 
 ## Fora do DBWare
 

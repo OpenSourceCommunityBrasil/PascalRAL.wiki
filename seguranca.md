@@ -28,7 +28,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 12 | **Arquivos**: servir só a pasta certa | `TRALWebModule.DocumentRoot`, `BlockedExtensions`, `FollowLinks := False` | igual |
 | 13 | **Fila** de pedidos, para não cair com pico | — | `TRALConcurrencyPlugin` ([Desempenho](desempenho)) |
 | 14 | **Registrar os erros** | evento `OnServerError` do servidor | igual |
-| 15 | **XML que chega** (SOAP, storage XML) | — | os limites de `ReaderOptions`/`Options` ([XML](xml)); no SOAP o `DOCTYPE` é sempre recusado |
+| 15 | **XML que chega** (SOAP, storage XML) | — | os limites de `ReaderOptions`/`Options` ([XML](xml)), também nas entidades de parâmetro e nos atributos padrão do DTD; no SOAP o `DOCTYPE` é sempre recusado, antes de ser lido, e um bloco `mustUnderstand` só passa se a operação o nomeia em `Headers` pelo namespace e nome (`{urn:x}Nome`) |
 | 16 | **JSON aninhado sem fim** (um Bearer de cem mil `[`) | — | ligado: todo `ParseJSON`/`LoadFromStream` para em `RALJSONDefaultMaxDepth` (512) níveis, o BSON em `RALBSONDefaultMaxDepth`; `MaxDepth := 0` desliga, e mesmo assim liberar e escrever a árvore não usam a pilha |
 | 17 | **Parâmetro da rota sombreado** por cabeçalho, cookie, campo ou query de mesmo nome | — | automático: `ParamByName('id')` devolve o `:id` que a restrição da rota conferiu; `TRALParam.FromRoute` diz se um param veio do caminho |
 | 18 | **A página de status contando a versão** | — | automático: `/` responde só "Server OnLine"; quem quer o motor na página usa `%ralengine%` no próprio `ServerStatus` |
@@ -147,9 +147,12 @@ CPU com o seu pode medir tempos e recuperar bits dela. Fica assim para não depe
 biblioteca. Numa máquina com quem não é de confiança, a proteção é o HTTPS; para cifrar
 dados fora do HTTP, `TRALCriptoOpenSSL` (mesmo formato, AES do OpenSSL).
 
-**Swagger** público mostra todas as rotas: `RequireAuth := True` no
-`TRALSwaggerModule`. O mesmo vale para o WSDL do [servidor SOAP](modulo-soap):
-`WSDLRequireAuth := True`.
+**Swagger**: na 2.0 o `TRALSwaggerModule` passa pela autenticação do servidor como
+qualquer rota (`RequireAuth = True` por padrão): o mapa de rotas e o esquema das tabelas
+das rotas do `TRALDBCrudModule` só chegam a quem faz login. Um servidor sem plugin de
+autenticação não pede nada a ninguém, então ali o documento continua aberto. Para o
+documento público da 1.x, `RequireAuth := False` - de preferência só em desenvolvimento.
+O mesmo vale para o WSDL do [servidor SOAP](modulo-soap): `WSDLRequireAuth := True`.
 
 **XML** (`2.0 🚧`). O leitor do RAL limita profundidade, atributos e expansão de
 entidades, e nunca lê uma entidade externa sem o `OnResolveEntity` - o que

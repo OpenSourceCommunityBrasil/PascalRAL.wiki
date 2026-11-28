@@ -246,6 +246,13 @@ Na [configuração](configuracao), no [agendador](agendador) e na [fila de jobs]
 | Erro de um job no `/health/ready` | a mensagem da exceção ia na saída | só qual job falhou e quando; a mensagem fica no `LastError` e no `OnError` | `HideErrorDetails := False` no servidor do plugin de saúde |
 | `ReadJob` e `Requeue` com algo que não é um Id | o store de arquivos punha o texto numa máscara e num caminho: `*`, um pedaço do Id ou `..\` alcançavam outro job ou um arquivo fora da pasta | só um Id de 32 dígitos hexadecimais (`RALIsJobId`); o resto devolve `False` | — |
 
+No [Swagger](swagger) e no [SOAP](modulo-soap):
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| Página e JSON do `TRALSwaggerModule` | públicos (`RequireAuth` nascia `False`): o mapa de rotas e o esquema das tabelas do `TRALDBCrudModule` saíam a qualquer um | passam pela autenticação do servidor (`RequireAuth` nasce `True`; um formulário que deixou o `False` antigo, que não ia para o `.dfm`, carrega `True`); sem plugin de autenticação, continuam abertos | `RequireAuth := False` |
+| `Headers` de uma operação SOAP | um nome local valia para o bloco de qualquer namespace, sem diferenciar maiúsculas: um bloco `mustUnderstand` de outro namespace passava sem ser lido | `{namespace}Nome`, diferenciando maiúsculas; um nome sozinho vale só no namespace da operação, e o bloco de outro responde `MustUnderstand` | escreva `{urn:outro}Nome` |
+
 No [broker MQTT](broker-mqtt), no [gateway MQTT-SN](mqtt-sn), no [cliente MQTT](cliente-mqtt) e na [ponte REST](mqtt-rest):
 
 | O quê | Antes | Agora | Para voltar |
