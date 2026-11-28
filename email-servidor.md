@@ -73,6 +73,12 @@ end;
 - `MaxMessageSize` (25 MB) vai no `SIZE` do EHLO; `MaxRecipients` (100) e
   `MaxConnections` (1000) limitam o resto. A mensagem passa por blocos de 16 KB: uma
   de 100 MB não ocupa 100 MB de memória.
+- **Limites ligados por padrão** (2.0): `SendTimeout` (5 minutos; 0 desliga) fecha a
+  conexão cujas respostas não andam - o cliente parou de ler -, também depois da última
+  resposta; com 1 MB de respostas esperando, o servidor para de ler a conexão.
+  `MaxAuthFailures` (10; 0 desliga) responde `421` e fecha depois de tantos AUTH
+  recusados na mesma conexão. `CommandTimeout` (5 minutos) conta o tempo sem nenhum
+  byte em nenhum sentido: um cliente que baixa devagar não cai.
 
 ## Login
 
@@ -89,6 +95,12 @@ de endereços e pela inundação antes da saudação.
 | `ssaPlain`, `ssaLogin` | só depois do TLS (`AllowPlainAuthWithoutTLS` só para testes) |
 | `ssaXOAuth2`, `ssaOAuthBearer` | o token vai ao plugin de autenticação como `Bearer` |
 
+Com plugin de autenticação, o usuário da sessão é o que o plugin provou: o `sub` do
+token (ou o usuário do Basic) tem de ser o nome que o cliente deu, senão o login é
+recusado; um token sem `sub` não entra. No `XOAUTH2`/`OAUTHBEARER` o `user=`/`a=` do
+cliente, quando vem, tem de ser o do token. Os nomes de `Users` diferenciam maiúsculas
+(`Ana` e `ana` são usuários e caixas diferentes), como o SASL e o armazenamento.
+
 `RequireTLS` exige STARTTLS antes do `MAIL` em todas as portas; `RequireAuth` exige
 login também na 25.
 
@@ -103,6 +115,14 @@ o certificado carrega.
   conteúdo.
 - Linha longa demais, comandos inválidos em série e conexão parada (`CommandTimeout`,
   5 minutos) fecham a conexão.
+- `BDAT` antes de `MAIL` é lido e descartado e responde `503`; sem destinatário,
+  descartado e `554`: nada é gravado.
+- O nome do `EHLO` vai para o `Received`, para a resposta e para `Session.Helo` só com o
+  que o RFC 5321 deixa num domínio ou literal de endereço (letras, dígitos, `-`, `.`,
+  `[`, `]`, `:`; a primeira palavra).
+- Uma exceção no `OnMessage` responde `451` com o texto genérico do `HideErrorDetails`
+  (o caminho do TEMP não vai ao remetente); com `HideErrorDetails` desligado, a mensagem
+  da exceção numa linha só.
 
 ## DKIM
 

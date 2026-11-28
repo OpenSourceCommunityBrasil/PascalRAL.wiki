@@ -77,6 +77,18 @@ end;
 - **Login**: como no servidor SMTP, passa pelos [plugins de autenticação](autenticacao)
   e de [segurança](seguranca) do servidor; sem plugin, vale `Users`. SCRAM-SHA-256 é
   aceito sem TLS (a senha não atravessa a rede); PLAIN, LOGIN e USER/PASS só com TLS.
+  Com plugin de autenticação, a caixa aberta é a do usuário que o plugin provou: com
+  `PasswordIsToken`, o `sub` do JWT tem de ser o usuário do `LOGIN` (o token do bob não
+  abre a caixa da alice), e um token sem `sub` não entra. `Users` diferencia maiúsculas.
+  `MaxAuthFailures` (10; 0 desliga) fecha a conexão depois de tantos logins errados.
+- **Conexões que não seguem as regras**: `SendTimeout` (5 minutos; 0 desliga) fecha a
+  conexão cujas respostas não andam; com 1 MB esperando, o servidor para de ler.
+  `CommandTimeout` (30 minutos) conta o tempo sem byte nenhum nos dois sentidos e vale
+  também para o `IDLE`: o RFC 2177 deixa o servidor encerrar o IDLE parado depois de 30
+  minutos, e os programas de e-mail o renovam a cada 29. Um download lento que anda não
+  cai. Um `SEARCH` aninha no máximo 256 níveis e tem no máximo 1000 chaves (`BAD`
+  acima); o `LIST` aceita qualquer padrão de `*` e `%` sem travar o servidor. Um
+  `APPEND` pode mandar o nome da caixa como literal (nomes UTF-8 com `UTF8=ACCEPT`).
 - O verbo **"Testar portas"** (clique direito) diz se as portas abrem e se o
   certificado carrega.
 

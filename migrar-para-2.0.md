@@ -269,7 +269,7 @@ No [broker MQTT](broker-mqtt), no [gateway MQTT-SN](mqtt-sn), no [cliente MQTT](
 | Mensagens esperando a thread principal no cliente MQTT | sem teto | `MaxPendingMessages` 10000: passou, o QoS 0 novo é descartado (`DroppedMessages`); QoS 1 e 2 esperam | `MaxPendingMessages := 0` |
 | `FollowRedirect` do cliente MQTT numa conexão TLS | seguia também um `mqtt://` ou `ws://` | só segue para outra conexão TLS; o redirecionamento em claro é ignorado e vale a lista de brokers | — |
 
-No [e-mail](email), no [S/MIME](email-smime), no [OpenPGP](email-openpgp) e na [verificação](email-verificacao):
+No [e-mail](email), nos servidores [SMTP](email-servidor), [IMAP e POP3](email-caixas-servidor), no [S/MIME](email-smime), no [OpenPGP](email-openpgp) e na [verificação](email-verificacao):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
@@ -281,6 +281,12 @@ No [e-mail](email), no [S/MIME](email-smime), no [OpenPGP](email-openpgp) e na [
 | Chave importada no `KeyRing` do OpenPGP | user ID, subchave e revogação entravam sem conferir a autoassinatura | só o que a autoassinatura confere; subchave que assina precisa da assinatura de volta (0x19) | — |
 | Pacote comprimido do OpenPGP | sem teto próprio; comprimido dentro de comprimido aceito | `MaxDecompressedSize` 256 MB e um pacote comprimido por mensagem; passou, `ERALOpenPGP` 6451 | `MaxDecompressedSize := 0` (fica o `RALMaxDecompressedSize`) |
 | `ShouldReject` do DMARC sem um `From` que dê para julgar (nenhum, dois, endereço sem domínio, cabeçalho acima de 1 MB) | DMARC `none`: a mensagem era entregue | `permerror`, `DMARCDisposition` `dmpReject` e `ShouldReject` verdadeiro (RFC 7489 6.6.1); vários endereços no `From` julgam cada domínio, fica o pior | — |
+| Conexão dos servidores SMTP, IMAP e POP3 cujas respostas não andam (o cliente parou de ler) | ficava aberta; o SMTP guardava as respostas sem teto | `SendTimeout` 5 minutos fecha, também depois da última resposta; com 1 MB de respostas esperando, o servidor para de ler a conexão (o SMTP como o IMAP e o POP3) | `SendTimeout := 0` |
+| `IDLE` do IMAP | não obedecia ao `CommandTimeout` | 30 minutos sem byte nenhum nos dois sentidos (`CommandTimeout`) fecham também o IDLE (RFC 2177; os programas de e-mail o renovam a cada 29) | aumente `CommandTimeout` |
+| AUTH recusados no servidor SMTP | sem teto por conexão | `MaxAuthFailures` 10: `421` e a conexão fecha (IMAP e POP3 já fechavam em 10; agora é a mesma propriedade) | `MaxAuthFailures := 0` |
+| `SEARCH` do IMAP | sem teto | 256 níveis de aninhamento e 1000 chaves; acima, `BAD` | — |
+| Login com token nos servidores SMTP, IMAP e POP3 (`PasswordIsToken`, `XOAUTH2`, `OAUTHBEARER`) | o token aceito valia para o usuário que o cliente desse | o `sub` do token tem de ser o usuário do login (e o `user=`/`a=` do cliente, quando vem); token sem `sub` não entra | — |
+| Nomes em `Users` dos servidores de e-mail | maiúsculas não importavam | diferenciam maiúsculas (`Ana` e `ana` são usuários e caixas diferentes) | — |
 
 ## Units que mudaram de nome
 

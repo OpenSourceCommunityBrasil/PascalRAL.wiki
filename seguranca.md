@@ -67,6 +67,8 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 51 | **`From` forjado que o DMARC não julgava** (sem `From`, dois, vários domínios, ou numa forma que o leitor aceita e o verificador não) | — | automático: o [verificador](email-verificacao) lê o cabeçalho como o `TRALMailMessage`; autor ilegível é `permerror` e `ShouldReject` |
 | 52 | **Broker MQTT enchido** por um cliente que não lê, sessões persistentes que ninguém retoma, assinaturas ou retidas | — | ligado: `MaxOutboxSize` (16 MB), `MaxSessions` (100 000), `MaxSessionsPerUser` (10 000), `MaxSubscriptions` (10 000 por sessão), `MaxRetainedMessages` (100 000), `MaxRetainedSize` (1 GB), `MaxSessionExpiry` (7 dias) |
 | 53 | **Tópico de milhares de níveis** no broker MQTT (a pilha estourava) | — | ligado: `MaxTopicLevels` (256); as árvores de tópicos são percorridas sem recursão |
+| 54 | **Token de um usuário abrindo a caixa de outro** nos servidores [SMTP](email-servidor), [IMAP e POP3](email-caixas-servidor) (o token do bob num `LOGIN alice`) | — | automático: o `sub` do token tem de ser o usuário do login, token sem `sub` não entra, e `Users` diferencia maiúsculas |
+| 55 | **Servidor de e-mail preso** por quem não lê as respostas, por logins errados em série ou por um `SEARCH` gigante | — | ligado: `SendTimeout` (5 minutos), leitura parada com 1 MB de respostas esperando, `MaxAuthFailures` (10), `SEARCH` com 256 níveis e 1000 chaves, `IDLE` dentro do `CommandTimeout` (30 minutos) |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
