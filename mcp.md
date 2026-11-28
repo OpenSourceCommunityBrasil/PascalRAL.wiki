@@ -285,6 +285,10 @@ libera depois que a thread terminou com ela; liberar o servidor espera as thread
 ferramenta longa deve olhar `ACall.Cancelled`). Uma falha do `TaskStore` não para a tarefa: o estado
 na memória continua valendo.
 
+Uma ferramenta em tarefa que levanta uma exceção deixa a tarefa `failed` com `statusMessage`
+"Internal error" (o mesmo que a chamada direta responde): o texto da exceção não chega ao cliente.
+Um `ERALJSONRPCError` mantém o seu código e a sua mensagem.
+
 | propriedade | |
 |---|---|
 | `TaskTTL` | quanto tempo uma tarefa terminada é guardada, em ms **desde o fim** (1 h por padrão) |

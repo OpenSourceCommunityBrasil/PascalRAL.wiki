@@ -48,25 +48,44 @@ Ou, no Object Inspector, `Controllers` do módulo com o nome da classe registrad
 
 | parâmetro | vem de |
 |---|---|
-| `[FromPath]` ou um nome que está no caminho (`{id}`) | o caminho |
-| `[FromQuery('nome')]` ou um tipo simples sem atributo | a query string |
+| `[FromPath]` | só o caminho (o `{id}` da rota); um nome que o caminho não tem fica vazio |
+| `[FromQuery('nome')]` | só a query string |
+| um tipo simples sem atributo | o caminho ou a query string, depois um campo de formulário |
 | `[FromHeader('X-Tenant')]` | o cabeçalho |
 | `[FromBody]` ou uma classe, record ou array | o corpo (validado: 422) |
 | `TRALRequest`, `TRALResponse` | o pedido e a resposta |
 
-Um texto que não converte (`/produtos/abc` para um `Integer`) é **400**.
+Um cabeçalho ou cookie de mesmo nome nunca entra no lugar de um parâmetro do caminho
+ou da query: quem quer o cabeçalho usa `[FromHeader]`.
+
+Um texto que não converte (`/produtos/abc` para um `Integer`), um nome que o enum não
+tem (`?status=xyz`) ou um número fora da faixa do tipo (`300` num `Byte`) é **400**, com
+o nome do parâmetro na mensagem; o método nunca recebe um valor que o tipo não tem.
 
 ### O que o método devolve
 
-Um objeto sai no formato do `Accept` (e é liberado); record, array, número, booleano em
-JSON; `string` com `[Produces('text/plain')]` sai como texto; `procedure` responde
-**204**. O status padrão é 200; mude em `AResponse.StatusCode`. Uma exceção segue o
-`ExceptionMap` do servidor (por exemplo, `ENaoEncontrado` → 404).
+Um objeto sai no formato do `Accept` e é liberado depois, **exceto** quando é de outro
+dono: o próprio objeto do corpo que o método recebeu (`Result := AItem`), o valor de um
+campo de objeto do controller (que o controller libera no destrutor), um componente com
+`Owner`, ou quando o método tem `[KeepResult]` (um cache, um item de uma lista que libera
+os seus). Record, array, número, booleano saem em JSON; `string` com
+`[Produces('text/plain')]` sai como texto; `procedure` responde **204**, a não ser que
+tenha respondido pelo parâmetro `TRALResponse` (o `AResponse.Answer(...)` dela fica) ou
+feito streaming. O status padrão é 200; mude em `AResponse.StatusCode`. Uma exceção segue
+o `ExceptionMap` do servidor (por exemplo, `ENaoEncontrado` → 404).
+
+```pascal
+[GET('/padrao'), KeepResult]
+function Padrao: TConfig;    // devolve um objeto global: o RAL não o libera
+```
 
 O controller é criado a cada pedido e liberado depois. `[Roles('admin')]` vira o `Roles`
 da rota ([papéis e políticas](autorizacao)); `[AllowAnonymous]` dispensa autenticação.
 Entre `/produtos/soma` e `/produtos/{id}`, o caminho literal é registrado primeiro e
 ganha.
+
+Métodos sobrecarregados (`overload`) com atributos de verbo viram uma rota cada um, e
+cada rota chama o seu overload.
 
 ## O cliente por interface
 

@@ -255,7 +255,8 @@ No [WebModule](web-module), nos [recursos com estado](recursos-com-estado), no [
 | Página e JSON do `TRALSwaggerModule` | públicos (`RequireAuth` nascia `False`): o mapa de rotas e o esquema das tabelas do `TRALDBCrudModule` saíam a qualquer um | passam pela autenticação do servidor (`RequireAuth` nasce `True`; um formulário que deixou o `False` antigo, que não ia para o `.dfm`, carrega `True`); sem plugin de autenticação, continuam abertos | `RequireAuth := False` |
 | `Headers` de uma operação SOAP | um nome local valia para o bloco de qualquer namespace, sem diferenciar maiúsculas: um bloco `mustUnderstand` de outro namespace passava sem ser lido | `{namespace}Nome`, diferenciando maiúsculas; um nome sozinho vale só no namespace da operação, e o bloco de outro responde `MustUnderstand` | escreva `{urn:outro}Nome` |
 
-No [JSON-RPC](jsonrpc), no [gRPC](grpc), no [Protobuf](protobuf) e no [MCP](mcp):
+No [JSON-RPC](jsonrpc), no [gRPC](grpc), no [Protobuf](protobuf), no [MCP](mcp), nos
+[objetos](objetos) e nos [controllers](controllers):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
@@ -267,6 +268,10 @@ No [JSON-RPC](jsonrpc), no [gRPC](grpc), no [Protobuf](protobuf) e no [MCP](mcp)
 | Dono de uma tarefa MCP | `tasks/get`, `tasks/update`, `tasks/cancel` e `subscriptions/listen` achavam a tarefa só pelo id: quem soubesse o id lia o resultado de outro usuário, respondia seus dados ou a cancelava | só a mesma identidade que a criou (e com os `Roles` da ferramenta) a encontra; para outra ela não existe (-32602), e a chave no `TaskStore` leva o dono | — |
 | `requestState` do MCP (`SetState`/`State`) | só assinado: o cliente lia o que a ferramenta guardou e podia levá-lo a outra chamada ou outro usuário dentro do `StateLife` | cifrado e assinado (AES-256 com HMAC) e só serve à mesma chamada (método, nome ou URI, argumentos) e ao mesmo usuário | — |
 | `AllowedOrigins` vazia no `TRALMCPModule` | aceitava a `Origin` que nomeasse o Host do pedido: com DNS rebinding a página do atacante chamava as ferramentas de um servidor em `localhost` | só páginas desta máquina (`localhost`, `127.x.x.x`, `[::1]`) e a origem do `ResourceURL`; pedido sem `Origin` passa como antes | ponha a origem da página em `AllowedOrigins` |
+| Valor que não cabe no tipo, num objeto lido do corpo (também records, arrays e datasets) ou num parâmetro de controller | gravado sem erro: `1.5` ou um objeto num `Integer` viravam -1, `4294967297` virava 1, `300` num `Byte` era cortado, um ordinal fora do enum entrava | **400** com o nome do membro ou do parâmetro, e nada é gravado; `1e3` é 1000 e um `Cardinal` acima de 2.147.483.647 é lido inteiro | — |
+| Exceção de um setter ao ler o corpo, de um parâmetro de controller, de uma ferramenta em tarefa MCP ou de uma classe de mensagem protobuf | o texto da exceção ia ao cliente (mensagem do driver, nome de tabela, caminho), mesmo com `HideErrorDetails` ligado | segue o `ErrorText` do servidor: texto genérico com `HideErrorDetails` (o padrão); a tarefa MCP falha com "Internal error"; o que o RAL diz do valor (`ERALObjectJSON`) e um `ERALJSONRPCError` saem como estão | `HideErrorDetails := False`, ou levante `ERALObjectJSON` com o seu texto |
+| `[FromPath]`, `[FromQuery]` e parâmetro sem atributo nos controllers; `RALReadParams` | uma query, um cabeçalho ou um cookie de mesmo nome entrava no lugar do parâmetro do caminho (um `?outro=99` preenchia um `[FromPath('outro')]` que o caminho não tem) | `[FromPath]` só o caminho, `[FromQuery]` só a query, sem atributo o caminho ou a query e depois um campo de formulário, nunca cabeçalho ou cookie; no `RALReadParams` o parâmetro do caminho vem antes | `[FromHeader]` para ler o cabeçalho |
+| CSV lido para objetos | um cabeçalho que repetia uma coluna (`a,a`) não era recusado, e no Delphi cada acento do UTF-8 virava dois caracteres | o cabeçalho com coluna repetida é **400**; o texto UTF-8 chega como veio | — |
 
 No [broker MQTT](broker-mqtt), no [gateway MQTT-SN](mqtt-sn), no [cliente MQTT](cliente-mqtt) e na [ponte REST](mqtt-rest):
 

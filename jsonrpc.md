@@ -156,6 +156,11 @@ ou o ordinal (`1`); o resultado enumerado volta pelo nome.
 Desregistre antes de liberar o objeto. No Lazarus/FPC não existe; declare os métodos
 por `AddMethod`.
 
+Um parâmetro `TRALJSON` é um valor do pedido e é liberado com ele. O `TRALJSON` que o
+método devolve passa a ser da resposta; se for um valor do próprio pedido (o parâmetro,
+ou algo de dentro dele, como em `function Eco(AValor: TRALJSON): TRALJSON`), a resposta
+leva uma cópia. Antes, devolver o parâmetro liberava o nó duas vezes.
+
 > Mudou na 2.0: antes os métodos públicos dos ancestrais também eram registrados. Quem
 > dependia disso passa `AUpTo` com a última classe sua.
 
