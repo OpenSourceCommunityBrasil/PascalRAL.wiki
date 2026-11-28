@@ -51,7 +51,9 @@ as `Permissions` julgam esse usuário.
 - Limites: `MaxClients` (1000) aparelhos conectados, e até outro tanto de registros de
   endereços ainda conectando; `MaxTopics` (1000) ids de tópico por aparelho em uma
   sessão (passou, o REGISTER recebe "congestionamento"); a fila de cada aparelho
-  obedece ao `MaxQueuedMessages` do broker, como a de um cliente TCP.
+  obedece ao `MaxQueuedMessages` do broker, como a de um cliente TCP, e a sessão conta
+  nos limites do broker (`MaxSessions`, `MaxSessionsPerUser`; dura até
+  `MaxSessionExpiry`, 7 dias, também no 1.2) ([broker](broker-mqtt)).
 
 ## O cliente
 

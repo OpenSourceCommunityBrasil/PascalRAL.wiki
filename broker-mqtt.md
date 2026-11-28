@@ -40,7 +40,7 @@ certificado.
 | autenticação SCRAM (5.0) | `AuthMethods` (`SCRAM-SHA-256`...), usuários de `Users` ou `OnSCRAMCredential` |
 | senha que é um token (JWT) | `PasswordIsToken` |
 | estatísticas em `$SYS/broker/...` | `SysTopics`, a cada `SysInterval` segundos |
-| limites | `MaxConnections`, `MaxPacketSize`, `MaxQueuedMessages`, `MaxSessionExpiry` (vale no CONNECT, no DISCONNECT e para o cliente MQTT-SN), `MaximumQoS`; antes do CONNECT: `MaxConnectSize` (256 KB), `MaxPendingPerAddress` (256), `ConnectTimeout` (30 s) |
+| limites | todos ligados por padrão, 0 desliga ([Limites](#limites)): `MaxConnections` (10 000), `MaxPacketSize` (16 MB), `MaxQueuedMessages` (1000 por sessão), `MaxOutboxSize` (16 MB guardados para um cliente que não lê), `MaxSessions` (100 000), `MaxSessionsPerUser` (10 000), `MaxSubscriptions` (10 000 por sessão), `MaxRetainedMessages` (100 000), `MaxRetainedSize` (1 GB), `MaxTopicLevels` (256), `MaxSessionExpiry` (7 dias; vale no CONNECT, no DISCONNECT, para o 3.1.1 sem Clean Session e para o MQTT-SN), `MaximumQoS`; antes do CONNECT: `MaxConnectSize` (256 KB), `MaxPendingPerAddress` (256), `ConnectTimeout` (30 s) |
 | clientes MQTT-SN | um `TRALMQTTSNGateway` ligado ao broker ([MQTT-SN](mqtt-sn)) |
 | HTTP | um `TRALMQTTRestModule` num servidor RAL ([ponte REST](mqtt-rest)) |
 
@@ -55,9 +55,12 @@ ou `OnAuthChallenge` que autentica por conta própria põe o usuário em `AClien
 
 O `ClientID` é do usuário cuja sessão o usa: outro usuário não retoma, não derruba e
 não limpa essa sessão (0x85, "Client Identifier not valid"); o mesmo usuário assume
-como antes (o anterior recebe 0x8E e nada mais que ele mande é atendido). Uma sessão
-que voltou do diário depois de um reinício ainda não guarda o usuário: o primeiro que
-a retoma fica com ela, e o que estava na fila e ele não pode ler é descartado.
+como antes (o anterior recebe 0x8E e nada mais que ele mande é atendido).
+
+O diário guarda o usuário de cada sessão: depois de um reinício ela continua sendo
+dele, e as `Permissions` julgam o que chega para ela como ele. Só uma sessão de um
+diário gravado por uma versão anterior não tem usuário: o primeiro que a retoma fica
+com ela, e o que estava na fila e ele não pode ler é descartado.
 
 ### Permissões
 
@@ -111,9 +114,52 @@ acorda as outras uma vez por passada, não uma vez por mensagem. Com `Threads :=
 teste dá mais no QoS 1 (115 mil/s) e no fan-out (2,9 milhões/s): com mensagens pequenas e
 clientes na mesma máquina, passar a mensagem de uma thread a outra custa mais do que o
 paralelismo rende. Com clientes de verdade na rede, TLS ou WebSocket, meça os dois.
+O custo de rotear não cresce com o que o broker guarda: a árvore de assinaturas (e a
+de retidas) acha cada nível por hash e é percorrida sem recursão, o tópico é
+dividido uma vez para as permissões de todos os assinantes, assinaturas sobrepostas de
+uma sessão viram uma cópia só sem procurar entre os alvos, e um PUBACK acha a sua
+mensagem pelo identificador. Medido: 5000 sessões com duas assinaturas sobrepostas,
+de 26,4 ms para 0,75 ms por mensagem; um SUBSCRIBE com 100 000 retidas, de 46,5 ms
+para 0,04 ms; 1000 sessões persistentes fora do ar, de 13,1 ms para 0,5 ms por
+mensagem QoS 1, com o diário quatro vezes menor.
 
 Uma sessão limpa (`CleanStart` sem `SessionExpiry`, ou Clean Session no 3.1.1) não é gravada
 no diário: só as sessões que sobrevivem à conexão vão para o disco.
+
+### Limites
+
+Um broker exposto a clientes que não controla precisa de teto para tudo o que um
+cliente faz crescer. Todos já vêm ligados, com valores folgados, e 0 desliga:
+
+| limite | padrão | passou dele |
+|---|---|---|
+| `MaxOutboxSize` | 16 MB por conexão | QoS 0 é descartado (contado em `Statistic(RALMQTTStatDropped)`), QoS 1 e 2 esperam na fila da sessão até o cliente ler metade, e quem manda pacotes sem ler as respostas recebe DISCONNECT 0x97 (Quota exceeded; no 3.1.1 a conexão só fecha) |
+| `MaxSessions` | 100 000 | o CONNECT que precisa de mais uma sessão recebe 0x97 (3.1.1: Server unavailable; MQTT-SN 1.2: Congestion) |
+| `MaxSessionsPerUser` | 10 000 | idem; clientes anônimos contam como um usuário só. Uma frota que usa uma credencial só precisa subir este número |
+| `MaxSubscriptions` | 10 000 por sessão | o filtro a mais recebe 0x97 no SUBACK (3.1.1: Failure); repetir um filtro que já existe não conta |
+| `MaxRetainedMessages` | 100 000 | o PUBLISH retido a mais recebe 0x97 (o 3.1.1 fecha, como em toda recusa de PUBLISH); um will retido a mais é entregue e não fica guardado; o `Publish` da aplicação levanta |
+| `MaxRetainedSize` | 1 GB (tópicos e conteúdos) | idem |
+| `MaxTopicLevels` | 256 níveis | tópico ou filtro com mais níveis é inválido (0x90, 0x8F) |
+| `MaxSessionExpiry` | 7 dias | a sessão expira; o cliente 5.0 que pede mais fica sabendo no CONNACK |
+
+Antes da 2.0 a sessão de um cliente 3.1.1 sem Clean Session (e a de um MQTT-SN 1.2)
+nunca expirava; agora ela dura `MaxSessionExpiry`. Para o comportamento antigo,
+`MaxSessionExpiry := 0`.
+
+### O diário
+
+Com `SessionStore = mskFile` o broker grava num arquivo (`<Name>-<Port>.broker` em
+`DataFolder`) as sessões que sobrevivem à conexão, com o usuário, as assinaturas, os
+identificadores de QoS 2 recebidos e ainda sem PUBREL, as mensagens na fila ou em voo e
+as retidas. Uma mensagem para muitas sessões é gravada uma vez só, e cada sessão
+aponta para ela. Com `SyncWrites` (o padrão) o que um PUBACK, PUBREC ou PUBCOMP
+confirma está no disco antes da resposta.
+
+O arquivo cresce até quatro vezes o que a última compactação deixou; aí uma thread
+própria reescreve o estado vivo em `<arquivo>.new` sem segurar o broker, e uma gravação
+seguinte troca os dois arquivos de uma vez. Uma queda ou uma falha no meio deixa sempre
+um diário inteiro. O formato é o `RALMQB02`; um diário `01` de uma versão anterior é
+lido e regravado no formato novo (que uma versão anterior recusa, em vez de ler errado).
 
 ## Erros comuns
 
@@ -127,6 +173,9 @@ no diário: só as sessões que sobrevivem à conexão vão para o disco.
 | um cliente recebe "Client Identifier not valid" (0x85) | o `ClientID` é de uma sessão de outro usuário | dê um identificador a cada usuário, ou limpe a sessão com o usuário dono |
 | um cliente recebe "Bad user name or password" com a senha certa | o `UserName` não é o usuário que a senha ou o token provou (ex.: token de `sensor1` com UserName `admin`), ou difere só em maiúsculas de `Users` | mande o nome provado, ou não mande `UserName` com token |
 | regras por usuário pararam de valer sem autenticação | sem autenticador nem `Users`, o usuário é vazio | ligue `Users` ou um autenticador, ou ponha `AClient.User` no `OnConnect` |
+| um cliente recebe "Quota exceeded" (0x97) no CONNECT | `MaxSessions` ou `MaxSessionsPerUser` cheios (sessões persistentes que ninguém retoma) | suba o limite, ou diminua `MaxSessionExpiry` para elas expirarem antes |
+| um cliente lento perde mensagens QoS 0 | ele não lê e passou de `MaxOutboxSize` | QoS 1 para o que não pode perder, ou suba `MaxOutboxSize` |
+| a sessão 3.1.1 sumiu depois de uma semana | `MaxSessionExpiry` (7 dias) | suba, ou 0 para nunca expirar |
 
 ## Veja também
 

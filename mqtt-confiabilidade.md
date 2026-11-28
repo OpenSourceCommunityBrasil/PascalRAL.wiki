@@ -43,7 +43,7 @@ rádio que perde muito, aumente os dois, no cliente e no gateway.
 |---|---|
 | a mesma mensagem duas vezes com QoS 1 | é a promessa do QoS 1 |
 | mensagens perdidas ao reiniciar | `SessionStore` em memória, ou `CleanStart` True |
-| a fila do broker some | `SessionExpiry` 0, ou o broker com `MaxSessionExpiry` menor |
+| a fila do broker some | `SessionExpiry` 0, ou o broker com `MaxSessionExpiry` menor, ou a sessão passou de `MaxSessionExpiry` (7 dias por padrão, também para o 3.1.1) |
 
 ## Veja também
 
