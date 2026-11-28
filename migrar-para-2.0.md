@@ -319,6 +319,13 @@ No [e-mail](email), nos servidores [SMTP](email-servidor), [IMAP e POP3](email-c
 | Linha que o servidor manda aos clientes SMTP, IMAP e POP3 | sem teto | `MaxLineLength` 16 MB (no IMAP, com os literais guardados em memória; no SMTP, também a resposta inteira de várias linhas); passou, a conexão fecha com `ERALException` 6452 | `MaxLineLength := 0` |
 | Endereço do envelope em `Send`, `SendRaw` e na fila com CR, LF, `<`, `>` ou fora da sintaxe do RFC 5321 | ia ao servidor como estava (um `a@b.com>` + quebra de linha + `RCPT TO:` virava outro destinatário) | `ERALException` 6454 (`ecMailBadAddress`) antes de qualquer comando; UTF-8 vale | — |
 
+No [chatbot](chatbot) e nos seus canais:
+
+| O quê | Antes | Agora | Para voltar |
+|---|---|---|---|
+| Quadro recebido pelo [WhatsApp Web](chatbot-whatsapp-web) (`RALWhatsAppBinary`) | o leitor de nós era recursivo sem limite (três bytes por nível num quadro de até 16 MB) e um quadro comprimido era inflado inteiro | `RALWhatsAppMaxNodeDepth` 256 níveis e `RALWhatsAppMaxInflatedSize` 64 MB (conferido enquanto infla); um quadro acima é recusado sozinho, a conexão continua | `0` em cada um (fica o `RALMaxDecompressedSize`) |
+| Pedido de reenvio (*retry receipt*) no WhatsApp Web | o atributo `recipient` valia viesse de quem viesse: um contato que soubesse o id de uma mensagem mandada a outra pessoa a recebia cifrada para si | o `recipient` só vale vindo de outro aparelho da própria conta; senão a conversa é a do remetente | — |
+
 ## Units que mudaram de nome
 
 | 1.x | 2.0 | Precisa mexer? |
