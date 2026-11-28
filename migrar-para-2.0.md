@@ -246,7 +246,7 @@ Na [configuração](configuracao), no [agendador](agendador) e na [fila de jobs]
 | Erro de um job no `/health/ready` | a mensagem da exceção ia na saída | só qual job falhou e quando; a mensagem fica no `LastError` e no `OnError` | `HideErrorDetails := False` no servidor do plugin de saúde |
 | `ReadJob` e `Requeue` com algo que não é um Id | o store de arquivos punha o texto numa máscara e num caminho: `*`, um pedaço do Id ou `..\` alcançavam outro job ou um arquivo fora da pasta | só um Id de 32 dígitos hexadecimais (`RALIsJobId`); o resto devolve `False` | — |
 
-No [broker MQTT](broker-mqtt) e na [ponte REST](mqtt-rest):
+No [broker MQTT](broker-mqtt), no [gateway MQTT-SN](mqtt-sn), no [cliente MQTT](cliente-mqtt) e na [ponte REST](mqtt-rest):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
@@ -258,6 +258,11 @@ No [broker MQTT](broker-mqtt) e na [ponte REST](mqtt-rest):
 | Will do CONNECT | aceito em qualquer tópico | em tópico que o usuário não pode escrever, 0x87; com curinga ou em tópico `$`, 0x90 (no 3.1.1 a conexão fecha sem CONNACK) | — |
 | Usuário da ponte REST | o do cabeçalho `Authorization`, mesmo sem ninguém conferir | o que um autenticador do servidor aceitou; sem autenticador, o usuário vazio | — |
 | Retido lido pela ponte REST | com o `Content-Type` do publicador | o do publicador só para JSON, texto puro, octet-stream, PNG e JPEG; o resto sai `application/octet-stream` (o original em `X-MQTT-Content-Type`); publicar em tópico `$` é 403 | — |
+| CONNECT de um aparelho MQTT-SN | entrava sem credencial (o SCRAM do 2.0 era opcional) | julgado como um CONNECT por TCP (plugins, autenticadores, `Users`, `OnConnect`); o 1.2 é anônimo e só entra com `AllowAnonymous` (e sem autenticador); o 2.0 entra por `PLAIN` ou SCRAM; o `ClientID` é do usuário que o usou primeiro | `AllowAnonymous := True` para o 1.2; no cliente 2.0, um `TRALMQTTBasicAuth` em `Authentication` |
+| QoS -1 do MQTT-SN | publicado sem julgar quem mandou | julgado como o usuário `QoSMinusOneUser` do gateway (vazio: anônimo, só com `AllowAnonymous`); nunca em tópico `$` | um `QoSMinusOneUser` com regra de escrita nas `Permissions` |
+| Ids de tópico e fila de um aparelho MQTT-SN | sem teto | `MaxTopics` 1000 ids por sessão (o REGISTER a mais recebe congestionamento); a fila obedece ao `MaxQueuedMessages` do broker | `MaxTopics := 0` (65534, o máximo de um id) |
+| Mensagens esperando a thread principal no cliente MQTT | sem teto | `MaxPendingMessages` 10000: passou, o QoS 0 novo é descartado (`DroppedMessages`); QoS 1 e 2 esperam | `MaxPendingMessages := 0` |
+| `FollowRedirect` do cliente MQTT numa conexão TLS | seguia também um `mqtt://` ou `ws://` | só segue para outra conexão TLS; o redirecionamento em claro é ignorado e vale a lista de brokers | — |
 
 ## Units que mudaram de nome
 

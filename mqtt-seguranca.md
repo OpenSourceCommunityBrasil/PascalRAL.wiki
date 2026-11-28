@@ -21,6 +21,7 @@ OpenSSL (cadeia e nome). Para um broker com certificado autoassinado, ponha em
 Certificado do cliente (TLS mútuo): `SSL.CertFile` e `SSL.KeyFile`.
 `SSL.ResumeSession` (ligado por padrão) retoma a sessão TLS da conexão anterior ao mesmo
 broker: uma reconexão não paga o handshake inteiro, e o certificado é conferido de novo.
+Um redirecionamento (`FollowRedirect`) nunca sai do TLS ([cliente](cliente-mqtt)).
 
 ## O cliente se identifica
 
@@ -52,6 +53,9 @@ vencer.
 - O usuário das permissões é o que a autenticação provou, e o `ClientID` é dele
   ([broker](broker-mqtt)).
 - `Permissions` limita o que cada um lê e escreve ([broker](broker-mqtt)).
+- O gateway MQTT-SN julga o CONNECT dos aparelhos do mesmo jeito (1.2 é anônimo; 2.0
+  entra por `PLAIN` ou SCRAM), e o QoS -1 como o usuário `QoSMinusOneUser`
+  ([MQTT-SN](mqtt-sn)).
 
 ## Erros comuns
 

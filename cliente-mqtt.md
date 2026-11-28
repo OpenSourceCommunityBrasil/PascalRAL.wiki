@@ -61,7 +61,10 @@ end;
   `AsString`, `AsBytes`, `AsStream`, `AsJSON` e `SaveToFile`.
 - `Mode`: `cmPublisher` (não assina), `cmSubscriber` (recusa publicar) ou `cmBoth`.
 - Os eventos rodam na thread principal (`SynchronizeEvents`); num programa de console,
-  na thread do cliente.
+  na thread do cliente. Enquanto `MaxPendingMessages` (10000) eventos e mensagens
+  esperam a thread principal, uma mensagem QoS 0 nova é descartada (contada em
+  `DroppedMessages`); QoS 1 e 2 nunca: a confirmação espera o tratador (com `AckMode`
+  `amOnReceipt` também), e o broker segura o resto. 0 tira o limite.
 
 ## Quando a conexão cai
 
@@ -71,6 +74,11 @@ dia, por padrão), o broker guarda as assinaturas e as mensagens enquanto você 
 fora, e o cliente guarda as que você mandou e não foram confirmadas (`SessionStore`:
 arquivo em `SessionFolder`, ou memória). O que você publica desconectado espera na
 fila (`OfflineQueueSize`).
+
+Com `FollowRedirect`, o cliente vai ao broker que um CONNACK ou DISCONNECT 0x9C/0x9D
+indica (5.0). De uma conexão TLS ele só segue para outra TLS: um `mqtt://` ou `ws://`
+indicado não é seguido (a senha iria em claro) e vale a lista de brokers; um
+`host:porta` sem esquema continua em TLS.
 
 ## Erros comuns
 

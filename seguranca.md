@@ -35,7 +35,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 19 | **Slowloris no balanceador**: o cabeçalho chega um byte por vez | — | [`TRALBalancer`](balanceador-dedicado): `HeaderTimeout` conta do primeiro byte e não renova a cada leitura; `MaxConnections` nasce em 10000 (`0` desliga) |
 | 20 | **IPv6 rotativo** contra força bruta, flood e rate limit (um `/64` tem endereços sem fim) | — | ligado: os três contam por prefixo (`IPv6Prefix` 64, `IPv4Prefix` 32); força bruta e flood guardam no máximo `MaxEntries` (100000) clientes, e sai o visto há mais tempo |
 | 21 | **Cache de respostas enchido** por query aleatória | — | ligado: `TRALResponseCachePlugin.MaxEntries` 10000 e `MaxCacheSize` 64 MB por processo; `KeyParams` na rota deixa os outros params fora da chave; a chave leva esquema, host, nomes e valores codificados |
-| 22 | **DTLS como amplificador UDP** (a origem forjada recebe a cadeia de certificados) | — | automático: o servidor DTLS responde `HelloVerifyRequest` até o ClientHello voltar com o cookie do endereço; o gateway [MQTT-SN](mqtt-sn) não guarda nada antes disso |
+| 22 | **DTLS como amplificador UDP** (a origem forjada recebe a cadeia de certificados) | — | automático: o servidor DTLS responde `HelloVerifyRequest` até o ClientHello voltar com o cookie do endereço; o gateway [MQTT-SN](mqtt-sn) não guarda nada antes disso, e com o cookie de volta o endereço passa pelas listas do servidor (lista negra, inundação) |
 | 23 | **`..` codificado**, que escapa do item 8 | — | automático: o balanceador responde 400 a segmento `.` ou `..` cru, em `%2e` ou depois de `\`; o `TRALPathTraversalPlugin` recusa as formas codificadas |
 | 24 | **WebSocket aberto por outro site** com os cookies do usuário (CSWSH) | — | automático: rota [WebSocket](websocket) atrás de autenticação, com `AllowedOrigins` vazio, aceita só a própria origem; `*` aceita todas |
 | 25 | **Slowloris no Indy e no fpHTTP**: conexões abertas que não mandam nada | — | ligado: `SessionTimeout` (30 s) fecha a conexão calada; `MaxConnections` nasce em 1000 (`0` desliga). Ver "Indy e fpHTTP" abaixo |
@@ -56,6 +56,10 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 40 | **Will em tópico que o usuário não pode escrever** (ou com curinga, ou em `$`) no broker MQTT | — | automático: recusado já no CONNECT (0x87; 0x90) |
 | 41 | **Conexões que nunca mandam o CONNECT** no broker MQTT, ou CONNECT gigante | — | ligado: `MaxConnectSize` (256 KB), `MaxPendingPerAddress` (256), `ConnectTimeout` (30 s); endereço da lista negra fechado no accept |
 | 42 | **Retido servido como página** pela [ponte REST](mqtt-rest) (quem publica escolhe `text/html`, e a página sai da origem do servidor HTTP) | — | automático: tipo fora da lista segura sai `application/octet-stream`, com `X-Content-Type-Options: nosniff`; tópico `$` é 403 |
+| 43 | **Aparelho [MQTT-SN](mqtt-sn) que entra sem login**, toma o `ClientID` de outro usuário, ou **QoS -1 de origem forjada** (um datagrama UDP não prova quem mandou) | — | automático: o CONNECT é julgado como um CONNECT por TCP (o 1.2 é anônimo e só entra com `AllowAnonymous`; o 2.0 entra por `PLAIN` ou SCRAM); o QoS -1 é julgado como o usuário `QoSMinusOneUser` (vazio: anônimo), nunca em tópico `$` |
+| 44 | **Gateway MQTT-SN enchido** por aparelhos, ids de tópico ou fila | — | ligado: `MaxClients` (1000), `MaxTopics` (1000 ids por sessão) e o `MaxQueuedMessages` do broker |
+| 45 | **Senha do [cliente MQTT](cliente-mqtt) em claro** depois de um redirecionamento do broker (`FollowRedirect` para `mqtt://` ou `ws://`) | — | automático: de uma conexão TLS o cliente só segue para outra TLS |
+| 46 | **Cliente MQTT inundado** por um broker mais rápido que a thread principal | — | ligado: `MaxPendingMessages` (10000); passou, o QoS 0 é descartado e o QoS 1 e 2 esperam |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
