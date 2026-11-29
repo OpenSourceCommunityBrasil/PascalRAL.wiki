@@ -119,11 +119,12 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
   propósito. Ela é calculada fora da trava; duas threads que encontram a mesma chave
   nova ao mesmo tempo calculam as duas, o que custa tempo e mais nada. Sem derivação
   (`rkdNone`), a chave curta é completada com zeros até o tamanho do AES.
-- **O AES em Pascal tem tempo que depende da chave** (risco documentado, não
-  corrigido): `TRALCriptoAES`, `RALAESGCM` e o PKCS#12 consultam tabelas indexadas por
-  bytes secretos, e um processo que divide a cache da CPU pode medir tempos e recuperar
-  bits da chave. Fica assim porque não depende de biblioteca. Para cifrar dados fora
-  do HTTP numa máquina dividida, `TRALCriptoOpenSSL` (mesmo formato, AES do OpenSSL).
+- **O AES roda em tempo constante**: `TRALCriptoAES`, `RALAESGCM` e o PKCS#12 cifram
+  cada bloco pelo `RALAESCore`, com AES-NI onde o CPUID diz que há e o compilador aceita
+  assembler x86 (Delphi Win32 e Win64, FPC i386 e x86_64), senão com um AES em Pascal
+  *bitsliced* que não consulta tabela pelos bytes secretos nem desvia por eles. Os dois
+  dão os bytes do AES padrão ([Segurança](seguranca#detalhes-que-pegam));
+  `RALAESAllowHardware := False` força o caminho Pascal.
 - **Os hashes desligam overflow e range check na unit inteira**: a aritmética é
   módulo 2^32 / 2^64 por definição, e um build Debug com `{$Q+}` levantaria
   `EIntOverflow` em todo bloco. Um pedaço que não completa o bloco soma ao que o bloco

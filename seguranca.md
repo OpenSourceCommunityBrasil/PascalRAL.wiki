@@ -91,6 +91,7 @@ da 2.0 diz quais); cada um se desliga com `0`.
 | 75 | **Listas de proteção lentas sob muitos endereços** (força bruta, flood, sessões web: cada endereço novo deslocava meia lista ordenada e, numa tabela cheia, varria uma faixa inteira atrás da entrada mais velha, tudo sob a trava) | — | automático: `TRALStringListSafe` é um mapa por `RALKeyedHash` na ordem de toque; achar, acrescentar, tirar e despejar a mais velha custam o mesmo com 200 mil chaves e com dez |
 | 76 | **Cabeçalho sem fim no fpHTTP** (uma linha sem CRLF ou milhares de linhas: no fcl-web 3.2 só o prazo de leitura parava) | — | ligado: `TRALfpHttpServer.MaxHeaderSize` (64 KB) e `MaxHeaderCount` (1000 linhas), 431, também no fcl-web 3.2 |
 | 77 | **Resposta cortada no caminho tomada por inteira** no [balanceador](balanceador-dedicado) (o servidor de trás termina a resposta fechando a conexão, e um FIN forjado, ou um fim https sem close_notify na OpenSSL 3, parecia o fim) | — | automático: ao cliente HTTP/1.1 a resposta vai em `chunked` e o corte chega como o último pedaço faltando; um fim https sem close_notify é corte |
+| 78 | **Difusão do [WebSocket](websocket) presa por um cliente que não lê** (o hub mandava a cada conexão em série, na thread de quem chamou: a chamada, os clientes depois dele e o relógio do keep-alive esperavam o `SendTimeout`) | — | automático: os envios só enfileiram, e threads de escrita esvaziam a fila de cada conexão (o `True` e as contagens de um envio dizem "enfileirado", não "escrito"); ligado: `MaxQueued` (4 MB) em todos os motores, e um envio do hub a um cliente acima dele o fecha com 1008 na hora |
 
 Os itens 3 a 9 respondem com 403, 413 ou 405 **antes** de a sua rota rodar.
 
@@ -161,12 +162,18 @@ RALWebModule1.FollowLinks := False;                        // não seguir atalho
 **Chaves e senhas** (JWT, AES, certificado): fora do código-fonte e do `.dfm`.
 Leia de variável de ambiente ou de arquivo protegido ao iniciar.
 
-**AES em Pascal numa máquina dividida** (risco conhecido, não corrigido). O AES do RAL
-(`TRALCriptoAES` da [cifra de corpo](criptografia-externa), `RALAESGCM`, o PKCS#12) é
-Pascal puro e consulta tabelas pelos bytes da chave: um processo que divide a cache da
-CPU com o seu pode medir tempos e recuperar bits dela. Fica assim para não depender de
-biblioteca. Numa máquina com quem não é de confiança, a proteção é o HTTPS; para cifrar
-dados fora do HTTP, `TRALCriptoOpenSSL` (mesmo formato, AES do OpenSSL).
+**AES em tempo constante.** Todo bloco AES do RAL (`TRALCriptoAES` da
+[cifra de corpo](criptografia-externa), `RALAESGCM`, o PKCS#12, as cifras do WhatsApp) passa
+pela unit `RALAESCore`: AES-NI quando o processador tem e o compilador aceita assembler x86
+(Delphi Win32 e Win64, FPC i386 e x86_64, escolhido em execução pelo CPUID) e, nos outros
+(Delphi Linux64 e Android, ARM), um AES em Pascal *bitsliced* que não consulta tabela pelos
+bytes secretos nem desvia por eles. Um processo que divide a cache da CPU com o seu não
+aprende nada medindo tempos. Os dois caminhos dão os bytes do AES padrão em qualquer
+plataforma e bitness, os mesmos de OpenSSL, Java, Go ou Python (conferido com os vetores do
+FIPS-197, SP 800-38A e SP 800-38D e com a OpenSSL), então o que um lado cifra o outro
+decifra. `RALAESAllowHardware := False` força o caminho Pascal (testes). O AES-NI cifra o
+CBC a 400-900 MB/s (antes 6-25 MB/s, por tabelas); sem AES-NI o caminho Pascal fica entre
+10 e 30 MB/s.
 
 **Swagger**: na 2.0 o `TRALSwaggerModule` passa pela autenticação do servidor como
 qualquer rota (`RequireAuth = True` por padrão): o mapa de rotas e o esquema das tabelas
