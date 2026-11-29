@@ -86,8 +86,9 @@ Toda mensagem descende de `TRALProtoMessage`: `Encode`/`Decode` (bytes), `Encode
 | `map<K, V>` | uma lista de entradas com `Find(chave)` (nil se não tem) e `Put(chave)` (cria se não tem). Lendo do fio ou do JSON, as entradas entram como vêm e, no fim da mensagem, as anteriores de uma chave repetida saem numa passada só (a última vence), em tempo linear |
 | `optional` (e campos de mensagem) | `Has<Campo>` diz se foi preenchido; `Clear<Campo>` desfaz |
 
-- Uma `string` de proto3 (e de editions, salvo `features.utf8_validation = NONE`) tem o
-  UTF-8 conferido na leitura: bytes que não são UTF-8 bem formado recusam a mensagem
+- Uma `string` de proto3 (e de editions, salvo `features.utf8_validation = NONE` no campo,
+  na mensagem, numa mensagem de fora ou no arquivo; o mais próximo vence, e `VERIFY` no
+  campo volta a conferir) tem o UTF-8 conferido na leitura: bytes que não são UTF-8 bem formado recusam a mensagem
   (`Protobuf: string field with invalid UTF-8`), como manda a especificação; binário vai em
   `bytes`. No proto2 a string chega como veio.
 
@@ -142,8 +143,10 @@ o `ralprotoc` gera registram suas mensagens sozinhas (`RALProtoRegisterMessage`)
 - Não são tratados: grupos e extensões (são pulados, não dão erro), e `Any` de um tipo que
   nenhuma unit registrou.
 - A leitura limita o aninhamento (100 níveis, `TRALProtoReader.MaxDepth`), e os `Any` um
-  dentro do outro **dividem o mesmo limite**: o valor de um `Any` é lido abaixo de todos os
-  níveis do `Any` que o contém, no fio e no JSON.
+  dentro do outro **dividem o mesmo limite**: o valor de um `Any` é lido depois, com o
+  `MaxDepth` do leitor que o trouxe, abaixo de todos os níveis do `Any` que o contém, no fio
+  e no JSON. Ao virar JSON, cada `Any` aninhado guarda a própria cópia dos bytes: a soma fica
+  limitada por `RALProtoMaxNestedAnyBytes` (64 MB por thread; 0 = sem limite).
 - Um `type_url` sem `/` antes do nome do tipo não é um tipo (`Unpack` devolve nil), como o
   protobuf lê.
 - Campos repetidos e desconhecidos crescem com folga enquanto a mensagem é lida (cortados

@@ -137,7 +137,8 @@ herdados não entram: nem os de `TObject`, `TPersistent`, `TComponent` e `TInter
 nem os de classes da RTL/VCL/FMX no meio do caminho (um `TForm`, um `TStringList`, um
 `TThread` teriam `Close`, `Show`, `Add`, `Terminate`... chamáveis pela rede), nem um
 `override` de um método que a classe acima já tem (`AfterConstruction`, `ToString`...).
-Para expor também os métodos das suas classes ancestrais, passe a última delas em `AUpTo`:
+Para expor também os métodos das suas classes ancestrais, e o override de um método que uma
+base sua declara, passe a última delas (essa base) em `AUpTo`:
 
 ```pascal
 uses RALJSONRPCObjects;
@@ -156,10 +157,10 @@ ou o ordinal (`1`); o resultado enumerado volta pelo nome.
 Desregistre antes de liberar o objeto. No Lazarus/FPC não existe; declare os métodos
 por `AddMethod`.
 
-Um parâmetro `TRALJSON` é um valor do pedido e é liberado com ele. O `TRALJSON` que o
-método devolve passa a ser da resposta; se for um valor do próprio pedido (o parâmetro,
-ou algo de dentro dele, como em `function Eco(AValor: TRALJSON): TRALJSON`), a resposta
-leva uma cópia. Antes, devolver o parâmetro liberava o nó duas vezes.
+Um parâmetro `TRALJSON` é uma cópia do método: pode devolvê-lo
+(`function Eco(AValor: TRALJSON): TRALJSON`) ou pô-lo dentro do resultado; o que o
+resultado não segura é liberado depois da chamada. O `TRALJSON` que o método devolve passa
+a ser da resposta.
 
 > Mudou na 2.0: antes os métodos públicos dos ancestrais também eram registrados. Quem
 > dependia disso passa `AUpTo` com a última classe sua.

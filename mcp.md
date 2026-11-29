@@ -36,7 +36,7 @@ O `TRALMCPServer` não conhece transporte: guarda o que o servidor oferece e res
 | `CacheTTL` / `CacheScope` | por quanto tempo (ms; 0 = nada) e para quem (`mcsPrivate`, `mcsPublic`) o cliente pode guardar listas e leituras |
 | `PageSize` | itens por página nas listas; 0 = tudo numa página |
 | `StateKey` / `StateLife` | segredo que **cifra e assina** (AES-256 com HMAC) o estado dos pedidos de dados, e a validade dele (s, 600 por padrão); ver [abaixo](#pedindo-dados-ao-usuário-mrtr) |
-| `TaskTTL`, `TaskPollInterval`, `TaskStore`, `MaxTasks`, `TaskInputTimeout`, `MaxKeptTasks` | tarefas; ver [Tarefas](#tarefas) |
+| `TaskTTL`, `TaskPollInterval`, `TaskStore`, `MaxTasks`, `MaxTasksPerCaller`, `TaskInputTimeout`, `MaxKeptTasks` | tarefas; ver [Tarefas](#tarefas) |
 
 ### Ferramentas
 
@@ -228,7 +228,7 @@ ServidorHTTP.Active := True;
 |---|---|
 | `MCPServer` | o `TRALMCPServer` que responde |
 | `Path` | rota do endpoint (`/mcp`); só aceita **POST**: GET e DELETE respondem 405 |
-| `AllowedOrigins` | origens (`esquema://host[:porta]`) que podem chamar de um navegador. Vazia = só páginas desta máquina (http ou https em `localhost`, `127.x.x.x` ou `[::1]`, qualquer porta) e a origem do `ResourceURL`; **nunca** o Host que o pedido diz, que um ataque de DNS rebinding controla. Outra origem recebe **403**; pedido sem `Origin` (fora do navegador) passa. Página servida de outro endereço: ponha a origem dela aqui |
+| `AllowedOrigins` | origens (`esquema://host[:porta]`) que podem chamar de um navegador. Vazia = só páginas desta máquina (http ou https em `localhost`, `127.x.x.x` ou `[::1]`, qualquer porta) e a origem do `ResourceURL`; **nunca** o Host que o pedido diz, que um ataque de DNS rebinding controla. Outra origem recebe **403**; pedido sem `Origin` (fora do navegador) passa. Página servida pelo próprio servidor num nome público (`https://app.exemplo.com` chamando `/mcp`), ou de outro endereço: ponha a origem dela aqui, ou ponha em `ResourceURL` uma URL dela; o Host do pedido não a deixa passar |
 | `AuthorizationServers`, `ResourceURL`, `Scopes` | [autorização](#autorização) |
 
 - A resposta é JSON; vira **SSE** (fluxo de eventos) quando o pedido traz `progressToken` ou
@@ -238,6 +238,11 @@ ServidorHTTP.Active := True;
 - O cliente manda `MCP-Protocol-Version`, `Mcp-Method` e `Mcp-Name` (o nome da ferramenta, do
   recurso ou do prompt) e os `Mcp-Param-*` dos parâmetros com `Header`. O RAL confere os cabeçalhos
   com o corpo e, se divergem, responde o erro -32020 (*header mismatch*).
+
+Um transporte próprio entrega cada mensagem a `Servidor.Execute(Texto, Canal, Status)`, com um
+descendente de `TRALMCPChannel` (`Notify` manda um aviso antes da resposta, `Cancelled` diz se o
+cliente foi embora). `Notify` é chamado por várias threads ao mesmo tempo (a chamada, as tarefas e o
+`Publish` de um listen); um canal próprio separa as escritas, como o stdio e o HTTP fazem.
 
 ## Autorização
 
@@ -278,9 +283,9 @@ tarefa (`resultType: task`, com `taskId`) e a ferramenta roda numa thread; o cli
 `tasks/get`, responde pedidos de dados por `tasks/update` e para por `tasks/cancel` (`ACall.Cancelled`
 fica verdadeiro). Quem não declara a extensão recebe a resposta quando a chamada termina.
 
-A tarefa é de quem a criou: `tasks/get`, `tasks/update`, `tasks/cancel` e o `taskIds` de
-`subscriptions/listen` só a encontram para a mesma identidade (e com os `Roles` da ferramenta); para
-outro usuário ela "não existe" (-32602). Cada tarefa roda numa thread própria, e o servidor só a
+A tarefa é de quem a criou: toda via de uma tarefa (`tasks/get`, `tasks/update`, `tasks/cancel`,
+o `taskIds` de `subscriptions/listen` e o resumo do `TaskStore`) pede o mesmo chamador **e** os
+`Roles` da ferramenta; recusada, responde como inexistente (-32602). Cada tarefa roda numa thread própria, e o servidor só a
 libera depois que a thread terminou com ela; liberar o servidor espera as threads das tarefas (a
 ferramenta longa deve olhar `ACall.Cancelled`). Uma falha do `TaskStore` não para a tarefa: o estado
 na memória continua valendo.
@@ -293,8 +298,9 @@ Um `ERALJSONRPCError` mantém o seu código e a sua mensagem.
 |---|---|
 | `TaskTTL` | quanto tempo uma tarefa terminada é guardada, em ms **desde o fim** (1 h por padrão) |
 | `TaskPollInterval` | intervalo de consulta sugerido ao cliente, em ms (1000) |
-| `TaskStore` | um `TRALKeyValueStore` onde o resumo das tarefas também fica, para que `tasks/get` funcione em qualquer servidor que o compartilhe (para o mesmo usuário); sem ele, só na memória |
+| `TaskStore` | um `TRALKeyValueStore` onde o resumo das tarefas também fica, para que `tasks/get` funcione em qualquer servidor que o compartilhe, para o mesmo usuário e com os `Roles` da ferramenta da tarefa (o resumo guarda o nome dela; um servidor que não tem a ferramenta responde que a tarefa não existe). A leitura do store é feita fora do lock do servidor; sem ele, só na memória |
 | `MaxTasks` | tarefas rodando ao mesmo tempo, contando as que esperam dados (256 por padrão; 0 = sem limite); passou, o `tools/call` responde -32603 *Too many tasks* com HTTP 503 |
+| `MaxTasksPerCaller` | tarefas de um mesmo chamador identificado ao mesmo tempo (32; 0 = sem limite); passou disso, -32603 *Too many tasks* com HTTP 429. Anônimos não se distinguem e contam só no `MaxTasks` |
 | `TaskInputTimeout` | quanto a tarefa espera o `tasks/update` que responde seus pedidos de dados, em ms (600000, 10 min; 0 = para sempre); passou, ela falha com *Input timed out* |
 | `MaxKeptTasks` | tarefas terminadas guardadas para `tasks/get` (10000 por padrão; 0 = sem limite); passou, a mais antiga sai primeiro |
 
@@ -359,6 +365,7 @@ end;
 | o estado de um pedido de dados é recusado | o servidor reiniciou ou há vários sem a mesma `StateKey`, passou o `StateLife`, ou a nova chamada mudou os argumentos ou veio de outro usuário |
 | *Missing capability* (-32021) | o cliente não declarou `elicitation`/`sampling`/`roots` |
 | -32603 *Too many tasks* (HTTP 503) | já há `MaxTasks` tarefas rodando |
+| -32603 *Too many tasks* (HTTP 429) | o mesmo usuário já tem `MaxTasksPerCaller` tarefas rodando |
 | a tarefa falha com *Input timed out* | ninguém respondeu o pedido de dados dentro do `TaskInputTimeout` |
 
 ## Veja também
