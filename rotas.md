@@ -114,6 +114,32 @@ Com o servidor no formulário: dois cliques em `Routes`, **Add**, preencha `Rout
 (`clientes/:id`), `AllowedMethods`, e dê dois cliques no evento `OnReply` para
 escrever o código.
 
+## Rotas com o servidor rodando
+
+Na 2.0 🚧, com o servidor ativo, as rotas **só crescem**. Acrescentar uma rota é
+permitido e seguro com pedidos em andamento; mudar ou tirar uma rota que já está no ar
+não é: o caminho, os métodos, o handler, os parâmetros, as regras, a descrição, a
+posição na lista, liberar a rota, `Routes.Delete`/`Clear`, acrescentar ou mudar um grupo
+e mudar o `Domain` de um módulo levantam `ERALException` com o código `ecRouteInUse`
+(1078), e tudo fica como estava. Para mudar uma rota, pare o servidor (ou reinicie).
+
+Uma rota criada com `CreateRoute` num servidor rodando já está no ar quando o
+`CreateRoute` volta; para encadear `Allow`, `SkipAuth` ou `InGroup`, monte-a entre
+`Routes.BeginUpdate` e `Routes.EndUpdate` - ela vai ao ar inteira no `EndUpdate`:
+
+```pascal
+Servidor.Routes.BeginUpdate;
+try
+  Servidor.CreateRoute('/novo', Novo).Allow([amGET]).SkipAuth([amGET]);
+finally
+  Servidor.Routes.EndUpdate;
+end;
+```
+
+Um módulo ligado a um servidor rodando é iniciado (`ServerActivating`) antes de os
+pedidos chegarem a ele, e as rotas dele entram em uso a partir daí; desligado, elas
+voltam a poder mudar.
+
 ## Erros comuns
 
 | O que acontece | Causa | O que fazer |
@@ -123,6 +149,7 @@ escrever o código.
 | 405 | o método não está em `AllowedMethods` | acrescente o método |
 | 401 numa rota que devia ser pública | autenticação ligada no servidor | `SkipAuth([amGET])` na rota |
 | Access violation ao ler um parâmetro | `ParamByName` devolveu `nil` | teste antes de usar |
+| `[RAL 1078] The route ... is in use by an active server` | a rota de um servidor rodando foi mudada ou tirada | pare o servidor para mudar, ou monte as rotas novas entre `Routes.BeginUpdate` e `Routes.EndUpdate` ([Rotas com o servidor rodando](#rotas-com-o-servidor-rodando)) |
 
 ## Veja também
 - [Ler o pedido e responder](pedido-resposta)

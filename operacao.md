@@ -45,10 +45,19 @@ Log.MaxFiles := 7;                   // guarda api.1.log ... api.7.log
 | `lfJSON` | `time`, `remote`, `method`, `path`, `route` (`/users/:id`), `status`, `bytes`, `duration_ms`, `user`, `user_agent`, `trace_id` |
 
 - **Destino:** `FileName` (com `MaxFileSize`, `RotateDaily`, `MaxFiles`), `Console`, e
-  o evento `OnLog`. Ele roda na thread do pedido, fora do lock do log e em paralelo entre
-  pedidos: um `OnLog` lento atrasa só o seu pedido.
-- `FlushInterval` (ms; `0`, o padrão, grava cada linha na hora) junta as linhas na
-  memória e as grava no arquivo de uma vez.
+  o evento `OnLog`. O `OnLog` roda na thread do pedido, fora do lock do log e em paralelo
+  entre pedidos: um `OnLog` lento atrasa só o seu pedido. O console e o arquivo são
+  escritos por uma thread do próprio log: o pedido só enfileira a linha, então nenhum
+  pedido espera o disco nem o console (um console do Windows pausado por uma seleção,
+  o QuickEdit, para o log, nunca o servidor).
+- `FlushInterval` (ms; `0`, o padrão, escreve as linhas assim que chegam, todas as que
+  chegaram enquanto a thread escrevia numa escrita só) faz as linhas esperarem no máximo
+  esse tempo, ou até 64 KB, e saírem de uma vez. O que estiver na fila quando o plugin
+  sai é escrito nessa hora.
+- `MaxQueuedSize` (8 MB por padrão; `0` = sem limite) é quanto de linhas pode esperar a
+  thread: com o console ou o disco parados, a linha além dele é descartada e contada em
+  `DroppedLines` (que também conta as linhas de uma escrita que falhou - disco cheio,
+  arquivo travado por outro processo; a thread segue escrevendo as próximas).
 - Em `lfCommon` e `lfCombined`, aspas, barra invertida e bytes de controle do usuário,
   do caminho, do `referer` e do `user-agent` saem como `\xHH` (no usuário, o espaço
   também), como no NGINX: um valor com quebra de linha não forja outra linha.

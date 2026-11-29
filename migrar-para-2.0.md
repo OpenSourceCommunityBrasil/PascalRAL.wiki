@@ -144,6 +144,11 @@ folga; cada um se desliga com `0`.
 - Os storages BIN, JSON e BSON recusam um campo texto com `Size` acima de
   `RALMaxStringFieldSize` (1 MB) ou uma escala decimal acima de 64
   (`RALIsFieldSize`); texto maior viaja como memo.
+- O storage BSON escreve o dataset registro a registro (a memória não cresce com o
+  dataset; antes montava a árvore inteira, um objeto por célula), com os mesmos bytes de
+  antes; um double sai com os seus bits exatos - antes, no Win64 e no FPC, o texto de 17
+  dígitos não voltava ao mesmo valor (um terço dos doubles no Win64, quase todos no FPC,
+  e `MaxDouble` levantava). O `-0` continua saindo como `+0`.
 - O JSON RAW casa os valores pelo nome do membro e deixa nulo o que veio `null` ou
   faltou; um valor que não é do tipo do campo levanta exceção em vez de virar `-1`.
 - O CSV guarda as quebras de linha e os espaços das pontas de um texto (entre aspas,
@@ -163,6 +168,17 @@ folga; cada um se desliga com `0`.
   `ParamByName`; a query de mesmo nome é descartada.
 - Os segmentos do caminho não são mais aparados: `/admin%20` não acha a rota `admin`
   (404).
+- As rotas de um servidor rodando só crescem: mudar ou tirar uma rota no ar levanta
+  `ecRouteInUse` (antes passava, sem segurança nenhuma contra os pedidos em andamento).
+  Ver [Rotas com o servidor rodando](rotas#rotas-com-o-servidor-rodando). Código que
+  percorre as rotas na hora do pedido usa `Routes.Live` (o retrato publicado), nunca
+  `Items`; uma classe de rota com propriedades próprias chama `CheckChange` nos setters.
+- `TRALStringListSafe` deixou de ser um `TStringList` ordenado: é um mapa por hash
+  (chaves comparadas como `RALSameName`), na ordem em que as entradas foram
+  acrescentadas ou tocadas (`Touch`). `Lock` só trava, não devolve mais a lista; entre
+  `Lock` e `Unlock` usam-se `Find`, `Insert`, `Touch`, `Delete`, `First`/`Next`, `Keys` e
+  `Objects`. Saíram `Get`, `GetName`, `GetObject`, `Remove` por índice e `Values`.
+  `TRALAddressTable.MakeRoom` recebe o `TRALStringListSafe`.
 - A página de status (`/`) responde só "Server OnLine", sem a versão do RAL nem a do
   motor; `%ralengine%` no seu `ServerStatus` põe o motor de volta.
 
@@ -195,6 +211,7 @@ Na rede, nos motores, nos plugins e no WebSocket, o mesmo:
 | `TRALMethodOverridePlugin` | `?_method=` valia | `QueryParam` nasce vazio; o cabeçalho `X-HTTP-Method-Override` continua | `QueryParam := '_method'`, de preferência com [CSRF](csrf) |
 | `TRALForwardedPlugin` ([atrás de proxy](atras-de-proxy)) | o `Host` vinha do `X-Forwarded-Host` | só com `TrustForwardedHost` (nasce `False`); `TrustForwardedProto` (`True`) faz o mesmo com o esquema. Listas desiguais: vale o valor mais à direita | `TrustForwardedHost := True` |
 | `/metrics` do `TRALMetricsPlugin` | aberto | atrás da autenticação do servidor | `PublicPath := True` |
+| Linhas esperando a thread do [log](operacao) (`TRALLogPlugin`) | sem teto: com o console pausado ou o disco parado, as linhas de todos os pedidos se acumulavam na memória | `MaxQueuedSize` 8 MB; a linha além dele é descartada e contada em `DroppedLines` | `MaxQueuedSize := 0` |
 | Exceção num método do [hub](hubs) | o texto ia ao cliente | "O método X falhou no servidor"; `ACall.Fail` vai como está | `DetailedErrors := True` |
 | Grupos que o cliente do hub entra sozinho | sem teto | `MaxClientGroups` 32; `OnJoin` pode recusar o `hub.join` | `MaxClientGroups := 0` |
 | Tokens do negotiate do [SignalR](signalr) | sem teto | `MaxPendingTokens` 10000 | `0` |

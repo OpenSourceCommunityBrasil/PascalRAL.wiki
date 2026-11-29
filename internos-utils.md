@@ -184,8 +184,10 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
 - **`TRALStringListSafe.IsEmpty` lê sem a trava**: `Count` é um campo, e a resposta já
   está velha no instante em que volta, com trava ou sem; quem chama a usa como dica.
   As listas de segurança, vazias na maioria dos servidores, são perguntadas em todo
-  pedido. A lista compara como o `RALSameName` (letras ASCII dobradas, o resto byte a
-  byte), sem a comparação de localidade do sistema a cada passo da busca.
+  pedido. A lista é um mapa por `RALKeyedHash`, com as chaves comparadas como o
+  `RALSameName` (letras ASCII dobradas, o resto byte a byte) e as entradas na ordem em
+  que foram acrescentadas ou tocadas (`Touch`): achar, acrescentar, tirar e despejar a
+  mais velha custam o mesmo com 200 mil chaves e com dez.
 - **`FixRoute`** devolve o mesmo texto quando o caminho já está certo (os motores e a
   busca de rota perguntam os dois) e, numa passada só sobre os segmentos, tira os
   vazios (barras repetidas ou no fim) e resolve `.` e `..` como a `remove_dot_segments`
