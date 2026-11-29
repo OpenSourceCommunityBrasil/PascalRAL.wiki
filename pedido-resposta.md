@@ -17,6 +17,7 @@ Units: `RALRequest`, `RALResponse`, `RALParams`, `RALTypes`, `RALConsts`,
 | parâmetro da URL | `ARequest.GetQuery('cidade')` | `/clientes?cidade=Recife` |
 | parâmetro do caminho | `ARequest.ParamByName('id').AsInteger` | `/clientes/:id` → `/clientes/7` |
 | campo de formulário | `ARequest.GetField('nome')` | `nome=Ana` (form ou multipart) |
+| um nome que veio mais de uma vez | `ARequest.Params.ValuesOf('tag', [rpkQUERY, rpkFIELD])` | `?tag=a&tag=b` → `['a', 'b']`; `GetQuery`, `GetField` e `ParamByName` dão o último não vazio |
 | cabeçalho | `ARequest.GetHeader('X-Empresa')` | `X-Empresa: 12` |
 | cookie | `ARequest.ParamByName('sessao').AsString` | `Cookie: sessao=abc` |
 | o corpo inteiro como texto (JSON, XML) | `ARequest.RequestText` | `{"nome":"Ana"}` |
@@ -27,6 +28,12 @@ Units: `RALRequest`, `RALResponse`, `RALParams`, `RALTypes`, `RALConsts`,
 
 Os `Get...` devolvem texto vazio quando o item não veio. `ParamByName` devolve
 `nil`: teste antes (`if ARequest.ParamByName('x') <> nil then`).
+
+Um nome repetido na query ou num formulário urlencoded (`a=1&a=2`) é um parâmetro
+só: `AsString` é o último valor não vazio, como sempre foi, e `Values[i]`
+(`ValueCount` valores) guarda todos, na ordem. `Params.ValuesOf(nome, tipos)` junta
+também as partes de um multipart de mesmo nome. Trocar o valor (`AsString := ...`)
+deixa um valor só, e `AssignParamsUrl` devolve todos.
 
 Converter um parâmetro (`TRALParam`):
 

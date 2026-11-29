@@ -94,12 +94,12 @@ de mesmo nome, e depois vale o primeiro de cada nome) e `RALAnswerObject`.
 | `text/csv` | uma coleção | coleção, lista, dataset |
 | `application/yaml` | não | sim |
 
-Num formulário, um campo que vem mais de uma vez (`tags=a`, `tags=b`, como manda um
+Num formulário, um campo que vem mais de uma vez (`tags=a&tags=b`, como manda um
 checkbox múltiplo ou um `select multiple`) vai inteiro para uma propriedade de lista
-(`TStrings`, `TCollection`, `TList` registrada ou conjunto); qualquer outra propriedade
-fica com o **último** valor. Atenção: no `application/x-www-form-urlencoded` o
-decodificador do RAL junta um nome repetido e guarda só o último valor; os valores
-chegam todos à lista no `multipart/form-data`, onde cada parte é um campo.
+(`TStrings`, `TCollection`, `TList` registrada ou conjunto), tanto no
+`application/x-www-form-urlencoded` quanto no `multipart/form-data`, na ordem em que
+veio e com os valores vazios; qualquer outra propriedade fica com o **último** valor
+não vazio.
 
 No CSV, o texto em UTF-8 é lido como veio (antes, no Delphi, cada acento virava dois
 caracteres errados), e um cabeçalho que repete uma coluna (`a,a`) é recusado com 400.

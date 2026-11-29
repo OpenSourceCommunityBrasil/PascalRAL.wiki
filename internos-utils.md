@@ -28,6 +28,22 @@ nada.
   por padrão. Um objeto acima de 8 membros guarda um hash FNV-1a dos nomes (só montado
   nas mudanças: `Find` só lê). O `RALJSONNumberText` devolve os dígitos do número; só
   o expoente passa pelo `Double` (15 dígitos quando releem igual, senão 17).
+- **Texto para double, igual em todo compilador.** Todo texto de número que vira
+  `Double` (JSON, BSON, `RALTryStrToFloat`, YAML, CSV, `TRALConfig`, objetos,
+  controllers, XML, parâmetros de banco, restrições de rota) passa pelo
+  `RALFloatText.RALParseDouble`: Eisel-Lemire (Lemire 2021, o de fast_float e do Go)
+  sobre uma tabela de 128 bits das potências de 10, montada exata na inicialização, e
+  uma conversão decimal exata (a do Go, 800 dígitos) para empate, mais de 19 dígitos
+  e o que a tabela não decide. Só aritmética inteira: o x87 do Win32 em precisão
+  estendida arredondaria duas vezes um atalho de Clinger. O `TryStrToFloat` errava
+  cerca de um terço dos textos de 17 dígitos no Win64, empates e as fronteiras dos
+  subnormais no Win32 e no FPC, e recusava texto de mais de 255 caracteres no FPC. O
+  que o `RALParseDouble` não aceita (espaços, `INF`, `NAN`) e o que passa do maior
+  double continuam na RTL, como cada chamador fazia. Os escritores da RTL não
+  identificam o double: `FloatToStr` tem 15 dígitos (o `TRALJSONObject.Add(Double)`
+  perde o último bit em 94% dos doubles), e o `FloatToStrF(..., 17)` erra 15 a 29%
+  no Win64 e no FPC sai com 15 dígitos (o `MaxDouble` vira texto maior que ele). O
+  storage BSON grava os bits exatos.
 - **BSON canônico.** `TRALBSON.Parse` devolve, por padrão, os tipos do BSON que o
   JSON não tem como JSON estendido (`$numberLong`, datas): é o que deixa uma ida e
   volta BSON → JSON → BSON sem perder o tipo. O storage BSON lê os dois formatos de

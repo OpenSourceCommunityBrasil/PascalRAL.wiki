@@ -49,7 +49,7 @@ Ou, no Object Inspector, `Controllers` do módulo com o nome da classe registrad
 | parâmetro | vem de |
 |---|---|
 | `[FromPath]` | só o caminho (o `{id}` da rota); um nome que o caminho não tem fica vazio |
-| `[FromQuery('nome')]` | só a query string |
+| `[FromQuery('nome')]` | só a query string; um array (`TArray<Integer>`, `TArray<string>`) recebe todos os valores do nome (`?id=1&id=2` → `[1, 2]`, vazio sem o nome; um valor que não converte é 400) |
 | um tipo simples sem atributo | o caminho ou a query string, depois um campo de formulário; **nunca** um cabeçalho ou cookie do mesmo nome (use `[FromHeader]`/`[FromCookie]`) |
 | `[FromHeader('X-Tenant')]` | o cabeçalho |
 | `[FromCookie('sessao')]` | o cookie que o pedido trouxe |
