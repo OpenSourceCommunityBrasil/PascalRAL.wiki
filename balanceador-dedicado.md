@@ -74,6 +74,12 @@ Balanceador.SSL.Certificates.AddCertificate('*.api.exemplo.com', 'certs\api.pem'
 - O corpo vai **em fluxo** nos dois sentidos, inclusive `chunked` (passado como veio,
   com trailer): um upload de 1 GB passa com a mesma memória de um GET. Quando um lado
   não esvazia, o outro espera (contrapressão).
+- Uma resposta que o servidor de trás termina fechando a conexão (sem `Content-Length`
+  nem `chunked`) vai ao cliente HTTP/1.1 em `chunked`, para que um corte no caminho
+  chegue como o último pedaço faltando; o cliente HTTP/1.0 segue lendo até o
+  fechamento. Com um servidor https, um fim sem close_notify é tratado como corte
+  (também na OpenSSL 3, que o tomaria por um fim limpo): o cliente é cortado.
+  **Mudança de comportamento** em relação a versões anteriores da 2.0.
 - Cabeçalhos: saem os de salto a salto (`Connection` e os que ele nomeia,
   `Keep-Alive`, `Proxy-*`...); `AddForwarded` (padrão) põe `X-Forwarded-For`, `-Proto`
   e `-Host` (o `X-Forwarded-For` que chegou é trocado, ou acrescentado com

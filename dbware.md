@@ -59,6 +59,12 @@ reaproveitadas:
 | `IdleTimeout`, `MaxLifetime`, `MaxUses` | quando fechar e renovar conexões |
 | `ValidateOnAcquire` | testa a conexão antes de entregar |
 | `PrepareOnActivate` `2.0 🚧` | abre `MinSize` conexões ao ligar o servidor |
+| `ResetFullSession` `2.0 🚧` | ao devolver a conexão, desfaz a sessão inteira, não só a transação: no PostgreSQL `DISCARD ALL` e volta os ajustes que a sessão tinha ao conectar; no Firebird 4+ `ALTER SESSION RESET`; os dois chamam o `OnAfterConnect` de novo; no MySQL reconecta. Desligado por padrão (custa uma ou duas idas ao banco por pedido) |
+
+O `ResetFullSession` foi testado no Firebird 5 (FireDAC e sqldb). PostgreSQL e MySQL não
+foram testados (sem servidor na máquina de teste). Hipótese não testada: no sqldb com
+PostgreSQL o `DISCARD ALL` pode ser recusado dentro da transação que o sqldb abre; nesse
+caso o pool fecha a conexão, e a próxima começa do zero.
 
 ## No cliente
 

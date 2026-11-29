@@ -205,6 +205,7 @@ Na rede, nos motores, nos plugins e no WebSocket, o mesmo:
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
 | Conexões do [`TRALBalancer`](balanceador-dedicado) | sem limite | `MaxConnections` 10000 | `0` |
+| Resposta que o servidor de trás do `TRALBalancer` termina fechando a conexão (sem `Content-Length` nem `chunked`) | ia ao cliente como veio: um corte no caminho (um FIN forjado, ou um fim https sem close_notify na OpenSSL 3) chegava como resposta inteira | ao cliente HTTP/1.1 vai em `chunked`, e um corte chega como o último pedaço faltando; com um servidor https, um fim sem close_notify é corte; o cliente HTTP/1.0 segue lendo até o fechamento | — |
 | Cache de respostas | sem teto | `MaxEntries` 10000 e `MaxCacheSize` 64 MB por processo. A chave mudou de formato (esquema, host, nomes e valores codificados, params em ordem): o que está num store compartilhado deixa de ser achado uma vez | `0` em cada um |
 | Força bruta, flood e rate limit | cada endereço IPv6 é um cliente | um `/64` é um cliente; força bruta e flood guardam até `MaxEntries` (100000) clientes | `IPv6Prefix := 128`; `MaxEntries := 0` |
 | `rkUser` do rate limit | contava o nome | conta o nome junto do endereço de onde veio | — |
@@ -221,6 +222,7 @@ Na rede, nos motores, nos plugins e no WebSocket, o mesmo:
 | Cookie `Sticky` do upstream ([balanceador](balanceador)) | hash do endereço do servidor | HMAC sob `Sticky.Secret`; sem segredo, vale só no processo e até ele reiniciar | dê o mesmo `Secret` aos balanceadores de um serviço |
 | Conexões do Indy e do fpHTTP | sem limite | `MaxConnections` 1000 (cada conexão aberta segura uma thread) | `0` |
 | Conexão calada no Indy e no fpHTTP (antes do pedido, no meio dele ou entre dois mantidos) | sem prazo | fechada depois de `SessionTimeout` (30 s) | `SessionTimeout := 0` |
+| Cabeçalho do pedido no fpHTTP ([detalhes](internos-motores)) | no fcl-web 3.2, sem teto: uma linha sem CRLF crescia até o prazo de leitura, e qualquer número de linhas passava; no 3.3 o RAL desligava os limites do fcl-web | 431 acima de `MaxHeaderSize` (64 KB: no 3.2 o cabeçalho todo, no 3.3 cada linha) ou de `MaxHeaderCount` (1000 linhas) | `MaxHeaderSize := 0`, `MaxHeaderCount := 0` |
 | Porta do [FastCGI](fastcgi), do [SCGI e do uwsgi](scgi-uwsgi) | qualquer endereço, qualquer servidor web | escuta em `127.0.0.1` e só aceita `AllowedPeers` (vazio = esta máquina) | `IPConfig.IPv4Bind` e o IP do servidor web em `AllowedPeers` (`*` = qualquer um) |
 | `svAlways` e `ACert.Trusted` no cliente ([HTTPS no cliente](https-cliente-ral)) | no Indy e no fpHTTP, só cadeia e datas | também o nome do host: um `OnValidateServerCert` que responde `ACert.Trusted` recusa um certificado válido de outro nome | um pin para aquele certificado |
 | Redirect para outra origem (Indy, fpHTTP, netHTTP) | levava o `Authorization` e os cookies da aplicação | só os cookies que o jar guarda para o destino | — |

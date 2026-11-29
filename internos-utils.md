@@ -255,7 +255,10 @@ e clientes WebSocket depois). As restrições:
 - **Fim sem `close_notify` é fim.** A OpenSSL 1.1.1 avisa isso como `SSL_ERROR_SYSCALL`
   (lido como fechamento); a 3.x, como erro. O contexto liga
   `SSL_OP_IGNORE_UNEXPECTED_EOF` só na 3.x (o valor `0x80` era outra coisa antes), e os
-  protocolos de cima delimitam as próprias mensagens.
+  protocolos de cima delimitam as próprias mensagens. `TRALTLSContext.IgnoreUnexpectedEOF`
+  (padrão `True`) desliga a opção num contexto: o fim continua lido como fechamento, mas
+  `PeerClosedCleanly` responde `False`. O contexto do balanceador para os servidores de
+  trás a desliga, para ver como corte uma resposta delimitada pelo fim da conexão.
 - **O SCRAM é cripto pura** (`RALSCRAM`, em `src/crypto`, no pacote-base): nenhum
   transporte; o MQTT (e depois SMTP, IMAP) leva as mensagens do seu jeito e traduz
   `ERALSCRAMError` no erro dele. Um usuário desconhecido percorre os mesmos passos com

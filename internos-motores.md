@@ -38,10 +38,23 @@ não o número do FPC (o trunk é 3.3.1 há anos, com APIs diferentes):
 O fcl-web 3.3 trouxe limites novos ligados por padrão: no máximo 128 conexões
 simultâneas (com um 503 escrito cru no socket, ilegível em TLS), 256 cabeçalhos, linha
 de cabeçalho de 32 KB, URL só ASCII e um tempo máximo de 30 s por leitura. O RAL
-desliga todos, para que o 3.3 sirva o que o 3.2 servia: o teto de conexões é o
+desliga o teto de conexões, a URL só ASCII e o tempo por leitura: o teto de conexões é o
 `MaxConnections` do RAL (vira `MaxLiveConnectionCount`, porque esse fcl-web não chama
-mais o `OnAllowConnect`) e os limites de tamanho são os dos plugins. O corpo da
-requisição, que no 3.3 fica em `ContentBytes`, é lido sem cópia.
+mais o `OnAllowConnect`) e o tempo é o `SessionTimeout`. Os limites do cabeçalho ficam,
+com os valores do RAL: `MaxHeaderSize` (64 KB) vira o `MaxLineLength` de cada linha e
+`MaxHeaderCount` (1000 linhas) o `MaxHeaderCount` do fcl-web. O corpo da requisição, que
+no 3.3 fica em `ContentBytes`, é lido sem cópia.
+
+**O cabeçalho no fcl-web 3.2.** O leitor de linha do 3.2 (`ReadString`, privado) não tem
+limite: uma linha sem CRLF crescia até o prazo de leitura, e qualquer número de linhas
+passava. No 3.2 o `TRALfpHttpConnection.HandleRequest` lê o cabeçalho antes, para o
+`FBuffer` do fcl-web (pelo mesmo espelho de campos do corpo), e o entrega inteiro; acima
+de `MaxHeaderSize` (o cabeçalho todo, linha do pedido inclusive) ou de `MaxHeaderCount`
+linhas, entrega no lugar um pedido de mentira que o `OnCommandProcess` responde com 431
+(uma threadvar avisa), e depois lê o que o cliente ainda manda por até 2 s, para o
+fechamento não derrubar a resposta. As duas propriedades são publicadas no
+`TRALfpHttpServer`, lidas ao ligar; 0 desliga. O caminho do 3.3 não foi compilado (só há
+o FPC 3.2.2 na máquina de teste).
 
 **Keep-alive continua desligado** - uma requisição por conexão e `Connection: close`
 sempre. O fcl-web 3.3 sabe manter a conexão, mas só de dois jeitos: deixando uma thread
