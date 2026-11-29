@@ -237,13 +237,13 @@ No [DBWare](dbware), nas [stored procedures](stored-procedures) e na [Data API](
 | `ProcOptions.Schemas` vazio | qualquer esquema que viesse no nome (`esquema.nome`) | nome com esquema é 404, de qualquer esquema (`proc/public.total`, `mydb.total` num dataset); sem esquema, os que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`) | liste o esquema em `Schemas`, ou chame pelo nome curto |
 | Filtro ou `_sort` da Data API em coluna de `HiddenFields`, fora de `Fields` ou no `TenantField` | aceito | 400, como coluna que não existe | o `DefaultSort` pode usar qualquer coluna |
 
-Na [configuração](configuracao), no [agendador](agendador) e na [fila de jobs](fila-de-jobs):
+Na [configuração](configuracao), no [agendador](agendador), no [plugin de saúde](operacao) e na [fila de jobs](fila-de-jobs):
 
 | O quê | Antes | Agora | Para voltar |
 |---|---|---|---|
 | Arquivo do `TRALConfig` sem BOM | lido como ANSI | UTF-8 em todos os compiladores; um BOM de UTF-8 ou UTF-16 continua decidindo | `FileANSI := True` |
 | Lista num `TStrings` pelo `Bind` | o espaço também separava (`CommaText`): `Porto Alegre, Paris` eram três itens | só a vírgula separa, e cada item perde os espaços das pontas: dois itens | — |
-| Erro de um job no `/health/ready` | a mensagem da exceção ia na saída | só qual job falhou e quando; a mensagem fica no `LastError` e no `OnError` | `HideErrorDetails := False` no servidor do plugin de saúde |
+| Erro de um job ou de um `Check` do `TRALHealthPlugin` no `/health/ready` | a mensagem da exceção ia na saída | job: só qual falhou e quando, e a mensagem fica no `LastError` e no `OnError`; check que levanta exceção: o texto genérico do servidor (`Internal Server Error`) | `HideErrorDetails := False` no servidor do plugin de saúde |
 | `ReadJob` e `Requeue` com algo que não é um Id | o store de arquivos punha o texto numa máscara e num caminho: `*`, um pedaço do Id ou `..\` alcançavam outro job ou um arquivo fora da pasta | só um Id de 32 dígitos hexadecimais (`RALIsJobId`); o resto devolve `False` | — |
 
 No [WebModule](web-module), nos [recursos com estado](recursos-com-estado), no [Swagger](swagger) e no [SOAP](modulo-soap):

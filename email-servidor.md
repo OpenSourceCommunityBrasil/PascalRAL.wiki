@@ -124,7 +124,10 @@ o certificado carrega.
 - "SMTP smuggling": o fim da mensagem só vale como `CRLF.CRLF`; um `LF.LF` solto é
   conteúdo.
 - Linha longa demais, comandos inválidos em série e conexão parada (`CommandTimeout`,
-  5 minutos) fecham a conexão.
+  5 minutos) fecham a conexão. Depois do `500` da linha longa demais, do `501` de um
+  `BDAT` sem tamanho e do `421` dos comandos inválidos em série, o servidor encerra o
+  envio e descarta o que o cliente ainda mandar por até 2 s (ou 1 MB), como o IMAP e o
+  POP3, para o Windows não derrubar a conexão com a resposta no caminho.
 - `BDAT` antes de `MAIL` é lido e descartado e responde `503`; sem destinatário,
   descartado e `554`: nada é gravado.
 - O nome do `EHLO` vai para o `Received`, para a resposta e para `Session.Helo` só com o

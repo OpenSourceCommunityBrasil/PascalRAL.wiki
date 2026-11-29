@@ -130,6 +130,11 @@ end;
   (Kubernetes, Docker) saber se reinicia.
 - `/health/ready` (`ReadyPath`): roda os `Checks`; 200 se todos passam, **503** se um
   falha. Para o balanceador saber se manda pedidos. Corpo `application/health+json`.
+- Um check que levanta exceção falha. O texto da exceção (que costuma trazer host,
+  usuário de banco, caminho) só vai no `output` quando o servidor do plugin está com
+  `HideErrorDetails := False`; no padrão o `output` é o texto genérico do servidor
+  (`Internal Server Error`), porque as rotas de saúde são públicas. É a mesma regra do
+  check do [agendador](agendador).
 - `TRALMetricsPlugin` responde em `/metrics` (`Path`) no formato do Prometheus:
   `ral_http_requests_total` (por método, rota e status),
   `ral_http_request_duration_seconds` (histograma) e `ral_http_requests_in_flight`. A
@@ -233,7 +238,7 @@ Cliente.CircuitBreaker.Enabled := True;
 | `user` sempre `-` no log | o campo é o usuário do login Basic; com JWT ou sem login sai `-` | para outro usuário, escreva a linha no `OnLog` com o que o seu handler sabe |
 | 429 para todos os clientes juntos | `Key = rkRoute`, ou um proxy na frente: todos têm o mesmo IP | `rkHeader` com a chave da API, ou `OnGetKey` lendo o IP real |
 | o limite não soma entre dois servidores | cada um com a sua memória | o mesmo `TRALFileStore` (`Store`) nos dois |
-| `/health/ready` em 503 | um `Check` deu `AHealthy := False` | leia o `output` no JSON da resposta |
+| `/health/ready` em 503 | um `Check` deu `AHealthy := False` ou levantou exceção | leia o `output` no JSON da resposta; o de uma exceção só traz o texto com `HideErrorDetails := False` |
 | a resposta não vem do cache | o pedido tem `Authorization` ou cookie, ou o status não é 200 | `CacheAuthorized` só para rotas iguais para todos |
 | redirecionamento para HTTPS em laço | o proxy termina o TLS e o RAL vê HTTP | `TrustForwardedProto := True` |
 | `rteCircuitOpen` sem o servidor ter caído agora | o circuito abriu antes e ainda conta `OpenTime` | espere, ou aumente `FailureThreshold` |
