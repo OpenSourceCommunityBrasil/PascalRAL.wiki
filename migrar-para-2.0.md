@@ -57,6 +57,7 @@ que você instala e, no Lazarus, o pacote que o seu projeto exige.
 | `RALXMLPackage` | `ralxmlpackage` | `RALModuleXMLPackage` |
 | `RALSOAPPackage` | `ralsoappackage` | `RALModuleSOAPPackage` + `RALModuleSOAPDsgn` |
 | `RALWizard` | `ralwizardpack` | `RALWizardDsgn` |
+| `UniGUIRAL` | — | `UniGUIRAL` (execução) + `UniGUIRALDsgn` (design) |
 
 O padrão dos nomes daqui para a frente: `RAL<Categoria><Item>Package` para o
 pacote e `RAL<Categoria><Item>Dsgn` para o de design. Os motores continuam
@@ -218,6 +219,7 @@ Na rede, nos motores, nos plugins e no WebSocket, o mesmo:
 | Tokens do negotiate do [SignalR](signalr) | sem teto | `MaxPendingTokens` 10000 | `0` |
 | Rota [WebSocket](websocket) atrás de autenticação, `AllowedOrigins` vazio | qualquer origem | só a própria origem | `AllowedOrigins` com `*` |
 | Envios do [WebSocket](websocket) (`Send`, `SendBinary`, `Broadcast`, `SendToGroup`, `SendToUser`, `SendTo`, o `Emit` do [hub](hubs)) | o hub mandava a difusão a cada conexão em série, na thread de quem chamou: um cliente que não lia segurava a chamada, todos os clientes depois dele e o relógio do keep-alive até o `SendTimeout`; o `MaxQueued` só valia no mORMot2 `smAsync` | só enfileiram, e threads de escrita esvaziam a fila de cada conexão: o `True` e as contagens de um envio dizem que a mensagem foi enfileirada, não escrita. `MaxQueued` (4 MB) vale em todos os motores (Indy, fpHTTP e `smThreads` também); um envio do hub a um cliente acima dele o fecha com 1008 na hora, e `Send` antes espera `SendTimeout` por espaço | `MaxQueued := 0` tira o teto |
+| `Send` e `SendOthers` do [SignalR](signalr) (e o ping e o aviso de fechamento do servidor parando) | mandavam a cada conexão em série com o `Send` da conexão, que espera até o `SendTimeout` por espaço quando a fila dela passou do `MaxQueued`: um cliente que não lia segurava a difusão e todos os clientes depois dele | só enfileiram, pelo `TRALWebSocketHub.SendToList`, com o registro e o quadro montados uma vez para todos; um cliente com mais de `MaxQueued` (4 MB, em `SocketRoute`) esperando é fechado com 1008 na hora (o `withAutomaticReconnect()` volta). A resposta a quem chamou (resultado de `invoke`, itens de `stream`) continua esperando espaço até o `SendTimeout`, porque é o freio de uma conexão sobre a própria chamada | `SocketRoute.MaxQueued := 0` tira o teto |
 | `TRALConcurrencyPlugin` no balanceador, no broker MQTT e nos servidores de e-mail | esperava `MaxQueueWait` e parava a thread | 503 na hora (`TRALServer.RunsOnEventLoop`) | — |
 | Cliente [Redis](redis) | confiava no tamanho e na profundidade da resposta | string acima de `RALRedisMaxBulkSize` (512 MB) ou mais funda que `RALRedisMaxDepth` (64) é `ERALRedisError` | `RALRedisMaxBulkSize := 0`; aumente `RALRedisMaxDepth` |
 | Cookie `Sticky` do upstream ([balanceador](balanceador)) | hash do endereço do servidor | HMAC sob `Sticky.Secret`; sem segredo, vale só no processo e até ele reiniciar | dê o mesmo `Secret` aos balanceadores de um serviço |

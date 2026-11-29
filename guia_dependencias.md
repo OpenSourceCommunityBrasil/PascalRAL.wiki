@@ -15,7 +15,7 @@ do repositório.
 | Indy | Delphi 10.2+: nada. Mais antigos: [atualizar o Indy](atualizar_indy). Lazarus: `indylaz` pelo OPM | para HTTPS: `ssleay32.dll` e `libeay32.dll` (**OpenSSL 1.0.2**; branch `external`, pasta `OpenSSL/Indy (v1.0.2u)`) |
 | mORMot2 | o mORMot2 ([instalação oficial](https://github.com/synopse/mORMot2?tab=readme-ov-file#installation)); no Delphi, a variável de ambiente `mormot2` apontando para ele | nada no Windows; OpenSSL no Linux |
 | Sagui | Delphi: a pasta `others` no *library path* (tem a `libsagui.pas`). Lazarus: nada | `libsagui-3.dll` / `libsagui.so.3` (branch `external`, pasta `libsagui`); para HTTPS, a versão com TLS |
-| fpHTTP | nada (vem com o FPC) | para HTTPS: `libssl-1_1.dll` e `libcrypto-1_1.dll` no Windows (branch `external`, `OpenSSL/openssl-1.1.1w.zip`) |
+| fpHTTP | nada (vem com o FPC) | para HTTPS: a OpenSSL no Windows, `libssl-1_1.dll`/`libcrypto-1_1.dll` ou `libssl-3.dll`/`libcrypto-3.dll` (`-x64` no Win64; o FPC 3.2 só conhece os nomes da 1.x, e o RAL aponta para a 3 quando a 1.x não carrega) - branch `external`, `OpenSSL/openssl-1.1.1w.zip`, ou qualquer OpenSSL 3 |
 | NetHTTP | nada (Delphi XE8+) | nada |
 | CGI | Lazarus: pacote `weblaz` (vem com o Lazarus) | o servidor web (IIS, Apache, nginx) |
 | UniGUI | o UniGUI | o servidor UniGUI |

@@ -103,6 +103,7 @@ está em [Migrar para a 2.0](migrar-para-2.0).
 | 1 | `PascalRAL` | (raiz) | **Build** | sim |
 | 2 | `PascalRALDsgn` | (raiz) | **Build** e **Install** | sim |
 | 3 | um motor, ao menos (`IndyRAL`, `SynopseRAL`...) | `Engine` | **Build** e **Install** | sim, um |
+| 3a | `UniGUIRAL` + `UniGUIRALDsgn` | `Engine` | **Build** o primeiro; **Build** e **Install** o segundo | só para o motor UniGUI (exige o uniGUI instalado) |
 | 4 | `RALPluginAuthPackage` | `Plugins` | **Build** e **Install** | para Basic, JWT, Digest, OAuth2 |
 | 5 | `RALPluginTLSPackage` | `Plugins` | **Build** e **Install** | para o [certificado automático](certificado-automatico) |
 | 6 | `RALStoragePackage` | `Storage` | **Build** e **Install** | para storages e banco de dados |
@@ -118,6 +119,12 @@ está em [Migrar para a 2.0](migrar-para-2.0).
 | 16 | `RALNetPackage` | `Net` | **Build** | os sockets próprios do RAL: exigido pelo MQTT e pelo [balanceador](balanceador) |
 | 17 | `RALModuleMQTTPackage` + `RALModuleMQTTDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | para [MQTT](mqtt) (exige `RALNetPackage` e `RALPluginAuthPackage`) |
 | 18 | `RALModuleMQTTDBPackage` + `RALModuleMQTTDBDsgn` | `Modules` | **Build** o primeiro; **Build** e **Install** o segundo | o `TRALMQTTDataSetLink` (mensagens num dataset; exige `RALDBPackage`) |
+
+> [!NOTE]
+> O uniGUI dá aos pacotes dele o número da versão do Delphi, não o da versão do uniGUI:
+> no Delphi 12 são `uniGUI29Core` e `uIndy29` (o `.bpl` exige `rtl290.bpl`). O
+> `UniGUIRAL.dpk` e o `.dproj` pedem esses dois; em outro Delphi, troque os dois nomes
+> pelos `.dcp` que estão em `C:\Users\Public\Documents\Embarcadero\Studio\<versão>\Dcp`.
 
 O grupo `PascalRALComponents.groupproj` já está nessa ordem. Não há pacote de CGI no
 Delphi: o Delphi não deixa as units do Web Broker entrarem num pacote, então um
