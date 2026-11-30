@@ -99,7 +99,7 @@ Não têm `SSL`: o HTTPS é do servidor da frente (IIS, Apache, nginx, UniGUI).
 | Motor | Arquivos |
 |---|---|
 | Indy | `ssleay32.dll` e `libeay32.dll` do **OpenSSL 1.0.2** (um OpenSSL 3 renomeado não serve) |
-| fpHTTP | `libssl-1_1.dll` e `libcrypto-1_1.dll` (ou `-x64`) no Windows; o OpenSSL do sistema no Linux |
+| fpHTTP | `libssl-1_1.dll` e `libcrypto-1_1.dll`, ou `libssl-3.dll` e `libcrypto-3.dll` (com `-x64` no Win64) no Windows; o OpenSSL do sistema no Linux. Sem nenhuma, `Active := True` num servidor com TLS levanta `[RAL 1069] OpenSSL is not loaded.` e o servidor fica parado (antes ele subia e não atendia ninguém) |
 | mORMot2 | nada no Windows (SChannel); OpenSSL no Linux |
 | Sagui | `libsagui` compilada com TLS |
 | MsQuic | `msquic.dll` (versão OpenSSL) |

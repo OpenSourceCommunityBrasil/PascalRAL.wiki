@@ -82,13 +82,13 @@ autenticação recusa recebe o 401 e nunca vira WebSocket. Depois a rota confere
 
 | propriedade | padrão | o que faz |
 |---|---|---|
-| `AllowedOrigins` | vazio (qualquer) | origens de navegador aceitas, separadas por vírgula; um cliente sem `Origin` (não navegador) sempre passa |
+| `AllowedOrigins` | vazio | origens de navegador aceitas, separadas por vírgula; `*` aceita todas. Vazio numa rota atrás de autenticação aceita só a própria origem (outro site não abre a rota com os cookies do usuário); numa rota pública, qualquer uma. Um cliente sem `Origin` (não navegador) sempre passa |
 | `Protocols` | vazio | subprotocolos, na ordem de preferência; vale o primeiro que o cliente também oferece |
 | `Deflate` | False | aceita `permessage-deflate` (RFC 7692); cada mensagem é comprimida sozinha, sem memória guardada entre mensagens |
 | `MaxMessageSize` | 16 MB | maior mensagem aceita (também depois de descomprimir); acima fecha com 1009 |
 | `KeepAliveInterval` | 30000 ms | sem tráfego por esse tempo manda ping; sem resposta por mais um intervalo, fecha |
-| `MaxQueued` | 4 MB | bytes que podem esperar para sair a um cliente (motores com fila: mORMot2 `smAsync`) |
-| `SendTimeout` | 10000 ms | quanto um envio espera um cliente que não lê; depois fecha com 1008 |
+| `MaxQueued` | 4 MB | bytes que podem esperar para sair a um cliente (na fila de saída da conexão, sendo escritos ou na fila do motor); passou, um envio do hub fecha a conexão com 1008 na hora, e `Send` antes espera `SendTimeout` por espaço. 0 = sem limite |
+| `SendTimeout` | 10000 ms | quanto uma escrita pode ficar presa num cliente que não lê antes de a conexão cair (é o prazo de envio do socket nos motores que bloqueiam), e quanto `Send` espera por espaço além do `MaxQueued` antes de fechar com 1008 |
 | `FragmentSize` | 0 | maior fragmento enviado; 0 manda cada mensagem num quadro |
 
 Eventos: `OnOpen`, `OnMessage`, `OnClose(ACode, AReason)` (1006 quando caiu sem quadro
@@ -117,8 +117,22 @@ Cada rota tem um (`Route.Hub`, ou `AConnection.Hub`):
 | `Join`, `Leave`, `SendToGroup`, `GroupCount` | grupos (nome sem diferença de maiúsculas) |
 | `Count`, `GetIDs`, `Find`, `CloseAll` | o resto |
 
-Um envio nunca roda sob a trava do hub: um cliente lento segura só a chamada que escreve
-para ele (no máximo `SendTimeout`).
+Enviar só enfileira. Cada conexão tem uma fila de saída limitada por `MaxQueued`, que as
+threads de escrita do processo esvaziam (até `RALWSMaxWriters`, 64, criadas quando todas
+estão ocupadas), uma por conexão de cada vez; nada escreve no socket segurando a trava da
+conexão ou do hub. `Broadcast`, `SendToGroup`, `SendToUser`, `SendTo` e o `Emit` do
+[hub](hubs) voltam na hora (o quadro é codificado uma vez por tipo e compartilhado): um
+cliente que não lê não atrasa ninguém, e quando passa do `MaxQueued` é fechado com 1008. Os
+números que eles devolvem contam as conexões para as quais a mensagem foi enfileirada, não
+entregue. `Send` para uma conexão continua com contrapressão: com a fila cheia, espera por
+espaço até o `SendTimeout` (quem manda muito para um cliente só é freado, não derrubado).
+Ping, pong e close também vão pela fila, então o relógio do keep-alive nunca espera um
+cliente. Os eventos da rota continuam na thread do motor. `QueuedBytes` diz quantos bytes
+esperam para sair.
+
+Medido (128 difusões de 64 KB com um cliente que não lê na frente de quatro que leem,
+`SendTimeout` 3000): antes cada chamada e os rápidos esperavam 3015 ms (Indy) / 3031 ms
+(fpHTTP); agora a chamada mais longa leva 16 ms e o rápido que mais esperou, 32 ms.
 
 ## O cliente (`TRALWebSocketClient`)
 

@@ -123,6 +123,12 @@ Os dois clientes usam as mesmas propriedades do [envio](email-envio): `Security`
 `AuthMethod` (`maAuto` escolhe o mais forte que o servidor oferece; SCRAM-SHA-256
 quando há). `OnLog` mostra a conversa com a senha mascarada.
 
+Sem TLS, o cliente não manda senha nem token (LOGIN, PLAIN, USER/PASS, XOAUTH2,
+OAUTHBEARER): levanta 6453 (`ecMailAuthNeedsTLS`) antes. SCRAM-SHA-256 entra sem TLS;
+para um servidor interno só com senha em claro, ligue `AllowPlainAuthWithoutTLS`.
+`MaxLineLength` (16 MB) limita a resposta que o servidor pode mandar, como no
+[envio](email-envio).
+
 ## Erros comuns
 
 | sintoma | causa | o que fazer |
@@ -131,6 +137,7 @@ quando há). `OnLog` mostra a conversa com a senha mascarada.
 | `Invalid mailbox name` ao criar pasta | separador errado para o servidor | monte o nome com `Delimiter` |
 | POP3 não apaga | o programa terminou sem `Disconnect` | chame `Disconnect` no fim |
 | a mesma mensagem é baixada de novo pelo POP3 | número da sessão usado como identificador | guarde o `UIDL` |
+| `ERALException` 6453 ao conectar | servidor sem STARTTLS/STLS e login por senha | use 993/995 ou STARTTLS; em rede interna, `AllowPlainAuthWithoutTLS` |
 
 ## Veja também
 

@@ -63,7 +63,11 @@ Cliente.BaseURL.Text := 'http://servidor:8080';
 ```
 
 - Mantém a conexão aberta entre as chamadas (keep-alive).
-- Descomprime sozinho corpo `gzip`/`deflate`; formulários, cookies, cabeçalhos e `RequestTimeout` funcionam como nos outros motores.
+- Entrega o corpo como veio e o RAL o descomprime, como nos outros motores (dentro do
+  `MaxResponseSize` e do `RALMaxDecompressedSize`); cookies, cabeçalhos e
+  `RequestTimeout` funcionam igual. Numa Delphi-Cross-Socket anterior a 20/10/2026 (sem
+  `PreserveResponseEntity`) a própria biblioteca descomprime `gzip`/`deflate`, fora do
+  limite.
 - **Não confere o certificado do servidor** e não tem pin: com `SSL.Verify := svAlways` a chamada
   é **recusada** (`rteCertificate`), em vez de aceitar sem conferir. Com `svNever` conecta.
 - **Não segue redirecionamentos.**
@@ -75,6 +79,14 @@ Cliente.BaseURL.Text := 'http://servidor:8080';
 - Uma resposta com status `>= 400` também fecha a conexão.
 - Respostas ao vivo (fluxo) simultâneas: no máximo `IoThreads - 1`; as demais são respondidas inteiras.
 - Só HTTP/1.1: sem HTTP/2 e sem `Upgrade`.
+- O `MaxPostDataSize` da biblioteca é o limite do corpo do RAL (`RALRequestBodyLimit`: o
+  `MaxRequestSize` do `TRALLimitsPlugin`, senão `RALMaxRequestBody`, 1 GB por padrão),
+  sobre os bytes que chegaram. O corpo fica como veio (a política de corpo da biblioteca,
+  desde 20/10/2026): o RAL descomprime `gzip`/`deflate` dentro do `RALMaxDecompressedSize`
+  e desmonta formulário e multipart, como nos outros motores. Numa biblioteca mais antiga
+  ela mesma faz isso, fora do limite. Compilado no Win32, Win64 e Linux64 e medido contra a
+  biblioteca (um gzip que infla a 10 MB com teto de 1 MB é respondido como no Indy); a
+  biblioteca pede as unidades `CnMD5`, `CnSHA1` e `CnSHA2` do CnPack no caminho.
 
 ## Quando usar
 

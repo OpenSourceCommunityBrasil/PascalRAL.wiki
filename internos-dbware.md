@@ -146,3 +146,24 @@ Na 1.x estas funções ficam em `RALDBTypes`; na 2.0 a unit é `RALStorageTypes`
 - **Os datasets remotos guardam o último `/getsqlfields`** e o SQL que ele descreve
   (`FSchema`), para um `Open` não perguntar de novo antes do `/opensql`; trocar de
   conexão ou de SQL descarta o cache.
+- **O `last_insert_id()` só é pedido ao MySQL depois do que pode mudá-lo**
+  (`RALDBMaySetLastId`, que pula brancos e comentários): `INSERT`, `REPLACE`, `LOAD`,
+  `CALL` (uma procedure que insere), um texto que cita `LAST_INSERT_ID` (o idioma de
+  sequência `UPDATE seq SET id = LAST_INSERT_ID(id + 1)`) ou que traz dois comandos,
+  como na 1.x. Antes, todo comando custava mais uma ida ao servidor, e um `ApplyUpdates`
+  de 1000 comandos fazia 2000; um `UPDATE`, `DELETE` ou `SET` simples deixa de pedir, e
+  o `ALastInsertId` do `ExecSQL` é 0 depois dele.
+- **Conexão com estado de sessão desconhecido é fechada, não devolvida**:
+  `TRALDBModule.ReleaseDatabase(ADatabase, True)` (e `TRALDBConnectionPool.Release`)
+  fecha a conexão em vez de devolvê-la. A Data API usa quando o `reset search_path`
+  (ou o `USE` de volta) do `tmSchema` falha.
+- **Data API: o catálogo é contado** (`TRALDBCrudCatalog`): o recurso guarda o mais
+  novo e cada pedido guarda o que leu até terminar, então um catálogo relido (fim do
+  `CatalogLife`, `CatalogLife` 0, `ReadColumns`, o Swagger) nunca libera o que outro
+  pedido está lendo.
+- **Data API em `tmDatabase`: a trava do módulo nunca é tomada com a de um pool**: o
+  pool do inquilino sabe o próprio inquilino, e os pools ociosos são tirados da lista
+  sob a trava do módulo, julgados pelos pedidos que os seguram (não pelo
+  `InUseCount` do pool), e liberados fora dela. Antes, um pedido criando a conexão
+  de um inquilino (trava do pool, depois a do módulo) e outro olhando os ociosos (a do
+  módulo, depois a do pool) esperavam um pelo outro para sempre.

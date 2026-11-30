@@ -68,8 +68,11 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
 - **Índice por nome**: todo param lido do fio é buscado primeiro (query, form, headers,
   cookies), e uma busca linear daria N*N/2 comparações antes de qualquer autenticação.
   O índice nasce com o primeiro param e dobra ao encher; cada cadeia fica em ordem de
-  criação, então o primeiro param de um nome continua sendo o achado. O hash é FNV-1a
-  com `$20` em cada byte, para nomes que `RALSameName` considera iguais caírem juntos.
+  criação, então o primeiro param de um nome continua sendo o achado; só os params de
+  rota vêm antes (`AddRouteParam`, `FromRoute`), e por isso vencem um header ou uma
+  query de mesmo nome. O hash é `RALKeyedHash` (HalfSipHash-2-4 com uma chave sorteada
+  por processo, A..Z dobrados como em `RALSameName`): nomes que um cliente escolhe não
+  caem todos na mesma cadeia.
 - **Bloco de headers guardado como texto** (`FPending`): o motor entrega todo header
   que o cliente mandou, e a maioria nunca é lida. A busca por nome responde das linhas e
   cria só aquele param, no lugar que teria; qualquer outra coisa analisa o bloco inteiro
@@ -231,10 +234,11 @@ Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
   a recusa não derrubar um servidor no ar.
 - **Método desconhecido é 501** (RFC 9110 9.1), em `ValidateRequest`, depois dos plugins
   `ppValidate`: o flood conta o pedido como qualquer outro.
-- **`SessionTimeout`** é quanto o mORMot2 mantém uma conexão keep-alive ociosa (0
-  desliga ali); o Indy o passa à própria lista de sessões, que o RAL deixa desligada, e
-  o fpHTTP ao período em que o laço de accept acorda ocioso. Não é a sessão do
-  WebModule.
+- **`SessionTimeout`** (30 s) é quanto uma conexão pode ficar calada: no mORMot2, a
+  keep-alive ociosa (0 desliga ali); no Indy, o `ReadTimeout` de cada conexão, posto
+  quando ela abre; no fpHTTP, o `IOTimeout` da conexão (`CreateConnection`). Nesses dois
+  vale antes do pedido, no meio dele e entre dois pedidos mantidos (slowloris); 0 é sem
+  prazo. Não é a sessão do WebModule.
 - **`DecodeAuthValue` usa `RALTrim` e `Pos` em `StringRAL`**: no Delphi, `Trim` e
   `Pos(' ')` passam por UTF-16, com alocações a cada pedido que traz credencial.
 - **Certificado em DER** (`TRALTLSCertificate`): existe também para que o motor que
@@ -264,6 +268,11 @@ tipado); `RequestClass`/`ResponseClass` com `ExecuteContext`; `HandleException`;
   `ServerDeactivating` pode correr com pedidos ainda rodando, e a exceção vai para
   `OnServerError` - parar sempre termina. Nada dispara em design, carga ou destruição
   (`CanNotify`); um módulo lido do form com o servidor ativo ouve no próprio `Loaded`.
+- **Sair do servidor espera os pedidos**: módulo e plugin saem do servidor no
+  `BeforeDestruction`, e a saída espera os pedidos que entraram antes
+  (`TRALServer.QuiesceRequests`, até 60 s). Os módulos ligados são um snapshot publicado
+  (`TRALModuleSnapshot`). Mudar as rotas com o servidor no ar continua sem essa
+  proteção: mude com ele parado.
 - **Não publique `Routes` num módulo que cria as rotas no construtor**: o form as
   guardaria, e a carga as recriaria sem handler.
 

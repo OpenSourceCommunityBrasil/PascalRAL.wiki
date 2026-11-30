@@ -36,8 +36,12 @@ end;
 - `Methods` é uma coleção do Object Inspector (nome + `OnInvoke`); `OnInvoke` do módulo
   atende o que não está nela.
 - No método: `ACall.Arg(i)` (JSON), `ArgAsString(i)`, `ArgCount`, `Connection`; responde
-  com `ReturnJSON`, `ReturnText` ou `Fail(mensagem)`. Uma exceção vira erro para o
-  cliente.
+  com `ReturnJSON`, `ReturnText` ou `Fail(mensagem)`. `Fail` chega ao cliente como está;
+  uma exceção chega como texto genérico, com o nome do método, e `DetailedErrors`
+  (`False`) manda a mensagem dela.
+- Com `ClientGroups`, cada `hub.join` do cliente passa pelo `OnJoin` (`AAllow := False`
+  recusa), e `MaxClientGroups` (32; `0` sem limite) é o máximo de grupos em que um
+  cliente entra sozinho.
 - `Emit(evento, args, escopo, chave)`, `EmitToGroup`, `EmitToUser`, `EmitExcept`; os
   argumentos são um array JSON em texto (`'[1,"a"]'`).
 - `OnConnect`/`OnDisconnect`; `Deflate`, `KeepAliveInterval`, `MaxMessageSize`,

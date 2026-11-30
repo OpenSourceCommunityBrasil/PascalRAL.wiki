@@ -34,7 +34,11 @@ De onde vêm os papéis:
 | `TRALOIDCLogin` | a claim do provedor ([OpenID Connect](oidc)) |
 
 Uma claim de papéis pode ser um array JSON (`["admin","financeiro"]`), uma lista com
-espaços (como `scope`) ou com vírgulas.
+espaços (como `scope`) ou com vírgulas. No array, cada elemento é um papel inteiro:
+`["IT admin","financeiro"]` são os papéis `IT admin` e `financeiro`, nunca `admin`. Só
+o texto é partido em espaços e vírgulas. Os `Roles` de uma rota são uma lista separada
+por vírgula ou espaço, então um papel com espaço no nome não pode ser pedido por uma
+rota: use uma [política](#políticas).
 
 ```pascal
 procedure TForm1.BasicGetRoles(ARequest: TRALRequest; const AUserName: StringRAL;

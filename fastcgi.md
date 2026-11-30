@@ -54,10 +54,25 @@ porta TCP. No IIS prefira a [ISAPI](iis-apache), ou o RAL num motor HTTP atrás 
 - [resposta em fluxo](resposta-em-fluxo) ao vivo (`Send`, `SendEvent`);
 - `ABORT_REQUEST` cancela um pedido cujo corpo ainda não chegou todo;
 - `MaxConnections` limita as conexões do servidor web; `ReadTimeout` é quanto uma
-  conexão pode ficar calada no meio de um pedido.
+  conexão pode ficar calada no meio de um pedido;
+- **escuta em `127.0.0.1` por padrão** e só aceita os servidores web de
+  `AllowedPeers` (um endereço por linha; vazio = só esta máquina; `loopback` = os
+  endereços de loopback; `*` = qualquer um). O servidor web é quem diz o IP do
+  cliente (`REMOTE_ADDR`) e se veio por HTTPS: por isso a porta não pode ficar aberta
+  para a rede. Com o nginx em outra máquina ou contêiner, ponha o IP dele em
+  `AllowedPeers` e o bind em `IPConfig.IPv4Bind`. A lista é lida quando o servidor
+  liga;
+- `Active := False` espera o último pedido terminar, por mais que o handler demore.
 
 Só TCP por enquanto (o socket Unix fica para depois). Um pedido por vez em cada conexão
 (`FCGI_MPXS_CONNS` = 0): o nginx abre mais conexões quando precisa.
+
+## Em contêiner
+
+O bind padrão `127.0.0.1` não é alcançado de fora do contêiner. Para o nginx de outro
+contêiner: `IPConfig.IPv4Bind := '0.0.0.0'` e `AllowedPeers` com o IP (ou os IPs) do
+nginx. `AllowedPeers` com `*` aceita qualquer um: só atrás de um firewall que já
+filtra a porta.
 
 ## Veja também
 

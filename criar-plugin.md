@@ -95,6 +95,10 @@ end;
 - **`ServerDeactivating`** roda com pedidos ainda em andamento: não libere o que uma
   rota pode estar usando.
 - **Exceção em `ServerActivating`** impede o servidor de ligar.
+- **Nunca espere em `ValidateRequest`** quando `TRALServer(Host).RunsOnEventLoop`
+  (balanceador, broker MQTT, servidores de e-mail): o pedido roda na thread do laço de
+  sockets, e esperar ali para todas as conexões dela. O `TRALConcurrencyPlugin`, por
+  exemplo, responde 503 na hora em vez de esperar `MaxQueueWait`.
 - `Enabled := False` tira o plugin do caminho sem desligá-lo do servidor.
 
 ## Veja também

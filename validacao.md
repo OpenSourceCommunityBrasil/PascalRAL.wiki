@@ -39,6 +39,10 @@ Rota.ValidationRules.AddRule('Cpf', vrCustom, 'cpf', 'CPF inválido');
 Um campo vazio só é julgado por `vrRequired`: as outras regras valem quando há valor.
 `Message` troca o texto padrão (que vem nos três idiomas do RAL).
 
+Cada padrão de `vrPattern` (ou `[Pattern]`) é compilado uma vez e guardado para todas as
+threads, até `RALMaxCachedPatterns` padrões (1024 por padrão; 0 = sem limite); passando
+disso, um padrão novo é compilado a cada validação.
+
 `vrCustom` vai para o evento do `TRALObjectSettings` (ou
 `RALObjectSettings.OnCustomValidation`): acrescente `campo=mensagem` em `AErrors` para
 recusar.

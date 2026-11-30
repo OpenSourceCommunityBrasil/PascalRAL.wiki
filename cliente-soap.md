@@ -66,6 +66,12 @@ Um parâmetro opcional com `Value` vazio não é enviado; um obrigatório
 principal, em `Results`, `ResultDataSet` e nos eventos. A ação
 `TRALSOAPExecute` tem `ExecBehavior` para o mesmo.
 
+Liberar o `TRALSOAPClient` com chamadas assíncronas em andamento cancela as chamadas
+(a próxima tentativa, retry ou outro `BaseURL`, não sai) e espera elas terminarem, sem
+prazo; a resposta delas é descartada. `WaitPendingRequests` faz o mesmo sem liberar o
+cliente. Na mesma linha, a resposta que o cliente lê não pode trazer `DOCTYPE` (o SOAP
+não admite).
+
 ### Envelope montado por você
 
 ```pascal

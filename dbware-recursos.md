@@ -41,7 +41,7 @@ Res.VersionField := 'versao';
 | `Resources` | a lista de recursos |
 | `TotalCount` | `True`: as listas respondem `X-Total-Count` (um `COUNT` a mais por lista). Falso por padrão |
 | `FilterSyntaxes` | as sintaxes de filtro aceitas na URL: `[fsSimple, fsRQL]` por padrão |
-| `CatalogLife` | minutos que o catálogo de uma tabela fica em cache; 0 lê a cada pedido. Padrão 10 |
+| `CatalogLife` | minutos que o catálogo de uma tabela fica em cache; 0 lê a cada pedido. Padrão 10. Um catálogo relido não é liberado enquanto um pedido ainda o usa. |
 | `Storage` | saída em storage (veja abaixo) |
 | `TenantMode`, `TenantClaim`, `TenantHeader`, `TenantIdle` | multi-inquilino (veja abaixo) |
 | `OnGetTenant`, `OnGetTenantDatabase` | eventos do multi-inquilino |
@@ -91,7 +91,7 @@ N := Crud.ReadColumns(Res); // devolve a quantidade de colunas
 |---|---|---|
 | `GET /rota` | lista (com filtros) | 200, array JSON |
 | `GET /rota/chave` | lê um registro | 200 e `ETag` (com `VersionField`); 404 se não existe |
-| `POST /rota` | insere; o corpo é um objeto JSON | 201, `Location: /rota/chave` e o registro |
+| `POST /rota` | insere; o corpo é um objeto JSON | 201, `Location: /rota/chave` e o registro; 201 sem corpo quando a chave gerada pelo banco não pode ser lida de volta (veja [chave gerada](#chave-gerada)): a linha entrou, não repita o pedido |
 | `PUT /rota/chave` | troca o registro; o que o corpo não traz vira nulo | 200 e o registro |
 | `PATCH /rota/chave` | altera só o que o corpo traz | 200 e o registro |
 | `DELETE /rota/chave` | apaga | 204; 404 se não existe |
@@ -104,8 +104,28 @@ N := Crud.ReadColumns(Res); // devolve a quantidade de colunas
 | 405 | a operação não está em `Operations` |
 | 409 | chave duplicada ou violação de unicidade |
 | 412 | `If-Match` não bate com a versão atual |
+| 429 | o pool de conexões do `DBModule` (ou do inquilino) esgotou (`PoolOptions.WaitTimeout`) |
 
 Os erros vêm como problema RFC 9457 (`application/problem+json`).
+
+## Chave gerada
+
+Num `POST` que não manda toda a chave, o registro criado volta com a chave que o
+banco gerou (identidade, sequência, default ou trigger), e o `Location` aponta para ele:
+
+| banco | como a chave é lida |
+|---|---|
+| Firebird, PostgreSQL | `insert ... returning` com todas as colunas da chave |
+| SQLite | `select` das colunas da chave `where rowid = last_insert_rowid()` |
+| MySQL, MariaDB | pela coluna auto-incremento e `last_insert_id()` |
+
+Um insert que um trigger faz em outra tabela não muda o que é lido (antes, no
+PostgreSQL, `lastval()` devolvia a sequência do trigger, e a resposta era outro
+registro). Chave composta enviada pela metade e chave texto com default também voltam.
+Quando não dá para saber a chave (MySQL sem coluna auto-incremento, recurso sem chave)
+ou a leitura de volta falha depois que a linha entrou (tabela SQLite `WITHOUT ROWID`
+com a chave vinda de um `DEFAULT`), a resposta é 201 sem corpo: o registro foi
+gravado, não repita o pedido.
 
 ## Filtros da URL
 
@@ -125,7 +145,7 @@ Os erros vêm como problema RFC 9457 (`application/problem+json`).
 | `nome_cont=ana` | contém |
 | `nome_sw=ana` | começa com |
 | `nome_ew=ana` | termina com |
-| `id_in=1,2,3` | está na lista |
+| `id_in=1,2,3` | está na lista (separada só por vírgula: `cidade_in=Sao Paulo,Recife` são dois valores) |
 | `id_nin=1,2` | não está na lista |
 | `email_null=true` | é nulo (`false`: não é nulo) |
 
@@ -138,7 +158,11 @@ Vários filtros se juntam com E. Controles (começam com `_`):
 | `_page=3` e `_per_page=10` | página por número |
 | `_fields=id,nome` | só essas colunas |
 
-O tamanho da página nunca passa de `MaxPageSize`. Com `TotalCount`, a lista responde o
+O tamanho da página nunca passa de `MaxPageSize`, e `_page` conta páginas desse
+tamanho: `_page=3` sozinho é a terceira página de `MaxPageSize` linhas.
+Filtros e `_sort` só aceitam colunas que o recurso deixa ler (nunca `HiddenFields`,
+colunas fora de `Fields` nem o `TenantField`): as outras dão 400, como uma coluna que
+não existe. O `DefaultSort`, que é seu, pode usar qualquer coluna. Com `TotalCount`, a lista responde o
 total sem paginar em `X-Total-Count`. Um `_` desconhecido é 400.
 
 ### RQL
@@ -157,6 +181,13 @@ Na sintaxe RQL o filtro todo vai num parâmetro `rql`:
 | `limit(tamanho,deslocamento)` | página |
 
 Valor com vírgula ou parêntese vai entre aspas simples: `eq(nome,'a,b')`.
+
+Os grupos `and`, `or` e `not` aninham no máximo 64 níveis (`RALDBFilterMaxNesting`):
+mais fundo é recusado com 400, em vez de estourar a pilha do servidor.
+
+`sort()` e `limit()` valem só no nível de fora, ao lado dos grupos
+(`rql=and(eq(categoria,a)),sort(-preco),limit(10)`); dentro de `and`, `or` ou `not`
+o pedido é recusado com 400.
 
 ### Escolher a sintaxe
 
@@ -183,7 +214,9 @@ Ficam fora do corpo as colunas de autoincremento, `ReadOnlyFields`, `VersionFiel
 `bigint`), `number`, `boolean` e `string`; datas são `string` com `format: date-time`, blobs
 são `string` com `format: byte` (base64) e `varchar` leva `maxLength`. Coluna que aceita
 nulo vira `["tipo","null"]`; chave nunca é nula. Se a conexão falha na hora de gerar a
-documentação, ela sai sem os esquemas, nunca com erro.
+documentação, ela sai sem os esquemas, nunca com erro. Um blob vai e volta em base64
+(texto que não é base64 dá 400), e um `NUMERIC`/`DECIMAL` com todos os dígitos, sem
+passar por `Double`.
 
 ## Concorrência otimista
 
@@ -202,8 +235,8 @@ Com `VersionField` (uma coluna inteira, por exemplo `versao integer default 1`):
 |---|---|
 | `tmNone` | sem inquilinos (padrão) |
 | `tmColumn` | uma coluna em cada tabela (`TenantField` do recurso): todo comando filtra por ela e todo insert a preenche |
-| `tmSchema` | um esquema por inquilino no mesmo banco |
-| `tmDatabase` | um banco por inquilino; `OnGetTenantDatabase` aponta um driver novo (configurado como o `DBModule`) para o banco dele. Os pools ociosos por mais de `TenantIdle` segundos são liberados |
+| `tmSchema` | um esquema por inquilino no mesmo banco (PostgreSQL `search_path`, MySQL `USE`), desfeito quando a conexão volta ao pool; se desfazer falha (ou é MySQL sem `Database` no `DBModule`), a conexão é fechada e nunca vai para o pedido de outro inquilino. Em outro banco o pedido responde 500 (`[RAL 6018]`) |
+| `tmDatabase` | um banco por inquilino; `OnGetTenantDatabase` aponta um driver novo (configurado como o `DBModule`) para o banco dele. Os pools sem pedido em andamento e ociosos por mais de `TenantIdle` segundos são liberados (a verificação roda no máximo uma vez por segundo) |
 
 O nome do inquilino vem de `TenantClaim` (da identidade), depois de `TenantHeader`, e
 `OnGetTenant` pode trocá-lo; nome vazio recusa o pedido com 403.
@@ -233,8 +266,12 @@ nulo, valor padrão e o que o próprio banco preenche (identidade, sequência, `
 | MySQL e MariaDB | `LIMIT/OFFSET` | identificadores com crase |
 | SQLite | `LIMIT/OFFSET` | `upper(...) like upper(...)` |
 
-Testado de verdade com **SQLite**, em SQLDB (Lazarus) e FireDAC (Delphi). Firebird,
-PostgreSQL e MySQL/MariaDB têm o dialeto escrito, mas ainda **sem teste contra o banco**.
+Testado de verdade com **SQLite** e **Firebird** (pelo serviço), em SQLDB (Lazarus) e
+FireDAC (Delphi). No Firebird os nomes saem como o catálogo os escreve (`ID`, `NOME`,
+em maiúsculas para tabela criada sem aspas); a URL acha a coluna em qualquer caixa.
+No Lazarus o SQLDB do FPC 3.2.2 ainda grava um `NUMERIC(18,4)` do Firebird passando
+por `Double` (limite do `ibconnection`). PostgreSQL e MySQL/MariaDB têm o dialeto
+escrito, mas ainda **sem teste contra o banco**.
 
 ## Erros comuns
 

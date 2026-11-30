@@ -59,10 +59,24 @@ begin
     Avisar('assinatura inválida: ' + vInfo.Error);
 ```
 
-`TRALSMIMEInfo` diz se veio assinada (`Signed`, `SignatureValid`), se o certificado
-valia na hora da assinatura (`CertificateValid`), se a cadeia chega a um certificado em
-que você confia (`ChainTrusted`, com `TrustedCertificates`), quem assinou
-(`SignerSubject`, `SignerEmail`) e se veio cifrada (`Encrypted`, `ContentCipher`).
+`TRALSMIMEInfo` diz se veio assinada (`Signed`, `SignatureValid`), se o certificado do
+assinante vale agora (`CertificateValid`: a data `signingTime` é só a palavra do
+assinante e não conta), se ele é confiável (`ChainTrusted`), se o `Sender`, ou cada
+endereço do `From`, da mensagem aberta (também os que vêm de dentro da parte assinada)
+é um endereço do certificado (`FromMatches`), quem assinou (`SignerSubject`,
+`SignerEmail`) e se veio cifrada (`Encrypted`, `ContentCipher`). **Só `Valid` diz que a
+mensagem pode ser acreditada**: ele exige as quatro coisas, então sem
+`TrustedCertificates` nenhuma assinatura é `Valid` (a assinatura pode conferir, mas
+qualquer um faz um certificado autoassinado com o e-mail de outro).
+
+`ChainTrusted` é verdadeiro quando o certificado do assinante está em
+`TrustedCertificates` (confiança direta), ou quando ele pode assinar e-mail
+(`keyUsage` com digitalSignature ou nonRepudiation e `extKeyUsage` com
+emailProtection, quando existem) e chega a um certificado confiável por autoridades
+que podem emitir (`basicConstraints` cA, `keyCertSign`, `pathLenConstraint`), como a
+RFC 5280 pede. Um certificado comum emitido pela sua autoridade não emite outros. Os
+certificados de `RALCreateCertificate` têm `extKeyUsage` serverAuth: para usá-los no
+S/MIME, confie neles diretamente.
 
 ## O que fica de fora
 
@@ -79,7 +93,9 @@ que você confia (`ChainTrusted`, com `TrustedCertificates`), quem assinou
 |---|---|---|
 | `ERALSMIME` ao ler o PFX | PFX com 3DES | exporte de novo com AES (acima) |
 | o destinatário não consegue abrir | AES-GCM num programa antigo | `Cipher` AES-256-CBC |
-| `ChainTrusted` falso com assinatura válida | a autoridade não está em `TrustedCertificates` | inclua o certificado da autoridade |
+| `ChainTrusted` falso com assinatura válida | a autoridade não está em `TrustedCertificates`, ou o certificado do assinante não é para e-mail (`extKeyUsage` sem emailProtection) | inclua o certificado da autoridade; para um certificado sem emailProtection, confie nele diretamente |
+| `Valid` falso, `SignatureValid` verdadeiro, sem `TrustedCertificates` | desde a 2.0 nada é `Valid` sem certificado confiável | preencha `TrustedCertificates` |
+| `FromMatches` falso | o `From` da mensagem não é um endereço do certificado (a mensagem foi reenviada com outro remetente, ou o certificado é de outro endereço) | não trate a mensagem como sendo do `From` |
 
 ## Veja também
 

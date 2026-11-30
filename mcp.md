@@ -35,8 +35,8 @@ O `TRALMCPServer` não conhece transporte: guarda o que o servidor oferece e res
 | `Instructions` | texto que ensina o modelo a usar o servidor |
 | `CacheTTL` / `CacheScope` | por quanto tempo (ms; 0 = nada) e para quem (`mcsPrivate`, `mcsPublic`) o cliente pode guardar listas e leituras |
 | `PageSize` | itens por página nas listas; 0 = tudo numa página |
-| `StateKey` / `StateLife` | segredo (HMAC) e validade (s, 600 por padrão) do estado dos pedidos de dados; ver [abaixo](#pedindo-dados-ao-usuário-mrtr) |
-| `TaskTTL`, `TaskPollInterval`, `TaskStore` | tarefas; ver [Tarefas](#tarefas) |
+| `StateKey` / `StateLife` | segredo que **cifra e assina** (AES-256 com HMAC) o estado dos pedidos de dados, e a validade dele (s, 600 por padrão); ver [abaixo](#pedindo-dados-ao-usuário-mrtr) |
+| `TaskTTL`, `TaskPollInterval`, `TaskStore`, `MaxTasks`, `MaxTasksPerCaller`, `TaskInputTimeout`, `MaxKeptTasks` | tarefas; ver [Tarefas](#tarefas) |
 
 ### Ferramentas
 
@@ -158,10 +158,14 @@ end;
   declarada pelo cliente o RAL levanta *Missing capability* (-32021).
 - `InputRequired` diz se a rodada já pede dados; `InputResponse(chave)` devolve a resposta (nil se
   não veio).
-- `SetState`/`State`: o servidor assina o estado com **HMAC-SHA256** (preso ao método e ao nome da
-  ferramenta), o cliente o devolve sem mudar, e um estado adulterado ou vencido (`StateLife`) é
-  *Invalid params*. Sem `StateKey` a chave é aleatória por processo; atrás de um
-  [balanceador](balanceador), ou entre reinícios, **todos os servidores devem usar a mesma `StateKey`**.
+- `SetState`/`State`: o estado viaja pelo cliente (o protocolo não guarda sessão), **cifrado e
+  assinado** (AES-256 com HMAC, como a cifra do corpo): o cliente não lê nem muda o que a ferramenta
+  guardou ali. Ele só serve à mesma chamada - mesmo método, mesmo nome (ou URI), mesmos argumentos - e
+  ao mesmo usuário (a identidade que a autenticação provou; no stdio, o único cliente); outra chamada,
+  outro usuário, um estado adulterado ou vencido (`StateLife`) é *Invalid params*. Uma nova tentativa
+  da mesma chamada pode trazê-lo de novo: o que não pode se repetir, a ferramenta confere. Sem
+  `StateKey` a chave é aleatória por processo; atrás de um [balanceador](balanceador), ou entre
+  reinícios, **todos os servidores devem usar a mesma `StateKey`**.
 
 ## Transporte stdio
 
@@ -224,7 +228,7 @@ ServidorHTTP.Active := True;
 |---|---|
 | `MCPServer` | o `TRALMCPServer` que responde |
 | `Path` | rota do endpoint (`/mcp`); só aceita **POST**: GET e DELETE respondem 405 |
-| `AllowedOrigins` | origens (`esquema://host[:porta]`) que podem chamar de um navegador; vazia = só o próprio host e `localhost`. Outra origem recebe **403** |
+| `AllowedOrigins` | origens (`esquema://host[:porta]`) que podem chamar de um navegador. Vazia = só páginas desta máquina (http ou https em `localhost`, `127.x.x.x` ou `[::1]`, qualquer porta) e a origem do `ResourceURL`; **nunca** o Host que o pedido diz, que um ataque de DNS rebinding controla. Outra origem recebe **403**; pedido sem `Origin` (fora do navegador) passa. Página servida pelo próprio servidor num nome público (`https://app.exemplo.com` chamando `/mcp`), ou de outro endereço: ponha a origem dela aqui, ou ponha em `ResourceURL` uma URL dela; o Host do pedido não a deixa passar |
 | `AuthorizationServers`, `ResourceURL`, `Scopes` | [autorização](#autorização) |
 
 - A resposta é JSON; vira **SSE** (fluxo de eventos) quando o pedido traz `progressToken` ou
@@ -234,6 +238,11 @@ ServidorHTTP.Active := True;
 - O cliente manda `MCP-Protocol-Version`, `Mcp-Method` e `Mcp-Name` (o nome da ferramenta, do
   recurso ou do prompt) e os `Mcp-Param-*` dos parâmetros com `Header`. O RAL confere os cabeçalhos
   com o corpo e, se divergem, responde o erro -32020 (*header mismatch*).
+
+Um transporte próprio entrega cada mensagem a `Servidor.Execute(Texto, Canal, Status)`, com um
+descendente de `TRALMCPChannel` (`Notify` manda um aviso antes da resposta, `Cancelled` diz se o
+cliente foi embora). `Notify` é chamado por várias threads ao mesmo tempo (a chamada, as tarefas e o
+`Publish` de um listen); um canal próprio separa as escritas, como o stdio e o HTTP fazem.
 
 ## Autorização
 
@@ -274,11 +283,26 @@ tarefa (`resultType: task`, com `taskId`) e a ferramenta roda numa thread; o cli
 `tasks/get`, responde pedidos de dados por `tasks/update` e para por `tasks/cancel` (`ACall.Cancelled`
 fica verdadeiro). Quem não declara a extensão recebe a resposta quando a chamada termina.
 
+A tarefa é de quem a criou: toda via de uma tarefa (`tasks/get`, `tasks/update`, `tasks/cancel`,
+o `taskIds` de `subscriptions/listen` e o resumo do `TaskStore`) pede o mesmo chamador **e** os
+`Roles` da ferramenta; recusada, responde como inexistente (-32602). Cada tarefa roda numa thread própria, e o servidor só a
+libera depois que a thread terminou com ela; liberar o servidor espera as threads das tarefas (a
+ferramenta longa deve olhar `ACall.Cancelled`). Uma falha do `TaskStore` não para a tarefa: o estado
+na memória continua valendo.
+
+Uma ferramenta em tarefa que levanta uma exceção deixa a tarefa `failed` com `statusMessage`
+"Internal error" (o mesmo que a chamada direta responde): o texto da exceção não chega ao cliente.
+Um `ERALJSONRPCError` mantém o seu código e a sua mensagem.
+
 | propriedade | |
 |---|---|
-| `TaskTTL` | quanto tempo a tarefa é guardada, em ms desde a criação (1 h por padrão) |
+| `TaskTTL` | quanto tempo uma tarefa terminada é guardada, em ms **desde o fim** (1 h por padrão) |
 | `TaskPollInterval` | intervalo de consulta sugerido ao cliente, em ms (1000) |
-| `TaskStore` | um `TRALKeyValueStore` onde o resumo das tarefas também fica, para que `tasks/get` funcione em qualquer servidor que o compartilhe; sem ele, só na memória |
+| `TaskStore` | um `TRALKeyValueStore` onde o resumo das tarefas também fica, para que `tasks/get` funcione em qualquer servidor que o compartilhe, para o mesmo usuário e com os `Roles` da ferramenta da tarefa (o resumo guarda o nome dela; um servidor que não tem a ferramenta responde que a tarefa não existe). A leitura do store é feita fora do lock do servidor; sem ele, só na memória |
+| `MaxTasks` | tarefas rodando ao mesmo tempo, contando as que esperam dados (256 por padrão; 0 = sem limite); passou, o `tools/call` responde -32603 *Too many tasks* com HTTP 503 |
+| `MaxTasksPerCaller` | tarefas de um mesmo chamador identificado ao mesmo tempo (32; 0 = sem limite); passou disso, -32603 *Too many tasks* com HTTP 429. Anônimos não se distinguem e contam só no `MaxTasks` |
+| `TaskInputTimeout` | quanto a tarefa espera o `tasks/update` que responde seus pedidos de dados, em ms (600000, 10 min; 0 = para sempre); passou, ela falha com *Input timed out* |
+| `MaxKeptTasks` | tarefas terminadas guardadas para `tasks/get` (10000 por padrão; 0 = sem limite); passou, a mais antiga sai primeiro |
 
 ## Cliente: `TRALMCPClient`
 
@@ -333,13 +357,16 @@ end;
 | sintoma | causa |
 |---|---|
 | o cliente de IA ou o MCP Inspector não conecta (-32022) | ele fala uma revisão anterior; o RAL só fala `2026-07-28` |
-| 403 vindo de um navegador | a origem não está em `AllowedOrigins` |
+| 403 vindo de um navegador | a origem não está em `AllowedOrigins` (vazia: só páginas desta máquina e a origem do `ResourceURL`) |
 | 405 | GET ou DELETE no endpoint; só POST |
 | -32020 | um cabeçalho `Mcp-*` não bate com o corpo |
 | `Progress`/`Log` só chegam no fim | o motor não envia ao vivo, ou o cliente não mandou `progressToken`/`logLevel` |
 | stdio "não responde" ou quebra | o programa escreveu na saída padrão; use `ErrOutput` |
-| o estado de um pedido de dados é recusado | o servidor reiniciou ou há vários sem a mesma `StateKey`, ou passou o `StateLife` |
+| o estado de um pedido de dados é recusado | o servidor reiniciou ou há vários sem a mesma `StateKey`, passou o `StateLife`, ou a nova chamada mudou os argumentos ou veio de outro usuário |
 | *Missing capability* (-32021) | o cliente não declarou `elicitation`/`sampling`/`roots` |
+| -32603 *Too many tasks* (HTTP 503) | já há `MaxTasks` tarefas rodando |
+| -32603 *Too many tasks* (HTTP 429) | o mesmo usuário já tem `MaxTasksPerCaller` tarefas rodando |
+| a tarefa falha com *Input timed out* | ninguém respondeu o pedido de dados dentro do `TaskInputTimeout` |
 
 ## Veja também
 

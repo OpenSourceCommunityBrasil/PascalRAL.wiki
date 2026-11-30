@@ -22,8 +22,8 @@ resposta (`RALStoragePackage`; o JSON é o padrão).
 | `Enabled` | `False` | cria a rota; desligado, ela não existe (nem para os datasets do RAL) |
 | `Route` | `proc` | prefixo: `/db/proc/<nome>` |
 | `Filter` | vazio | máscaras de nome aceitas, uma por linha (`API_*`); vazio = todas |
-| `Schemas` | vazio | esquemas aceitos, um por linha; vazio = o padrão da conexão |
-| `CatalogLife` | `5` | minutos que o módulo guarda o que o catálogo disse; `0` = pergunta sempre |
+| `Schemas` | vazio | esquemas aceitos, um por linha; só um esquema listado pode vir no nome (`esquema.nome`). Vazio = os esquemas que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`), e **nenhum nome com esquema**: `proc/public.total` ou `mydb.total` num dataset do RAL respondem 404 até o esquema estar na lista. Chame pelo nome curto ou liste o esquema |
+| `CatalogLife` | `5` | minutos que o módulo guarda o que o catálogo disse; `0` = pergunta sempre. O cache guarda só as respostas cujos nomes de parâmetro são todos da procedure, no máximo 1024 assinaturas; um nome que a procedure não tem é ignorado e não vai para o `OnValidateProc` |
 | `Storage` | vazio | formato da resposta quando o `Accept` do cliente não pede outro; vazio = JSON |
 
 Nada de procedure fica guardado no módulo nem no `.dfm`: uma procedure criada ou
@@ -44,6 +44,12 @@ na hora). O módulo escolhe a sintaxe pelo banco e pelo tipo da procedure:
 > Ligar a rota abre **todas** as procedures que o usuário da conexão pode executar.
 > O limite de verdade é o banco: use um usuário só para a API, com `GRANT EXECUTE`
 > apenas no que ela deve expor. `Filter`, `Schemas` e o evento abaixo apertam mais.
+
+Na 2.0 a rota não chega às funções do catálogo do banco sem você pedir: com `Schemas`
+vazio, `POST proc/pg_catalog.query_to_xml` (que roda qualquer SQL) ou `pg_sleep`
+respondem 404. Com `Schemas` vazio nenhum nome com esquema passa, nem de um esquema
+comum: `POST proc/public.total` é 404, e `proc/total` acha a mesma procedure pelo
+`search_path` da conexão. Para chamar com o esquema no nome, liste-o em `Schemas`.
 
 ### `OnValidateProc`: a parte personalizada
 
@@ -193,7 +199,7 @@ if (type.startsWith('multipart/mixed')) {
 
 | O que acontece | Causa | O que fazer |
 |---|---|---|
-| `404 Stored procedure X not found, or not allowed.` | não está no catálogo, fora do `Filter` ou de `Schemas` | confira o nome, as máscaras e o esquema |
+| `404 Stored procedure X not found, or not allowed.` | não está no catálogo, fora do `Filter`, de `Schemas`, ou o nome traz um esquema que `Schemas` não lista | confira o nome, as máscaras e o esquema |
 | `404` em toda chamada | `ProcOptions.Enabled` desligado (a rota não existe) | ligue |
 | `403 Stored procedures are not enabled...` | um dataset do RAL chamou com a rota desligada | ligue `ProcOptions.Enabled` |
 | `403 Stored procedure call rejected by OnValidateProc.` | a sua regra recusou | confira o evento |

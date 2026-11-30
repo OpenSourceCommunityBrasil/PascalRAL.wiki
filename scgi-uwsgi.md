@@ -75,7 +75,17 @@ O `scgi_params` e o `uwsgi_params` vêm com o nginx (pasta `/etc/nginx`) e já m
   OK`);
 - um cabeçalho malformado (ou maior que `MaxHeaderSize`, 64 KB) fecha a conexão sem
   resposta; `MaxConnections` limita as conexões do servidor web; `ReadTimeout` é quanto
-  uma conexão pode ficar calada no meio de um pedido.
+  uma conexão pode ficar calada no meio de um pedido;
+- **escuta em `127.0.0.1` por padrão** e só aceita os servidores web de
+  `AllowedPeers` (um endereço por linha; vazio = só esta máquina; `loopback` = os
+  endereços de loopback; `*` = qualquer um). O servidor web é quem diz o IP do
+  cliente (`REMOTE_ADDR`) e se veio por HTTPS: por isso a porta não pode ficar aberta
+  para a rede. Com o nginx em outra máquina ou contêiner, ponha o IP dele em
+  `AllowedPeers` e o bind em `IPConfig.IPv4Bind` (veja "Em contêiner" no
+  [FastCGI](fastcgi)). A lista é lida quando o servidor liga;
+- `Active := False` espera o último pedido terminar, por mais que o handler demore;
+- caminhos e cabeçalhos com acento (UTF-8) chegam ao handler como vieram, no Delphi e
+  no FPC.
 
 Os dois protocolos são escritos no próprio RAL, iguais no Delphi e no FPC:
 

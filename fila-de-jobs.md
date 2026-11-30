@@ -71,6 +71,17 @@ No `TRALJobFileStore` ligado em `Store`: `SyncWrites` (padrão `True`) grava os 
 disco antes de contar o job como escrito (sobrevive a queda de energia); `ScanInterval`
 (1000 ms) é de quanto em quanto tempo os jobs que outro processo enfileirou aparecem.
 
+Um job cujo arquivo de dados não abre agora (um antivírus ou um backup com o arquivo
+aberto) volta para os prontos e é tentado de novo na próxima leitura da pasta; um job
+cujo arquivo sumiu ou está estragado nunca poderia rodar e vai para os mortos. Nos dois
+casos o `OnError` da fila recebe a exceção: `[RAL 6445]` (ocupado) ou `[RAL 6446]`
+(estragado). Nada some calado.
+
+Os arquivos de dados sem marcador (sobras de um `Add` ou `Complete` que caiu no meio)
+só são apagados ao ligar com `Exclusive := True`: com a pasta dividida, outro processo
+pode estar movendo o marcador justo quando ela é listada. Os `.tmp` velhos (mais de 10
+minutos) saem nos dois modos.
+
 ```pascal
 uses RALJobDBStore;
 
@@ -112,6 +123,10 @@ Fila.RequeueAll;
 Fila.PurgeDead;                     // apaga todos
 ```
 
+`ReadJob` e `Requeue` só aceitam um Id de job (32 dígitos hexadecimais, `RALIsJobId`):
+qualquer outra coisa - `*`, um pedaço do Id, um caminho - devolve `False` sem tocar em
+nada. Pode passar o `:id` de uma rota de administração direto.
+
 ## Com o agendador
 
 O [agendador](agendador) decide **quando**; a fila executa com tentativas:
@@ -131,7 +146,7 @@ end;
 | `Active` | `False` | liga sem servidor (com `Server`, o servidor liga e desliga) |
 | `Exclusive` | `False` | só este processo usa o armazenamento: ao ligar, os jobs que ficaram presos voltam na hora |
 | `Folder` | `''` | pasta dos jobs; vazio = memória; ignorada com `Store` |
-| `LeaseTime` | 60000 | ms que um worker segura o job, renovado enquanto roda |
+| `LeaseTime` | 60000 | ms que um worker segura o job, renovado enquanto roda; a renovação não para os outros workers, mesmo com o banco lento |
 | `MaxAttempts` | 5 | tentativas antes de morrer (1 = sem nova tentativa) |
 | `PollInterval` | 1000 | ms que um worker ocioso espera antes de olhar de novo |
 | `RetryDelay` | 1000 | ms antes da segunda tentativa; dobra a cada uma |

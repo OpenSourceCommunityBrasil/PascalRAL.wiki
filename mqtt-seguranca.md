@@ -21,6 +21,7 @@ OpenSSL (cadeia e nome). Para um broker com certificado autoassinado, ponha em
 Certificado do cliente (TLS mútuo): `SSL.CertFile` e `SSL.KeyFile`.
 `SSL.ResumeSession` (ligado por padrão) retoma a sessão TLS da conexão anterior ao mesmo
 broker: uma reconexão não paga o handshake inteiro, e o certificado é conferido de novo.
+Um redirecionamento (`FollowRedirect`) nunca sai do TLS ([cliente](cliente-mqtt)).
 
 ## O cliente se identifica
 
@@ -43,10 +44,24 @@ vencer.
   autoassinado sai do [certificado automático](certificado-automatico).
 - Quem entra: `Users`, `AuthMethods` (SCRAM) ou os autenticadores do RAL ligados ao
   broker, como a qualquer servidor; com `PasswordIsToken` a senha vai a eles como
-  token (`TRALServerJWTAuth`).
+  token (`TRALServerJWTAuth`). No SCRAM, um usuário que não existe recebe sempre o
+  mesmo sal, como um real: a resposta não entrega quem existe.
 - Os plugins de segurança do servidor (lista branca e negra, força bruta, inundação)
-  julgam cada CONNECT ([segurança](seguranca)).
+  julgam cada conexão quando ela é aceita e cada CONNECT ([segurança](seguranca)); a
+  senha errada contra `Users` e o SCRAM recusado contam na força bruta como a de um
+  autenticador.
+- O usuário das permissões é o que a autenticação provou, e o `ClientID` é dele
+  ([broker](broker-mqtt)).
 - `Permissions` limita o que cada um lê e escreve ([broker](broker-mqtt)).
+- O gateway MQTT-SN julga o CONNECT dos aparelhos do mesmo jeito (1.2 é anônimo; 2.0
+  entra por `PLAIN` ou SCRAM), e o QoS -1 como o usuário `QoSMinusOneUser`
+  ([MQTT-SN](mqtt-sn)). A porta UDP comum (`Port`) não prova a origem: senha PLAIN
+  errada ali não conta na força bruta (um datagrama forjado bloquearia o endereço que
+  ele cita), então a força bruta não protege o PLAIN na porta comum. Para login com
+  senha use a `DTLSPort` (o cookie prova a origem e a força bruta conta) ou SCRAM, e
+  ponha `Port` 0 onde só DTLS deve valer.
+- A [ponte REST](mqtt-rest) sem autenticador no servidor HTTP é anônima, como um
+  cliente MQTT sem credencial.
 
 ## Erros comuns
 
@@ -55,6 +70,7 @@ vencer.
 | "certificate" ao conectar | autoassinado, ou o nome não bate | pin em `SSL.Pins`, ou `SSL.CAFile` |
 | "Every SSL.Pins line must end in the SHA-256" | pin em outro formato | 64 dígitos hexadecimais, com ou sem `:` |
 | SCRAM recusado no 3.1.1 | autenticação estendida é do 5.0 | `ProtocolVersion := mv50` |
+| SCRAM falha com um broker de terceiros (`2.0 🚧`) | o broker pede menos de 4096 iterações (ou mais de 1 milhão), e o cliente recusa: com poucas, a senha se adivinha fora do ar | suba as iterações no broker; `TRALSCRAMClient.MinIterations` e `MaxIterations` mudam o intervalo |
 
 ## Veja também
 

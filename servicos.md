@@ -61,8 +61,10 @@ end;
 ```
 
 - Passe o `ARequest` do handler: um serviço `slPerRequest` é o mesmo em todo o pedido
-  (no handler e nos serviços que dependem dele) e é liberado quando o servidor termina o
-  pedido. Pedido fora de um pedido HTTP, ele dá erro.
+  (no handler, nos serviços que dependem dele e nas threads que o handler espera, que
+  recebem a mesma instância) e é liberado quando o servidor termina o pedido. Pedido
+  fora de um pedido HTTP, ou depois de o pedido terminar (num finish handler, numa
+  `TRALTask` que guardou o pedido), ele dá erro.
 - Um singleton é criado uma única vez mesmo com várias threads pedindo ao mesmo tempo, e
   é liberado com o contêiner (ou em `Reset`).
 - Um serviço que não é `TRALService` (um `TComponent`) é pedido com `ResolveObject`:
@@ -94,6 +96,7 @@ construtor. No Lazarus/FPC 3.2 a unit fica vazia; o construtor pede ao contêine
 |---|---|---|
 | "A classe ... não está registrada" | falta `RALRegisterService` | registre na `initialization` da unit da classe |
 | "vive por pedido e foi pedido fora de um" | `slPerRequest` sem o `ARequest` | passe o pedido do handler, ou mude o `Lifetime` |
+| "vive por pedido e foi pedido depois de o pedido terminar" | `slPerRequest` num finish handler ou numa tarefa que sobreviveu ao pedido | resolva antes, no handler, e guarde a instância só enquanto o pedido existir; ou use `slTransient` |
 | "não tem interface: use ResolveObject" | `Resolve` de um `TComponent` | `ResolveObject` |
 | o objeto some logo depois de pedido | `TRALService` guardado só como objeto | guarde a interface |
 

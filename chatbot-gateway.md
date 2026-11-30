@@ -53,8 +53,12 @@ No gateway, aponte o webhook para a rota do canal no `TRALChatWebhookModule`
 - `gvSecret`: um segredo num cabeçalho (`HeaderName`), comparado em tempo constante.
 - `gvHMAC`: assinatura HMAC do corpo (SHA-1, SHA-256 ou SHA-512, em hex ou base64, com
   `Prefix` e, se o gateway mandar, o horário em `TimestampHeader` e `Template`).
-- `gvIPList`: só os endereços de `AllowedIPs` (IP exato ou faixa IPv4 `10.0.0.0/8`);
-  atrás de um proxy, `IPHeader` (`X-Forwarded-For`).
+- `gvIPList`: só os endereços de `AllowedIPs` (IP exato ou faixa IPv4 `10.0.0.0/8`).
+  O endereço julgado é o que o servidor vê: o da conexão ou, atrás de um proxy, o que um
+  `TRALForwardedPlugin` ligado ao servidor tira do `X-Forwarded-For` quando o pedido vem
+  de um `TrustedProxies` (veja [Atrás de proxy](atras-de-proxy)). Nunca um cabeçalho
+  que o chamador escreve: a propriedade `IPHeader` não existe mais na 2.0 (um formulário
+  que ainda a tenha não carrega; ligue o plugin ao servidor no lugar dela).
 - `gvNone`: aceita tudo e avisa no `OnLog` a cada pedido. Só para testes.
 
 Sem o segredo ou a lista preenchidos, todo webhook é recusado (401): um gateway mal
@@ -85,8 +89,12 @@ Tudo que o perfil preenche fica editável:
   primeiro que existir); `KindRules` diz o tipo da mensagem por regras
   `caminho|valor|tipo`; `EventPath`/`EventValues` filtram os eventos que interessam;
   `FromMePath` ignora o que o próprio número mandou.
-- Mídia que chega por URL só é baixada do endereço do gateway e de `MediaHosts`, até
-  `MaxDownloadSize`; o token nunca vai para outro endereço.
+- Mídia que chega por URL só é baixada do endereço do gateway e de `MediaHosts`, e cada
+  redirecionamento também precisa ir para um desses hosts (sem trocar de esquema, a não
+  ser de http para https). O download para em `MaxDownloadSize` enquanto o arquivo
+  chega, num cliente só dele (não segura os envios), e o token e os cabeçalhos do
+  gateway só vão ao endereço do próprio gateway, nunca a outro depois de um
+  redirecionamento.
 
 ## O que conferir no gateway real
 

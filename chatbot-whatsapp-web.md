@@ -84,6 +84,19 @@ está pareando (estado `cwsPairing`):
 - **Presença** ("digitando") e **leitura**.
 - **Sessão Signal** ponta a ponta: chaves e identidade guardadas no `Store` do robô; as
   prekeys são enviadas ao conectar para que outros possam abrir conversa com o aparelho.
+- **Mensagem que não decifra** (sessão fora de sincronia, prekey já usada, store trocado):
+  o canal pede o reenvio ao remetente (*retry receipt*, até 4 vezes por mensagem; do segundo
+  pedido em diante vai também uma prekey nova, a mesma para o mesmo aparelho enquanto ele não
+  a usa) e decifra o reenvio. Só a mensagem que já foi decifrada é tratada como repetida.
+- **Pedido de reenvio de quem não leu a nossa mensagem**: o canal cifra de novo a mensagem
+  só para a conversa dela. O atributo `recipient` só vale quando o pedido vem de outro aparelho
+  da própria conta (como no whatsmeow); um contato não consegue pedir a mensagem mandada a outra
+  pessoa. Os contadores desses pedidos ficam em memória, com teto (4096 de cada lado) e validade
+  de uma hora.
+- **Nó que não se lê ou que falha** (protobuf inválido numa chave de grupo, nó binário quebrado):
+  é recusado sozinho e registrado no `OnLog`/`OnError` do robô; a conexão e a sessão continuam.
+  Só um quadro que não abre no Noise, ou uma escrita no socket que falha no meio, derruba a
+  conexão (e o canal reconecta com as esperas de sempre).
 
 ## Propriedades e eventos
 
@@ -114,6 +127,18 @@ por que não), útil para parear uma vez em tempo de projeto.
   contra o serviço real.
 - O protocolo é recriado a partir do Baileys/whatsmeow e **só se prova de verdade com um
   número de teste**. Trate como experimental.
+
+## Limites de proteção
+
+Valem para o processo todo (variáveis globais de `RALWhatsAppBinary`) e já nascem ligados:
+
+| variável | padrão | o que limita |
+|---|---|---|
+| `RALWhatsAppMaxNodeDepth` | 256 níveis | o aninhamento dos nós de um quadro recebido (o decodificador é recursivo; um quadro real tem poucos níveis) |
+| `RALWhatsAppMaxInflatedSize` | 64 MB | o tamanho de um quadro comprimido depois de inflado (o quadro maior que o protocolo carrega tem 16 MB) |
+
+`0` desliga cada um; o `RALMaxDecompressedSize` do processo (1 GB) continua valendo para a
+inflação. Um quadro acima de um limite é recusado sozinho, a conexão continua.
 
 ## Erros comuns
 

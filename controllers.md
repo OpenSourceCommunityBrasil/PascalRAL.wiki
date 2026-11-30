@@ -48,25 +48,46 @@ Ou, no Object Inspector, `Controllers` do módulo com o nome da classe registrad
 
 | parâmetro | vem de |
 |---|---|
-| `[FromPath]` ou um nome que está no caminho (`{id}`) | o caminho |
-| `[FromQuery('nome')]` ou um tipo simples sem atributo | a query string |
+| `[FromPath]` | só o caminho (o `{id}` da rota); um nome que o caminho não tem fica vazio |
+| `[FromQuery('nome')]` | só a query string; um array (`TArray<Integer>`, `TArray<string>`) recebe todos os valores do nome (`?id=1&id=2` → `[1, 2]`, vazio sem o nome; um valor que não converte é 400) |
+| um tipo simples sem atributo | o caminho ou a query string, depois um campo de formulário; **nunca** um cabeçalho ou cookie do mesmo nome (use `[FromHeader]`/`[FromCookie]`) |
 | `[FromHeader('X-Tenant')]` | o cabeçalho |
+| `[FromCookie('sessao')]` | o cookie que o pedido trouxe |
 | `[FromBody]` ou uma classe, record ou array | o corpo (validado: 422) |
 | `TRALRequest`, `TRALResponse` | o pedido e a resposta |
 
-Um texto que não converte (`/produtos/abc` para um `Integer`) é **400**.
+`[FromQuery]` lê só a query: um parâmetro que vem de um campo de formulário fica sem
+atributo. O `TRALRestProxy` manda um argumento `[FromCookie]` como cookie.
+
+Um texto que não converte (`/produtos/abc` para um `Integer`), um nome que o enum não
+tem (`?status=xyz`) ou um número fora da faixa do tipo (`300` num `Byte`) é **400**, com
+o nome do parâmetro na mensagem; o método nunca recebe um valor que o tipo não tem.
 
 ### O que o método devolve
 
-Um objeto sai no formato do `Accept` (e é liberado); record, array, número, booleano em
-JSON; `string` com `[Produces('text/plain')]` sai como texto; `procedure` responde
-**204**. O status padrão é 200; mude em `AResponse.StatusCode`. Uma exceção segue o
-`ExceptionMap` do servidor (por exemplo, `ENaoEncontrado` → 404).
+Um objeto sai no formato do `Accept` e é liberado depois da resposta, **exceto** quando é
+de outro dono: o pedido, a resposta, o próprio controller, o objeto do corpo que o método
+recebeu (`Result := AItem`), o valor de um campo de objeto do controller (que o controller
+libera no destrutor), um componente com `Owner`, ou quando o método tem `[KeepResult]`.
+O RAL não reconhece sozinho um item de uma lista do controller (`Result := FItens[0]`),
+um filho do corpo ou um cache: esses pedem `[KeepResult]`. Record, array, número, booleano saem em JSON; `string` com
+`[Produces('text/plain')]` sai como texto; `procedure` responde **204**, a não ser que
+tenha respondido pelo parâmetro `TRALResponse` (o `AResponse.Answer(...)` dela fica) ou
+feito streaming. O status padrão é 200; mude em `AResponse.StatusCode`. Uma exceção segue
+o `ExceptionMap` do servidor (por exemplo, `ENaoEncontrado` → 404).
+
+```pascal
+[GET('/padrao'), KeepResult]
+function Padrao: TConfig;    // devolve um objeto global: o RAL não o libera
+```
 
 O controller é criado a cada pedido e liberado depois. `[Roles('admin')]` vira o `Roles`
 da rota ([papéis e políticas](autorizacao)); `[AllowAnonymous]` dispensa autenticação.
 Entre `/produtos/soma` e `/produtos/{id}`, o caminho literal é registrado primeiro e
 ganha.
+
+Métodos sobrecarregados (`overload`) com atributos de verbo viram uma rota cada um, e
+cada rota chama o seu overload.
 
 ## O cliente por interface
 
@@ -96,7 +117,7 @@ Uma resposta 400 ou maior (ou nenhuma) levanta `ERALRestProxy` com `Status` e `B
 |---|---|
 | nenhuma rota criada | método sem atributo de verbo, ou declarado na seção `private` (precisa de RTTI: `public`/`published`) |
 | "has no GUID" | a interface precisa de `['{...}']` e herdar de `IInvokable` |
-| parâmetro sempre vazio | o nome do parâmetro não é o da query: use `[FromQuery('nome')]` |
+| parâmetro sempre vazio | o nome do parâmetro não é o da query: use `[FromQuery('nome')]`; ou o valor vem de cabeçalho ou cookie: use `[FromHeader]`/`[FromCookie]` |
 
 ## Veja também
 

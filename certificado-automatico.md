@@ -38,6 +38,10 @@ Com o servidor rodando, uma thread confere a cada `CheckInterval` e renova
 `RenewBeforeDays` antes de vencer, **sem parar o servidor** (no Sagui as conexões
 abertas caem na troca).
 
+O `.key` e o `.pfx` guardam a chave privada e já nascem legíveis só pelo dono: `0600` no
+Linux e afins (uma pasta criada para eles, `0700`), e no Windows uma lista de acesso só
+com o dono e o SYSTEM.
+
 ## Propriedades
 
 | Propriedade | Padrão | O que é |

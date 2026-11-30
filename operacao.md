@@ -45,7 +45,22 @@ Log.MaxFiles := 7;                   // guarda api.1.log ... api.7.log
 | `lfJSON` | `time`, `remote`, `method`, `path`, `route` (`/users/:id`), `status`, `bytes`, `duration_ms`, `user`, `user_agent`, `trace_id` |
 
 - **Destino:** `FileName` (com `MaxFileSize`, `RotateDaily`, `MaxFiles`), `Console`, e
-  o evento `OnLog` (que roda na thread do pedido: seja rápido).
+  o evento `OnLog`. O `OnLog` roda na thread do pedido, fora do lock do log e em paralelo
+  entre pedidos: um `OnLog` lento atrasa só o seu pedido. O console e o arquivo são
+  escritos por uma thread do próprio log: o pedido só enfileira a linha, então nenhum
+  pedido espera o disco nem o console (um console do Windows pausado por uma seleção,
+  o QuickEdit, para o log, nunca o servidor).
+- `FlushInterval` (ms; `0`, o padrão, escreve as linhas assim que chegam, todas as que
+  chegaram enquanto a thread escrevia numa escrita só) faz as linhas esperarem no máximo
+  esse tempo, ou até 64 KB, e saírem de uma vez. O que estiver na fila quando o plugin
+  sai é escrito nessa hora.
+- `MaxQueuedSize` (8 MB por padrão; `0` = sem limite) é quanto de linhas pode esperar a
+  thread: com o console ou o disco parados, a linha além dele é descartada e contada em
+  `DroppedLines` (que também conta as linhas de uma escrita que falhou - disco cheio,
+  arquivo travado por outro processo; a thread segue escrevendo as próximas).
+- Em `lfCommon` e `lfCombined`, aspas, barra invertida e bytes de controle do usuário,
+  do caminho, do `referer` e do `user-agent` saem como `\xHH` (no usuário, o espaço
+  também), como no NGINX: um valor com quebra de linha não forja outra linha.
 - `LogHeaders` põe os cabeçalhos na linha JSON; os de `RedactHeaders` saem como `***`
   (padrão: `Authorization`, `Cookie`, `Set-Cookie`, `Proxy-Authorization`).
   `LogBodies` põe o corpo, até `MaxBodyLog` bytes.
@@ -93,9 +108,12 @@ Limite.Rules.AddRule('/login', 5, 60000); // o login, mais apertado
 
 - **Algoritmo:** `rlFixedWindow` (padrão), `rlSlidingWindow` (sem o pico na virada da
   janela), `rlTokenBucket` (aceita rajada e repõe aos poucos).
-- **Quem é o cliente (`Key`):** `rkIP` (padrão), `rkUser` (o usuário do Basic),
+- **Quem é o cliente (`Key`):** `rkIP` (padrão), `rkUser` (o usuário do Basic, junto do
+  endereço de onde veio: quem erra a senha com o nome de outro não gasta a cota dele),
   `rkHeader` (`KeyHeader`, por exemplo uma chave de API), `rkRoute` (um limite para
   todos), ou o evento `OnGetKey` (chave vazia = fora do limite).
+- Um endereço IPv6 conta pelo prefixo: `IPv6Prefix` (64) faz de um `/64` um cliente só,
+  e `128` conta cada endereço; `IPv4Prefix` (32) faz o mesmo no IPv4.
 - Passou do limite: **429** com `Retry-After`, e toda resposta leva `RateLimit-Policy` e
   `RateLimit` (quantos restam, em quantos segundos zera).
 - Vários servidores atrás de um balanceador: dê a todos o mesmo `Store` (um
@@ -121,11 +139,17 @@ end;
   (Kubernetes, Docker) saber se reinicia.
 - `/health/ready` (`ReadyPath`): roda os `Checks`; 200 se todos passam, **503** se um
   falha. Para o balanceador saber se manda pedidos. Corpo `application/health+json`.
+- Um check que levanta exceção falha. O texto da exceção (que costuma trazer host,
+  usuário de banco, caminho) só vai no `output` quando o servidor do plugin está com
+  `HideErrorDetails := False`; no padrão o `output` é o texto genérico do servidor
+  (`Internal Server Error`), porque as rotas de saúde são públicas. É a mesma regra do
+  check do [agendador](agendador).
 - `TRALMetricsPlugin` responde em `/metrics` (`Path`) no formato do Prometheus:
   `ral_http_requests_total` (por método, rota e status),
   `ral_http_request_duration_seconds` (histograma) e `ral_http_requests_in_flight`. A
   rota é o padrão (`/users/:id`), nunca a URL, para não criar uma série por id.
-  `OnCollect` acrescenta as suas.
+  `OnCollect` acrescenta as suas. O `Path` fica atrás da autenticação do servidor
+  (ele lista rotas e erros); `PublicPath := True` para um coletor sem credencial.
 - Com `PhaseTimes := True` ele mede também `ral_http_request_phase_seconds`: o tempo
   antes do handler (`before`), do handler (`handler`) e depois dele (`after`), por
   método e rota. Mostra onde uma rota lenta perde tempo ([Desempenho](desempenho)).
@@ -153,9 +177,11 @@ thread; `ServiceName` dá o nome do serviço. Sem `ExportURL`, use o evento `OnS
 - `TRALMaintenancePlugin`: com `Active := True`, todo pedido recebe **503** com
   `Retry-After` (`RetryAfter`, em segundos) e `Message`, menos os de `AllowIPs` e os
   caminhos de `AllowPaths` (a rota de saúde, a administração).
-- `TRALMethodOverridePlugin`: num `POST`, o cabeçalho `X-HTTP-Method-Override` (ou o
-  parâmetro `_method`, `QueryParam`) troca o método, só para os de `Methods` (padrão
-  PUT, PATCH, DELETE). Para clientes e firewalls que só deixam passar GET e POST.
+- `TRALMethodOverridePlugin`: num `POST`, o cabeçalho `X-HTTP-Method-Override` troca o
+  método, só para os de `Methods` (padrão PUT, PATCH, DELETE). Para clientes e firewalls
+  que só deixam passar GET e POST. `QueryParam` nasce vazio: um `?_method=DELETE` não
+  pede preflight de CORS, então a página de outro site faria um DELETE com os cookies do
+  usuário. Ponha `'_method'` só com [CSRF](csrf) nessas rotas.
 
 ## Cache de respostas e ETag (`TRALResponseCachePlugin`)
 
@@ -166,8 +192,13 @@ Cache.CacheRoutes.AddRoute('/produtos', 30); // 30 segundos
 ```
 
 - Guarda as respostas 200 de GET e HEAD das rotas em `CacheRoutes` e responde delas
-  (`X-Cache: HIT`, `Age`) até o TTL vencer. A chave é caminho + query + os
-  cabeçalhos de `VaryHeaders` (padrão `Accept`).
+  (`X-Cache: HIT`, `Age`) até o TTL vencer. A chave é esquema + host + caminho + query
+  + os cabeçalhos de `VaryHeaders` (padrão `Accept`), com nomes e valores codificados e
+  os params em ordem de nome.
+- `KeyParams` numa rota de `CacheRoutes` lista os params que contam: os outros não
+  criam entrada nova (uma query aleatória não enche o cache).
+- `MaxEntries` (10000) e `MaxCacheSize` (64 MB) limitam o que um processo guarda;
+  passado deles, saem as respostas mais antigas. `0` desliga cada um.
 - Um pedido com `Authorization` ou cookie **nunca** sai do cache nem entra nele
   (`CacheAuthorized` libera, só para rotas que respondem igual a todos).
 - `DynamicETag` (padrão ligado) dá a toda resposta GET de até `MaxBodySize` bytes um
@@ -182,6 +213,12 @@ própria memória. `TRALMemoryStore` é rápido e some quando o processo para;
 temporária) e serve a vários processos na mesma pasta (cada operação trava o arquivo,
 até `LockTimeout` ms). Para servidores em máquinas diferentes, o `TRALRedisStore` guarda
 as contas num [Redis ou Valkey](redis).
+
+`TRALMemoryStore.MaxKeys` (padrão 1 milhão, uns 140 MB) é o teto de chaves: passado
+dele, uma chave nova empurra a mais antiga para fora. Assim as chaves que um cliente
+inventa (endereços IPv6, usuários) não esgotam a memória. `0` guarda tudo, como na 1.x.
+As chaves ficam numa tabela hash com chave sorteada por processo: o custo de cada
+operação não cresce com o número de chaves.
 
 ## No cliente: repetir e desistir (`Retry`, `CircuitBreaker`)
 
@@ -210,7 +247,7 @@ Cliente.CircuitBreaker.Enabled := True;
 | `user` sempre `-` no log | o campo é o usuário do login Basic; com JWT ou sem login sai `-` | para outro usuário, escreva a linha no `OnLog` com o que o seu handler sabe |
 | 429 para todos os clientes juntos | `Key = rkRoute`, ou um proxy na frente: todos têm o mesmo IP | `rkHeader` com a chave da API, ou `OnGetKey` lendo o IP real |
 | o limite não soma entre dois servidores | cada um com a sua memória | o mesmo `TRALFileStore` (`Store`) nos dois |
-| `/health/ready` em 503 | um `Check` deu `AHealthy := False` | leia o `output` no JSON da resposta |
+| `/health/ready` em 503 | um `Check` deu `AHealthy := False` ou levantou exceção | leia o `output` no JSON da resposta; o de uma exceção só traz o texto com `HideErrorDetails := False` |
 | a resposta não vem do cache | o pedido tem `Authorization` ou cookie, ou o status não é 200 | `CacheAuthorized` só para rotas iguais para todos |
 | redirecionamento para HTTPS em laço | o proxy termina o TLS e o RAL vê HTTP | `TrustForwardedProto := True` |
 | `rteCircuitOpen` sem o servidor ter caído agora | o circuito abriu antes e ainda conta `OpenTime` | espere, ou aumente `FailureThreshold` |

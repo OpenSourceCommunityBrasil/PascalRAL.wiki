@@ -82,6 +82,8 @@ Chave := RALHKDFDerive(rhkSHA256, SegredoA, Sal, TEncoding.UTF8.GetBytes('minha-
 
 O `aad` é o que só se autentica (cabeçalhos, por exemplo) e pode ser vazio. O IV recomendado tem 12
 bytes e **nunca pode se repetir com a mesma chave**. A etiqueta é comparada em tempo constante.
+Os blocos AES passam pelo `RALAESCore` (AES-NI ou o AES em Pascal de tempo constante) e o
+GHASH multiplica bit a bit com máscaras: nada consulta tabela pelos bytes secretos.
 
 ```pascal
 uses RALAESGCM;

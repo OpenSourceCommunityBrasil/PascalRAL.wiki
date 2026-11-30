@@ -93,7 +93,10 @@ end;
   `Delete` e `SendTyping` ("digitando...") onde o canal permite.
 - Tudo que sai entra numa fila por canal, com novas tentativas e os limites de cada
   plataforma (`Rates` do canal: total, por conversa e por par). O resultado chega em
-  `OnSent` ou, depois das tentativas, em `OnSendFailed`.
+  `OnSent` ou, depois das tentativas, em `OnSendFailed`. A fila guarda no máximo
+  `MaxQueued` mensagens esperando (100 000 por padrão, 0 tira o teto): passou disso,
+  `Send`, `Reply` e `SendWait` levantam `ERALChatError` e a mensagem não entra. Uma
+  plataforma que parou de responder não enche a memória do programa.
 - A mensagem traz texto, botões (`Buttons`), teclado (`AddKeyboardRow`), listas,
   mídia (`Media`: imagem, áudio, vídeo, documento), localização, contato e
   `ReplyTo`. Com `Raw` (e `KeepRaw` no canal) você vê o que a plataforma mandou.
@@ -147,7 +150,13 @@ O robô guarda um estado por conversa (o passo de um cadastro, o carrinho):
 - A sessão expira depois de `SessionTimeout` segundos sem mensagem (30 minutos).
 - Sem nada configurado ela fica na memória. Com `PersistFile` (ou um `TRALChatStore`
   em `Store`) cada mudança é gravada no disco antes de seguir: reiniciar o programa
-  no meio de uma conversa não perde o passo.
+  no meio de uma conversa não perde o passo. A gravação vai ao disco fora do lock do
+  store, uma só para todas as threads que esperam, e ler uma sessão nunca espera o
+  disco; renovar o prazo da sessão a cada mensagem grava só o prazo.
+- As chaves do store diferenciam maiúsculas de minúsculas, como os ids das plataformas
+  (o `wamid` do WhatsApp, o `conversation.id` do Teams): dois ids que diferem só na caixa
+  são duas conversas. Quem usa o `TRALChatStore` direto com chaves próprias precisa
+  escrevê-las sempre na mesma caixa.
 
 ## O webhook
 

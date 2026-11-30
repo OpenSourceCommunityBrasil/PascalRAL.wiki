@@ -73,7 +73,7 @@ end;
 | `PasswordTypes` | tipos aceitos (padrão: texto e resumo) |
 | `MaxAge` | segundos que um token vale depois do `Created` (padrão 300; 0 não confere a idade) |
 | `ClockSkew` | folga entre os relógios do cliente e do servidor (padrão 60 s) |
-| `ReplayProtection` | recusa nonce repetido e resumo sem nonce ou sem `Created` (padrão ligado) |
+| `ReplayProtection` | recusa nonce repetido e resumo sem nonce ou sem `Created` (padrão ligado); o nonce vale pelos bytes que ele decodifica: o mesmo nonce escrito de outro jeito (espaço no meio, sem `=`) é o mesmo nonce, e a chave não leva o nome do usuário |
 | `ReplayStore` | onde os nonces vistos ficam; vários servidores atrás de um balanceador dividem um `TRALFileStore` |
 | `OnGetRoles` | preenche os papéis de quem entrou ([Papéis e políticas](autorizacao)) |
 
@@ -83,8 +83,10 @@ O que ele faz em cada pedido:
   operação usa o mesmo documento);
 - confere o tipo da senha, o `Created` (nem velho, nem do futuro), o
   `wsu:Timestamp` quando vem, a senha e o nonce;
-- marca o bloco `wsse:Security` como entendido: o `mustUnderstand="1"` que os
-  clientes mandam não vira falha;
+- marca como entendido o bloco `wsse:Security` que conferiu, e só quando ele traz o
+  `UsernameToken` e no máximo um `wsu:Timestamp`: um bloco que também traz
+  `ds:Signature` ou `xenc:EncryptedKey` (que o RAL não confere) com
+  `mustUnderstand="1"` responde `MustUnderstand`, como a norma pede;
 - aceito, `ARequest.Identity.Name` é o usuário; a [força bruta](seguranca)
   conta as senhas erradas.
 

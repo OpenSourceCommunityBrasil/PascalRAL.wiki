@@ -98,7 +98,7 @@ respostas, que chegam ao vivo.
 | `Fail(status, mensagem)` | termina com esse status, sem exceção |
 | `Status`, `StatusMessage` | o status com que a chamada vai terminar |
 | `Header(nome)` | cabeçalho (metadado) do pedido; vazio se faltar |
-| `AddHeader`, `AddTrailer` | metadado de resposta (antes do primeiro `Send`) / enviado com o status |
+| `AddHeader`, `AddTrailer` | metadado de resposta (antes do primeiro `Send`) / enviado com o status. `AddTrailer` recusa (status `INTERNAL`) um nome que não é token HTTP ou que é `grpc-status`/`grpc-message` (use `Fail` para o status); CR, LF e NUL no valor viram espaço, então um valor vindo do pedido não escreve um `grpc-status` falso no frame de trailers do gRPC-Web |
 | `Deadline`, `Expired`, `TimeLeft` | o prazo que o cliente pôs (`grpc-timeout`) |
 | `Request`, `Response`, `Protocol`, `Method`, `ServiceName` | acesso ao pedido do núcleo e à chamada |
 
@@ -162,7 +162,7 @@ Saudador.DizerVarias(Pedido, {$IFDEF FPC}@{$ENDIF}AoResponder);
 | `Timeout` | prazo de cada chamada em ms (`grpc-timeout`); 0 = sem prazo |
 | `Metadata` | cabeçalhos mandados em toda chamada (`nome=valor`) |
 | `Compress` | comprime cada mensagem com gzip; precisa da unit `RALCompressZLib` |
-| `MaxMessageSize` | maior mensagem de resposta aceita (4 MB; 0 = sem limite) |
+| `MaxMessageSize` | maior mensagem de resposta aceita, como chega e depois de descomprimida (4 MB, o padrão do gRPC; 0 = sem limite, valendo só o `RALMaxDecompressedSize` do processo) |
 | `LastStatus`, `LastStatusMessage`, `LastMetadata` | o que a última chamada deste objeto trouxe (não serve a várias threads) |
 
 Um status diferente de `OK` levanta `ERALGrpcError`.
@@ -172,8 +172,11 @@ Um status diferente de `OK` levanta `ERALGrpcError`.
 - **Prazo**: o cliente manda `grpc-timeout`; no servidor, `ACall.Expired`/`TimeLeft` dizem quanto
   resta. Passado o prazo, `Send` dá `False` e a chamada termina com `DEADLINE_EXCEEDED`.
 - **Compressão**: gzip por mensagem nos dois lados, com `RALCompressZLib` no `uses`.
-- **Tamanho**: `MaxMessageSize` do módulo (pedido) e do cliente (resposta); passou, o status é
-  `RESOURCE_EXHAUSTED`.
+- **Tamanho**: `MaxMessageSize` do módulo (pedido) e do cliente (resposta) vale para o frame
+  como chega **e para a mensagem gzip depois de inflada**: a descompressão para assim que
+  passa do limite, com `RESOURCE_EXHAUSTED` (antes só o frame comprimido era medido, e
+  poucos KB inflavam até o limite do processo). No cliente, o erro chega como
+  `RESOURCE_EXHAUSTED`, não mais como `UNAVAILABLE`.
 - **Navegador**: o gRPC-Web vindo de outra origem precisa do [`TRALCORSPlugin`](plugins)
   liberando a origem. O módulo já manda `Access-Control-Expose-Headers: grpc-status,
   grpc-message`, para o JavaScript ler o status de uma resposta sem mensagem.

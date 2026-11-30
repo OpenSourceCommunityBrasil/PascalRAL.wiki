@@ -17,6 +17,7 @@ Units: `RALRequest`, `RALResponse`, `RALParams`, `RALTypes`, `RALConsts`,
 | parâmetro da URL | `ARequest.GetQuery('cidade')` | `/clientes?cidade=Recife` |
 | parâmetro do caminho | `ARequest.ParamByName('id').AsInteger` | `/clientes/:id` → `/clientes/7` |
 | campo de formulário | `ARequest.GetField('nome')` | `nome=Ana` (form ou multipart) |
+| um nome que veio mais de uma vez | `ARequest.Params.ValuesOf('tag', [rpkQUERY, rpkFIELD])` | `?tag=a&tag=b` → `['a', 'b']`; `GetQuery`, `GetField` e `ParamByName` dão o último não vazio |
 | cabeçalho | `ARequest.GetHeader('X-Empresa')` | `X-Empresa: 12` |
 | cookie | `ARequest.ParamByName('sessao').AsString` | `Cookie: sessao=abc` |
 | o corpo inteiro como texto (JSON, XML) | `ARequest.RequestText` | `{"nome":"Ana"}` |
@@ -27,6 +28,12 @@ Units: `RALRequest`, `RALResponse`, `RALParams`, `RALTypes`, `RALConsts`,
 
 Os `Get...` devolvem texto vazio quando o item não veio. `ParamByName` devolve
 `nil`: teste antes (`if ARequest.ParamByName('x') <> nil then`).
+
+Um nome repetido na query ou num formulário urlencoded (`a=1&a=2`) é um parâmetro
+só: `AsString` é o último valor não vazio, como sempre foi, e `Values[i]`
+(`ValueCount` valores) guarda todos, na ordem. `Params.ValuesOf(nome, tipos)` junta
+também as partes de um multipart de mesmo nome. Trocar o valor (`AsString := ...`)
+deixa um valor só, e `AssignParamsUrl` devolve todos.
 
 Converter um parâmetro (`TRALParam`):
 
@@ -56,6 +63,10 @@ begin
   AResponse.Answer(HTTP_OK, '{"ok":true}');
 end;
 ```
+
+Na `2.0 🚧`, `FileName` já chega só com o último componente do nome que o navegador
+mandou, sem pasta, unidade, fluxo NTFS (`a:b`) nem byte de controle (RFC 7578 4.2).
+O nome cru, se precisar, está em `TRALMultipartFormData.RawFilename`.
 
 ## Responder
 
@@ -107,6 +118,10 @@ Uma exceção não tratada vira **500** com o texto da exceção, e dispara o ev
 ao cliente (que pode ter nome de tabela e SQL), ligue `HideErrorDetails` no
 servidor (`1.2`). Ver [Segurança](seguranca).
 
+Na 2.0 🚧 `HideErrorDetails` já vem ligado: o 500 diz só `Internal Server Error`, e o
+`OnServerError` recebe a exceção inteira. Para ver a mensagem no desenvolvimento,
+desligue-o ou use `DeveloperMode` com o seu IP em `DeveloperIPs`.
+
 Na 2.0 🚧, `ErrorFormat := efProblemJSON` no servidor troca esses erros (e os 404,
 405, 413, 429, 503 do próprio RAL) pelo JSON padrão da RFC 9457, e `ExceptionMap`
 dá a cada exceção o seu status: ver [Operação](operacao#erros-num-formato-padrão-errorformat).
@@ -148,12 +163,12 @@ As propriedades que valem para todo motor (cada motor acrescenta as suas):
 | `IPConfig` | todos os IPv4 | `IPv4Bind`, `IPv6Bind`, `IPv6Enabled`: em que endereços ouvir |
 | `Routes` | | as rotas ([Rotas e parâmetros](rotas)) |
 | `Authentication` | vazio | login ([Autenticação](autenticacao)) |
-| `ShowServerStatus` | ligado | responde `/` com o texto de `ServerStatus` quando nenhuma rota responde |
+| `ShowServerStatus` | ligado | responde `/` com o texto de `ServerStatus` quando nenhuma rota responde. Na 2.0 🚧 a página padrão não mostra a versão do RAL nem a do motor |
 | `ResponsePages` | | a página HTML de cada status de erro |
 | `CookieLife` | 30 | minutos que um cookie enviado pelo servidor dura no navegador |
-| `HideErrorDetails` | desligado (`1.2`) | o 500 diz só `Internal Server Error` |
+| `HideErrorDetails` | desligado (`1.2`); **ligado** na 2.0 🚧 | o 500 diz só `Internal Server Error` |
 | `RaiseError` | desligado | sem `OnServerError`, deixa a exceção da rota subir |
-| `SessionTimeout` | 30000 | ms que uma conexão keep-alive parada fica aberta (mORMot2, fpHTTP). Não é a sessão do [WebModule](web-module) |
+| `SessionTimeout` | 30000 | ms que uma conexão pode ficar calada: a keep-alive parada no mORMot2; no Indy e no fpHTTP também antes do pedido e no meio dele 🚧. `0` = sem prazo. Não é a sessão do [WebModule](web-module) |
 
 | Evento | Quando |
 |---|---|

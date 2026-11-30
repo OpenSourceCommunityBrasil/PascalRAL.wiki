@@ -93,11 +93,17 @@ Recusar corta a conexão **antes** de enviar qualquer byte, token incluído.
 | Valor | Significa |
 |---|---|
 | `svEngine` (padrão) | o de sempre de cada motor: **Indy e fpHTTP não conferem nada**; netHTTP e mORMot2 conferem |
-| `svAlways` | liga a conferência onde está desligada |
+| `svAlways` | liga a conferência onde está desligada: cadeia, datas **e o nome do host** |
 | `svNever` | aceita qualquer certificado. **Só para teste** |
 
 `svAlways` no Windows com Indy ou fpHTTP recusa tudo, até CA pública, porque o
 OpenSSL deles não tem lista de CAs lá. Prefira um pin.
+
+O nome do host entra em `ACert.Trusted` em todos os motores: no Indy e no fpHTTP o
+RAL pergunta ao OpenSSL (`X509_check_host`, 1.0.2 ou mais novo), no Kwik confere os
+nomes DNS e IP do certificado. Um IP na URL só casa com um IP do certificado. Um
+`OnValidateServerCert` que responde `ACert.Trusted` recusa agora um certificado
+válido emitido para outro nome.
 
 ## O que cada motor consegue
 
@@ -137,6 +143,9 @@ Com `SSL.Required` ou um pin para o servidor, um redirecionamento de `https://` 
   edita a linha aponta o cliente para outro servidor. Host e porta podem ficar no
   `.ini`.
 - O pin não cifra nada sozinho: use HTTPS (`SSL.Required`).
+- Num redirect para outra origem (outro esquema, host ou porta), Indy, fpHTTP e
+  netHTTP não levam o `Authorization` nem os cookies da aplicação: só os cookies que
+  o jar guarda para o destino. Na mesma origem seguem como antes.
 
 Manual completo (inglês): `src/engine/SSL.md` no repositório.
 

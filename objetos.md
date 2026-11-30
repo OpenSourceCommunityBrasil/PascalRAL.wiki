@@ -67,9 +67,23 @@ No Object Inspector: `BodyClass` e o evento `OnReplyObject` da rota. Corpo ileg�
 (JSON quebrado) é **400**; tipo que nenhum formatador lê é **415**; regra quebrada é
 **422** ([validação](validacao)), sempre em `application/problem+json`.
 
+Um valor que não cabe no tipo da propriedade também é **400**, com o nome do campo na
+mensagem, e nada é gravado nela: `1.5` ou `{}` num `Integer`, `4294967297` num `Integer`,
+`300` num `Byte`, um número fora do `Int64`, um ordinal ou um nome que o enum não tem.
+Um número sem fração vale (`1e3` é 1000, `"12"` é 12), e um `Cardinal` acima de
+2.147.483.647 é lido e escrito inteiro. Antes, o valor errado virava -1 (que costuma
+querer dizer "sem limite") ou era cortado no tamanho do tipo, sem erro.
+
+Se o **setter** da propriedade levanta uma exceção, o cliente recebe o 400 com o texto
+que a regra do servidor deixa (`ErrorText`): com `HideErrorDetails` ligado (o padrão),
+só o texto genérico, nunca a mensagem da exceção (que pode trazer nome de tabela, SQL,
+caminho); desligado, a mensagem, sem o nome da classe. Para dar ao cliente um texto seu,
+levante `ERALObjectJSON`.
+
 Sem rota de objeto, as mesmas peças avulsas: `RALReadBody(ARequest, Obj)`,
 `RALReadParams(ARequest, Obj)` (query, path, cabeçalho e campos pelo nome da
-propriedade) e `RALAnswerObject`.
+propriedade; o parâmetro que a rota tirou do caminho vem antes de um cabeçalho ou cookie
+de mesmo nome, e depois vale o primeiro de cada nome) e `RALAnswerObject`.
 
 ## Formatos (negociação)
 
@@ -79,6 +93,16 @@ propriedade) e `RALAnswerObject`.
 | `application/x-www-form-urlencoded`, `multipart/form-data` | sim | urlencoded |
 | `text/csv` | uma coleção | coleção, lista, dataset |
 | `application/yaml` | não | sim |
+
+Num formulário, um campo que vem mais de uma vez (`tags=a&tags=b`, como manda um
+checkbox múltiplo ou um `select multiple`) vai inteiro para uma propriedade de lista
+(`TStrings`, `TCollection`, `TList` registrada ou conjunto), tanto no
+`application/x-www-form-urlencoded` quanto no `multipart/form-data`, na ordem em que
+veio e com os valores vazios; qualquer outra propriedade fica com o **último** valor
+não vazio.
+
+No CSV, o texto em UTF-8 é lido como veio (antes, no Delphi, cada acento virava dois
+caracteres errados), e um cabeçalho que repete uma coluna (`a,a`) é recusado com 400.
 
 Ao responder vale o `Accept` com `q=` (`q=0` recusa um tipo); ninguém serve, **406**.
 Um formatador seu herda de `TRALObjectFormatter` e entra com `RALRegisterFormatter`.
@@ -93,6 +117,17 @@ idioma.
 `MaxDepth` (corta ciclos), `NullAs`, `ValidationStatus` (422) e `UnreadableStatus` (400).
 `RALRegisterPropertyName(TClasse, 'Tipo', 'type')` fixa um nome; com atributos (Delphi
 2010+) `[JSONName('type')]` e `[JSONIgnore]` fazem o mesmo.
+
+`NullAs = naClear` com um `null` numa propriedade de objeto grava `nil` nela; o objeto
+que estava lá só é liberado pelo RAL quando a propriedade escreve direto no campo
+(`write FEndereco`). Com um setter (`write SetEndereco`), quem decide o destino do
+objeto antigo é o setter (libere-o lá, se ele é do seu DTO). Um objeto lido para uma
+propriedade que estava `nil` é preenchido antes de ir ao setter, e o RAL o libera se o
+setter só copiou (`Assign`) os dados.
+
+Os nomes de cada classe são calculados uma vez (e de novo depois de um
+`RALRegisterPropertyName`), e cada padrão de validação é compilado uma vez: ler mil
+objetos de 30 propriedades caiu de ~800 ms para ~18 ms no Delphi.
 
 ## Cliente tipado
 

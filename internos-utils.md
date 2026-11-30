@@ -22,11 +22,34 @@ nada.
   texto sai igual em toda plataforma, e nenhum pacote depende de fpJSON ou de
   `System.JSON`. Números que vão para o fio continuam saindo pelo
   `TRALJSONTextWriter` e pelo `RALJSONNumberText` (forma curta com `.`), não pelo
-  `ToJSON` do valor.
+  `ToJSON` do valor. Liberar uma árvore e o `ToJSON` não são recursivos (uma lista e
+  uma pilha próprias), então nenhuma árvore aceita estoura a pilha; o `ToJSON` escreve
+  tudo num buffer só e escapa direto sobre os bytes UTF-8. O parser para em 512 níveis
+  por padrão. Um objeto acima de 8 membros guarda um hash FNV-1a dos nomes (só montado
+  nas mudanças: `Find` só lê). O `RALJSONNumberText` devolve os dígitos do número; só
+  o expoente passa pelo `Double` (15 dígitos quando releem igual, senão 17).
+- **Texto para double, igual em todo compilador.** Todo texto de número que vira
+  `Double` (JSON, BSON, `RALTryStrToFloat`, YAML, CSV, `TRALConfig`, objetos,
+  controllers, XML, parâmetros de banco, restrições de rota) passa pelo
+  `RALFloatText.RALParseDouble`: Eisel-Lemire (Lemire 2021, o de fast_float e do Go)
+  sobre uma tabela de 128 bits das potências de 10, montada exata na inicialização, e
+  uma conversão decimal exata (a do Go, 800 dígitos) para empate, mais de 19 dígitos
+  e o que a tabela não decide. Só aritmética inteira: o x87 do Win32 em precisão
+  estendida arredondaria duas vezes um atalho de Clinger. O `TryStrToFloat` errava
+  cerca de um terço dos textos de 17 dígitos no Win64, empates e as fronteiras dos
+  subnormais no Win32 e no FPC, e recusava texto de mais de 255 caracteres no FPC. O
+  que o `RALParseDouble` não aceita (espaços, `INF`, `NAN`) e o que passa do maior
+  double continuam na RTL, como cada chamador fazia. Os escritores da RTL não
+  identificam o double: `FloatToStr` tem 15 dígitos (o `TRALJSONObject.Add(Double)`
+  perde o último bit em 94% dos doubles), e o `FloatToStrF(..., 17)` erra 15 a 29%
+  no Win64 e no FPC sai com 15 dígitos (o `MaxDouble` vira texto maior que ele). O
+  storage BSON grava os bits exatos.
 - **BSON canônico.** `TRALBSON.Parse` devolve, por padrão, os tipos do BSON que o
   JSON não tem como JSON estendido (`$numberLong`, datas): é o que deixa uma ida e
   volta BSON → JSON → BSON sem perder o tipo. O storage BSON lê os dois formatos de
-  data (o antigo, em segundos, e o de milissegundos).
+  data (o antigo, em segundos, e o de milissegundos). Todo comprimento lido do
+  documento é limitado pelos bytes que o fluxo ainda tem (`Size - Position`): um
+  cabeçalho que declara 2 GB em 20 bytes é recusado antes de alocar.
 - **Código antes da mensagem.** `ERALException` guarda o `ErrorCode` e põe
   `[RAL <código>]` na frente da mensagem traduzida (`RALErrorCodes` liga código e
   texto nos três idiomas). Uma exceção que precisa descender da exceção de outra
@@ -99,18 +122,25 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
 ## Criptografia (`src/crypto`) 🚧
 
 - **AES-CBC com IV aleatório por mensagem e HMAC-SHA256**: IV (16), texto cifrado com
-  PKCS#7, MAC (32) sobre IV e texto cifrado. As quatro formas de passar o corpo pela
-  cifra trabalham com dois buffers de `DEFAULTBUFFERSTREAMSIZE` e assinam com o HMAC
-  incremental, sem guardar uma segunda cópia da mensagem; o decifrar escreve cada
-  pedaço em cima do texto cifrado de onde ele saiu, porque a leitura anda sempre à
-  frente da escrita.
+  PKCS#7, MAC (32) sobre o contexto da troca (`AuthData`, com o tamanho na frente, para
+  dois contextos nunca darem os mesmos bytes), o IV e o texto cifrado. As quatro formas
+  de passar o corpo pela cifra trabalham com dois buffers de `DEFAULTBUFFERSTREAMSIZE`
+  e assinam com o HMAC incremental, sem guardar uma segunda cópia da mensagem; o
+  decifrar escreve cada pedaço em cima do texto cifrado de onde ele saiu, porque a
+  leitura anda sempre à frente da escrita.
 - **Sem threads.** O CBC não se paraleliza na cifragem (cada bloco precisa do
   anterior), e um corpo pequeno pagaria a criação das threads.
-- **A chave derivada (`rkdPBKDF2`) fica em cache por texto de chave**: uma cifra é
-  criada para cada corpo, e as 100 mil rodadas são caras de propósito. Ela é calculada
-  fora da trava; duas threads que encontram a mesma chave nova ao mesmo tempo calculam
-  as duas, o que custa tempo e mais nada. Sem derivação (`rkdNone`, o padrão), a chave
-  curta é completada com zeros até o tamanho do AES.
+- **A chave derivada (`rkdPBKDF2`, o padrão) fica em cache por texto de chave e
+  sal**: uma cifra é criada para cada corpo, e as 100 mil rodadas são caras de
+  propósito. Ela é calculada fora da trava; duas threads que encontram a mesma chave
+  nova ao mesmo tempo calculam as duas, o que custa tempo e mais nada. Sem derivação
+  (`rkdNone`), a chave curta é completada com zeros até o tamanho do AES.
+- **O AES roda em tempo constante**: `TRALCriptoAES`, `RALAESGCM` e o PKCS#12 cifram
+  cada bloco pelo `RALAESCore`, com AES-NI onde o CPUID diz que há e o compilador aceita
+  assembler x86 (Delphi Win32 e Win64, FPC i386 e x86_64), senão com um AES em Pascal
+  *bitsliced* que não consulta tabela pelos bytes secretos nem desvia por eles. Os dois
+  dão os bytes do AES padrão ([Segurança](seguranca#detalhes-que-pegam));
+  `RALAESAllowHardware := False` força o caminho Pascal.
 - **Os hashes desligam overflow e range check na unit inteira**: a aritmética é
   módulo 2^32 / 2^64 por definição, e um build Debug com `{$Q+}` levantaria
   `EIntOverflow` em todo bloco. Um pedaço que não completa o bloco soma ao que o bloco
@@ -171,10 +201,15 @@ assim (ver `HMACAsDigest` em `RALHashBase`).
 - **`TRALStringListSafe.IsEmpty` lê sem a trava**: `Count` é um campo, e a resposta já
   está velha no instante em que volta, com trava ou sem; quem chama a usa como dica.
   As listas de segurança, vazias na maioria dos servidores, são perguntadas em todo
-  pedido.
+  pedido. A lista é um mapa por `RALKeyedHash`, com as chaves comparadas como o
+  `RALSameName` (letras ASCII dobradas, o resto byte a byte) e as entradas na ordem em
+  que foram acrescentadas ou tocadas (`Touch`): achar, acrescentar, tirar e despejar a
+  mais velha custam o mesmo com 200 mil chaves e com dez.
 - **`FixRoute`** devolve o mesmo texto quando o caminho já está certo (os motores e a
-  busca de rota perguntam os dois) e junta barras repetidas numa passada só: linear no
-  tamanho, seja quantas barras a URI tiver.
+  busca de rota perguntam os dois) e, numa passada só sobre os segmentos, tira os
+  vazios (barras repetidas ou no fim) e resolve `.` e `..` como a `remove_dot_segments`
+  da RFC 3986 5.2.4, nunca acima de `/`: linear no tamanho, seja quantas barras a URI
+  tiver.
 
 ## A rede própria (`RALNetPackage`, `src/net`) 🚧
 
@@ -237,7 +272,10 @@ e clientes WebSocket depois). As restrições:
 - **Fim sem `close_notify` é fim.** A OpenSSL 1.1.1 avisa isso como `SSL_ERROR_SYSCALL`
   (lido como fechamento); a 3.x, como erro. O contexto liga
   `SSL_OP_IGNORE_UNEXPECTED_EOF` só na 3.x (o valor `0x80` era outra coisa antes), e os
-  protocolos de cima delimitam as próprias mensagens.
+  protocolos de cima delimitam as próprias mensagens. `TRALTLSContext.IgnoreUnexpectedEOF`
+  (padrão `True`) desliga a opção num contexto: o fim continua lido como fechamento, mas
+  `PeerClosedCleanly` responde `False`. O contexto do balanceador para os servidores de
+  trás a desliga, para ver como corte uma resposta delimitada pelo fim da conexão.
 - **O SCRAM é cripto pura** (`RALSCRAM`, em `src/crypto`, no pacote-base): nenhum
   transporte; o MQTT (e depois SMTP, IMAP) leva as mensagens do seu jeito e traduz
   `ERALSCRAMError` no erro dele. Um usuário desconhecido percorre os mesmos passos com

@@ -6,6 +6,10 @@ não pode mudar sem quebrar algo. O código traz só a descrição curta de cada
 
 Conteúdo da versão 2.0, ainda em desenvolvimento (branch `2.0`).
 
+**Regra para todo motor:** um motor cuja biblioteca entrega o caminho já decodificado e
+a query à parte chama `TRALRequest.SetDecodedPath`, nunca `Query :=`, que leria um
+`%3F` decodificado como começo de query.
+
 ## fpHTTP: fcl-web 3.2 e 3.3
 
 O fcl-web serve uma requisição por conexão e, no 3.2, cria uma thread para cada uma.
@@ -34,10 +38,23 @@ não o número do FPC (o trunk é 3.3.1 há anos, com APIs diferentes):
 O fcl-web 3.3 trouxe limites novos ligados por padrão: no máximo 128 conexões
 simultâneas (com um 503 escrito cru no socket, ilegível em TLS), 256 cabeçalhos, linha
 de cabeçalho de 32 KB, URL só ASCII e um tempo máximo de 30 s por leitura. O RAL
-desliga todos, para que o 3.3 sirva o que o 3.2 servia: o teto de conexões é o
+desliga o teto de conexões, a URL só ASCII e o tempo por leitura: o teto de conexões é o
 `MaxConnections` do RAL (vira `MaxLiveConnectionCount`, porque esse fcl-web não chama
-mais o `OnAllowConnect`) e os limites de tamanho são os dos plugins. O corpo da
-requisição, que no 3.3 fica em `ContentBytes`, é lido sem cópia.
+mais o `OnAllowConnect`) e o tempo é o `SessionTimeout`. Os limites do cabeçalho ficam,
+com os valores do RAL: `MaxHeaderSize` (64 KB) vira o `MaxLineLength` de cada linha e
+`MaxHeaderCount` (1000 linhas) o `MaxHeaderCount` do fcl-web. O corpo da requisição, que
+no 3.3 fica em `ContentBytes`, é lido sem cópia.
+
+**O cabeçalho no fcl-web 3.2.** O leitor de linha do 3.2 (`ReadString`, privado) não tem
+limite: uma linha sem CRLF crescia até o prazo de leitura, e qualquer número de linhas
+passava. No 3.2 o `TRALfpHttpConnection.HandleRequest` lê o cabeçalho antes, para o
+`FBuffer` do fcl-web (pelo mesmo espelho de campos do corpo), e o entrega inteiro; acima
+de `MaxHeaderSize` (o cabeçalho todo, linha do pedido inclusive) ou de `MaxHeaderCount`
+linhas, entrega no lugar um pedido de mentira que o `OnCommandProcess` responde com 431
+(uma threadvar avisa), e depois lê o que o cliente ainda manda por até 2 s, para o
+fechamento não derrubar a resposta. As duas propriedades são publicadas no
+`TRALfpHttpServer`, lidas ao ligar; 0 desliga. O caminho do 3.3 não foi compilado (só há
+o FPC 3.2.2 na máquina de teste).
 
 **Keep-alive continua desligado** - uma requisição por conexão e `Connection: close`
 sempre. O fcl-web 3.3 sabe manter a conexão, mas só de dois jeitos: deixando uma thread
@@ -233,6 +250,8 @@ direto, e um `gdb -batch -ex "thread apply all bt"` repetido (o servidor chamand
 - As funções `Supports*` ficam fora do `{$IFDEF}`: quem pergunta é o Object Inspector, no Windows, para um projeto Android.
 ## UniGUI
 - `ClientInfo.ConnectionID` fica 0: o servidor é do UniGUI, o RAL só engancha os eventos e não recebe o contexto dono do socket.
+## CGI (FPC)
+- O CGI do FPC preenche `ClientInfo.IP` (de `REMOTE_ADDR`), a porta e o User-Agent, como os outros motores: as listas de IP e o rate limit passam a enxergar o cliente.
 ## NgHttp2: o binding e a divisão de threads
 - `src/bindings/nghttp2.pas` foi traduzido do `nghttp2.h` da 1.59 (a mais velha aceita: `NGHTTP2Load` recusa uma biblioteca anterior) e conferido contra a 1.68. A API é estável desde a 1.0, e os registros só crescem no fim. Cobre as sessões alimentadas por `nghttp2_session_mem_recv`/`mem_send`, as callbacks, HEADERS, DATA com data provider (adiado e NO_COPY), trailers, SETTINGS, RST, GOAWAY, PING, o codificador HPACK (para os vetores da RFC 7541) e as opções contra as inundações conhecidas, que quem chama testa antes de usar (são `nil` numa biblioteca que não as exporta).
 - Uma thread de poll é dona de cada conexão e da sua sessão nghttp2. Os pedidos rodam num pool de workers e devolvem a resposta por uma fila travada (`TRALNgHttp2Link`), então só a dona toca a sessão. Um worker que termina depois de a conexão fechar encontra a conexão do link `nil` e descarta a resposta. Os streams são contados por referência: a conexão segura o stream enquanto ele está aberto, o worker enquanto o pedido roda.
