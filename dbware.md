@@ -66,6 +66,14 @@ foram testados (sem servidor na máquina de teste). Hipótese não testada: no s
 PostgreSQL o `DISCARD ALL` pode ser recusado dentro da transação que o sqldb abre; nesse
 caso o pool fecha a conexão, e a próxima começa do zero.
 
+Bancos de verdade conferidos (30/11/2026), com FireDAC e com sqldb: Firebird 3, MySQL 8 e
+PostgreSQL 18 (CRUD da Data API, stored procedures e a fila de jobs). No sqldb o MySQL vai pelo
+conector 8.0 (o 5.1 recusa o cliente `libmysql` 8); um cliente MySQL 5.x precisa do conector da
+versão dele.
+
+Um `TBufDataset` comum (FPC) também recebe um storage (JSON, BIN, CSV, BSON, XML): o storage o cria
+com `CreateDataset` depois de definir os campos.
+
 ## No cliente
 
 1. Um `TRALClient` com `BaseURL` e motor ([O cliente](cliente)).
