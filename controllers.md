@@ -103,3 +103,9 @@ Uma resposta 400 ou maior (ou nenhuma) levanta `ERALRestProxy` com `Status` e `B
 - [Objetos no corpo](objetos)
 - [Validação](validacao)
 - [Papéis e políticas](autorizacao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `RestProxyExample`: chamar uma API por uma interface ([`Delphi/Console/RestProxyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RestProxyExample)).

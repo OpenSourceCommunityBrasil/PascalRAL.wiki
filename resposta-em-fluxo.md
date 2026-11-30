@@ -177,3 +177,10 @@ fora. **Não ligue** em API pública atrás de CDN ou para clientes em redes cor
 - [Qual motor escolher?](qual-motor)
 - [Plugins](lista-plugins)
 - [Internos dos motores](internos-motores)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `SSEExample`: eventos do servidor (SSE) ([`Delphi/Console/SSEExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/SSEExample) e [`Lazarus/Console/SSEExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/SSEExample)).
+- `StreamDownloadExample`: resposta grande em pedaços ([`Delphi/Console/StreamDownloadExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/StreamDownloadExample) e [`Lazarus/Console/StreamDownloadExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/StreamDownloadExample)).

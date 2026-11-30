@@ -57,3 +57,10 @@ RALMQTTSNClient1.Publish('casa/sensor/1', '23.5', mqQoS1);
 - [MQTT](mqtt) 🚧
 - [Broker MQTT](broker-mqtt) 🚧
 - [Rede ruim](mqtt-confiabilidade) 🚧
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MQTTSNGatewayExample`: gateway MQTT-SN (UDP) na frente do broker ([`Delphi/Console/MQTTSNGatewayExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTSNGatewayExample) e [`Lazarus/Console/MQTTSNGatewayExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTSNGatewayExample)).
+- `MQTTSNClientExample`: cliente MQTT-SN: registrar tópico e publicar ([`Delphi/Console/MQTTSNClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTSNClientExample) e [`Lazarus/Console/MQTTSNClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTSNClientExample)).

@@ -148,3 +148,9 @@ rodam agora.
 - [Agendador](agendador)
 - [Serviço e daemon](servico)
 - [Log, erros, limites, saúde](operacao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `JobQueueDBExample`: fila de jobs guardada no SQLite ([`Delphi/Console/JobQueueDBExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/JobQueueDBExample) e [`Lazarus/Console/JobQueueDBExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/JobQueueDBExample)).

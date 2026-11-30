@@ -138,3 +138,10 @@ em `components/schemas` (as regras de validação viram `required`, `maxLength`,
 - [Controllers por atributos](controllers)
 - [Swagger](swagger)
 - [Ler o pedido e responder](pedido-resposta)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ObjectClientExample`: objetos indo e voltando como JSON ([`Delphi/Console/ObjectClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ObjectClientExample) e [`Lazarus/Console/ObjectClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ObjectClientExample)).
+- `OpenAPIImportExample`: unit Pascal gerada de um openapi.json ([`Delphi/Console/OpenAPIImportExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OpenAPIImportExample) e [`Lazarus/Console/OpenAPIImportExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OpenAPIImportExample)).

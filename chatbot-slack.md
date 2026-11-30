@@ -48,3 +48,9 @@ interatividade (com a assinatura v0 do Slack) ou pelo Socket Mode, e responde co
 ## Veja também
 
 - [Chatbot](chatbot), [Discord](chatbot-discord), [Teams](chatbot-teams)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatSlackExample`: bot no Slack ([`Delphi/Console/ChatSlackExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatSlackExample) e [`Lazarus/Console/ChatSlackExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatSlackExample)).

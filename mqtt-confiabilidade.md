@@ -49,3 +49,9 @@ rádio que perde muito, aumente os dois, no cliente e no gateway.
 
 - [Cliente MQTT](cliente-mqtt) 🚧
 - [Broker MQTT](broker-mqtt) 🚧
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MQTTReliabilityExample`: QoS 1 e 2, retida, última vontade, sessão persistente ([`Delphi/Console/MQTTReliabilityExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTReliabilityExample) e [`Lazarus/Console/MQTTReliabilityExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTReliabilityExample)).

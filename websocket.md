@@ -168,3 +168,9 @@ nem corpo (é a rejeição do mORMot2).
   [Internos dos motores](internos-motores).
 - Exemplo: `PascalRAL-Samples`, `Delphi/Console/WebSocketExample` e
   `Lazarus/Console/WebSocketExample`.
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `WebSocketProxyExample`: cliente WebSocket saindo por proxy HTTP ou SOCKS ([`Delphi/Console/WebSocketProxyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/WebSocketProxyExample) e [`Lazarus/Console/WebSocketProxyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/WebSocketProxyExample)).

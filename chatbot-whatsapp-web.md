@@ -129,3 +129,9 @@ por que não), útil para parear uma vez em tempo de projeto.
 
 - [Chatbot](chatbot), [WhatsApp oficial, Messenger e Instagram](chatbot-whatsapp),
   [Gateways REST (WhatsApp não oficial)](chatbot-gateway)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatWhatsAppWebExample`: WhatsApp sem API oficial (número de teste!) ([`Delphi/Console/ChatWhatsAppWebExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatWhatsAppWebExample) e [`Lazarus/Console/ChatWhatsAppWebExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatWhatsAppWebExample)).

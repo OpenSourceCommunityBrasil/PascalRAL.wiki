@@ -104,3 +104,9 @@ uses RALEventBusMQTT;
 ## Veja também
 
 - [MQTT](mqtt), [Serviços (contêiner)](servicos), [Fila de jobs](fila-de-jobs)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `EventBusMQTTExample`: evento de uma instância ouvido na outra ([`Delphi/Console/EventBusMQTTExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/EventBusMQTTExample) e [`Lazarus/Console/EventBusMQTTExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/EventBusMQTTExample)).

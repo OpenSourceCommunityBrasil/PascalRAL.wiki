@@ -106,3 +106,9 @@ um pouco fora. Num login JWT, peça o código no `OnGetToken` depois da senha.
 - [Autenticação](autenticacao)
 - [Papéis e políticas](autorizacao)
 - [OpenID Connect](oidc)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `PasswordHashExample`: hash de senha (Argon2id, bcrypt, scrypt, PBKDF2) ([`Delphi/Console/PasswordHashExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/PasswordHashExample) e [`Lazarus/Console/PasswordHashExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/PasswordHashExample)).

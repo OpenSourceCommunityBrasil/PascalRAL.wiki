@@ -58,3 +58,9 @@ aparecem, com o esquema do registro e do corpo lidos do catálogo do banco.
 ## Veja também
 - [Rotas e parâmetros](rotas)
 - [Segurança para produção](seguranca): `RequireAuth` em produção
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ApiExportExample`: OpenAPI e coleção Postman gravadas em arquivo ([`Delphi/Console/ApiExportExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ApiExportExample) e [`Lazarus/Console/ApiExportExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ApiExportExample)).

@@ -91,3 +91,9 @@ end;
 ## Veja também
 
 - [Receber e-mail](email-servidor), [ler a caixa postal](email-caixa)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `POP3ServerExample`: caixa de correio servida por POP3 ([`Delphi/Console/POP3ServerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/POP3ServerExample) e [`Lazarus/Console/POP3ServerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/POP3ServerExample)).

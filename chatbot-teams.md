@@ -49,3 +49,9 @@ um cliente RAL com HTTPS e um `TRALChatWebhookModule` num servidor com HTTPS pú
 ## Veja também
 
 - [Chatbot](chatbot), [Discord](chatbot-discord), [Slack](chatbot-slack)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatTeamsExample`: bot no Teams ([`Delphi/Console/ChatTeamsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatTeamsExample) e [`Lazarus/Console/ChatTeamsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatTeamsExample)).

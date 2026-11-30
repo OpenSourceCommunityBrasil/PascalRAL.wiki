@@ -161,3 +161,9 @@ end;
 - [Storage XML](storage-xml)
 - [Servidor SOAP](modulo-soap) e [Cliente SOAP](cliente-soap)
 - [WS-Security](ws-security)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `XMLExample`: ler e escrever XML, DOM com caminhos ([`Delphi/Console/XMLExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/XMLExample) e [`Lazarus/Console/XMLExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/XMLExample)).

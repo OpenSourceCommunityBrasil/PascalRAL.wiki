@@ -117,3 +117,9 @@ cliente(id: ID!): Cliente
 
 - [Recursos REST sobre tabelas](dbware-recursos): o mesmo banco em REST
 - Exemplo: `GraphQLExample` (Delphi e Lazarus)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `GraphQLDBExample`: tabelas viram tipos GraphQL ([`Delphi/Console/GraphQLDBExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/GraphQLDBExample) e [`Lazarus/Console/GraphQLDBExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/GraphQLDBExample)).

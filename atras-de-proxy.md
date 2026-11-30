@@ -70,3 +70,9 @@ log já veem o cliente real.
 - [Balanceador e proxy reverso](balanceador)
 - [HTTPS na frente, com nginx](https-externo)
 - [Operação: log, erros, limites, saúde](operacao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `HttpsRedirectExample`: HTTP respondendo 301 para o HTTPS ([`Delphi/Console/HttpsRedirectExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/HttpsRedirectExample) e [`Lazarus/Console/HttpsRedirectExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/HttpsRedirectExample)).

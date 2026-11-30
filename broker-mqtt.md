@@ -99,3 +99,9 @@ no diário: só as sessões que sobrevivem à conexão vão para o disco.
 - [Segurança no MQTT](mqtt-seguranca) 🚧
 - [Ponte REST](mqtt-rest) 🚧
 - [Plugins](plugins) 🚧
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MQTTBrokerExample`: um broker MQTT 3.1.1/5.0 ([`Delphi/Console/MQTTBrokerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTBrokerExample) e [`Lazarus/Console/MQTTBrokerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTBrokerExample)).

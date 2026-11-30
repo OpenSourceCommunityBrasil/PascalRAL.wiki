@@ -88,3 +88,10 @@ fila (`OfflineQueueSize`).
 - [Broker MQTT](broker-mqtt) 🚧
 - [Segurança no MQTT](mqtt-seguranca) 🚧
 - [Rede ruim](mqtt-confiabilidade) 🚧
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MQTTClientExample`: conectar, assinar, publicar e receber ([`Delphi/Console/MQTTClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTClientExample) e [`Lazarus/Console/MQTTClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTClientExample)).
+- `MQTTActions`: ações do cliente ligadas a botões no designer ([`Delphi/VCL/MQTTActions`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/VCL/MQTTActions) e [`Lazarus/LCL/MQTTActions`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/LCL/MQTTActions)).

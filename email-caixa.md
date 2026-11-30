@@ -135,3 +135,9 @@ quando há). `OnLog` mostra a conversa com a senha mascarada.
 ## Veja também
 
 - [E-mail](email), [enviar](email-envio), [receber como servidor](email-servidor)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `POP3ClientExample`: listar e baixar mensagens por POP3 ([`Delphi/Console/POP3ClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/POP3ClientExample) e [`Lazarus/Console/POP3ClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/POP3ClientExample)).

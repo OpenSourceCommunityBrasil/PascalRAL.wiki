@@ -140,3 +140,9 @@ pedidos por segundo.
 ## Veja também
 - [Qual motor escolher?](qual-motor)
 - [Plugins](plugins)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `CompressionExample`: gzip, deflate, Brotli e Zstandard ([`Delphi/Console/CompressionExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/CompressionExample) e [`Lazarus/Console/CompressionExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/CompressionExample)).

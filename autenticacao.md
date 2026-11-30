@@ -206,3 +206,12 @@ Removido na `2.0 🚧`: nunca funcionou e não é o antecessor do OAuth2.
 - [WS-Security](ws-security) (login no envelope SOAP)
 - [Segurança para produção](seguranca)
 - [HTTPS](https)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `DigestAuthExample`: Digest: servidor e cliente ([`Delphi/Console/DigestAuthExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/DigestAuthExample) e [`Lazarus/Console/DigestAuthExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/DigestAuthExample)).
+- `OAuth2ServerExample`: servidor OAuth2 emitindo tokens (client credentials, PKCE) ([`Delphi/Console/OAuth2ServerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OAuth2ServerExample) e [`Lazarus/Console/OAuth2ServerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OAuth2ServerExample)).
+- `OAuth2ClientExample`: cliente OAuth2 que pega e renova o token sozinho ([`Delphi/Console/OAuth2ClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OAuth2ClientExample) e [`Lazarus/Console/OAuth2ClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OAuth2ClientExample)).
+- `OAuth2LoopbackExample`: login de programa desktop pelo navegador ([`Delphi/Console/OAuth2LoopbackExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OAuth2LoopbackExample) e [`Lazarus/Console/OAuth2LoopbackExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OAuth2LoopbackExample)).

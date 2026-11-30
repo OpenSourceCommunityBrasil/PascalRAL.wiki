@@ -98,3 +98,14 @@ corrigidas.
 - [Plugins](plugins)
 - [Autenticação](autenticacao)
 - [Colocar no ar](producao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `IPListExample`: lista branca e lista negra de endereços ([`Delphi/Console/IPListExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/IPListExample) e [`Lazarus/Console/IPListExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/IPListExample)).
+- `BruteForceExample`: bloqueio depois de senhas erradas ([`Delphi/Console/BruteForceExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/BruteForceExample) e [`Lazarus/Console/BruteForceExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/BruteForceExample)).
+- `FloodExample`: bloqueio de quem manda pedidos demais ([`Delphi/Console/FloodExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/FloodExample) e [`Lazarus/Console/FloodExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/FloodExample)).
+- `RequestLimitsExample`: tamanho máximo do pedido (413) ([`Delphi/Console/RequestLimitsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RequestLimitsExample) e [`Lazarus/Console/RequestLimitsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RequestLimitsExample)).
+- `SecurityHeadersExample`: cabeçalhos de segurança da resposta ([`Delphi/Console/SecurityHeadersExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/SecurityHeadersExample) e [`Lazarus/Console/SecurityHeadersExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/SecurityHeadersExample)).
+- `ConcurrencyExample`: teto de pedidos simultâneos (503) ([`Delphi/Console/ConcurrencyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ConcurrencyExample) e [`Lazarus/Console/ConcurrencyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ConcurrencyExample)).

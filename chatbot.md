@@ -184,3 +184,9 @@ ou da primeira linha de um arquivo (`tsFile`).
   [Teams](chatbot-teams), [WhatsApp oficial, Messenger e Instagram](chatbot-whatsapp),
   [gateways](chatbot-gateway), [conversa em etapas](chatbot-fluxo)
 - [Plugins de segurança](seguranca), [HTTPS](https)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatStoreExample`: onde guardar o estado da conversa do bot ([`Delphi/Console/ChatStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatStoreExample) e [`Lazarus/Console/ChatStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatStoreExample)).

@@ -107,3 +107,9 @@ tipo em `Outgoing`.
 ## Veja também
 
 - [Chatbot](chatbot), [WhatsApp oficial](chatbot-whatsapp), [Telegram](chatbot-telegram), [conversa em etapas](chatbot-fluxo)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatGatewayExample`: WhatsApp por gateway não oficial ([`Delphi/Console/ChatGatewayExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatGatewayExample) e [`Lazarus/Console/ChatGatewayExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatGatewayExample)).

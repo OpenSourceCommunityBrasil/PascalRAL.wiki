@@ -119,3 +119,10 @@ próprio cliente de um grupo.
 - [WebSocket](websocket), [Broker MQTT](broker-mqtt), [Balanceador](balanceador).
 - Exemplo: `PascalRAL-Samples`, `Delphi/Console/WebSocketExample` (página de chat com
   `ralhub.js`).
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `HubRedisExample`: hub WebSocket entre duas instâncias pelo Redis ([`Delphi/Console/HubRedisExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/HubRedisExample) e [`Lazarus/Console/HubRedisExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/HubRedisExample)).
+- `HubMQTTExample`: o mesmo pelo MQTT ([`Delphi/Console/HubMQTTExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/HubMQTTExample) e [`Lazarus/Console/HubMQTTExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/HubMQTTExample)).

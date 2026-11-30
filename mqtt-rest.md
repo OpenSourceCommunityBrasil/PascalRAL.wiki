@@ -44,3 +44,9 @@ Os plugins e a autenticação do servidor valem para essas rotas, e o tópico pa
 
 - [Broker MQTT](broker-mqtt) 🚧
 - [Rotas](rotas)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MQTTRestExample`: publicar por HTTP (ponte REST) ([`Delphi/Console/MQTTRestExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTRestExample) e [`Lazarus/Console/MQTTRestExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTRestExample)).

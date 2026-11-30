@@ -78,3 +78,9 @@ nome XML (espaço, acento no começo) ganham um nome codificado e voltam iguais.
 - [Banco de dados (DBWare)](dbware)
 - [XML](xml)
 - [Servidor SOAP](modulo-soap): `ResultDataSet` responde datasets nesses formatos
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `StorageFormatsExample`: o mesmo dataset em JSON, BIN, CSV, BSON e XML ([`Delphi/Console/StorageFormatsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/StorageFormatsExample) e [`Lazarus/Console/StorageFormatsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/StorageFormatsExample)).

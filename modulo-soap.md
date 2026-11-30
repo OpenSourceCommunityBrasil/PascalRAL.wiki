@@ -195,3 +195,9 @@ Servidor.Active := True;
 - [WS-Security](ws-security)
 - [XML](xml) e [Storage XML](storage-xml)
 - [Criar um módulo](criar-modulo)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `WSDLExportExample`: WSDL de um serviço SOAP gravado em arquivo ([`Delphi/Console/WSDLExportExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/WSDLExportExample) e [`Lazarus/Console/WSDLExportExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/WSDLExportExample)).

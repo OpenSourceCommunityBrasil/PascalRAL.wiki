@@ -69,3 +69,9 @@ Para segurar picos sem cair, na `2.0 🚧`: [`TRALConcurrencyPlugin`](desempenho
 - [Desempenho](desempenho)
 - [Resposta em fluxo](resposta-em-fluxo)
 - [Planilha de testes de stress (antiga)](guias-externos)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ClientEnginesExample`: o mesmo pedido por cada motor de cliente ([`Delphi/Console/ClientEnginesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ClientEnginesExample) e [`Lazarus/Console/ClientEnginesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ClientEnginesExample)).

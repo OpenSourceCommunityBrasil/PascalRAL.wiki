@@ -142,3 +142,9 @@ formato que versões anteriores não leem. Se o outro lado for mais velho:
 - [Stored procedures](stored-procedures)
 - [Segurança para produção](seguranca)
 - [Desempenho](desempenho)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `DatabaseSQLDB`: cliente DBWare com TRALDBBufDataset (SQLDB) ([`Lazarus/LCL/DatabaseSQLDB`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/LCL/DatabaseSQLDB)).

@@ -345,3 +345,9 @@ end;
 
 - [JSON-RPC 2.0](jsonrpc) · [Resposta em fluxo](resposta-em-fluxo) · [Autenticação](autenticacao) ·
   [Plugins](plugins) · [Balanceador](balanceador)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MCPDBToolsExample`: ferramentas MCP que consultam o banco ([`Delphi/Console/MCPDBToolsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MCPDBToolsExample) e [`Lazarus/Console/MCPDBToolsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MCPDBToolsExample)).

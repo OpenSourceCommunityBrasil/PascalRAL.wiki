@@ -75,3 +75,9 @@ e outros); se o seu caso não estiver nela, responda `OnOrganizationalDomain`.
 ## Veja também
 
 - [Receber e-mail](email-servidor), [enviar com DKIM](email-envio#dkim)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MailVerifierExample`: SPF, DKIM e DMARC de uma mensagem recebida ([`Delphi/Console/MailVerifierExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MailVerifierExample) e [`Lazarus/Console/MailVerifierExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MailVerifierExample)).

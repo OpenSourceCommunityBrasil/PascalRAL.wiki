@@ -61,3 +61,9 @@ vencer.
 - [Cliente MQTT](cliente-mqtt) 🚧
 - [Broker MQTT](broker-mqtt) 🚧
 - [Autenticação](autenticacao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MQTTAuthExample`: login Basic e SCRAM no broker ([`Delphi/Console/MQTTAuthExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MQTTAuthExample) e [`Lazarus/Console/MQTTAuthExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MQTTAuthExample)).

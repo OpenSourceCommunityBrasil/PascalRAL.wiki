@@ -148,3 +148,9 @@ o `ralprotoc` gera registram suas mensagens sozinhas (`RALProtoRegisterMessage`)
 
 - [gRPC](grpc): serviços sobre estas mensagens.
 - [JSON-RPC 2.0](jsonrpc) e [Servidor MCP](mcp): outros protocolos de chamada.
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ProtobufExample`: .proto, unit gerada e codificação ([`Delphi/Console/ProtobufExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ProtobufExample) e [`Lazarus/Console/ProtobufExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ProtobufExample)).

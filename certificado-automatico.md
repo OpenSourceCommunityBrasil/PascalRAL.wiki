@@ -95,3 +95,10 @@ vGen.Free;
 ## Veja também
 - [HTTPS no cliente](https-cliente-ral)
 - [Plugins](plugins)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `SelfSignedExample`: HTTPS com certificado gerado sozinho, cliente por pin ([`Delphi/Console/SelfSignedExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/SelfSignedExample) e [`Lazarus/Console/SelfSignedExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/SelfSignedExample)).
+- `HttpSysCertExample`: certificado ligado ao http.sys pelo programa ([`Delphi/Console/HttpSysCertExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/HttpSysCertExample)).

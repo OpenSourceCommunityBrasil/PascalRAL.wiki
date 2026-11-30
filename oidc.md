@@ -106,3 +106,9 @@ URL; com um `TRALOAuth2Loopback` o programa recebe o código e chama
 - [Papéis e políticas](autorizacao)
 - [Autenticação](autenticacao)
 - [Senhas e TOTP](senhas)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `OIDCClientExample`: login OpenID Connect contra um provedor ([`Delphi/Console/OIDCClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OIDCClientExample) e [`Lazarus/Console/OIDCClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OIDCClientExample)).

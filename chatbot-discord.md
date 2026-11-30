@@ -56,3 +56,9 @@ a cada 5 segundos por canal e o `retry_after` do Discord já são respeitados.
 ## Veja também
 
 - [Chatbot](chatbot), [Slack](chatbot-slack), [Teams](chatbot-teams)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatDiscordExample`: bot no Discord ([`Delphi/Console/ChatDiscordExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatDiscordExample) e [`Lazarus/Console/ChatDiscordExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatDiscordExample)).
