@@ -22,7 +22,7 @@ resposta (`RALStoragePackage`; o JSON é o padrão).
 | `Enabled` | `False` | cria a rota; desligado, ela não existe (nem para os datasets do RAL) |
 | `Route` | `proc` | prefixo: `/db/proc/<nome>` |
 | `Filter` | vazio | máscaras de nome aceitas, uma por linha (`API_*`); vazio = todas |
-| `Schemas` | vazio | esquemas aceitos, um por linha; só um esquema listado pode vir no nome (`esquema.nome`). Vazio = os esquemas que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`), e **nenhum nome com esquema**: `proc/public.total` ou `mydb.total` num dataset do RAL respondem 404 até o esquema estar na lista. Chame pelo nome curto ou liste o esquema |
+| `Schemas` | vazio | esquemas aceitos, um por linha; só um esquema listado pode vir no nome (`esquema.nome`). Vazio = os esquemas que a conexão procura, nunca um do sistema (`pg_*`, `information_schema`, `mysql`, `sys`, `performance_schema`), e **nenhum nome com esquema**: `proc/public.total` ou `mydb.total` num dataset do RAL respondem 404 até o esquema estar na lista. Chame pelo nome curto ou liste o esquema. Só vale nos bancos que têm esquema (PostgreSQL, MySQL, SQL Server); no Firebird, que não tem, a propriedade não faz nada |
 | `CatalogLife` | `5` | minutos que o módulo guarda o que o catálogo disse; `0` = pergunta sempre. O cache guarda só as respostas cujos nomes de parâmetro são todos da procedure, no máximo 1024 assinaturas; um nome que a procedure não tem é ignorado e não vai para o `OnValidateProc` |
 | `Storage` | vazio | formato da resposta quando o `Accept` do cliente não pede outro; vazio = JSON |
 
