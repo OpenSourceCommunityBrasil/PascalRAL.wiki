@@ -169,3 +169,9 @@ pública vem do DNS: responda `OnKeyLookup` com o TXT de `seletor._domainkey.dom
 - [Enviar e-mail](email-envio)
 - [Autenticação](autenticacao), [segurança](seguranca)
 - [Certificado automático](certificado-automatico)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MailboxServerExample`: servidor de caixas (SMTP + IMAP) ([`Delphi/Console/MailboxServerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MailboxServerExample) e [`Lazarus/Console/MailboxServerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MailboxServerExample)).

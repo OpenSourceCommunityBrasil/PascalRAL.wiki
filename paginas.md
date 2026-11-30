@@ -102,3 +102,9 @@ TRALHtmx.Reswap(AResponse, 'outerHTML');
 
 - [Templates (Mustache)](templates) · [Proteção CSRF](csrf) · [Sessões](sessoes)
 - [Servir site e arquivos](web-module)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `WebPagesExample`: views, templates e HTMX ([`Delphi/Console/WebPagesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/WebPagesExample) e [`Lazarus/Console/WebPagesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/WebPagesExample)).

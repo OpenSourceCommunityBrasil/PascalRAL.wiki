@@ -110,3 +110,9 @@ No Linux compile com código relocável (`-Cg`). No httpd.conf, `LoadModule ral_
 - [FastCGI](fastcgi)
 - [Serviço e daemon](servico)
 - Exemplos: `ISAPIExample` (Delphi), `ApacheExample` (Lazarus)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `CGI`: aplicação CGI ([`Delphi/VCL/CGI`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/VCL/CGI) e [`Lazarus/LCL/CGI_Module`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/LCL/CGI_Module)).

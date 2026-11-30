@@ -108,3 +108,9 @@ if RALAESGCMDecrypt(Chave, IV, nil, Cifrado, Texto) then
 
 - [Criptografia ponto a ponto](criptografia-externa) · [Autenticação](autenticacao) ·
   [Segurança para produção](seguranca)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `CryptoCurvesExample`: Ed25519, X25519 e AES-GCM ([`Delphi/Console/CryptoCurvesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/CryptoCurvesExample) e [`Lazarus/Console/CryptoCurvesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/CryptoCurvesExample)).

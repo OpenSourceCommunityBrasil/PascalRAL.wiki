@@ -100,3 +100,9 @@ S/MIME, confie neles diretamente.
 ## Veja também
 
 - [Enviar e-mail](email-envio), [DKIM](email-envio#dkim)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `SMIMEExample`: S/MIME: assinar e cifrar ([`Delphi/Console/SMIMEExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/SMIMEExample) e [`Lazarus/Console/SMIMEExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/SMIMEExample)).

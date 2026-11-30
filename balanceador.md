@@ -133,3 +133,9 @@ bancada. Bom para um gateway dentro da aplicação; para só balancear muito tr�
 - [Atrás de um proxy](atras-de-proxy)
 - [Operação: log, erros, limites, saúde](operacao)
 - [O cliente](cliente)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ProxyExample`: proxy reverso com upstreams ([`Delphi/Console/ProxyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ProxyExample) e [`Lazarus/Console/ProxyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ProxyExample)).

@@ -97,3 +97,9 @@ No Lazarus/FPC 3.2 a unit fica vazia: use os eventos.
 ## Veja também
 
 - [Fila de jobs](fila-de-jobs), [Barramento de eventos](eventos), [Serviços](servicos)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `TaskExample`: tarefas em segundo plano ([`Delphi/Console/TaskExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/TaskExample) e [`Lazarus/Console/TaskExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/TaskExample)).

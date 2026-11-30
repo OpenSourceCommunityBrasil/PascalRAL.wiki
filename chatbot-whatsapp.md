@@ -255,3 +255,9 @@ ou, esgotadas as tentativas, a `OnSendFailed`.
 
 - [Chatbot](chatbot), [gateways não oficiais](chatbot-gateway), [Telegram](chatbot-telegram)
 - [Plugins de segurança](seguranca), [HTTPS](https)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatWhatsAppExample`: bot no WhatsApp (Cloud API) com modelo ([`Delphi/Console/ChatWhatsAppExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatWhatsAppExample) e [`Lazarus/Console/ChatWhatsAppExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatWhatsAppExample)).

@@ -257,3 +257,16 @@ Cliente.CircuitBreaker.Enabled := True;
 - [Segurança para produção](seguranca)
 - [Colocar no ar](producao)
 - [O cliente](cliente)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `OperationsExample`: saúde (live e ready) ([`Delphi/Console/OperationsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OperationsExample) e [`Lazarus/Console/OperationsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OperationsExample)).
+- `LogExample`: log de acesso ([`Delphi/Console/LogExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/LogExample) e [`Lazarus/Console/LogExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/LogExample)).
+- `ProblemJsonExample`: erros em problem+json ([`Delphi/Console/ProblemJsonExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ProblemJsonExample) e [`Lazarus/Console/ProblemJsonExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ProblemJsonExample)).
+- `RateLimitExample`: limite de pedidos por janela ([`Delphi/Console/RateLimitExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RateLimitExample) e [`Lazarus/Console/RateLimitExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RateLimitExample)).
+- `ResponseCacheExample`: cache de resposta e 304 ([`Delphi/Console/ResponseCacheExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ResponseCacheExample) e [`Lazarus/Console/ResponseCacheExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ResponseCacheExample)).
+- `MetricsExample`: métricas Prometheus ([`Delphi/Console/MetricsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MetricsExample) e [`Lazarus/Console/MetricsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MetricsExample)).
+- `TraceExample`: traceparent (W3C) ([`Delphi/Console/TraceExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/TraceExample) e [`Lazarus/Console/TraceExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/TraceExample)).
+- `ClientRetryExample`: retry do cliente ([`Delphi/Console/ClientRetryExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ClientRetryExample) e [`Lazarus/Console/ClientRetryExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ClientRetryExample)).

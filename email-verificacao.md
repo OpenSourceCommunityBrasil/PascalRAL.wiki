@@ -91,3 +91,4 @@ e outros); se o seu caso não estiver nela, responda `OnOrganizationalDomain`.
 No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
 
 - `MailVerifierExample`: SPF, DKIM e DMARC de uma mensagem recebida ([`Delphi/Console/MailVerifierExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MailVerifierExample) e [`Lazarus/Console/MailVerifierExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MailVerifierExample)).
+- `DKIMExample`: assinar e verificar DKIM ([`Delphi/Console/DKIMExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/DKIMExample) e [`Lazarus/Console/DKIMExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/DKIMExample)).

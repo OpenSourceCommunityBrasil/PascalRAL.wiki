@@ -103,3 +103,9 @@ construtor. No Lazarus/FPC 3.2 a unit fica vazia; o construtor pede ao contêine
 ## Veja também
 
 - [Rotas e parâmetros](rotas), [Fila de jobs](fila-de-jobs)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ServiceContainerExample`: contêiner de serviços ([`Delphi/Console/ServiceContainerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ServiceContainerExample) e [`Lazarus/Console/ServiceContainerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ServiceContainerExample)).

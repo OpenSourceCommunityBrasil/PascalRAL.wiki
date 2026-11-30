@@ -80,3 +80,9 @@ uses RALMailMIME, RALOpenPGP;
 ## Veja também
 
 - [S/MIME](email-smime), [enviar e-mail](email-envio)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `OpenPGPExample`: OpenPGP: assinar e cifrar ([`Delphi/Console/OpenPGPExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/OpenPGPExample) e [`Lazarus/Console/OpenPGPExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/OpenPGPExample)).

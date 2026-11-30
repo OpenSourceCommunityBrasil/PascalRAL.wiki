@@ -70,3 +70,9 @@ no `LastError` e no `OnError`, para o log.
 - [Serviço e daemon](servico)
 - [Log, erros, limites, saúde](operacao)
 - [Fila de jobs](fila-de-jobs): trabalho que precisa sobreviver a um reinício e ser tentado de novo
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `SchedulerExample`: agendador de tarefas ([`Delphi/Console/SchedulerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/SchedulerExample) e [`Lazarus/Console/SchedulerExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/SchedulerExample)).

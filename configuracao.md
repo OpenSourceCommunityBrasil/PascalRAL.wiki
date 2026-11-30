@@ -79,3 +79,9 @@ end;
 ## Veja também
 
 - [Serviço e daemon](servico)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ConfigExample`: configuração em camadas ([`Delphi/Console/ConfigExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ConfigExample) e [`Lazarus/Console/ConfigExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ConfigExample)).

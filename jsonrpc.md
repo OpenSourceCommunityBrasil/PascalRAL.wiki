@@ -204,3 +204,11 @@ rodam em ordem, na thread de quem chamou.
 - [Rotas](rotas) e [criar um módulo](criar-modulo)
 - [Cliente](cliente)
 - [Plugins](plugins), para autenticar as chamadas
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `JSONRPCExample`: JSON-RPC 2.0, servidor e cliente ([`Delphi/Console/JSONRPCExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/JSONRPCExample) e [`Lazarus/Console/JSONRPCExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/JSONRPCExample)).
+- `JSONRPCBatchExample`: lote de chamadas JSON-RPC ([`Delphi/Console/JSONRPCBatchExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/JSONRPCBatchExample) e [`Lazarus/Console/JSONRPCBatchExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/JSONRPCBatchExample)).
+- `JSONRPCObjectExample`: um objeto exposto por RTTI ([`Delphi/Console/JSONRPCObjectExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/JSONRPCObjectExample)).

@@ -197,3 +197,9 @@ com `Streamed` a página também sai sem ser montada inteira.
 - [Servir site e arquivos](web-module)
 - [Rotas](rotas)
 - [Criar um módulo](criar-modulo)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `TemplateExample`: templates Mustache ([`Delphi/Console/TemplateExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/TemplateExample) e [`Lazarus/Console/TemplateExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/TemplateExample)).

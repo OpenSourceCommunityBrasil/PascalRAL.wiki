@@ -159,3 +159,11 @@ certificado de cliente.
 - [Log, erros, limites, saúde](operacao) 🚧 (os stores)
 - [Sessões](sessoes) 🚧
 - [Hubs](hubs) 🚧
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `RedisExample`: Redis/Valkey: comandos e pipeline ([`Delphi/Console/RedisExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RedisExample) e [`Lazarus/Console/RedisExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RedisExample)).
+- `RedisStoreExample`: limite compartilhado no Redis ([`Delphi/Console/RedisStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RedisStoreExample) e [`Lazarus/Console/RedisStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RedisStoreExample)).
+- `RedisPubSubExample`: pub/sub no Redis ([`Delphi/Console/RedisPubSubExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RedisPubSubExample) e [`Lazarus/Console/RedisPubSubExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RedisPubSubExample)).

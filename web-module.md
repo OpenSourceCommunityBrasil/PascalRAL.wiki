@@ -88,3 +88,9 @@ Na 2.0 🚧 a sessão também pode ficar num armazém compartilhado ou no cookie
 - [Ler o pedido e responder](pedido-resposta)
 - [Templates (Mustache)](templates) 🚧
 - [Páginas e HTMX](paginas) 🚧 · [Sessões](sessoes) 🚧 · [Proteção CSRF](csrf) 🚧 · [Antivírus em uploads](uploads-antivirus) 🚧
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `WebExample`: arquivos estáticos (`TRALWebModule`) ([`Delphi/Console/WebExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/WebExample) e [`Lazarus/Console/WebExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/WebExample)).

@@ -304,3 +304,9 @@ e clientes WebSocket depois). As restrições:
 - No Windows, escutar em todos os endereços numa porta que outro programa tem só em
   `127.0.0.1` dá certo (no Linux, não): o teste de porta ocupada usa uma escuta em todos
   os endereços.
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `NetLoopExample`: a rede própria do RAL, sem motor HTTP ([`Delphi/Console/NetLoopExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/NetLoopExample) e [`Lazarus/Console/NetLoopExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/NetLoopExample)).

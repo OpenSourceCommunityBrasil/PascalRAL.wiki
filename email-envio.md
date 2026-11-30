@@ -174,3 +174,10 @@ Uma chave RSA nova: `openssl genrsa -out dkim.pem 2048`.
 - [E-mail](email): a mensagem
 - [Receber e-mail](email-servidor)
 - [Fila de jobs](fila-de-jobs)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `MailExample`: envio pelo SMTP ([`Delphi/Console/MailExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MailExample) e [`Lazarus/Console/MailExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MailExample)).
+- `MailQueueExample`: fila de envio de e-mail ([`Delphi/Console/MailQueueExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/MailQueueExample) e [`Lazarus/Console/MailQueueExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/MailQueueExample)).

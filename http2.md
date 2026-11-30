@@ -106,3 +106,9 @@ Manual completo (inglês): `src/engine/HTTP2.md` no repositório.
 - [HTTPS](https)
 - [Motor NgHttp2](motor-nghttp2) `2.0 🚧`: HTTP/2 nos sockets do RAL.
 - [gRPC](grpc) `2.0 🚧`
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `Http2Example`: HTTP/2 com o NgHttp2 ([`Delphi/Console/Http2Example`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/Http2Example) e [`Lazarus/Console/Http2Example`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/Http2Example)).

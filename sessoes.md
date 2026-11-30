@@ -88,3 +88,10 @@ O cookie vai `HttpOnly`, `SameSite=Lax` e `Secure` sob HTTPS.
 ## Veja também
 
 - [Servir site e arquivos](web-module) · [Proteção CSRF](csrf) · [Autenticação](autenticacao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `WebSessionExample`: sessão web (store ou cookie) ([`Delphi/Console/WebSessionExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/WebSessionExample) e [`Lazarus/Console/WebSessionExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/WebSessionExample)).
+- `FileStoreExample`: chave-valor em arquivo entre processos ([`Delphi/Console/FileStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/FileStoreExample) e [`Lazarus/Console/FileStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/FileStoreExample)).

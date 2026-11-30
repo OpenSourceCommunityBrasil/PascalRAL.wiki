@@ -86,3 +86,9 @@ que ele pediu.
 ## Veja também
 
 - [Chatbot](chatbot), [HTTPS](https), [certificado automático](certificado-automatico)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `ChatTelegramExample`: bot no Telegram ([`Delphi/Console/ChatTelegramExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ChatTelegramExample) e [`Lazarus/Console/ChatTelegramExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ChatTelegramExample)).

@@ -77,3 +77,9 @@ Scanners próprios herdam de `TRALUploadScanner` (método `Scan`, thread-safe).
 ## Veja também
 
 - [Segurança para produção](seguranca) · [Plugins](plugins) · [Servir site e arquivos](web-module)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `UploadScanExample`: antivírus nos uploads (ClamAV) ([`Delphi/Console/UploadScanExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/UploadScanExample) e [`Lazarus/Console/UploadScanExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/UploadScanExample)).

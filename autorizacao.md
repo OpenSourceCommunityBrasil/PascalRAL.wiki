@@ -99,3 +99,10 @@ e pode mudá-lo (horário comercial, IP, um valor do banco).
 - [OpenID Connect](oidc)
 - [Senhas e TOTP](senhas)
 - [Rotas avançadas: grupos](rotas-avancadas)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `IdentityExample`: identidade e papéis de uma rota ([`Delphi/Console/IdentityExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/IdentityExample) e [`Lazarus/Console/IdentityExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/IdentityExample)).
+- `AuthPolicyExample`: políticas de autorização ([`Delphi/Console/AuthPolicyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/AuthPolicyExample) e [`Lazarus/Console/AuthPolicyExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/AuthPolicyExample)).

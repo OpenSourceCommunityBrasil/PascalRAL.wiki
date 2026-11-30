@@ -198,3 +198,11 @@ Um status diferente de `OK` levanta `ERALGrpcError`.
 - [Protocol Buffers](protobuf): as mensagens e o `ralprotoc`.
 - [Motor NgHttp2](motor-nghttp2): HTTP/2 com trailers, para o gRPC nativo.
 - [Resposta em fluxo](resposta-em-fluxo), [Plugins](plugins).
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `GrpcExample`: servidor gRPC com chamada unária ([`Delphi/Console/GrpcExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/GrpcExample) e [`Lazarus/Console/GrpcExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/GrpcExample)).
+- `GrpcStreamingExample`: os três fluxos do gRPC ([`Delphi/Console/GrpcStreamingExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/GrpcStreamingExample) e [`Lazarus/Console/GrpcStreamingExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/GrpcStreamingExample)).
+- `GrpcClientExample`: cliente gRPC ([`Delphi/Console/GrpcClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/GrpcClientExample) e [`Lazarus/Console/GrpcClientExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/GrpcClientExample)).

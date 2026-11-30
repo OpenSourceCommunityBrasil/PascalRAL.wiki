@@ -73,3 +73,9 @@ curinga sozinho nunca reescreve a resposta.
 ## Veja também
 
 - [Templates (Mustache)](templates), [Objetos no corpo](objetos), [Plugins](plugins)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `HypermediaExample`: links de hipermídia nas respostas ([`Delphi/Console/HypermediaExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/HypermediaExample) e [`Lazarus/Console/HypermediaExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/HypermediaExample)).

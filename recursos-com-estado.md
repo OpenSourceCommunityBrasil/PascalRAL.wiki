@@ -98,3 +98,9 @@ sessão, e no `MaxSessions` a sessão parada havia mais tempo era descartada.
 ## Veja também
 
 - [Sessões](sessoes), [Serviços (contêiner)](servicos)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `StatefulExample`: recursos com estado ([`Delphi/Console/StatefulExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/StatefulExample) e [`Lazarus/Console/StatefulExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/StatefulExample)).

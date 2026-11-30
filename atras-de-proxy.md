@@ -82,3 +82,4 @@ log já veem o cliente real.
 No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
 
 - `HttpsRedirectExample`: HTTP respondendo 301 para o HTTPS ([`Delphi/Console/HttpsRedirectExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/HttpsRedirectExample) e [`Lazarus/Console/HttpsRedirectExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/HttpsRedirectExample)).
+- `ForwardedExample`: endereço real do cliente atrás de proxy ([`Delphi/Console/ForwardedExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/ForwardedExample) e [`Lazarus/Console/ForwardedExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/ForwardedExample)).

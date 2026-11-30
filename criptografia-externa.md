@@ -101,3 +101,10 @@ fora de `ReplayWindow` (300 s) ou já visto (guarda até `ReplayCacheSize`, 1 00
 ## Veja também
 - [HTTPS](https)
 - [Plugins](plugins)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `HashExample`: HMAC SHA-2 ([`Delphi/VCL/HashExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/VCL/HashExample) e [`Delphi/FMX/HashExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/FMX/HashExample) e [`Lazarus/LCL/HashExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/LCL/HashExample)).
+- `CriptoExample`: AES e base64 ([`Delphi/VCL/CriptoExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/VCL/CriptoExample) e [`Delphi/FMX/CriptoExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/FMX/CriptoExample) e [`Lazarus/LCL/CriptoExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/LCL/CriptoExample)).

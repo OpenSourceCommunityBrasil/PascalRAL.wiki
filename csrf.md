@@ -71,3 +71,9 @@ Prioridade 650: depois do CORS, antes da autenticação. Recusa: 403 `problem+js
 ## Veja também
 
 - [Páginas e HTMX](paginas) · [Sessões](sessoes) · [Segurança para produção](seguranca) · [Plugins](plugins)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `CSRFExample`: proteção CSRF ([`Delphi/Console/CSRFExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/CSRFExample) e [`Lazarus/Console/CSRFExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/CSRFExample)).

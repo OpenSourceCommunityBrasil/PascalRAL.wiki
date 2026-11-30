@@ -79,3 +79,9 @@ Manual completo (inglês): `src/engine/msquic/README.md` e `src/engine/kwik/READ
 ## Veja também
 - [Android](android)
 - [Qual motor escolher?](qual-motor)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `QuicExample`: servidor e cliente QUIC (MsQuic) ([`Delphi/Console/QuicExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/QuicExample) e [`Lazarus/Console/QuicExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/QuicExample)).

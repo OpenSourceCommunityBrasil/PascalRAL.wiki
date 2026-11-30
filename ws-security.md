@@ -145,3 +145,9 @@ Assinatura e cifra de XML (XMLDSig, XMLEnc) ainda não existem; a
 - [Autenticação](autenticacao)
 - [Papéis e políticas](autorizacao)
 - [XML](xml)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `WSSecurityExample`: serviço SOAP com WS-Security ([`Delphi/Console/WSSecurityExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/WSSecurityExample) e [`Lazarus/Console/WSSecurityExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/WSSecurityExample)).

@@ -261,3 +261,10 @@ Nos Samples da 2.0: `Delphi/Console/RoutingExample` (Indy) e
 - [Plugins](plugins)
 - [Criando um módulo](criar-modulo)
 - [Swagger](swagger)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `RouteGroupExample`: grupo de rotas com guarda e versões ([`Delphi/Console/RouteGroupExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RouteGroupExample) e [`Lazarus/Console/RouteGroupExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RouteGroupExample)).
+- `AnonRoutesExample`: rotas com método anônimo (Delphi, FPC 3.3+) ([`Delphi/Console/AnonRoutesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/AnonRoutesExample) e [`Lazarus/Console/AnonRoutesExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/AnonRoutesExample)).

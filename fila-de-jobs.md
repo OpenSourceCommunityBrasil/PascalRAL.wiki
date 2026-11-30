@@ -169,3 +169,4 @@ rodam agora.
 No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
 
 - `JobQueueDBExample`: fila de jobs guardada no SQLite ([`Delphi/Console/JobQueueDBExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/JobQueueDBExample) e [`Lazarus/Console/JobQueueDBExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/JobQueueDBExample)).
+- `JobQueueExample`: fila de jobs persistente ([`Delphi/Console/JobQueueExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/JobQueueExample) e [`Lazarus/Console/JobQueueExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/JobQueueExample)).

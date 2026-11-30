@@ -80,3 +80,9 @@ arquivo, das variáveis de ambiente e da linha de comando, com o prefixo `Config
 ## Veja também
 
 - [Configuração externa](configuracao), [Plugins](plugins), [Papéis e políticas](autorizacao)
+
+## Exemplos
+
+No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
+
+- `FeatureFlagsExample`: feature flags ([`Delphi/Console/FeatureFlagsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/FeatureFlagsExample) e [`Lazarus/Console/FeatureFlagsExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/FeatureFlagsExample)).

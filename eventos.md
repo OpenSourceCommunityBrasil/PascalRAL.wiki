@@ -112,3 +112,4 @@ uses RALEventBusMQTT;
 No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`, um recurso por exemplo:
 
 - `EventBusMQTTExample`: evento de uma instância ouvido na outra ([`Delphi/Console/EventBusMQTTExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/EventBusMQTTExample) e [`Lazarus/Console/EventBusMQTTExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/EventBusMQTTExample)).
+- `EventBusExample`: barramento de eventos ([`Delphi/Console/EventBusExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/EventBusExample) e [`Lazarus/Console/EventBusExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/EventBusExample)).
