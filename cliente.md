@@ -46,6 +46,34 @@ devolve sozinho nos próximos pedidos, como um navegador. Cada `TRALClient` tem 
 seus, também com vários pedidos em paralelo; dois clientes nunca dividem cookies
 (`1.2`).
 
+Quem guarda os cookies depende do motor. Indy e netHTTP usam o jar da própria
+biblioteca; fpHTTP, InProc, mORMot2 (Synopse), NgHttp2 e os demais, que não têm jar,
+usam o do RAL, `TRALCookieJar`, em `Cliente.Cookies` (unit `RALCookieJar`, no pacote
+`PascalRAL`; para esses motores o jar da biblioteca fica vazio e o do RAL é que vale).
+Ele segue as regras da RFC 6265: o cookie sem `Domain` vale só para aquele host; com
+`Domain` vale também para os subdomínios (um `Domain` que o host não cobre, ou que é um
+nome só como `com`, é recusado); `Path` (ou o caminho padrão da URL) limita onde o cookie
+vai; `Secure` só segue por https (e para `localhost` e `inproc://`); `Max-Age` vence
+`Expires`, e `Max-Age=0` ou uma data passada apaga o cookie; `HttpOnly` e `SameSite` ficam
+guardados. Sem lista de sufixos públicos. Cada domínio guarda até 50 cookies e o jar
+3000 (`MaxPerDomain`, `MaxTotal`): passado disso sai o mais antigo.
+
+```pascal
+Cliente.Get('/login', Resposta);        // o Set-Cookie da resposta entra no jar
+Cliente.Get('/perfil', Resposta);       // o Cookie vai sozinho
+Cliente.Cookies.Count;                  // quantos há
+Cliente.Cookies.Info(0, Cookie);        // nome, valor, domínio, caminho, validade...
+Cliente.Cookies.Store('http://servidor/', 'tema=escuro; Path=/');   // pôr um à mão
+Cliente.Cookies.Clear;                  // esquecer todos (logout local)
+```
+
+Um cookie que você põe no `Request` (`AddCookie`) vence o do jar de mesmo nome naquele
+pedido e não entra no jar. Num redirecionamento que o fpHTTP segue, o `Set-Cookie` do 3xx
+entra no jar e o salto seguinte já leva os cookies que casam com ele; o mORMot2 segue o
+redirecionamento por dentro da biblioteca e mantém o cabeçalho `Cookie` do primeiro
+pedido (o `Set-Cookie` do 3xx entra no jar para os próximos pedidos). Com `KeepCookies`
+desligado nenhum dos jars é usado.
+
 ## Duas formas de chamar
 
 **Esperar a resposta** (o programa para até ela chegar):
@@ -120,7 +148,7 @@ crescente, e `CircuitBreaker` para de chamar um servidor que só falha: ver
 | `HTTPVersion` | `rhvDefault` | `rhv2` pede HTTP/2 ([HTTP/2](http2)) |
 | `KeepAliveInterval` | 0 (`1.2`) | ms entre testes de uma conexão HTTP/2 parada ([HTTP/2](http2)) |
 | `MaxRedirects` | 3 | quantos redirecionamentos seguir; 0 não segue nenhum (o 3xx é a resposta) |
-| `KeepCookies` | ligado (2.0 🚧) | guarda os cookies que o servidor manda e os devolve; desligue num cliente que chama em nome de vários usuários, como um proxy |
+| `KeepCookies` | ligado (2.0 🚧) | guarda os cookies que o servidor manda e os devolve (jar da biblioteca no Indy e no netHTTP, `Cookies` nos outros motores); desligue num cliente que chama em nome de vários usuários, como um proxy |
 | `SSL` | o do motor | qual certificado aceitar ([HTTPS no cliente](https-cliente-ral)) |
 | `UserAgent` | `RALClient <versão>` | como o cliente se identifica |
 
