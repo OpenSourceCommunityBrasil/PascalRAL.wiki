@@ -111,9 +111,6 @@ acima da autenticação. Regras:
   401 como antes.
 - Um cabeçalho `Authorization` que já veio vale mais que a query.
 - O valor sai dos params do pedido, para não ir parar em log da aplicação.
-- Alguns motores só leem a query depois da validação (Indy, Sagui, uniGUI): neles a
-  propriedade não encontra o `access_token` e o pedido segue sem token. Nos demais
-  (fpHTTP, Synopse, nghttp2, MsQuic, xsocket, AdvancedHTTP, in-process) funciona.
 
 **Risco:** o token fica na URL, e a URL costuma ir para o log do proxy reverso, do
 balanceador e do navegador. Ligue só se os clientes de navegador precisam disso, use
