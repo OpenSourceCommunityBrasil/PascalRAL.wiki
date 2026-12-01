@@ -98,7 +98,45 @@ Pasta por pasta, para montar o seu:
 Os passos são os mesmos; mudam os pacotes e as pastas. A troca de cada nome da 1.x
 está em [Migrar para a 2.0](migrar-para-2.0).
 
-| # | Pacote | Pasta em `pkg\Delphi` | O que fazer | Obrigatório? |
+### Qual pasta abrir em cada Delphi
+
+Na 2.0, `pkg\Delphi` tem **uma pasta por versão do Delphi**. Abra o
+`PascalRALComponents.groupproj` da pasta do **seu** Delphi, nunca o de outra:
+
+| Delphi | Pasta | Sufixo da `.bpl` |
+|---|---|---|
+| XE | `pkg\Delphi\DXE` | `150` |
+| XE2 | `pkg\Delphi\DXE2` | `160` |
+| XE3 | `pkg\Delphi\DXE3` | `170` |
+| XE4 | `pkg\Delphi\DXE4` | `180` |
+| XE5 | `pkg\Delphi\DXE5` | `190` |
+| XE6 | `pkg\Delphi\DXE6` | `200` |
+| XE7 | `pkg\Delphi\DXE7` | `210` |
+| XE8 | `pkg\Delphi\DXE8` | `220` |
+| 10 Seattle | `pkg\Delphi\D100` | `230` |
+| 10.1 Berlin | `pkg\Delphi\D101` | `240` |
+| 10.2 Tokyo | `pkg\Delphi\D102` | `250` |
+| 10.3 Rio | `pkg\Delphi\D103` | `260` |
+| 10.4 Sydney | `pkg\Delphi\D104` | `270` |
+| 11 Alexandria | `pkg\Delphi\D110` | `280` |
+| 12 Athens | `pkg\Delphi\D120` | `290` |
+| 13 Florence | `pkg\Delphi\D130` | `370` |
+
+- A `.bpl` leva o sufixo da versão, como as do próprio Delphi: `PascalRAL370.bpl`,
+  `IndyRAL290.bpl`. O nome do **pacote** não muda: seu projeto continua pedindo
+  `PascalRAL`, `IndyRAL`...
+- As `.dcu` vão para `compiled\D<versão>`: com dois Delphi na mesma máquina, cada um
+  compila a sua pasta e um não pisa nas `.dcu` do outro.
+- A pasta só tem os pacotes que existem naquele Delphi: sem LiveBindings no XE e no
+  XE2, sem os pacotes do FireDAC antes do XE6, sem `NetHttpRAL` antes do XE8, sem
+  `XSocketRAL` antes do 11, sem `KwikRAL`/`OkHttpRAL` antes do XE5 (não há Android).
+- No XE2 a XE8 o Indy que vem com o Delphi é mais velho que o 10.6.2 que o `IndyRAL`
+  pede: atualize o Indy antes ([Como instalar as dependências](guia_dependencias)) ou
+  use outro motor.
+- Os caminhos da tabela abaixo (`Engine`, `Plugins`...) são dentro da pasta do seu
+  Delphi.
+
+| # | Pacote | Pasta em `pkg\Delphi\D<versão>` | O que fazer | Obrigatório? |
 |---|---|---|---|---|
 | 1 | `PascalRAL` | (raiz) | **Build** | sim |
 | 2 | `PascalRALDsgn` | (raiz) | **Build** e **Install** | sim |
@@ -126,7 +164,7 @@ está em [Migrar para a 2.0](migrar-para-2.0).
 > `UniGUIRAL.dpk` e o `.dproj` pedem esses dois; em outro Delphi, troque os dois nomes
 > pelos `.dcp` que estão em `C:\Users\Public\Documents\Embarcadero\Studio\<versão>\Dcp`.
 
-O grupo `PascalRALComponents.groupproj` já está nessa ordem. Não há pacote de CGI no
+O grupo `PascalRALComponents.groupproj` de cada pasta já está nessa ordem. Não há pacote de CGI no
 Delphi: o Delphi não deixa as units do Web Broker entrarem num pacote, então um
 programa CGI compila o `RALCGIServer` direto dos fontes.
 

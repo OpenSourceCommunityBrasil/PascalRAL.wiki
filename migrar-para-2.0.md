@@ -30,11 +30,11 @@ criptografia e utilitários. O resto virou pacote à parte:
 
 | Recurso | Pacote na 2.0 | Delphi | Lazarus |
 |---|---|---|---|
-| Autenticação: Basic, JWT, Digest, OAuth2 | `RALPluginAuthPackage` | `pkg\Delphi\Plugins` | `pkg\Lazarus\Plugins` |
-| Certificado automático (`TRALSelfSignedPlugin`) | `RALPluginTLSPackage` | `pkg\Delphi\Plugins` | `pkg\Lazarus\Plugins` |
-| Storages BIN, JSON e CSV | `RALStoragePackage` | `pkg\Delphi\Storage` | `pkg\Lazarus\Storage` |
-| Servir site e arquivos (`TRALWebModule`) | `RALModuleWebPackage` | `pkg\Delphi\Modules` | `pkg\Lazarus\Modules` |
-| Swagger e Postman | `RALModuleSwaggerPackage` | `pkg\Delphi\Modules` | `pkg\Lazarus\Modules` |
+| Autenticação: Basic, JWT, Digest, OAuth2 | `RALPluginAuthPackage` | `pkg\Delphi\D<versão>\Plugins` | `pkg\Lazarus\Plugins` |
+| Certificado automático (`TRALSelfSignedPlugin`) | `RALPluginTLSPackage` | `pkg\Delphi\D<versão>\Plugins` | `pkg\Lazarus\Plugins` |
+| Storages BIN, JSON e CSV | `RALStoragePackage` | `pkg\Delphi\D<versão>\Storage` | `pkg\Lazarus\Storage` |
+| Servir site e arquivos (`TRALWebModule`) | `RALModuleWebPackage` | `pkg\Delphi\D<versão>\Modules` | `pkg\Lazarus\Modules` |
+| Swagger e Postman | `RALModuleSwaggerPackage` | `pkg\Delphi\D<versão>\Modules` | `pkg\Lazarus\Modules` |
 
 As classes **não mudaram de nome**, e as units também não (`RALAuthentication`,
 `RALStorageBIN`, `RALWebModule`, `RALSwaggerModule`...). O que muda é o pacote
