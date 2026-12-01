@@ -87,11 +87,38 @@ events ou long polling (o cliente oficial usa WebSockets por padrão), nem strea
 cliente para o servidor, nem reconexão com estado. Num stream, um cancelamento só chega
 depois que o método termina.
 
-Autenticação: os plugins do servidor julgam o `negotiate` e o pedido do WebSocket como
-qualquer pedido. Com o `accessTokenFactory`, o cliente manda o token no cabeçalho
-`Authorization` do `negotiate`, mas no WebSocket do navegador ele vai em `access_token`
-na query, que os autenticadores do RAL ainda não leem: por ora, proteja o hub por
-cookie de sessão ou por lista de IPs.
+## Autenticação e `AccessTokenFromQuery`
+
+Os plugins do servidor julgam o `negotiate` e o pedido do WebSocket como qualquer
+pedido. Com o `accessTokenFactory`, o cliente manda o token no cabeçalho `Authorization`
+do `negotiate`; mas o navegador não deixa mandar cabeçalho num WebSocket, então o
+cliente oficial (JavaScript) manda o token na query da conexão: `?access_token=...`. Os
+autenticadores do RAL não leem a query, de propósito, e por isso o módulo tem a
+propriedade `AccessTokenFromQuery` (publicada, `False` por padrão).
+
+```pascal
+Hub.AccessTokenFromQuery := True;   // com um TRALServerJWTAuth (ou outro Bearer) no servidor
+```
+
+Ligada, um pedido à rota WebSocket do hub (`<Path>`, só ela) que chega **sem**
+`Authorization` e **com** `access_token` na query passa a ter
+`Authorization: Bearer <token>` antes da autenticação. Isso é feito na fase de validação
+por um plugin interno do módulo, ligado ao servidor quando o módulo liga, com prioridade
+acima da autenticação. Regras:
+
+- Só a rota WebSocket do módulo: o `negotiate` (que leva o cabeçalho), as outras rotas do
+  servidor e as de outros módulos continuam sem ler a query; um `?access_token=` ali dá
+  401 como antes.
+- Um cabeçalho `Authorization` que já veio vale mais que a query.
+- O valor sai dos params do pedido, para não ir parar em log da aplicação.
+- Alguns motores só leem a query depois da validação (Indy, Sagui, uniGUI): neles a
+  propriedade não encontra o `access_token` e o pedido segue sem token. Nos demais
+  (fpHTTP, Synopse, nghttp2, MsQuic, xsocket, AdvancedHTTP, in-process) funciona.
+
+**Risco:** o token fica na URL, e a URL costuma ir para o log do proxy reverso, do
+balanceador e do navegador. Ligue só se os clientes de navegador precisam disso, use
+tokens de vida curta e limite o que o proxy registra (por exemplo, não logue a query do
+caminho do hub). Desligada, a conexão com o token só na query recebe 401.
 
 ## Veja também
 
