@@ -69,7 +69,8 @@ Um exemplo pronto, com o `.dproj` já com as referências:
 Todo id começa com `OpenSourceCommunityBrasil.PascalRAL`; a tabela mostra o resto. **Depende
 de** é o que vem junto sozinho (núcleo = `OpenSourceCommunityBrasil.PascalRAL`). Todas as
 versões andam juntas: o `.Engine.Indy` 2.0.0 pede o núcleo 2.0.0. Win32 e Win64 em todos;
-Linux64 na última coluna. Os pacotes de design (os `...Dsgn`) vêm no mesmo id do pacote de
+Linux64 na última coluna; todo id que tem Linux64, menos o `.Database.FireDAC`, também tem
+Android e Android64 do Delphi 10.4 ao 13. Os pacotes de design (os `...Dsgn`) vêm no mesmo id do pacote de
 runtime e só valem na IDE (Win32, e Win64 do 12 em diante).
 
 | id | pacotes do Delphi | depende de | Delphi | Linux64 |
@@ -174,9 +175,11 @@ misturando com o DPM na mesma IDE (veja [Convivência com o instalador](#conviv�
 | `RALDBZeosPackage`, `RALDBZeosDsgn` | o Zeos também não tem pacote no DPM | instalador ou manual |
 | `XSocketRAL` | a Delphi-Cross-Socket também não | instalador ou manual |
 | `UniGUIRAL`, `UniGUIRALDsgn` | o uniGUI é comercial e não se distribui por pacote aberto | instalador ou manual, com o uniGUI instalado |
-| `KwikRAL`, `OkHttpRAL` | são só Android, e ainda não foram compilados para Android por este caminho | instalador ou manual |
+| `KwikRAL`, `OkHttpRAL` | são só Android; compilam no Delphi 10.4 a 13, mas ainda não têm especificação no DPM | instalador ou manual |
 | Delphi XE, XE3, XE4, XE6, XE7, XE8 | o RAL não foi provado nessas versões pelo DPM (o XE nem é atendido pelo DPM) | instalador ou manual |
-| Android, iOS, macOS | ainda não declarados nos pacotes | instalador ou manual |
+| Android antes do Delphi 10.4 | o compilador móvel do 10.0 ao 10.3 (NEXTGEN) não tem `AnsiString`/`UTF8String` | instalador ou manual |
+| iOS e macOS | os pacotes compilam (macOS 32 do XE2 ao 10.3; iOS e macOS 64/ARM64 do 10.4 ao 13), mas a ligação não foi provada sem um Mac | instalador ou manual |
+| Android do `RALDBFireDACPackage`, `RALCompressBrotliPackage`, `RALCompressZStdPackage`, `RALDBFireDACDAOPackage` | o FireDAC móvel não tem os drivers de MySQL e PostgreSQL; os outros três só existem no Windows | instalador ou manual |
 | Lazarus | o DPM é só do Delphi | [instalação no Lazarus](instalacao_lazarus) |
 
 Quando o mORMot2 e o Zeos tiverem pacote no DPM, o `.Engine.Synopse` e o `.Database.Zeos`
