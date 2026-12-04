@@ -1,6 +1,7 @@
 **Começar**
 - [O que é o PascalRAL](o-que-e)
 - [Instalação](instalacao)
+  - [Pelo DPM](instalacao-dpm) 🚧
 - [Primeiro servidor e cliente](quick-examples)
 - [Atualizar de versão](atualizacao)
 - [Migrar para a 2.0](migrar-para-2.0) 🚧

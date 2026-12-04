@@ -200,4 +200,5 @@ Mais casos: [Problemas comuns](problemas-comuns).
 
 ## Veja também
 - [Instalação no Lazarus](instalacao_lazarus)
+- [Instalação pelo DPM](instalacao-dpm) 🚧: o RAL por projeto, sem compilar pacotes na IDE
 - [Primeiro servidor e cliente](quick-examples)

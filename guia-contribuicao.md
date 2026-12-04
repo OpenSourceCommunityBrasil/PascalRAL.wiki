@@ -49,3 +49,4 @@ explicação longa mora aqui.
 - [Motores](internos-motores) 🚧
 - [Utilitários: stream, compressão, criptografia, JSON](internos-utils) 🚧
 - [DBWare](internos-dbware) 🚧
+- [Pacotes do Delphi e do DPM](internos-pacotes) 🚧
