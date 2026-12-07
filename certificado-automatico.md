@@ -4,12 +4,11 @@
 > [!IMPORTANT]
 > **Em desenvolvimento (2.0).** Ainda não está numa versão lançada e pode mudar.
 
-**Em uma frase:** um plugin que cria um certificado autoassinado, entrega ao motor
-no formato que ele quer, liga o HTTPS e renova antes de vencer.
+**Em uma frase:** um plugin que cria um certificado autoassinado, serve o HTTPS
+pela camada TLS do próprio RAL (a mesma em todos os motores) e renova antes de vencer.
 
-**Você vai precisar:** RAL 2.0. Nada de `openssl`. O motor ainda precisa do que
-sempre precisou para HTTPS (DLLs do OpenSSL no Indy/fpHTTP, `msquic.dll`...; ver
-[HTTPS no motor](https-interno)).
+**Você vai precisar:** RAL 2.0 e o OpenSSL do `RALNetPackage` (para servir; nada de
+comando `openssl` para gerar). O `SSL` do motor **não é lido**: o HTTPS é do plugin.
 
 ## Em 3 linhas
 
@@ -26,13 +25,14 @@ No cliente, aceite esse certificado pela impressão digital: `Cliente.SSL.Pins.A
 
 ## O que ele faz ao ligar o servidor
 
-| O motor já tem | O plugin |
+| O servidor tem | O plugin |
 |---|---|
-| um certificado de uma CA | **não mexe** |
-| um autoassinado válido | usa e fica de olho na validade |
-| um autoassinado vencido ou perto de vencer | renova (mesmo nome, nova chave) |
-| nada | cria os arquivos na pasta `Folder` (ou reaproveita os que já estão lá) e liga o HTTPS |
-| motor sem HTTPS próprio (CGI, UniGUI) | nada (`State = sssUnsupported`) |
+| outro [plugin TLS](plugin-tls) da aplicação | **não mexe** (`State = sssExternal`) |
+| nada | usa os arquivos da pasta `Folder` se estão bons (novos se vencidos ou perto de vencer, mesmo nome), senão cria; serve por um plugin TLS próprio que ele liga ao servidor |
+| `smHttpSys` | entrega o certificado ao motor, que o liga no repositório do Windows |
+| motor sem HTTPS (CGI, UniGUI) | nada (`State = sssUnsupported`) |
+
+Com o plugin desligado (`Enabled := False`) o servidor atende só http.
 
 Com o servidor rodando, uma thread confere a cada `CheckInterval` e renova
 `RenewBeforeDays` antes de vencer, **sem parar o servidor** (no Sagui as conexões

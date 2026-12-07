@@ -9,9 +9,10 @@
 **Você vai precisar:** `cert.pem` e `key.pem` ([Criar um certificado](criar-certificado))
 e, conforme o motor, as DLLs do OpenSSL (tabela no fim).
 
-> [!TIP]
-> Na `2.0 🚧` o [certificado automático](certificado-automatico) faz tudo isto
-> sozinho.
+> [!WARNING]
+> Na `2.0 🚧` o motor **não lê mais** o próprio `SSL` no servidor: o HTTPS é do
+> [plugin TLS](plugin-tls) (ou do [certificado automático](certificado-automatico)).
+> Esta página vale para a 1.x e explica o que cada biblioteca quer.
 
 ## Indy
 

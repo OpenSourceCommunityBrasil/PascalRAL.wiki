@@ -23,9 +23,10 @@ Servidor.Active := True;   // já sobe em https
 
 ## Regras
 
-- **Com o plugin ligado ao servidor, ele manda**: o `SSL.Enabled` e as propriedades de
-  `SSL` do motor são ignorados. `Enabled := False` no plugin desliga o HTTPS, mesmo que o
-  motor tenha um certificado configurado. Sem o plugin, nada muda.
+- **O HTTPS do servidor é do plugin, só dele**: o `SSL.Enabled` e as propriedades de
+  `SSL` do motor são ignorados. Com o plugin ligado há HTTPS; sem plugin, ou com
+  `Enabled := False`, o servidor atende só http, mesmo que o motor tenha um certificado
+  configurado.
 - Sem OpenSSL na máquina, o servidor não sobe e a mensagem diz o motivo.
 - O certificado vem de arquivos (`CertFile`/`KeyFile`/`KeyPassword`) ou de texto PEM
   (`CertPEM`/`KeyPEM`, que vence os arquivos).
@@ -39,7 +40,8 @@ Servidor.Active := True;   // já sobe em https
 | Sagui, AdvancedHTTP | pelo terminador (abaixo): o motor escuta só no loopback e o plugin serve o HTTPS na porta pública, com o libsagui sem TLS também |
 | XSocket | PEM (os arquivos são lidos) |
 | broker MQTT, servidores SMTP/POP3/IMAP, balanceador | o mesmo perfil, nas portas TLS |
-| http.sys, MsQuic, CGI, UniGUI | ainda não: seguem o `SSL` do motor |
+| MsQuic | o certificado vem do plugin (QUIC não tem modo sem TLS: sem plugin ligado o servidor não sobe) |
+| http.sys, CGI, UniGUI | não: o http.sys usa o repositório do Windows; CGI e UniGUI, o servidor da frente |
 
 Veja também [HTTPS no motor](https-interno) e o [certificado automático](certificado-automatico).
 
@@ -81,7 +83,7 @@ PluginCliente1.KeyFile := 'cliente.key';
 - `MinVersion`, `KeyPassword` e o certificado em texto (`CertPEM`/`KeyPEM`, `CAPEM`) como no servidor.
 - O certificado do servidor passa a ser verificado pela cadeia **e pelo nome do host**; um pin
   (`SSL.Pins`) ou o `OnValidateServerCert` ainda decidem primeiro.
-- Com o plugin desligado (`Enabled := False`) o motor segue as regras dele.
+- Com o plugin desligado (`Enabled := False`) o cliente segue as regras do `SSL` dele (pins, verificação).
 - Motores do `TRALClient` que usam o plugin: Indy, fpHTTP e mORMot2 (só arquivos) e NgHttp2. Com
   o plugin ligado, netHTTP, OkHttp, Kwik, MsQuic e XSocket recusam a chamada https com
   `[RAL 1004]`.
