@@ -36,7 +36,8 @@ Servidor.Active := True;   // já sobe em https
 |---|---|
 | NgHttp2 | contexto TLS do próprio RAL (h2 por ALPN; PEM e arquivos) |
 | Indy, fpHTTP, mORMot2 (threads e async) | só arquivos; TLS 1.2 como mínimo no Indy |
-| Sagui, XSocket | PEM (os arquivos são lidos) |
+| Sagui, AdvancedHTTP | pelo terminador (abaixo): o motor escuta só no loopback e o plugin serve o HTTPS na porta pública, com o libsagui sem TLS também |
+| XSocket | PEM (os arquivos são lidos) |
 | broker MQTT, servidores SMTP/POP3/IMAP, balanceador | o mesmo perfil, nas portas TLS |
 | http.sys, MsQuic, CGI, UniGUI | ainda não: seguem o `SSL` do motor |
 
@@ -55,3 +56,32 @@ Terminador.Start('', 443, 8080);   // porta pública, porta do motor
 
 O motor atrás enxerga 127.0.0.1 como cliente e não recebe o certificado do cliente: não confie
 no loopback no plugin de encaminhamento (`TRALForwardedPlugin`) quando houver um terminador.
+
+No **Sagui** e no **AdvancedHTTP** o terminador é automático: com o plugin ligado ao servidor e
+ligado (`Enabled`), o motor escuta numa porta livre do loopback e o plugin termina o TLS na `Port`
+do servidor; com o plugin desligado o servidor atende só http, seja qual for o `SSL` do motor. O
+`ClientInfo.IP` e a porta do cliente continuam sendo os do cliente de verdade (o plugin os repassa
+ao motor), mas o certificado do cliente (TLS mútuo) não chega.
+
+## O plugin no cliente: TRALSSLClientPlugin
+
+O cliente confia em quem o plugin disser. `TRALSSLClientPlugin` (mesma unit `RALSSLPlugin`,
+paleta `RAL - Plugins`) liga-se a um cliente pela propriedade `Client`: um `TRALClient` ou
+qualquer componente de cliente com a propriedade `SSL` (cliente MQTT e MQTT-SN, WebSocket,
+Redis, SMTP, IMAP, POP3).
+
+```pascal
+PluginCliente1.Client := RALClient1;
+PluginCliente1.CAFile := 'minha-ca.pem';       // CAs em que confiar (além das do sistema)
+PluginCliente1.CertFile := 'cliente.crt';      // certificado do cliente (TLS mútuo)
+PluginCliente1.KeyFile := 'cliente.key';
+```
+
+- `UseSystemCAs` (padrão ligado) soma as CAs do sistema; desligado, só vale `CAFile`/`CAPEM`.
+- `MinVersion`, `KeyPassword` e o certificado em texto (`CertPEM`/`KeyPEM`, `CAPEM`) como no servidor.
+- O certificado do servidor passa a ser verificado pela cadeia **e pelo nome do host**; um pin
+  (`SSL.Pins`) ou o `OnValidateServerCert` ainda decidem primeiro.
+- Com o plugin desligado (`Enabled := False`) o motor segue as regras dele.
+- Motores do `TRALClient` que usam o plugin: Indy, fpHTTP e mORMot2 (só arquivos) e NgHttp2. Com
+  o plugin ligado, netHTTP, OkHttp, Kwik, MsQuic e XSocket recusam a chamada https com
+  `[RAL 1004]`.
