@@ -37,6 +37,21 @@ Servidor.Active := True;   // já sobe em https
 | NgHttp2 | contexto TLS do próprio RAL (h2 por ALPN; PEM e arquivos) |
 | Indy, fpHTTP, mORMot2 (threads e async) | só arquivos; TLS 1.2 como mínimo no Indy |
 | Sagui, XSocket | PEM (os arquivos são lidos) |
-| http.sys, MsQuic, demais | ainda não: seguem o `SSL` do motor |
+| broker MQTT, servidores SMTP/POP3/IMAP, balanceador | o mesmo perfil, nas portas TLS |
+| http.sys, MsQuic, CGI, UniGUI | ainda não: seguem o `SSL` do motor |
 
 Veja também [HTTPS no motor](https-interno) e o [certificado automático](certificado-automatico).
+
+## Motor sem TLS próprio: o terminador
+
+`TRALTLSTerminator` (unit `RALTLSTerminator`) escuta na porta pública, termina o TLS com o
+perfil do plugin e repassa os bytes, em claro, para uma porta local. Serve HTTP/1.1, WebSocket e
+qualquer protocolo sobre TCP.
+
+```pascal
+Terminador := TRALTLSTerminator.Create(PluginTLS1);
+Terminador.Start('', 443, 8080);   // porta pública, porta do motor
+```
+
+O motor atrás enxerga 127.0.0.1 como cliente e não recebe o certificado do cliente: não confie
+no loopback no plugin de encaminhamento (`TRALForwardedPlugin`) quando houver um terminador.
