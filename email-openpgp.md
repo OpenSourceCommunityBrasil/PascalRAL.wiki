@@ -62,12 +62,43 @@ uses RALMailMIME, RALOpenPGP;
   `DecryptData`, `VerifyDetached` e `VerifyClearSigned` (o texto
   `-----BEGIN PGP SIGNED MESSAGE-----`).
 
+## Chaves v6 e pós-quânticas
+
+O RAL lê e escreve o OpenPGP da RFC 9580 (chaves v6, dados cifrados SEIPD v2 com AEAD
+EAX/OCB/GCM, SKESK v6 com Argon2) e as chaves pós-quânticas da RFC 9980.
+
+```pascal
+  FPGP.KeyVersion := pkv6;                    // pkv4 (o padrão) é o que o GnuPG 2.4 lê
+  FPGP.KeyKind := pkkEd25519PostQuantum;      // ML-DSA-65+Ed25519 e ML-KEM-768+X25519
+  FPGP.Passphrase := 'frase-da-chave';
+  Cert := FPGP.GenerateKey('Ana <ana@exemplo.com>');
+  ShowMessage(string(Cert.PublicText));       // publique a parte pública
+```
+
+| `KeyKind` | assina | cifra | versão |
+|---|---|---|---|
+| `pkkEd25519` | Ed25519 | X25519 | v4 ou v6 |
+| `pkkEd448` | Ed448 | X448 | só v6 |
+| `pkkEd25519PostQuantum` | ML-DSA-65 + Ed25519 (v6) ou Ed25519 (v4) | ML-KEM-768 + X25519 | v4 ou v6 |
+| `pkkEd448PostQuantum` | ML-DSA-87 + Ed448 | ML-KEM-1024 + X448 | só v6 |
+| `pkkSLHDSA128s`, `128f`, `256s` | SLH-DSA-SHAKE | ML-KEM + X25519 / X448 | só v6 |
+| `pkkRSA` | RSA 3072 | RSA | só v4 |
+
+- `EncryptFormat` escolhe o pacote cifrado: por padrão (`pgfAuto`) v2 (AEAD) só quando todos
+  os destinatários têm chave v6, senão v1 (CFB + MDC) que o GnuPG lê. `AEAD` escolhe o modo
+  (OCB por padrão).
+- `Password` cifra só com senha (SKESK), sem chave.
+- Uma assinatura pós-quântica composta vale só quando as duas partes (EdDSA e ML-DSA) conferem.
+  A de SLH-DSA é grande (até 29 KB) e a geração com SLH-DSA-256s leva alguns segundos.
+- O GnuPG 2.4 não lê v6 nem as chaves pós-quânticas: para trocar mensagens com ele, fique
+  com `pkv4` e `pkkEd25519`.
+
 ## O que fica de fora
 
 - Os pacotes AEAD/OCB que o GnuPG 2.4 usa com chaves que os anunciam: chaves do GnuPG
   com preferência AEAD precisam de `setpref` sem AEAD para o RAL abrir o que elas cifram.
-- Mensagens cifradas só com senha, chaves v5/v6 (RFC 9580), DSA, ElGamal, curvas NIST,
-  BZip2.
+- DSA, ElGamal, curvas NIST, BZip2; dados cifrados v2 em fluxo (o v2 é lido inteiro
+  em memória); o pacote de preenchimento (padding) na escrita.
 
 ## Erros comuns
 
