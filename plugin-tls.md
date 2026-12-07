@@ -27,6 +27,8 @@ Servidor.Active := True;   // já sobe em https
   `SSL` do motor são ignorados. Com o plugin ligado há HTTPS; sem plugin, ou com
   `Enabled := False`, o servidor atende só http, mesmo que o motor tenha um certificado
   configurado.
+- **SNI e TLS mútuo:** `SNICertificates` (linhas `nome=cert.pem,chave.pem`; `*.exemplo.com` cobre um nível) dá outros certificados a outros nomes, e `ClientCAFile` (com `RequireClientCert`) pede certificado ao cliente. Valem nos motores servidos pelo TLS do RAL (NgHttp2, terminador do Sagui/AdvancedHTTP, MQTT, e-mail, balanceador); Indy, fpHTTP e mORMot2 só usam arquivos e não pedem. Provado com `openssl s_client`.
+- Atrás do terminador o motor escuta só no loopback: a porta em texto puro não fica na rede, mas qualquer usuário local alcança; não deixe segredos ali. O terminador limita as conexões (`MaxConnections`, 10000) e o handshake (10 s).
 - Sem OpenSSL na máquina, o servidor não sobe e a mensagem diz o motivo.
 - O certificado vem de arquivos (`CertFile`/`KeyFile`/`KeyPassword`) ou de texto PEM
   (`CertPEM`/`KeyPEM`, que vence os arquivos).
