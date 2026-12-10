@@ -67,6 +67,24 @@ do servidor; com o plugin desligado o servidor atende só http, seja qual for o 
 `ClientInfo.IP` e a porta do cliente continuam sendo os do cliente de verdade (o plugin os repassa
 ao motor), mas o certificado do cliente (TLS mútuo) não chega.
 
+## Trocar o certificado com o servidor no ar
+
+`TRALServer.SSLEnabled` diz se o servidor serve https **pelo plugin** (o `SSL.Enabled` do motor
+não é mais lido). Um plugin que chega com o servidor já ligado (ou que passa a ter certificado
+depois, como o `TRALSelfSignedPlugin` ao gerar o par) põe o TLS no ar na hora: o servidor deixa
+de atender só http sem precisar de `Active := False/True`.
+
+A renovação do certificado não derruba o listener. Indy, fpHTTP, MsQuic e mORMot2 trocam o
+contexto TLS por baixo das conexões novas; o terminador do Sagui e do AdvancedHTTP (`TLSLayerReload`)
+passa a usar o contexto novo e guarda o antigo até as conexões abertas acabarem. Uma conexão
+que já estava aberta termina com o certificado com que começou.
+
+No **mORMot2 sobre Windows** o motor lê PEM direto quando o TLS dele é a OpenSSL (a aplicação
+carregou `mormot.lib.openssl11`, por exemplo com `OpenSslIsAvailable`). Sem isso ele usa o
+SChannel, que só lê PKCS#12: o motor converte o par RSA do plugin (sem senha) num `.pfx`
+temporário, apagado ao parar o servidor. Chave EC ou protegida por senha não passa por esse
+caminho: use a OpenSSL ou entregue um `.pfx`.
+
 ## O plugin no cliente: TRALSSLClientPlugin
 
 O cliente confia em quem o plugin disser. `TRALSSLClientPlugin` (mesma unit `RALSSLPlugin`,
