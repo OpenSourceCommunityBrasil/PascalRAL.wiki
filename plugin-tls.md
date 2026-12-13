@@ -88,7 +88,7 @@ caminho: use a OpenSSL ou entregue um `.pfx`.
 ## O plugin no cliente: TRALSSLClientPlugin
 
 O cliente confia em quem o plugin disser. `TRALSSLClientPlugin` (mesma unit `RALSSLPlugin`,
-paleta `RAL - Plugins`) liga-se a um cliente pela propriedade `Client`: um `TRALClient` ou
+paleta `RAL - Client Plugins`) liga-se a um cliente pela propriedade `Client`: um `TRALClient` ou
 qualquer componente de cliente com a propriedade `SSL` (cliente MQTT e MQTT-SN, WebSocket,
 Redis, SMTP, IMAP, POP3).
 

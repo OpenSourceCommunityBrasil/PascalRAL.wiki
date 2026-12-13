@@ -37,8 +37,8 @@ No MQTT ninguém chama ninguém: quem tem uma notícia **publica** num **tópico
 | `TRALMQTTBroker` | RAL - Server | ser o broker |
 | `TRALMQTTSNGateway` | RAL - Server | receber clientes MQTT-SN no broker do RAL |
 | `TRALMQTTRestModule` | RAL - Modules | publicar e consultar o broker por HTTP |
-| `TRALMQTTBasicAuth`, `TRALMQTTSCRAMAuth`, `TRALMQTTNetTokenAuth`, `TRALMQTTSelfTokenAuth`, `TRALMQTTSASAuth`, `TRALMQTTCustomAuth` | RAL - Client | como o cliente se identifica ([segurança](mqtt-seguranca)) |
-| `TRALMQTTDataSetLink` | RAL - DAO | mostrar as mensagens num grid (pacote opcional `RALModuleMQTTDBPackage`) |
+| `TRALMQTTBasicAuth`, `TRALMQTTSCRAMAuth`, `TRALMQTTNetTokenAuth`, `TRALMQTTSelfTokenAuth`, `TRALMQTTSASAuth`, `TRALMQTTCustomAuth` | RAL - Client Plugins | como o cliente se identifica ([segurança](mqtt-seguranca)) |
+| `TRALMQTTDataSetLink` | RAL - Client Plugins | mostrar as mensagens num grid (pacote opcional `RALModuleMQTTDBPackage`) |
 | ações `TRALMQTTConnect`, `TRALMQTTDisconnect`, `TRALMQTTPublish` | (ActionList) | botões e menus sem código |
 
 ## Versões e transportes

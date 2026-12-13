@@ -31,7 +31,7 @@ OpenSSL ao lado do executável.
    `TRALMQTTDisconnect`. As ações existem no Lazarus e no Delphi XE3 ou mais novo.
 
 Quer as mensagens num grid? Instale o `RALModuleMQTTDBPackage` e o `RALModuleMQTTDBDsgn`,
-coloque um `TRALMQTTDataSetLink` (paleta **RAL - DAO**), ligue `Client`, `DataSet` (um
+coloque um `TRALMQTTDataSetLink` (paleta **RAL - Client Plugins**), ligue `Client`, `DataSet` (um
 memtable com campos `Topic`, `Payload`, `QoS`, `Retain`, `Received`, os que quiser) e, se
 quiser só um filtro, `Subscription`: o Object Inspector lista os filtros das
 `Subscriptions` do cliente, e aceita qualquer outro digitado. `MaxRows` (1000) limita as

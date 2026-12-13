@@ -11,7 +11,7 @@
 `TRALMCPModule` (HTTP) ou o `TRALMCPStdio` (console) o entrega.
 
 **Você vai precisar:** o pacote `RALModuleMCPPackage` (paleta **RAL - Modules**; o cliente
-`TRALMCPClient` fica em **RAL - Client**), que requer o `RALModuleJSONRPCPackage` (ver [JSON-RPC](jsonrpc)). Para
+`TRALMCPClient` fica em **RAL - Client Plugins**), que requer o `RALModuleJSONRPCPackage` (ver [JSON-RPC](jsonrpc)). Para
 HTTP, um motor; para stdio, só um programa de console.
 
 > [!WARNING]

@@ -20,19 +20,19 @@ um servidor RAL acessível pela internet com HTTPS ([HTTPS](https)).
 
 | componente | paleta | para |
 |---|---|---|
-| `TRALChatBot` | RAL - Modules | o robô: canais, comandos, eventos, sessões |
+| `TRALChatBot` | RAL - Standalone | o robô: canais, comandos, eventos, sessões |
 | `TRALChatWebhookModule` | RAL - Modules | recebe os webhooks dos canais em qualquer servidor RAL |
-| `TRALChatStore` | RAL - Modules | guarda as sessões das conversas num arquivo que sobrevive a queda de energia |
-| `TRALChatTelegram` | RAL - Modules | o canal do Telegram ([Telegram](chatbot-telegram)) |
-| `TRALChatWhatsApp` | RAL - Modules | o canal oficial do WhatsApp, a Cloud API da Meta ([WhatsApp e Meta](chatbot-whatsapp)) |
-| `TRALChatMeta` | RAL - Modules | Messenger e Instagram ([WhatsApp e Meta](chatbot-whatsapp)) |
-| `TRALChatWhatsAppWeb` | RAL - Modules | WhatsApp **sem API oficial**, como aparelho vinculado (viola os termos; [WhatsApp Web](chatbot-whatsapp-web)) |
-| `TRALChatGateway` | RAL - Modules | gateways REST: Evolution API, WPPConnect, Z-API ou outro ([gateways](chatbot-gateway)) |
-| `TRALChatDiscord` | RAL - Modules | o canal do Discord ([Discord](chatbot-discord)) |
-| `TRALChatSlack` | RAL - Modules | o canal do Slack ([Slack](chatbot-slack)) |
-| `TRALChatTeams` | RAL - Modules | o canal do Microsoft Teams ([Teams](chatbot-teams)) |
-| `TRALChatFlow` | RAL - Modules | conversa em etapas montada no Object Inspector ([conversa em etapas](chatbot-fluxo)) |
-| `TRALChatDBStore` | RAL - Modules | as sessões num banco, para várias instâncias ([conversa em etapas](chatbot-fluxo#sessões-no-banco)) |
+| `TRALChatStore` | RAL - Standalone | guarda as sessões das conversas num arquivo que sobrevive a queda de energia |
+| `TRALChatTelegram` | RAL - Client Plugins | o canal do Telegram ([Telegram](chatbot-telegram)) |
+| `TRALChatWhatsApp` | RAL - Client Plugins | o canal oficial do WhatsApp, a Cloud API da Meta ([WhatsApp e Meta](chatbot-whatsapp)) |
+| `TRALChatMeta` | RAL - Client Plugins | Messenger e Instagram ([WhatsApp e Meta](chatbot-whatsapp)) |
+| `TRALChatWhatsAppWeb` | RAL - Client Plugins | WhatsApp **sem API oficial**, como aparelho vinculado (viola os termos; [WhatsApp Web](chatbot-whatsapp-web)) |
+| `TRALChatGateway` | RAL - Client Plugins | gateways REST: Evolution API, WPPConnect, Z-API ou outro ([gateways](chatbot-gateway)) |
+| `TRALChatDiscord` | RAL - Client Plugins | o canal do Discord ([Discord](chatbot-discord)) |
+| `TRALChatSlack` | RAL - Client Plugins | o canal do Slack ([Slack](chatbot-slack)) |
+| `TRALChatTeams` | RAL - Client Plugins | o canal do Microsoft Teams ([Teams](chatbot-teams)) |
+| `TRALChatFlow` | RAL - Standalone | conversa em etapas montada no Object Inspector ([conversa em etapas](chatbot-fluxo)) |
+| `TRALChatDBStore` | RAL - Standalone | as sessões num banco, para várias instâncias ([conversa em etapas](chatbot-fluxo#sessões-no-banco)) |
 
 ## Montando
 

@@ -17,7 +17,7 @@ vários servidores, também `RALModuleWebSocketRedisPackage`.
 
 ## Na IDE, sem código
 
-1. Solte um `TRALRedisClient` (paleta **RAL - Plugins**) e preencha `Host`, `Port` e,
+1. Solte um `TRALRedisClient` (paleta **RAL - Client**) e preencha `Host`, `Port` e,
    se o servidor pede, `Password` (e `UserName` para um usuário de ACL).
 2. Solte um `TRALRedisStore` e aponte `Client` para ele.
 3. No plugin de limite (`TRALRateLimitPlugin.Store`) ou no módulo web

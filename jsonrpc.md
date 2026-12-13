@@ -11,7 +11,7 @@ nome, com parâmetros em JSON, e o RAL traz o servidor (`TRALJSONRPCModule`), o 
 (`TRALJSONRPCClient`) e o despachante que serve qualquer outro transporte.
 
 **Você vai precisar:** o pacote `RALModuleJSONRPCPackage` (paleta **RAL - Modules**; o
-cliente fica na paleta **RAL - Client**) e um motor.
+cliente, na **RAL - Client Plugins**) e um motor.
 
 ## Quando usar (em vez de REST)
 

@@ -12,7 +12,7 @@ de trás pelo [`TRALUpstream`](balanceador) e repassa o corpo em fluxo nos dois 
 ou, no modo TCP, repassa bytes de qualquer protocolo.
 
 **Você vai precisar:** os pacotes `RALNetPackage` e `RALModuleProxyPackage` (componente
-`TRALBalancer`, paleta `RAL - Server`; `TRALUpstream` em `RAL - Modules`). Para HTTPS, a
+`TRALBalancer`, paleta `RAL - Server`; `TRALUpstream` em `RAL - Standalone`). Para HTTPS, a
 OpenSSL 1.1.1 ou 3.x ao lado do programa ([dependências](guia_dependencias)).
 
 ## Qual usar: `TRALProxyModule` ou `TRALBalancer`

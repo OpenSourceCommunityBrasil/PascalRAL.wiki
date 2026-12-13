@@ -17,7 +17,7 @@ ao servidor.
 
 ## Como ligar
 
-**No formulário:** arraste o plugin da paleta **RAL - Plugins** e escolha o
+**No formulário:** arraste o plugin da paleta **RAL - Server Plugins** e escolha o
 servidor na propriedade `Server`.
 
 **No código:**

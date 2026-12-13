@@ -77,7 +77,7 @@ com `CreateDataset` depois de definir os campos.
 ## No cliente
 
 1. Um `TRALClient` com `BaseURL` e motor ([O cliente](cliente)).
-2. Um `TRALDBConnection` (paleta **RAL - Client**): `Client` = o `TRALClient`,
+2. Um `TRALDBConnection` (paleta **RAL - Client Plugins**): `Client` = o `TRALClient`,
    `ModuleRoute` = o `Domain` do módulo (ex.: `/db`; vazio = `/`).
 3. Um formato de transporte (paleta **RAL - Storage**): `TRALStorageBINLink`
    (binário, o mais rápido), `TRALStorageJSONLink`, `TRALStorageCSVLink`,

@@ -41,7 +41,7 @@ pedido o repita: o servidor recusa um `Created` velho e um nonce já visto.
 
 ## No servidor
 
-Solte um `TRALServerWSSecurityAuth` (paleta **RAL - Server**) e ligue-o em
+Solte um `TRALServerWSSecurityAuth` (paleta **RAL - Server Plugins**) e ligue-o em
 `Servidor.Authentication`, como qualquer [autenticação](autenticacao):
 
 ```pascal

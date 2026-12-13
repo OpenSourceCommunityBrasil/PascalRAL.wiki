@@ -3,6 +3,7 @@
 - [Instalação](instalacao)
   - [Pelo DPM](instalacao-dpm) 🚧
 - [Primeiro servidor e cliente](quick-examples)
+- [Paleta de componentes](paleta)
 - [Atualizar de versão](atualizacao)
 - [Migrar para a 2.0](migrar-para-2.0) 🚧
 - [Migrador de projetos](migrador) 🚧

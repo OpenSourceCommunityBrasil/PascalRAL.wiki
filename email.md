@@ -21,20 +21,20 @@ Para TLS, a OpenSSL 1.1 ou 3 ao lado do executável ([dependências](guia_depend
 |---|---|---|
 | `TRALMailMessage` | (classe) | a mensagem: remetente, destinatários, assunto, texto, HTML, anexos |
 | `TRALSMTPClient` | RAL - Client | enviar por SMTP ([envio](email-envio)) |
-| `TRALMailQueue` | RAL - Client | enviar em segundo plano, com novas tentativas ([envio](email-envio#fila)) |
+| `TRALMailQueue` | RAL - Client Plugins | enviar em segundo plano, com novas tentativas ([envio](email-envio#fila)) |
 | `TRALMailRestModule` | RAL - Modules | mandar e-mail por uma rota REST (`POST /mail/send`) ([REST e ação](email-rest)) |
 | `TRALSendMail` | ação (categoria RAL) | enviar uma mensagem de um botão ou de um handler ([REST e ação](email-rest#a-ação-tralsendmail)) |
-| `TRALDKIMSigner` | RAL - Client | assinar o que sai com DKIM ([envio](email-envio#dkim)) |
+| `TRALDKIMSigner` | RAL - Client Plugins | assinar o que sai com DKIM ([envio](email-envio#dkim)) |
 | `TRALSMTPServer` | RAL - Server | receber e-mail ([servidor](email-servidor)) |
-| `TRALDKIMVerifier` | RAL - Server | conferir a assinatura DKIM do que chega ([servidor](email-servidor#dkim)) |
-| `TRALMailVerifier` | RAL - Server | SPF, DKIM e DMARC do que chega ([verificação](email-verificacao)) |
+| `TRALDKIMVerifier` | RAL - Standalone | conferir a assinatura DKIM do que chega ([servidor](email-servidor#dkim)) |
+| `TRALMailVerifier` | RAL - Standalone | SPF, DKIM e DMARC do que chega ([verificação](email-verificacao)) |
 | `TRALIMAPClient` | RAL - Client | ler e organizar uma caixa postal por IMAP ([caixa postal](email-caixa)) |
 | `TRALPOP3Client` | RAL - Client | baixar e apagar mensagens por POP3 ([caixa postal](email-caixa)) |
 | `TRALDNSResolver` | RAL - Client | consultas de DNS (A, AAAA, MX, TXT) com cache ([verificação](email-verificacao#dns)) |
-| `TRALMailStore` | RAL - Server | caixas postais em disco ([servir caixas](email-caixas-servidor)) |
+| `TRALMailStore` | RAL - Standalone | caixas postais em disco ([servir caixas](email-caixas-servidor)) |
 | `TRALPOP3Server`, `TRALIMAPServer` | RAL - Server | servir as caixas por POP3 e IMAP ([servir caixas](email-caixas-servidor)) |
-| `TRALSMIME` | RAL - Client | assinar, cifrar, conferir e abrir S/MIME ([S/MIME](email-smime)) |
-| `TRALOpenPGP` | RAL - Client | assinar, cifrar, conferir e abrir OpenPGP/PGP-MIME ([OpenPGP](email-openpgp)) |
+| `TRALSMIME` | RAL - Standalone | assinar, cifrar, conferir e abrir S/MIME ([S/MIME](email-smime)) |
+| `TRALOpenPGP` | RAL - Standalone | assinar, cifrar, conferir e abrir OpenPGP/PGP-MIME ([OpenPGP](email-openpgp)) |
 
 ## A mensagem
 

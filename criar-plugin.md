@@ -82,7 +82,7 @@ vChave.Server := Servidor;
 ```pascal
 procedure Register;
 begin
-  RegisterComponents('RAL - Plugins', [TPluginChaveAPI]);
+  RegisterComponents('RAL - Server Plugins', [TPluginChaveAPI]);
 end;
 ```
 

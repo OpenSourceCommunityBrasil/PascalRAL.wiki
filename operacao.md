@@ -14,7 +14,7 @@ falha.
 **Você vai precisar:** saber [ligar um plugin](plugins). Tudo aqui é opcional: o
 servidor sem esses plugins funciona como antes.
 
-| pacote | componentes (paleta `RAL - Plugins`) |
+| pacote | componentes (paleta `RAL - Server Plugins`; os armazéns, `RAL - Standalone`) |
 |---|---|
 | `RALPluginObservabilityPackage` | `TRALLogPlugin`, `TRALTracePlugin`, `TRALMetricsPlugin`, `TRALHealthPlugin` |
 | `RALPluginTrafficPackage` | `TRALRateLimitPlugin`, `TRALHttpsRedirectPlugin`, `TRALMaintenancePlugin`, `TRALMethodOverridePlugin` |

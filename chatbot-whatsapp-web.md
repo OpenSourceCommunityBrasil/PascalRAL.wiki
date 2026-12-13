@@ -33,8 +33,8 @@ mantém a sua própria conexão de saída (não é por webhook).
 
 | componente | paleta | para |
 |---|---|---|
-| `TRALChatWhatsAppWeb` | RAL - Modules | o canal: conexão, pareamento, sessão, envio e recebimento |
-| `TRALChatBot` | RAL - Modules | o robô que recebe o que o canal traz ([Chatbot](chatbot)) |
+| `TRALChatWhatsAppWeb` | RAL - Client Plugins | o canal: conexão, pareamento, sessão, envio e recebimento |
+| `TRALChatBot` | RAL - Standalone | o robô que recebe o que o canal traz ([Chatbot](chatbot)) |
 
 ## Ligando e pareando
 

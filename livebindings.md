@@ -12,7 +12,7 @@ LiveBindings, numa grade, em campos de edição, rótulos, em VCL ou FMX, sem es
 de cópia.
 
 **Você vai precisar:** o pacote `RALClientLiveBindingsPackage` (componente
-`TRALJSONBindSourceAdapter`, paleta `RAL - Client`). No Lazarus não há LiveBindings: lá o
+`TRALJSONBindSourceAdapter`, paleta `RAL - Client Plugins`). No Lazarus não há LiveBindings: lá o
 caminho é o dataset do [DBWare](dbware).
 
 ## No formulário

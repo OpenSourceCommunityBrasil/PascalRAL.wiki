@@ -49,8 +49,8 @@ token"** (`TestToken`) pergunta à Meta de quem é o token e mostra a conta.
 
 | componente | paleta | para |
 |---|---|---|
-| `TRALChatWhatsApp` | RAL - Modules | WhatsApp Cloud API (`ChannelName` padrão `whatsapp`) |
-| `TRALChatMeta` | RAL - Modules | Messenger e Instagram (`ChannelName` padrão `meta`) |
+| `TRALChatWhatsApp` | RAL - Client Plugins | WhatsApp Cloud API (`ChannelName` padrão `whatsapp`) |
+| `TRALChatMeta` | RAL - Client Plugins | Messenger e Instagram (`ChannelName` padrão `meta`) |
 
 Propriedades comuns (`TRALChatGraphChannel`):
 

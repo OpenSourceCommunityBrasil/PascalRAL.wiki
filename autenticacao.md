@@ -18,8 +18,8 @@ manda a senha legível pela rede: em produção, use [HTTPS](https).
 | **OAuth2** `2.0 🚧` | um servidor de autorização emite tokens para vários sistemas | integração entre empresas, login de terceiros |
 | **WS-Security** `2.0 🚧` | usuário e senha dentro do envelope SOAP | serviços SOAP que pedem `wsse:Security`; ver [WS-Security](ws-security) |
 
-Em todos, o servidor tem um componente `TRALServer...` (paleta **RAL - Server**) e
-o cliente o par `TRALClient...` (paleta **RAL - Client**). Ligue o do servidor em
+Em todos, o servidor tem um componente `TRALServer...` (paleta **RAL - Server Plugins**) e
+o cliente o par `TRALClient...` (paleta **RAL - Client Plugins**). Ligue o do servidor em
 `Servidor.Authentication` e o do cliente em `Cliente.Authentication`.
 
 Uma rota que deve ficar pública mesmo assim: `SkipAuth([amGET])` (ou

@@ -12,7 +12,7 @@ para todos, para uma conexão, para um usuário ou para um grupo, inclusive em v
 servidores ao mesmo tempo.
 
 **Você vai precisar:** o pacote `RALModuleWebSocketPackage` (`TRALHubModule` na paleta
-**RAL - Modules**, `TRALHubClient` na **RAL - Client**); para vários servidores, também o
+**RAL - Client**, `TRALHubClient` na **RAL - Client**); para vários servidores, também o
 `RALModuleWebSocketMQTTPackage` e um broker MQTT (o `TRALMQTTBroker` do próprio RAL serve).
 
 ## Servidor
