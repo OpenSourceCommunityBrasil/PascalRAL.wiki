@@ -103,7 +103,8 @@ Ao ativar o servidor o cliente conecta (se não estava) e assina o tópico; ao p
 
 Sem broker MQTT, o `TRALHubRedisBackplane` (pacote `RALModuleWebSocketRedisPackage`) faz o
 mesmo por um canal de pub/sub do [Redis ou Valkey](redis): `Client` aponta para um
-`TRALRedisClient`, e o canal é `ralhub:<nome do hub>`.
+`TRALRedisClient`, e o canal é `ralhub:<nome do hub>`. Com Redis em alta disponibilidade, o cliente aponta para um
+[Sentinel](redis-sentinel) e o backplane segue o master quando ele troca.
 
 ## O protocolo (para outros clientes)
 

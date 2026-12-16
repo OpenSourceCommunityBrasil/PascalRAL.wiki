@@ -137,6 +137,13 @@ Funciona como o backplane MQTT da página [Hubs](hubs): ao ativar o servidor, el
 canal; todo `Emit` vai aos outros servidores. `Subscribed` diz quando a assinatura está de
 pé.
 
+## Alta disponibilidade com Sentinel
+
+Com o Redis ou o Valkey em Sentinel (um master, réplicas e três Sentinels que decidem quem
+manda), solte um `TRALRedisSentinel`, preencha `Sentinels` e `MasterName` e aponte o
+`Sentinel` do `TRALRedisClient` para ele: o cliente descobre o master sozinho e continua
+trabalhando quando ele cai. Veja [Alta disponibilidade com Sentinel](redis-sentinel).
+
 ## TLS
 
 `SSL.Enabled := True` liga TLS (o `rediss://` dos outros clientes). A regra do certificado
@@ -159,6 +166,7 @@ certificado de cliente.
 - [Log, erros, limites, saúde](operacao) 🚧 (os stores)
 - [Sessões](sessoes) 🚧
 - [Hubs](hubs) 🚧
+- [Alta disponibilidade com Sentinel](redis-sentinel) 🚧
 
 ## Exemplos
 
@@ -167,3 +175,4 @@ No repositório [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil
 - `RedisExample`: Redis/Valkey: comandos e pipeline ([`Delphi/Console/RedisExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RedisExample) e [`Lazarus/Console/RedisExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RedisExample)).
 - `RedisStoreExample`: limite compartilhado no Redis ([`Delphi/Console/RedisStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RedisStoreExample) e [`Lazarus/Console/RedisStoreExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RedisStoreExample)).
 - `RedisPubSubExample`: pub/sub no Redis ([`Delphi/Console/RedisPubSubExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Delphi/Console/RedisPubSubExample) e [`Lazarus/Console/RedisPubSubExample`](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples/tree/dev/Lazarus/Console/RedisPubSubExample)).
+- `RedisSentinelExample`, `RedisSentinelEventsExample` e `RedisReplicaReadExample`: veja [Alta disponibilidade com Sentinel](redis-sentinel#exemplos).

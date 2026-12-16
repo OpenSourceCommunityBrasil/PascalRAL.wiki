@@ -45,7 +45,7 @@ Formatos de transporte: registram um storage e leem o fluxo do contexto para um 
 
 Componentes independentes: não dependem de ninguém, não registram rota e não são servidor, cliente, plugin nem storage (hospedagem, senhas, bot de chat, armazéns chave/valor, ajudantes de e-mail...). Ícone: Standalone Base.
 
-`TRALChatBot`, `TRALChatDBStore`, `TRALChatFlow`, `TRALChatStore`, `TRALClamAVScanner`, `TRALConfig`, `TRALDKIMVerifier`, `TRALEventBus`, `TRALFileStore`, `TRALGraphQLDBBinding`, `TRALJobDBStore`, `TRALMCPDBTools`, `TRALMCPServer`, `TRALMCPStdio`, `TRALMailStore`, `TRALMailVerifier`, `TRALMemoryStore`, `TRALMustacheEngine`, `TRALObjectSettings`, `TRALOpenPGP`, `TRALPasswordHasher`, `TRALPasswordList`, `TRALRedisStore`, `TRALSMIME`, `TRALServiceContainer`, `TRALServiceHost`, `TRALSystemLog`, `TRALTask`, `TRALUpstream`
+`TRALChatBot`, `TRALChatDBStore`, `TRALChatFlow`, `TRALChatStore`, `TRALClamAVScanner`, `TRALConfig`, `TRALDKIMVerifier`, `TRALEventBus`, `TRALFileStore`, `TRALGraphQLDBBinding`, `TRALJobDBStore`, `TRALMCPDBTools`, `TRALMCPServer`, `TRALMCPStdio`, `TRALMailStore`, `TRALMailVerifier`, `TRALMemoryStore`, `TRALMustacheEngine`, `TRALObjectSettings`, `TRALOpenPGP`, `TRALPasswordHasher`, `TRALPasswordList`, `TRALRedisSentinel`, `TRALRedisStore`, `TRALSMIME`, `TRALServiceContainer`, `TRALServiceHost`, `TRALSystemLog`, `TRALTask`, `TRALUpstream`
 
 ## RAL - DAO
 
