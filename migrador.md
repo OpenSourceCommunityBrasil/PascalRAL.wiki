@@ -35,7 +35,7 @@ conteúdo é o mesmo, só muda a forma de gravar.
 
 ## Pela janela
 
-Abra o `ralmigrador` sozinho ou pelo link "Atualizar os meus projetos para a <versão>" no fim do
+Abra o `ralmigrator` sozinho ou pelo link "Atualizar os meus projetos para a <versão>" no fim do
 [instalador](instalador), que já chega com as versões escolhidas. As páginas:
 
 1. **Idioma**: português, inglês ou espanhol.
