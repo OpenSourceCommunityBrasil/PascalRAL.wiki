@@ -10,6 +10,7 @@ um pedaço da mensagem.
 |---|---|---|
 | `File not found: 'RALServer.dcu'` / `Can't find unit RALServer` | o RAL não está no *library path* (Delphi) ou no projeto (Lazarus) | [Delphi, passo 6](instalacao_delphi); Lazarus: requisito `pascalral` |
 | `File not found: 'IdHTTP.dcu'`, `mormot.*`, `ZConnection` | a dependência do motor não está instalada | [Dependências](guia_dependencias) |
+| `PascalRAL 1.2 supports only mORMot2 2.4 stable` (Delphi, `E1054` em `RALSynopseVersion.inc`) ou `Upper bound of range is less than lower bound` em `RALSynopseVersion.inc` (FPC) | o *library path* aponta para o `master` do mORMot2, ou para outra versão que não a 2.4 stable (commit `2.4.13372`) | aponte a variável `mormot2` (Delphi) ou o pacote `mormot2` (Lazarus) para a [2.4 stable](https://github.com/synopse/mORMot2/releases/tag/2.4-stable) e recompile o `SynopseRAL`; o instalador faz isso sozinho. `RAL_MORMOT2_ANY` desliga a checagem, por sua conta |
 | janela "faltam os pacotes IndySystem/IndyCore/IndyProtocols" ao instalar | normal | clique **OK** |
 | `Cannot load package ... It contains unit X, which is also contained in package Y` | pacote compilado com `src` no *search path* | tire o `src` do search path do pacote e recompile |
 | componente sumiu da paleta após um erro | o Delphi desativou o pacote | `Component > Install Packages`, marque de novo |

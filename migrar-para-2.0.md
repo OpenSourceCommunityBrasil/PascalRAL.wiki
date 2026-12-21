@@ -399,6 +399,7 @@ No Lazarus, um projeto que tem a unit do pacote no `uses` do `.lpr`
 | `Class TRALServerJWTAuth not found` ao abrir o formulário | `RALPluginAuthPackage` não instalado | instale o pacote (vale o mesmo para storage, Web e Swagger) |
 | `F2613 Unit 'RALServer' not found` | *library path* da 1.x (`base`, `utils`) | troque pelas pastas da 2.0 |
 | no Lazarus, `Can't find unit RALAuthentication` | o projeto não exige o pacote novo | *Project Inspector > Add > New Requirement* |
+| o `SynopseRAL` da 2.0 não compila com o mORMot2 que servia à 1.2 | a 1.2 só aceita o mORMot2 2.4 stable; a 2.0 usa outro commit, que o instalador fixa | deixe o instalador baixar o mORMot2 da 2.0: ele não mexe na cópia da 2.4 stable, que continua servindo os projetos que ficam na 1.2 |
 | o instalador recusa: "nenhum motor escolhido" | nenhum pacote de `Engine` marcado | marque ao menos um motor: o RAL não funciona sem um |
 
 ## Veja também

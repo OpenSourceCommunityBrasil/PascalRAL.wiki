@@ -34,7 +34,7 @@ clientes, inclusive as que não se aplicam à configuração.
 |---|---|---|---|---|---|---|
 | fpHTTP | 0.12+ | S+C | vem com o FPC | — | 2.0+ / 3.0+ | [0.1.1.53+](https://github.com/fpc-unleashed/installer/releases/tag/v0.1.1.53) |
 | Indy | 0.12+ | S+C | 10.6.2+ ([atualizar](atualizar_indy)) | 7+ | 2.0+ / 3.0+ | 0.1.1.53+ |
-| mORMot2 | 0.12+ | S+C | [2.3 stable+](https://github.com/synopse/mORMot2/releases) | 2009+ | 2.0+ / 3.0+ (o mORMot2 de 11/2026 pede FPC acima do 3.2.0) | 0.1.1.53+ |
+| mORMot2 | 0.12+ | S+C | [2.3 stable+](https://github.com/synopse/mORMot2/releases); a `1.2` aceita **só a [2.4 stable](https://github.com/synopse/mORMot2/releases/tag/2.4-stable)** (commit `2.4.13372`: o `master` do mORMot2 mudou a API e a 1.2 não o acompanha); a `2.0 🚧` usa um commit do `master` que o instalador fixa | 2009+ | 2.0+ / 3.0+ (o mORMot2 de 11/2026 pede FPC acima do 3.2.0) | 0.1.1.53+ |
 | NetHTTP | 0.12+ | C | vem com o Delphi | XE8+ | — | — |
 | Sagui | 0.12+ | S | [libsagui 3.5.2+](https://github.com/OpenSourceCommunityBrasil/PascalRAL/tree/external/libsagui) | 2009+ | 2.0+ / 3.0+ | 0.1.1.53+ |
 | CGI | 0.12+ | S | servidor da frente (IIS, Apache, nginx) | ✔ | ✔ | ❔ |
