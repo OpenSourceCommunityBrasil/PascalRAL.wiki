@@ -14,6 +14,9 @@ ou o controle de versão em dia. O migrador faz a própria cópia de segurança 
 
 ## O que ele faz
 
+Além das versões do RAL, o migrador tem módulos de outros frameworks. Hoje existe o do REST DataWare
+(1.4.3, 2.1 e a ponte RESTDW2RAL): veja [Migrar do REST DataWare](migrar-do-rdw).
+
 O migrador conhece as versões 1.0, 1.1, 1.2 e 2.0 e aplica os passos entre elas em ordem
 (1.0 → 1.1 → 1.2 → 2.0). Ele descobre sozinho de que versão o projeto é, pelas pistas que
 encontra (propriedades nos formulários, units no `uses`, pacotes no projeto); quando não acha
@@ -85,6 +88,7 @@ passo a aplicar.
 
 ## Veja também
 
+- [Migrar do REST DataWare](migrar-do-rdw): tirar o RDW do projeto e ficar só com o RAL 2.0.
 - [Migrar para a 2.0](migrar-para-2.0): pastas, pacotes e units que mudaram.
 - [Atualizar de versão](atualizacao): o que muda no comportamento a cada versão.
 - [Instalador](instalador)

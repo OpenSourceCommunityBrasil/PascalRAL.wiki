@@ -7,6 +7,7 @@
 - [Atualizar de versão](atualizacao)
 - [Migrar para a 2.0](migrar-para-2.0) 🚧
 - [Migrador de projetos](migrador) 🚧
+  - [Migrar do REST DataWare](migrar-do-rdw) 🚧
 
 **Servidor**
 - [Rotas e parâmetros](rotas)
