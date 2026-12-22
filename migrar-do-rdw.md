@@ -59,7 +59,18 @@ ralmigra aplicar <pasta> --origem=rdw --de=2.1  quando você quer escolher a ger
   vira `AsDouble`), `Result := ...` e `Result.Text := ...` viram `AResponse.ResponseText :=`, e
   `ContentType` e `StatusCode` viram os de `AResponse`.
 - **Cliente:** `TRESTClientPooler`, `TDWClientREST`, `TRESTDWIdClientREST` e `TRESTDWIdClientPooler`
-  viram `TRALClient`.
+  viram `TRALClient`. O endereço do RDW (`Host`, `Port`, `UseSSL`, `PoolerService`, `PoolerURL`) vira
+  o `BaseURL` (`http://servidor:porta`); ao lado de uma conexão de banco o migrador cria o
+  `TRALClient` e liga o `Client` da conexão.
+- **O DataModule:** o ancestral `TServerMethodDataModule` (ou `TRALRESTDWDataModule`) vira
+  `TDataModule`, e as propriedades que só ele tinha saem. A linha `ServerMethodClass := ...` sai
+  (o RAL não liga o DataModule pela classe: você o cria e chama `CriarRotas<Nome>`).
+- **Dados:** `TRESTDWTable` e `TRESTDWStoredProc` viram os do RAL; `TRESTDWMemTable`/`TDWMemtable`
+  viram `TRALDBFDMemTable` (Delphi) ou `TRALDBBufDataset` (Lazarus), e os campos persistentes
+  (`TStringFieldRESTDW`, `TRESTDWNumericField`) passam a `TStringField` e `TFloatField`.
+- **Pacotes do projeto:** o migrador acrescenta os pacotes do RAL que o código passa a usar
+  (`pascalral`, `indyral`, banco, autenticação...) e `LCL` num projeto Lazarus, que antes vinha
+  junto do pacote do RDW.
 - **Banco em 3 camadas:** `TRESTDWPoolerDB` → `TRALDBModule`; `TRESTDWDataBase`/`TRESTDWIdDatabase` →
   `TRALDBConnection`; `TRESTDWClientSQL` → `TRALDBFDMemTable` (Delphi) ou `TRALDBBufDataset`
   (Lazarus); `TRESTDWUpdateSQL` → `TRALDBUpdateSQL`.
@@ -75,6 +86,21 @@ linha e o que fazer:
   de `Params`);
 - parâmetros declarados, modo JSON e autorização dos eventos (a rota do RAL não tem);
 - chamar `CriarRotas<Nome>` com o servidor, e ligar plugins e módulos ao servidor.
+
+## Código que o RAL não consegue ler (`RALMIG_RDW`)
+
+O objetivo é o projeto migrado **compilar**. Um método que usa algo do RDW que o RAL não tem
+(`TJSONValue`, `TDWParams` fora dos padrões que o migrador prova, `ApplyUpdates` do RDW, o
+`TRESTDWClientEvents`...) não é adivinhado: o migrador deixa o corpo original dentro de
+`{$IFDEF RALMIG_RDW}` ... `{$ENDIF}` (esse símbolo nunca é definido, então o código fica de fora da
+compilação, mas continua lá para você ler) e, quando o método é de um evento, uma rota ou um
+`OnClick`, coloca no lugar um esqueleto com a mesma assinatura, já no formato do RAL e vazio. Cada
+um entra no relatório como **fazer à mão**. O mesmo vale para campos declarados com um tipo do RDW e
+para tudo o que usa um componente que o migrador tirou do formulário por não ter equivalente.
+Rode de novo o migrador à vontade: ele não desativa o mesmo método duas vezes.
+
+Para ver como fica, o repositório de exemplos tem `Migracao/RDW` com um servidor RDW 1.4 antes e
+depois, e o orquestrador, a suíte `migracaordw`.
 
 ## Sem equivalente no RAL
 
