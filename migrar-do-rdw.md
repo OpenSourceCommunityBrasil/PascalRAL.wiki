@@ -152,7 +152,8 @@ token precisa de uma chave escrita em `SignSecretKey`.
 | `TDWMassiveCache` | continua, pela unit `RALMigRDWClient`: as alterações vão juntas, numa transação |
 
 Mestre e detalhe, campos calculados, parâmetros e `ApplyUpdates` continuam. Os drivers são FireDAC,
-Zeos e SQLdb. Como no RDW, os clientes mandam o próprio SQL: quem passa pelo login executa o que
+Zeos e SQLdb, também quando vêm pelo driver nativo da 2.1 (`TRESTDWNativeDriver` com um
+`TRESTDWNativeLinkFD`, `TRESTDWNativeLinkZeos` ou `TRESTDWNativeLinkSQLDB`). Como no RDW, os clientes mandam o próprio SQL: quem passa pelo login executa o que
 mandar. Para limitar, escreva o `OnValidateSQL` do módulo que `RALMigRDWDatabaseLink` devolve.
 
 ## Código que ficou desativado (`RALMIG_RDW`)
@@ -163,6 +164,8 @@ com o motivo.
 
 - Se só uma instrução não tem par (`WelcomeMessage`, `AccessTag`...), só ela é desativada e o resto do
   método continua.
+- Uma função local que usa tipos do RDW e que ninguém chama é desativada sozinha; o método em volta
+  continua ativo.
 - Se o método inteiro depende do RDW, um método vazio com a mesma assinatura fica no lugar.
 
 > [!WARNING]
