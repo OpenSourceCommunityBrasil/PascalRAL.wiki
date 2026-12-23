@@ -9,7 +9,7 @@ Na IDE (Delphi e Lazarus) os componentes do RAL ficam em abas. A aba diz o que o
 
 Só servidores: o componente tem socket e/ou escuta em uma porta. Servidores sem motor padrão (CGI, InProc, WebBroker, UniGUI) têm um tipo próprio e ficam aqui também. Ícone: Server Base, com a parte branca na cor do motor.
 
-`TRALAdvancedHTTPServer`, `TRALBalancer`, `TRALCGIServer`, `TRALFastCGIServer`, `TRALIMAPServer`, `TRALInProcServer`, `TRALIndyServer`, `TRALMQTTBroker`, `TRALMQTTSNGateway`, `TRALMsQuicServer`, `TRALNgHttp2Server`, `TRALPOP3Server`, `TRALSCGIServer`, `TRALSMTPServer`, `TRALSaguiServer`, `TRALSynopseServer`, `TRALUniGUIServer`, `TRALUwsgiServer`, `TRALWebBrokerServer`, `TRALXSocketServer`, `TRALfpHttpServer`
+`TRALAdvancedHTTPServer`, `TRALBalancer`, `TRALCGIServer`, `TRALFastCGIServer`, `TRALIMAPServer`, `TRALInProcServer`, `TRALIndyServer`, `TRALMQTTBroker`, `TRALMQTTSNGateway`, `TRALMsQuicServer`, `TRALNgHttp2Server`, `TRALPOP3Server`, `TRALSCGIServer`, `TRALSMTPServer`, `TRALSaguiServer`, `TRALSynopseServer`, `TRALUniGUIServer`, `TRALUwsgiServer`, `TRALWebBrokerServer`, `TRALWebModuleServer` (Lazarus), `TRALXSocketServer`, `TRALfpHttpServer`
 
 ## RAL - Server Plugins
 

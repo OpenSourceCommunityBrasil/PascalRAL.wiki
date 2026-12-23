@@ -11,7 +11,7 @@
 carregam uma vez; o servidor RAL fica ativo enquanto ela estiver carregada.
 
 **Você vai precisar:** o pacote `WebBrokerRAL` (no Delphi ele usa o WebBroker, pacote
-`inet`; no Lazarus, o `custapache24` do fcl-web).
+`inet`; no Lazarus, o fcl-web).
 
 ## ISAPI (Delphi)
 
@@ -97,6 +97,38 @@ end.
 No Linux compile com código relocável (`-Cg`). No httpd.conf, `LoadModule ral_module
 /caminho/libralapache.so` e `SetHandler ral-handler`.
 
+## Dentro de um módulo web seu (CGI, ISAPI, fcl-web)
+
+Quando o programa já tem um módulo web que recebe os pedidos, o servidor do RAL só
+precisa respondê-los: crie o componente, monte as rotas e entregue cada pedido com
+`HandleWebRequest`. No Delphi é o mesmo `TRALWebBrokerServer`, numa action do seu
+`TWebModule`; no Lazarus é o `TRALWebModuleServer` (unit `RALWebModuleServer`), que não
+pede a biblioteca do Apache.
+
+```pascal
+// Delphi: OnAction da action padrão do TWebModule
+procedure TWM.WMDefaultAction(Sender: TObject; Request: TWebRequest;
+  Response: TWebResponse; var Handled: Boolean);
+begin
+  Servidor.HandleWebRequest(Request, Response);
+  Handled := True;
+end;
+
+// Lazarus: OnRequest do TFPWebModule
+procedure TWM.DataModuleRequest(Sender: TObject; ARequest: TRequest;
+  AResponse: TResponse; var Handled: Boolean);
+begin
+  Servidor.HandleWebRequest(ARequest, AResponse);
+  Handled := True;
+end;
+```
+
+- Serve num CGI, num programa com o servidor HTTP do fcl-web ou num módulo do Apache.
+- Num CGI o programa começa de novo a cada pedido: nada que fica na memória chega ao
+  seguinte. Com `TRALServerJWTAuth`, escreva `SignSecretKey`.
+- No Linux, `cthreads` tem de ser a primeira unit do programa.
+- Um CGI sem módulo web próprio usa o `TRALCGIServer`.
+
 ## Erros comuns
 
 | sintoma | causa |
@@ -109,7 +141,7 @@ No Linux compile com código relocável (`-Cg`). No httpd.conf, `LoadModule ral_
 
 - [FastCGI](fastcgi)
 - [Serviço e daemon](servico)
-- Exemplos: `ISAPIExample` (Delphi), `ApacheExample` (Lazarus)
+- Exemplos: `ISAPIExample` (Delphi), `ApacheExample` e `WebModuleExample` (Lazarus)
 
 ## Exemplos
 
