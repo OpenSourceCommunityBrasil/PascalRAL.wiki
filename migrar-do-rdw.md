@@ -141,13 +141,18 @@ Os parâmetros viajam no corpo (`rpkBODY`); com o tipo padrão do `AddParam` ele
 
 `RESTDWVersao`/`DWVERSAO` viram `RALVERSION` (e `RALConsts` entra no `uses`); é a versão da RAL, não a do RDW.
 
+### `Result` como `TMemoryStream` e o JSON do dataset em modo puro
+
+- Em handlers de contexto (`Result: TMemoryStream`): `Result.LoadFromFile(arq)` vira `AResponse.Answer(arq)` (a resposta leva o arquivo e o tipo sai da extensão), `Result.Position := 0` some e `TRALRESTDWMIMEType.GetMIMEType(arq)` vira `TRALMIMEType.GetInstance.GetMIMEType(arq)`. Outros usos do `Result` (por exemplo `CopyFrom` de um stream montado à mão) mantêm o método desativado.
+- Um objeto JSON do RDW (`TJSONValue`, `TRESTDWJSONParam`) que só preenche o JSON de um dataset em **modo puro** (`jmPureJSON`/`dmRAW`, `EncodedValue = False`, com formato de data) e o lê com `ToJson` vira um `TRALStorageJSON_RAW`: o mesmo array de registros, as datas pelo mesmo formato (`FormatOptions.CustomDateTimeFormat`), nulos como `null`. O texto não é idêntico byte a byte (o RDW escreve `"ID": 1`, com espaço depois dos dois-pontos; o RAL escreve `"ID":1`), mas um cliente de terceiros que lê JSON recebe o mesmo conteúdo. Sem formato de data na chamada, o RDW escreve a data como texto com o tempo Unix e o RAL escreveria número: o método fica desativado. Em campos só de data (`ftDate`), o RDW corta a parte da hora do formato e o RAL aplica o formato inteiro.
+
 ### O que continua desativado por decisão
 
 O relatório diz, para cada método desativado, o que impediu a conversão (`... porque usa X, que não tem equivalente no RAL`). Os motivos que sobram nos demos do RDW:
 
-- **JSON e datasets do RDW** (`TRALRESTDWJSONParam`, `LoadFromDataset`, `DataMode`, `JsonMode`): o formato de dataset em JSON do RDW não é o da RAL; trocar o nome compilaria e devolveria outro formato ao cliente. Use os plugins de storage da RAL (`TRALStorageJSON` e afins) e reescreva o trecho.
+- **JSON de dataset no modo próprio do RDW (DBWare) ou escolhido pelo pedido** (`Params.DataMode`, `dJsonMode`, `LoadFromDataset` sem modo puro): o documento DBWare do RDW só é lido pelo componente de dataset do RDW; o equivalente na RAL é o módulo de banco (`TRALDBModule` + `TRALDBConnection` + datasets), que o migrador já produz para os componentes de banco e que tem o seu próprio formato. Escrever à mão um handler que emitisse o documento DBWare da RAL seria inventar um protocolo; use o módulo de banco no lugar do handler.
 - **`Params` do RDW lido por mais de um caminho** e **`Result` como `TMemoryStream`**: sem equivalente exato fora dos handlers que o migrador já reescreve.
-- **Bearer/Token do cliente** (`rdwAOBearer`, `rdwAOToken`, `GetAuthOption`, `OptionParams`): fluxo de token diferente do JWT da RAL.
+- **Bearer/Token** (`rdwAOBearer`, `rdwAOToken`, `GetAuthOption`, `OptionParams`, os eventos `GetToken`/`UserTokenAuth` do servidor): o RDW escolhe o tipo de autenticação em tempo de execução e valida o token num evento com a assinatura dele; a RAL tem um plugin por tipo (`TRALClientJWTAuth`/`TRALServerJWTAuth`, com `OnGetToken` e `OnValidate` de outra assinatura). Os tokens emitidos pelo RDW deixam de valer. Ligue o plugin certo no formulário e reescreva os eventos.
 - **Massive, BatchMove, BufferDB** e a configuração do pooler (`TConnectionDefs`, `TWorkMode`, `TRESTDWConnectionServer`): lacunas do RDW que a RAL não porta (ver `notas/IDEIAS_FUTURAS_RDW.md`).
 - **`CriptOptions`**, **`FailOver`**, eventos de status do componente do RDW.
 
