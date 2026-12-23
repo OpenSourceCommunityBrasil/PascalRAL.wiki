@@ -112,6 +112,10 @@ PostgreSQL, MySQL/MariaDB, Firebird); o payload é guardado em base64.
 
 Os eventos de job rodam na thread do worker: para mexer em tela, sincronize.
 
+## Quantos faltam
+
+`Fila.Pending` diz quantos jobs ainda não terminaram: os prontos, os que esperam a hora e os que rodam agora. Para saber se a fila esvaziou, use `Pending`, e não `Count(jsReady) + Count(jsLeased)`: entre as duas contas um job pode trocar de estado e não aparecer em nenhuma.
+
 ## Jobs mortos
 
 ```pascal
