@@ -57,7 +57,13 @@ ralmigra aplicar <pasta> --origem=rdw --de=2.1  quando você quer escolher a ger
   viram `(ARequest: TRALRequest; AResponse: TRALResponse)`. Dentro: `Params.ItemsString['x'].AsString`
   vira `ARequest.Params.Get['x'].AsString` (também `AsInteger`, `AsBoolean`, `AsStream`; `AsFloat`
   vira `AsDouble`), `Result := ...` e `Result.Text := ...` viram `AResponse.ResponseText :=`, e
-  `ContentType` e `StatusCode` viram os de `AResponse`.
+  `ContentType` e `StatusCode` viram os de `AResponse`. Atribuir a um parâmetro de resposta
+  (`Params.ItemsString['x'].AsString := v`, também `AsInteger`, `AsBoolean`, `AsFloat`, `AsDateTime`)
+  vira `AResponse.Params.AddParam('x', v)`, com o valor convertido para texto (`IntToStr`,
+  `FormatDateTime` em ISO 8601 etc.), porque o parâmetro do RAL guarda texto; `AsDateTime` na leitura e
+  o teste `Params.ItemsString['x'] <> nil` também são convertidos. O que fica desativado: `Params` ou
+  `Result` passados a outra rotina, `DataMode`/`JsonMode`, os tipos JSON do RDW (`TJSONValue`) e o
+  `Result` como `TMemoryStream`.
 - **Cliente:** `TRESTClientPooler`, `TDWClientREST`, `TRESTDWIdClientREST` e `TRESTDWIdClientPooler`
   viram `TRALClient`. O endereço do RDW (`Host`, `Port`, `UseSSL`, `PoolerService`, `PoolerURL`) vira
   o `BaseURL` (`http://servidor:porta`); ao lado de uma conexão de banco o migrador cria o
