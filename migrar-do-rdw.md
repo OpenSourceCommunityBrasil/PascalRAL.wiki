@@ -146,11 +146,27 @@ Os parâmetros viajam no corpo (`rpkBODY`); com o tipo padrão do `AddParam` ele
 - Em handlers de contexto (`Result: TMemoryStream`): `Result.LoadFromFile(arq)` vira `AResponse.Answer(arq)` (a resposta leva o arquivo e o tipo sai da extensão), `Result.Position := 0` some e `TRALRESTDWMIMEType.GetMIMEType(arq)` vira `TRALMIMEType.GetInstance.GetMIMEType(arq)`. Outros usos do `Result` (por exemplo `CopyFrom` de um stream montado à mão) mantêm o método desativado.
 - Um objeto JSON do RDW (`TJSONValue`, `TRESTDWJSONParam`) que só preenche o JSON de um dataset em **modo puro** (`jmPureJSON`/`dmRAW`, `EncodedValue = False`, com formato de data) e o lê com `ToJson` vira um `TRALStorageJSON_RAW`: o mesmo array de registros, as datas pelo mesmo formato (`FormatOptions.CustomDateTimeFormat`), nulos como `null`. O texto não é idêntico byte a byte (o RDW escreve `"ID": 1`, com espaço depois dos dois-pontos; o RAL escreve `"ID":1`), mas um cliente de terceiros que lê JSON recebe o mesmo conteúdo. Sem formato de data na chamada, o RDW escreve a data como texto com o tempo Unix e o RAL escreveria número: o método fica desativado. Em campos só de data (`ftDate`), o RDW corta a parte da hora do formato e o RAL aplica o formato inteiro.
 
+### Autenticação do servidor: nunca fica aberta
+
+O servidor RAL sem plugin de autenticação aceita qualquer pedido, então o migrador não deixa um servidor RDW autenticado virar um servidor aberto:
+
+- `rdwAOBasic` vira um `TRALServerBasicAuth` ligado ao servidor, com o mesmo usuário e senha.
+- `rdwAOBearer` e `rdwAOToken`, ou um tipo escolhido só no código (`Servidor.AuthenticationOptions.AuthorizationOption := ...` sem plugin no formulário), viram um `TRALServerJWTAuth` **sem chave de assinatura e sem eventos**. O HMAC recusa chave vazia e todo pedido responde 500, inclusive um token com HMAC válido calculado com a chave vazia e a rota de emissão de token. O relatório lista isso como item de **segurança** em "Precisa de você": defina `SignSecretKey`, `OnGetToken` e `OnValidate` (a validação original fica no código desativado) para liberar o servidor.
+- Os eventos de `TDWServerEvents` ficam com a autenticação do servidor; só os que eram públicos no RDW (`NeedAuthorization = False`) ganham `.SkipAuth([amALL])` na rota criada.
+
+### Escolha de autenticação do cliente em tempo de execução
+
+Um método do tipo `SetLoginOptions` (um `Case`/`if` sobre `AuthorizationOption`) é convertido no que tem par: `rdwAONone` vira `Client.Authentication := nil`; `rdwAOBasic` cria o `TRALClientBasicAuth` quando falta, e o cast `TRDWAuthOptionBasic(...OptionParams).Username/Password` passa a falar com ele; copiar a opção de um cliente para outro copia a `Authentication`. Bearer e Token não têm par (o RAL obtém o token pelo login, não por um token digitado): quem os escolhe passa a deixar o cliente sem credencial, o ramo que preenche o token fica entre `{$IFDEF RALMIG_RDW}` e aparece no relatório.
+
+### JSON de dataset do RDW sem modo nomeado (DBWare)
+
+Um handler que preenche um `TJSONValue`/`TRESTDWJSONParam` com `LoadFromDataset(nome, dataset, codificado)` (sem `JsonMode`) e devolve `ToJSON` passa a gravar o documento DBWare da RAL (`TRALStorageJSON_DBWare.SaveToStream` num `TMemoryStream` que vira a resposta). Um cliente RAL lê o mesmo documento com `TRALStorageJSON_DBWare.LoadFromStream`. O documento **não é o do RDW**: só serve a quem lê com a RAL.
+
 ### O que continua desativado por decisão
 
 O relatório diz, para cada método desativado, o que impediu a conversão (`... porque usa X, que não tem equivalente no RAL`). Os motivos que sobram nos demos do RDW:
 
-- **JSON de dataset no modo próprio do RDW (DBWare) ou escolhido pelo pedido** (`Params.DataMode`, `dJsonMode`, `LoadFromDataset` sem modo puro): o documento DBWare do RDW só é lido pelo componente de dataset do RDW; o equivalente na RAL é o módulo de banco (`TRALDBModule` + `TRALDBConnection` + datasets), que o migrador já produz para os componentes de banco e que tem o seu próprio formato. Escrever à mão um handler que emitisse o documento DBWare da RAL seria inventar um protocolo; use o módulo de banco no lugar do handler.
+- **JSON de dataset em modo escolhido pelo pedido** (`Params.DataMode`, `dJsonMode`, `JsonMode := Params.JsonMode`): o pedido da RAL não carrega o modo; o handler fica desativado. Escolha o armazenamento (`TRALStorageJSON_RAW` ou `TRALStorageJSON_DBWare`) na rota.
 - **`Params` do RDW lido por mais de um caminho** e **`Result` como `TMemoryStream`**: sem equivalente exato fora dos handlers que o migrador já reescreve.
 - **Bearer/Token** (`rdwAOBearer`, `rdwAOToken`, `GetAuthOption`, `OptionParams`, os eventos `GetToken`/`UserTokenAuth` do servidor): o RDW escolhe o tipo de autenticação em tempo de execução e valida o token num evento com a assinatura dele; a RAL tem um plugin por tipo (`TRALClientJWTAuth`/`TRALServerJWTAuth`, com `OnGetToken` e `OnValidate` de outra assinatura). Os tokens emitidos pelo RDW deixam de valer. Ligue o plugin certo no formulário e reescreva os eventos.
 - **Massive, BatchMove, BufferDB** e a configuração do pooler (`TConnectionDefs`, `TWorkMode`, `TRESTDWConnectionServer`): lacunas do RDW que a RAL não porta (ver `notas/IDEIAS_FUTURAS_RDW.md`).
