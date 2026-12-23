@@ -120,3 +120,13 @@ novo.
 
 - [Migrador de projetos](migrador)
 - [Migrar para a 2.0](migrar-para-2.0)
+
+### Só a instrução afetada é desativada
+
+Quando um método do RDW mexe numa propriedade que a RAL não tem (`WelcomeMessage`, `AccessTag`, `DataCompression`, `AuthenticationOptions`...) mas o resto do método tem equivalente, o migrador desativa **só aquela atribuição** (entre `{$IFDEF RALMIG_RDW}` e `{$ENDIF}`) e deixa o resto do método ativo, com um item "para fazer à mão" por instrução. Isso só vale para uma atribuição isolada (ou um `if ... then X := a else X := b` de atribuições) cujo valor não é lido depois no método; se for lido, ou se o método usa outra coisa sem equivalente, o método inteiro é desativado.
+
+`Host`, `Port` e `TypeRequest` do cliente (`TRALClient`), atribuídos no mesmo método, viram uma só linha `Cliente.BaseURL.Text := 'http(s)://' + Host + ':' + IntToStr(Port);`; o `if ... then TypeRequest := trHttps else trHttp` vira a escolha entre `https://` e `http://`.
+
+### O que continua desativado por decisão
+
+`SendEvent`/`ClientEvents`, os tipos JSON do RDW (`TJSONValue`, `TRALRESTDWParams`...) e `Result` como `TMemoryStream` não têm equivalente direto e seguro na RAL: converter só trocaria o nome e geraria código que compila e faz outra coisa. Esses métodos ficam desativados, com o item no relatório.
