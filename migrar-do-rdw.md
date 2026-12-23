@@ -172,3 +172,7 @@ O relatório diz, para cada método desativado, o que impediu a conversão (`...
 - **Massive, BatchMove, BufferDB** e a configuração do pooler (`TConnectionDefs`, `TWorkMode`, `TRESTDWConnectionServer`): lacunas do RDW que a RAL não porta (ver `notas/IDEIAS_FUTURAS_RDW.md`).
 - **`CriptOptions`**, **`FailOver`**, eventos de status do componente do RDW.
 
+
+## Chamadas REST com URL completa
+
+O cliente REST do RDW recebe a URL inteira a cada chamada (`Cliente.Get('http://servidor:8082/rota?x=1', nil, False)`); o `TRALClient` recebe uma rota que se soma ao `BaseURL`. O migrador converte as chamadas `Get`, `Post`, `Put`, `Patch` e `Delete` mais comuns para funções da unit `RALMigRest`, que ele escreve ao lado do projeto e lista no `.dpr`/`.lpr`. A unit separa a URL em base (esquema, host e porta) e rota, reenvia a query string e os cabeçalhos, chama o `TRALClient` e devolve o que a chamada original devolvia: o corpo como texto (`Get` com texto) ou o código de status e o corpo no stream. Com resposta de 400 ou mais, a forma de texto levanta `ERALMigRestHTTP` (o RDW levantava `EIdHTTPProtocolException`), com `Code` e `Body`; as formas com stream devolvem o código. O `BaseURL` e a requisição do cliente voltam ao que eram no fim de cada chamada, e os eventos `OnBeforeGet` e `OnAfterRequest` do cliente antigo não são chamados. Chamadas com lista de strings no corpo, parâmetros ou arquivo continuam desativadas, com aviso no relatório. Quando você reescrever a chamada com o `TRALClient` (`BaseURL` mais rota), pode apagar a unit.
