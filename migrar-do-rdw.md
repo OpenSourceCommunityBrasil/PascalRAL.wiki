@@ -127,6 +127,27 @@ Quando um método do RDW mexe numa propriedade que a RAL não tem (`WelcomeMessa
 
 `Host`, `Port` e `TypeRequest` do cliente (`TRALClient`), atribuídos no mesmo método, viram uma só linha `Cliente.BaseURL.Text := 'http(s)://' + Host + ':' + IntToStr(Port);`; o `if ... then TypeRequest := trHttps else trHttp` vira a escolha entre `https://` e `http://`.
 
+### Eventos do cliente (`SendEvent`)
+
+Um método do cliente que chama `ClientEvents.SendEvent('rota', Params, Erro, ...)` vira chamadas do `TRALClient`: `CreateDWParams` vira `Cliente.Request.Params.ClearParams(rpkBODY)`, cada `Params.ItemsString['x'].AsString := v` vira `Cliente.Request.Params.AddParam('x', v, rpkBODY)`, o `SendEvent` vira `Cliente.Post('rota', vRALResposta)` (com `Erro` preenchido a partir de `TransportError` e `StatusCode`, e o texto da resposta em `ResponseText`), e as leituras depois do envio viram `vRALResposta.Params.Get['x']`. A resposta é liberada num `try/finally` que o migrador acrescenta ao método. O envio sem espera (`..., True`) vira `Cliente.Post('rota')`, sem resposta. A conversão é tudo ou nada por método: se o método usa o `Params`, o `ClientEvents` ou o verbo de um jeito que não tem par exato (`seGET`, `seDELETE`, o parâmetro lido antes do envio), o método continua desativado e o relatório diz qual uso impediu.
+
+Os parâmetros viajam no corpo (`rpkBODY`); com o tipo padrão do `AddParam` eles não são enviados.
+
+### Autenticação Basic do cliente
+
+`AuthenticationOptions.AuthorizationOption = rdwAOBasic` (com `Username` e `Password`) em um cliente ou uma conexão de banco vira um `TRALClientBasicAuth` no formulário, ligado por `Authentication`; o campo é declarado na classe do formulário. Bearer e Token não têm par exato (o fluxo de token do RDW e o JWT da RAL são protocolos diferentes) e continuam como item para você.
+
+### Constante de versão
+
+`RESTDWVersao`/`DWVERSAO` viram `RALVERSION` (e `RALConsts` entra no `uses`); é a versão da RAL, não a do RDW.
+
 ### O que continua desativado por decisão
 
-`SendEvent`/`ClientEvents`, os tipos JSON do RDW (`TJSONValue`, `TRALRESTDWParams`...) e `Result` como `TMemoryStream` não têm equivalente direto e seguro na RAL: converter só trocaria o nome e geraria código que compila e faz outra coisa. Esses métodos ficam desativados, com o item no relatório.
+O relatório diz, para cada método desativado, o que impediu a conversão (`... porque usa X, que não tem equivalente no RAL`). Os motivos que sobram nos demos do RDW:
+
+- **JSON e datasets do RDW** (`TRALRESTDWJSONParam`, `LoadFromDataset`, `DataMode`, `JsonMode`): o formato de dataset em JSON do RDW não é o da RAL; trocar o nome compilaria e devolveria outro formato ao cliente. Use os plugins de storage da RAL (`TRALStorageJSON` e afins) e reescreva o trecho.
+- **`Params` do RDW lido por mais de um caminho** e **`Result` como `TMemoryStream`**: sem equivalente exato fora dos handlers que o migrador já reescreve.
+- **Bearer/Token do cliente** (`rdwAOBearer`, `rdwAOToken`, `GetAuthOption`, `OptionParams`): fluxo de token diferente do JWT da RAL.
+- **Massive, BatchMove, BufferDB** e a configuração do pooler (`TConnectionDefs`, `TWorkMode`, `TRESTDWConnectionServer`): lacunas do RDW que a RAL não porta (ver `notas/IDEIAS_FUTURAS_RDW.md`).
+- **`CriptOptions`**, **`FailOver`**, eventos de status do componente do RDW.
+
