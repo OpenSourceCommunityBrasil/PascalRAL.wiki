@@ -155,27 +155,46 @@ Mestre e detalhe, campos calculados, parâmetros e `ApplyUpdates` continuam. Os 
 Zeos e SQLdb, também quando vêm pelo driver nativo da 2.1 (`TRESTDWNativeDriver` com um
 `TRESTDWNativeLinkFD`, `TRESTDWNativeLinkZeos` ou `TRESTDWNativeLinkSQLDB`).
 
+#### O servidor migrado recusa o SQL do cliente até você liberar
+
+No RDW o cliente mandava qualquer SQL e o servidor executava. No RAL o padrão é
+[recusar](dbware), e o projeto migrado segue o padrão do RAL: `AllowAnySQL` e as stored
+procedures (`ProcOptions.Enabled`) ficam **desligados**. Os datasets remotos recebem
+**HTTP 403** até você dizer o que o servidor aceita. O relatório traz um item para cada pooler.
+
+Escreva a regra no DataModule do servidor e passe-a a `RALMigRDWDatabaseLink`, no método
+`CriarRotas...` que o migrador criou:
+
+```pascal
+// no uses: RALRequest, RALTypes
+class procedure TDM.ValidarSQL(ASender: TObject; ARequest: TRALRequest;
+  const ASQL: StringRAL; var AAllow: Boolean);
+begin
+  // só os comandos que os seus clientes mandam
+  AAllow := (ASQL = 'select * from CLIENTES') or (ASQL = 'select * from PEDIDOS');
+end;
+
+class procedure TDM.CriarRotasPooler(AServidor: TRALServer; const APrefixos: string);
+begin
+  RALMigRDWDatabaseLink(AServidor, Self, 'Pooler', 'Conexao', 'FireDAC', APrefixos, ValidarSQL);
+end;
+```
+
+No Lazarus em modo ObjFPC, escreva `@ValidarSQL`.
+
+- A regra também recebe os `INSERT`, `UPDATE` e `DELETE` do `ApplyUpdates`.
+- Se os clientes chamam stored procedures, passe um `OnValidateProc` como último parâmetro. Ele
+  abre a rota delas e aprova chamada por chamada.
+- Conferir só o começo do comando não basta: um `select` também lê a tabela de senhas.
+- Mantenha o login do servidor ligado ([autenticação](autenticacao)), use HTTPS e conecte com um
+  usuário do banco que só tenha as permissões de que o sistema precisa.
+
 > [!WARNING]
-> **Depois da migração, o cliente roda qualquer SQL no seu banco.** No RAL, `AllowAnySQL`
-> vem **desligado**: o servidor [recusa o SQL do cliente](dbware) até você dizer o que
-> aceita. Quem o liga são as ferramentas de migração, porque o cliente do RDW só sabe mandar
-> o próprio SQL e, sem isso, o projeto pararia de funcionar:
->
-> - a ponte **RESTDW2RAL**, intermediária entre o RDW e o RAL: `AllowAnySQL` vem ligado no
->   `TRALRESTDWPoolerDB` da 2.0;
-> - o **migrador**: a unit `RALMigRDWDatabase` liga `AllowAnySQL` e as stored procedures
->   (`ProcOptions.Enabled`) no módulo que cria.
->
-> Com isso, quem passa pelo login executa tudo o que o usuário do banco puder, inclusive
-> `DELETE` e `DROP TABLE`. **Num servidor sem login, isso vale para qualquer um que alcance a
-> porta.**
-
-Para reduzir o risco:
-
-- ligue um login no servidor ([autenticação](autenticacao)) e use HTTPS;
-- conecte com um usuário do banco que só tenha as permissões de que o sistema precisa;
-- para aprovar comando por comando, escreva o `OnValidateSQL` do módulo que
-  `RALMigRDWDatabaseLink` devolve. Na ponte, o módulo é um `TRALDBModule`.
+> **A ponte RESTDW2RAL é a exceção.** Ela é intermediária entre o RDW e o RAL e existe para o
+> projeto continuar funcionando durante a migração, por isso o `TRALRESTDWPoolerDB` da 2.0 vem
+> com `AllowAnySQL` **ligado**. Quem passa pelo login executa tudo o que o usuário do banco puder,
+> inclusive `DROP TABLE`; num servidor sem login, isso vale para qualquer um que alcance a porta.
+> Desligue com `AllowAnySQL := False` e aprove os comandos no `OnValidateSQL` do `TRALDBModule`.
 
 ## Código que ficou desativado (`RALMIG_RDW`)
 
@@ -207,6 +226,7 @@ O migrador só mostra onde são usados:
 
 | sintoma | causa |
 |---|---|
+| os datasets remotos recebem 403 depois da migração | falta dizer que SQL o servidor aceita: veja [Banco em três camadas](#banco-em-três-camadas) |
 | todo pedido responde 401 ou 500 depois da migração | havia token e nenhum `OnGetToken`: veja **SEGURANÇA** no relatório |
 | no CGI o token dado num pedido é recusado no seguinte | falta a chave em `SignSecretKey` |
 | o cliente RDW antigo não abre os datasets no servidor migrado | o formato dos datasets é o do RAL: migre o cliente também |
