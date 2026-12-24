@@ -153,8 +153,24 @@ token precisa de uma chave escrita em `SignSecretKey`.
 
 Mestre e detalhe, campos calculados, parâmetros e `ApplyUpdates` continuam. Os drivers são FireDAC,
 Zeos e SQLdb, também quando vêm pelo driver nativo da 2.1 (`TRESTDWNativeDriver` com um
-`TRESTDWNativeLinkFD`, `TRESTDWNativeLinkZeos` ou `TRESTDWNativeLinkSQLDB`). Como no RDW, os clientes mandam o próprio SQL: quem passa pelo login executa o que
-mandar. Para limitar, escreva o `OnValidateSQL` do módulo que `RALMigRDWDatabaseLink` devolve.
+`TRESTDWNativeLinkFD`, `TRESTDWNativeLinkZeos` ou `TRESTDWNativeLinkSQLDB`).
+
+> [!WARNING]
+> **O cliente roda qualquer SQL no seu banco.** No RDW é o cliente que manda o SQL, e o
+> projeto migrado continua assim: o módulo de banco sai com `AllowAnySQL` ligado, embora o
+> padrão do RAL 2.0 seja [recusar](dbware). Quem passa pelo login executa tudo o que o
+> usuário do banco puder, inclusive `DELETE` e `DROP TABLE`. **Num servidor sem login, isso
+> vale para qualquer um que alcance a porta.**
+>
+> O mesmo vale para a ponte RESTDW2RAL na 2.0: o `TRALRESTDWPoolerDB` tem `AllowAnySQL`
+> ligado por padrão.
+
+Para reduzir o risco:
+
+- ligue um login no servidor ([autenticação](autenticacao)) e use HTTPS;
+- conecte com um usuário do banco que só tenha as permissões de que o sistema precisa;
+- para aprovar comando por comando, escreva o `OnValidateSQL` do módulo que
+  `RALMigRDWDatabaseLink` devolve. Na ponte, o módulo é um `TRALDBModule`.
 
 ## Código que ficou desativado (`RALMIG_RDW`)
 
