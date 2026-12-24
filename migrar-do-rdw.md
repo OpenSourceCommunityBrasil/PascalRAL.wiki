@@ -156,14 +156,19 @@ Zeos e SQLdb, também quando vêm pelo driver nativo da 2.1 (`TRESTDWNativeDrive
 `TRESTDWNativeLinkFD`, `TRESTDWNativeLinkZeos` ou `TRESTDWNativeLinkSQLDB`).
 
 > [!WARNING]
-> **O cliente roda qualquer SQL no seu banco.** No RDW é o cliente que manda o SQL, e o
-> projeto migrado continua assim: o módulo de banco sai com `AllowAnySQL` ligado, embora o
-> padrão do RAL 2.0 seja [recusar](dbware). Quem passa pelo login executa tudo o que o
-> usuário do banco puder, inclusive `DELETE` e `DROP TABLE`. **Num servidor sem login, isso
-> vale para qualquer um que alcance a porta.**
+> **Depois da migração, o cliente roda qualquer SQL no seu banco.** No RAL, `AllowAnySQL`
+> vem **desligado**: o servidor [recusa o SQL do cliente](dbware) até você dizer o que
+> aceita. Quem o liga são as ferramentas de migração, porque o cliente do RDW só sabe mandar
+> o próprio SQL e, sem isso, o projeto pararia de funcionar:
 >
-> O mesmo vale para a ponte RESTDW2RAL na 2.0: o `TRALRESTDWPoolerDB` tem `AllowAnySQL`
-> ligado por padrão.
+> - a ponte **RESTDW2RAL**, intermediária entre o RDW e o RAL: `AllowAnySQL` vem ligado no
+>   `TRALRESTDWPoolerDB` da 2.0;
+> - o **migrador**: a unit `RALMigRDWDatabase` liga `AllowAnySQL` e as stored procedures
+>   (`ProcOptions.Enabled`) no módulo que cria.
+>
+> Com isso, quem passa pelo login executa tudo o que o usuário do banco puder, inclusive
+> `DELETE` e `DROP TABLE`. **Num servidor sem login, isso vale para qualquer um que alcance a
+> porta.**
 
 Para reduzir o risco:
 
