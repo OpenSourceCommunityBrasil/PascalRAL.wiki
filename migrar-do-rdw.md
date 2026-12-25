@@ -21,7 +21,7 @@ O migrador identifica o RDW por pistas (units, classes e pacotes), não por núm
 |---|---|---|
 | `1.4` | RDW 1.4.3 (GitHub) | `TRESTServicePooler`, `TDWServerEvents`, `TDWClientREST`, units `uRESTDWBase`, `uDW*` |
 | `2.1` | RDW 2.1 (SourceForge, branch `dev`) | `TRESTDWIdServicePooler`, `TRESTDWServerEvents`, `TRESTDWIdClientREST`, units `uRESTDWBasic` |
-| `restdw2ral` | projeto já convertido pela ponte RESTDW2RAL | `TRALRESTDWIndyServicePooler`, units `RALRESTDW*` |
+| `restdw2ral` | projeto que usa a ponte RESTDW2RAL, sobre o RAL 1.2 ou 2.0 | `TRALRESTDWIndyServicePooler`, `TRALRESTDWModule`, `TRALRESTDWClientSQL`, units `RALRESTDW*` |
 
 Um projeto que mistura gerações é migrado pela que tem mais pistas; rode de novo para a outra.
 
@@ -196,6 +196,34 @@ No Lazarus em modo ObjFPC, escreva `@ValidarSQL`.
 > inclusive `DROP TABLE`; num servidor sem login, isso vale para qualquer um que alcance a porta.
 > Desligue com `AllowAnySQL := False` e aprove os comandos no `OnValidateSQL` do `TRALDBModule`.
 
+## Projetos que já usam o RESTDW2RAL
+
+O [RESTDW2RAL](lista-plugins) mantém os nomes do RDW em cima do RAL. O migrador tira também essa
+camada, e o projeto passa a usar só o RAL 2.0. Ele reconhece tanto o projeto que o conversor gerou
+quanto o que você escreveu com os componentes `TRALRESTDW*`. Se o projeto ainda está no RAL 1.2, as
+mudanças da 1.2 para a 2.0 entram na mesma migração.
+
+| RESTDW2RAL | RAL 2.0 |
+|---|---|
+| `TRALRESTDWIndyServicePooler` | `TRALIndyServer` com os plugins que as propriedades pediam |
+| `TRALRESTDWModule` com `ClassModule = 'TMeuDM'` | `TMeuDM.LigarAoServidor(Servidor, '/dominio')` |
+| `TRALRESTDWServerEvents` (`OnReplyEvent`, `OnAuthRequest`, `OnCreate`) | rotas do RAL, nos mesmos endereços |
+| `TRALRESTDWClientEvents.SendEvent` | a chamada à rota pelo `TRALClient` |
+| `TRALRESTDWClientSQL` | `TRALDBFDMemTable` (Delphi) ou `TRALDBBufDataset` (Lazarus) |
+| `SortFields`, `SortOrder`, `CacheUpdateRecords`, `MasterFields`, `RefreshData`, `LastError` | continuam, pela unit `RALMigRDWClient` |
+
+O que muda de comportamento, e o relatório avisa:
+
+- **O servidor passa a recusar o SQL do cliente (HTTP 403).** O `TRALRESTDWPoolerDB` vinha com
+  `AllowAnySQL` ligado; no RAL o padrão é desligado. Veja
+  [como liberar](#o-servidor-migrado-recusa-o-sql-do-cliente-até-você-liberar). Se o projeto usa um
+  `TRALDBModule` direto, a regra vai no `OnValidateSQL` dele.
+- **`SendEvent` recusado responde `False`.** No RESTDW2RAL ele respondia `True` mesmo com 401, 404 ou
+  500, e o texto do erro vinha no resultado. Agora o texto vem no parâmetro de erro.
+
+`GetServerEvents` e `FetchEvents`, que perguntam ao servidor quais eventos ele tem, não têm par no
+RAL: o método que os usa fica desativado e aparece no relatório.
+
 ## Código que ficou desativado (`RALMIG_RDW`)
 
 O que o migrador não consegue converter com certeza ele não adivinha. O trecho original fica dentro
@@ -238,5 +266,5 @@ O migrador só mostra onde são usados:
 - [Migrador de projetos](migrador)
 - [Migrar para a 2.0](migrar-para-2.0)
 - [IIS, Apache e módulo web](iis-apache)
-- Exemplos: `Migracao/RDW` e `Migracao/RDW-cliente`, com o projeto antes e depois, em
+- Exemplos: `Migracao/RDW`, `Migracao/RDW-cliente` e `Migracao/RESTDW2RAL`, com o projeto antes e depois, em
   [PascalRAL-Samples](https://github.com/OpenSourceCommunityBrasil/PascalRAL-Samples), branch `dev`
